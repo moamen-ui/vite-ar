@@ -16,7 +16,7 @@ head:
       content: https://vite.dev/og-image-announcing-vite6.webp
   - - meta
     - property: og:url
-      content: https://vite.dev/blog/announcing-vite6
+      content: https://moamen-ui.github.io/vite-ar/blog/announcing-vite6
   - - meta
     - property: og:description
       content: Vite 6 Release Announcement
@@ -25,7 +25,7 @@ head:
       content: summary_large_image
 ---
 
-# Vite 6.0 is out!
+# Vite 6.0 is out! {#vite-6-0-is-out}
 
 _November 26, 2024_
 
@@ -41,7 +41,7 @@ Vite is used by OpenAI, Google, Apple, Microsoft, NASA, Shopify, Cloudflare, Git
 
 ![Vite weekly npm downloads](../images/vite6-npm-weekly-downloads.webp)
 
-## Speeding up the Vite ecosystem
+## Speeding up the Vite ecosystem {#speeding-up-the-vite-ecosystem}
 
 Last month, the community gathered for the third edition of [ViteConf](https://viteconf.org/24/replay), hosted once more by [StackBlitz](https://stackblitz.com). It was the biggest Vite conference, with a broad representation of builders from the ecosystem. Among other announcements, Evan You announced [VoidZero](https://voidzero.dev/posts/announcing-voidzero-inc), a company dedicated to building an open-source, high-performance, and unified development toolchain for the JavaScript ecosystem. VoidZero is behind [Rolldown](https://rolldown.rs) and [Oxc](https://oxc.rs), and their team is making significant strides, getting them rapidly ready for being adopted by Vite. Watch Evan's keynote to learn more about the next steps for Vite's rust-powered future.
 
@@ -51,7 +51,7 @@ Last month, the community gathered for the third edition of [ViteConf](https://v
 
 Vite also got a refreshed landing page and a clean domain. You should update your URLs to point to the new [vite.dev](https://vite.dev) domain moving forward. The new design and implementation was done by VoidZero, by the same folks that made their website. Shoutout to [Vicente Rodriguez](https://bento.me/rmoon) and [Simon Le Marchant](https://marchantweb.com/).
 
-## The next Vite major is here
+## The next Vite major is here {#the-next-vite-major-is-here}
 
 Vite 6 is the most significant major release since Vite 2. We're eager to partner with the ecosystem to keep expanding our shared commons through new APIs and, as usual, a more polished base upon which to build.
 
@@ -70,17 +70,17 @@ To get started, we suggest helping [triage issues](https://github.com/vitejs/vit
 
 For the latest news about the Vite ecosystem and Vite core, follow us on [Bluesky](https://bsky.app/profile/vite.dev), [X](https://twitter.com/vite_js), or [Mastodon](https://webtoo.ls/@vite).
 
-## Getting started with Vite 6
+## Getting started with Vite 6 {#getting-started-with-vite-6}
 
 You can use `pnpm create vite` to quickly scaffold a Vite app with your preferred framework or play online with Vite 6 using [vite.new](https://vite.new). You can also run `pnpm create vite-extra` to get access to templates from other frameworks and runtimes (Solid, Deno, SSR, and library starters). `create vite-extra` templates are also available when you run `create vite` under the `Others` option.
 
 The Vite starter templates are intended to be used as a playground to test Vite with different frameworks. When building your next project, you should reach out to the starter recommended by each framework. `create vite` also provides a shortcut to setup proper starters by some frameworks, like `create-vue`, `Nuxt 3`, `SvelteKit`, `Remix`, `Analog`, and `Angular`.
 
-## Node.js Support
+## Node.js Support {#node-js-support}
 
 Vite 6 supports Node.js 18, 20, and 22+, similar to Vite 5. Node.js 21 support has been dropped. Vite drops Node.js support for older versions after their [EOL](https://endoflife.date/nodejs). The Node.js 18 EOL is at the end of April 2025, after which we may release a new major to bump the required Node.js version.
 
-## Experimental Environment API
+## Experimental Environment API {#experimental-environment-api}
 
 Vite is getting more flexible with the new Environment API. These new APIs will allow framework authors to offer a dev experience closer to production and for the Ecosystem to share new building blocks. Nothing changes if you're building a SPA; when you use Vite with a single client environment, everything works as before. And even for custom SSR apps, Vite 6 is backward compatible. The primary target audience for Environment API is framework authors.
 
@@ -92,24 +92,24 @@ We want to thank everyone involved in defining and implementing the new APIs. Th
 
 Everyone on the Vite team participated in defining the new API, which was co-designed with feedback from many projects in the Ecosystem. Thanks to everyone involved! We encourage you to get involved if you're building a framework, plugin, or tool on top of Vite. The new APIs are experimental. We will work with the Ecosystem to review how the new APIs will be used and stabilize them for the next major. If you'd like to ask questions or give feedback, there is an [open GitHub discussion here](https://github.com/vitejs/vite/discussions/16358).
 
-## Main Changes
+## Main Changes {#main-changes}
 
-- [Default value for `resolve.conditions`](/guide/migration#default-value-for-resolve-conditions)
-- [JSON stringify](/guide/migration#json-stringify)
-- [Extended support of asset references in HTML elements](/guide/migration#extended-support-of-asset-references-in-html-elements)
-- [postcss-load-config](/guide/migration#postcss-load-config)
-- [Sass now uses modern API by default](/guide/migration#sass-now-uses-modern-api-by-default)
-- [Customize CSS output file name in library mode](/guide/migration#customize-css-output-file-name-in-library-mode)
-- [And more changes that should only affect a few users](/guide/migration#advanced)
+- [Default value for `resolve.conditions`](https://v6.vite.dev/guide/migration#default-value-for-resolve-conditions)
+- [JSON stringify](https://v6.vite.dev/guide/migration#json-stringify)
+- [Extended support of asset references in HTML elements](https://v6.vite.dev/guide/migration#extended-support-of-asset-references-in-html-elements)
+- [postcss-load-config](https://v6.vite.dev/guide/migration#postcss-load-config)
+- [Sass now uses modern API by default](https://v6.vite.dev/guide/migration#sass-now-uses-modern-api-by-default)
+- [Customize CSS output file name in library mode](https://v6.vite.dev/guide/migration#customize-css-output-file-name-in-library-mode)
+- [And more changes that should only affect a few users](https://v6.vite.dev/guide/migration#advanced)
 
 There is also a new [Breaking Changes](/changes/) page that lists all planned, considering, and past changes in Vite.
 
-## Migrating to Vite 6
+## Migrating to Vite 6 {#migrating-to-vite-6}
 
 For most projects, the update to Vite 6 should be straightforward, but we advise reviewing the [detailed Migration Guide](/guide/migration) before upgrading.
 
 The complete list of changes is at the [Vite 6 Changelog](https://github.com/vitejs/vite/blob/main/packages/vite/CHANGELOG.md#500-2024-11-26).
 
-## Acknowledgments
+## Acknowledgments {#acknowledgments}
 
 Vite 6 results from long work hours by our community of contributors, downstream maintainers, plugin authors, and the [Vite Team](/team). We appreciate the individuals and companies sponsoring Vite development. Vite is brought to you by [VoidZero](https://voidzero.dev), in partnership with [StackBlitz](https://stackblitz.com/), [Nuxt Labs](https://nuxtlabs.com/), and [Astro](https://astro.build). A shout-out to sponsors on [Vite's GitHub Sponsors](https://github.com/sponsors/vitejs) and [Vite's Open Collective](https://opencollective.com/vite).

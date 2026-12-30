@@ -1,10 +1,10 @@
-# Building for Production
+# Building for Production {#building-for-production}
 
 When it is time to deploy your app for production, simply run the `vite build` command. By default, it uses `<root>/index.html` as the build entry point, and produces an application bundle that is suitable to be served over a static hosting service. Check out the [Deploying a Static Site](./static-deploy) for guides about popular services.
 
 <ScrimbaLink href="https://scrimba.com/intro-to-vite-c03p6pbbdq/~037q?via=vite" title="Building for Production">Watch an interactive lesson on Scrimba</ScrimbaLink>
 
-## Browser Compatibility
+## Browser Compatibility {#browser-compatibility}
 
 By default, the production bundle targets the minimum browser versions compatible with [Baseline](https://web-platform-dx.github.io/baseline/) Widely Available as of a date fixed for each major release. The default browser support range for this major is:
 
@@ -28,7 +28,7 @@ Note that by default, Vite only handles syntax transforms and **does not cover p
 
 Legacy browsers can be supported via [@vitejs/plugin-legacy](https://github.com/vitejs/vite/tree/main/packages/plugin-legacy), which will automatically generate legacy chunks and corresponding ES language feature polyfills. The legacy chunks are conditionally loaded only in browsers that do not have native ESM support.
 
-## Public Base Path
+## Public Base Path {#public-base-path}
 
 - Related: [Asset Handling](./assets)
 
@@ -40,7 +40,7 @@ The exception is when you need to dynamically concatenate URLs on the fly. In th
 
 For advanced base path control, check out [Advanced Base Options](#advanced-base-options).
 
-### Relative base
+### Relative base {#relative-base}
 
 If you don't know the base path in advance, you may set a relative base path with `"base": "./"` or `"base": ""`. This will make all generated URLs to be relative to each file.
 
@@ -52,7 +52,7 @@ If you don't know the base path in advance, you may set a relative base path wit
 
 In browser builds using formats such as IIFE or UMD, Vite can use `document.baseURI` as a fallback base when resolving relative asset URLs. An HTML `<base href>` can therefore affect where those URLs resolve. Make sure to keep the document base under your application's control.
 
-## Customizing the Build
+## Customizing the Build {#customizing-the-build}
 
 The build can be customized via various [build config options](/config/build-options.md). Specifically, you can directly adjust the underlying [Rolldown options](https://rolldown.rs/reference/) via `build.rolldownOptions`:
 
@@ -68,11 +68,11 @@ export default defineConfig({
 
 For example, you can specify multiple Rolldown outputs with plugins that are only applied during build.
 
-## Chunking Strategy
+## Chunking Strategy {#chunking-strategy}
 
 You can configure how chunks are split using [`build.rolldownOptions.output.codeSplitting`](https://rolldown.rs/reference/OutputOptions.codeSplitting) (see [Rolldown docs](https://rolldown.rs/in-depth/manual-code-splitting)). If you use a framework, refer to their documentation for configuring how chunks are split.
 
-## Load Error Handling
+## Load Error Handling {#load-error-handling}
 
 Vite emits `vite:preloadError` event when it fails to load dynamic imports. `event.payload` contains the original import error. If you call `event.preventDefault()`, the error will not be thrown.
 
@@ -86,7 +86,7 @@ Browsers that support [retriable module loading](https://developer.mozilla.org/e
 
 When a new deployment occurs, the hosting service may delete the assets from previous deployments. As a result, a user who visited your site before the new deployment might encounter an import error. This error happens because the assets running on that user's device are outdated and the code tries to import the corresponding old chunk, which is deleted. This event is useful for addressing this situation. In this case, make sure to set `Cache-Control: no-cache` on the HTML file, otherwise the old assets will be still referenced.
 
-## Rebuild on Files Changes
+## Rebuild on Files Changes {#rebuild-on-files-changes}
 
 You can enable Rolldown watcher with `vite build --watch`. Or, you can directly adjust the underlying [`WatcherOptions`](https://rolldown.rs/reference/InputOptions.watch) via `build.watch`:
 
@@ -102,7 +102,7 @@ export default defineConfig({
 
 With the `--watch` flag enabled, changes to files to be bundled will trigger a rebuild. Note that changes to the config and its dependencies require restarting the build command.
 
-## Multi-Page App
+## Multi-Page App {#multi-page-app}
 
 Suppose you have the following source code structure:
 
@@ -136,7 +136,7 @@ If you specify a different root, remember that `import.meta.dirname` will still 
 
 Note that for HTML files, Vite ignores the name given to the entry in the `rolldownOptions.input` object and instead respects the resolved id of the file when generating the HTML asset in the dist folder. This ensures a consistent structure with the way the dev server works.
 
-## Library Mode
+## Library Mode {#library-mode}
 
 When you are developing a browser-oriented library, you are likely spending most of the time on a test/demo page that imports your actual library. With Vite, you can use your `index.html` for that purpose to get the smooth development experience.
 
@@ -267,7 +267,7 @@ Recommended `package.json` for your lib:
 
 :::
 
-### CSS support
+### CSS support {#css-support}
 
 If your library imports any CSS, it will be bundled as a single CSS file besides the built JS files, e.g. `dist/my-lib.css`. The name defaults to `build.lib.fileName`, but can also be changed with [`build.lib.cssFileName`](/config/build-options.md#build-lib).
 
@@ -302,7 +302,7 @@ In library mode, all [`import.meta.env.*`](./env-and-mode.md) usage are statical
 Library mode includes a simple and opinionated configuration for browser-oriented and JS framework libraries. If you are building non-browser libraries, or require advanced build flows, you can use [tsdown](https://tsdown.dev/) or [Rolldown](https://rolldown.rs/) directly.
 :::
 
-## Advanced Base Options
+## Advanced Base Options {#advanced-base-options}
 
 ::: warning
 This feature is experimental. [Give Feedback](https://github.com/vitejs/vite/discussions/13834).

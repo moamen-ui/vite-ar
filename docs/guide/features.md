@@ -1,8 +1,8 @@
-# Features
+# Features {#features}
 
 At the very basic level, developing using Vite is not that different from using a static file server. However, Vite provides many enhancements over native ESM imports to support various features that are typically seen in bundler-based setups.
 
-## npm Dependency Resolving and Pre-Bundling
+## npm Dependency Resolving and Pre-Bundling {#npm-dependency-resolving-and-pre-bundling}
 
 Native ES imports do not support bare module imports like the following:
 
@@ -20,17 +20,17 @@ The above import will throw an error in the browser. Vite will detect such bare 
 
 Vite caches dependency requests via HTTP headers, so if you wish to locally edit/debug a dependency, follow the steps [here](./dep-pre-bundling#browser-cache).
 
-## Hot Module Replacement
+## Hot Module Replacement {#hot-module-replacement}
 
 Vite provides an [HMR API](./api-hmr) over native ESM. Frameworks with HMR capabilities can leverage the API to provide instant, precise updates without reloading the page or blowing away application state. Vite provides first-party HMR integrations for [Vue Single File Components](https://github.com/vitejs/vite-plugin-vue/tree/main/packages/plugin-vue) and [React Fast Refresh](https://github.com/vitejs/vite-plugin-react/tree/main/packages/plugin-react). There are also official integrations for Preact via [@prefresh/vite](https://github.com/JoviDeCroock/prefresh/tree/main/packages/vite).
 
 Note you don't need to manually set these up - when you [create an app via `create-vite`](./), the selected templates would have these pre-configured for you already.
 
-## TypeScript
+## TypeScript {#typescript}
 
 Vite supports importing `.ts` files out of the box.
 
-### Transpile Only
+### Transpile Only {#transpile-only}
 
 Note that Vite only performs transpilation on `.ts` files and does **NOT** perform type checking. It assumes type checking is taken care of by your IDE and build process.
 
@@ -51,7 +51,7 @@ import type { T } from 'only/types'
 export type { T }
 ```
 
-### TypeScript Compiler Options
+### TypeScript Compiler Options {#typescript-compiler-options}
 
 Vite respects some of the options in `tsconfig.json` and sets the corresponding Oxc Transformer options. By default, Vite uses the closest parent `tsconfig.json` that matches each file. A config referenced by that config's [`references`](https://www.typescriptlang.org/tsconfig/#references) field is used when it matches the file. Vite treats a config as matching the file when the file satisfies the config's [`files`](https://www.typescriptlang.org/tsconfig/#files), [`include`](https://www.typescriptlang.org/tsconfig/#include), and [`exclude`](https://www.typescriptlang.org/tsconfig/#exclude) fields.
 
@@ -59,7 +59,7 @@ When the options are set in both the Vite config and the `tsconfig.json`, the va
 
 Some configuration fields under `compilerOptions` in `tsconfig.json` require special attention.
 
-#### `isolatedModules`
+#### `isolatedModules` {#isolatedmodules}
 
 - [TypeScript documentation](https://www.typescriptlang.org/tsconfig#isolatedModules)
 
@@ -71,7 +71,7 @@ You must set `"isolatedModules": true` in your `tsconfig.json` under `compilerOp
 
 If a dependency doesn't work well with `"isolatedModules": true`, you can use `"skipLibCheck": true` to temporarily suppress the errors until it is fixed upstream.
 
-#### `useDefineForClassFields`
+#### `useDefineForClassFields` {#usedefineforclassfields}
 
 - [TypeScript documentation](https://www.typescriptlang.org/tsconfig#useDefineForClassFields)
 
@@ -83,7 +83,7 @@ Other TypeScript targets will default to `false`.
 If you are using a library that heavily relies on class fields, please be careful about the library's intended usage of it.
 While most libraries expect `"useDefineForClassFields": true`, you can explicitly set `useDefineForClassFields` to `false` if your library doesn't support it.
 
-#### `target`
+#### `target` {#target}
 
 - [TypeScript documentation](https://www.typescriptlang.org/tsconfig#target)
 
@@ -91,13 +91,13 @@ Vite ignores the `target` value in the `tsconfig.json`, following the same behav
 
 To specify the target in dev, the [`oxc.target`](/config/shared-options.html#oxc) option can be used, which defaults to `esnext` for minimal transpilation. In builds, the [`build.target`](/config/build-options.html#build-target) option takes higher priority over `oxc.target` and can also be set if needed.
 
-#### `emitDecoratorMetadata`
+#### `emitDecoratorMetadata` {#emitdecoratormetadata}
 
 - [TypeScript documentation](https://www.typescriptlang.org/tsconfig#emitDecoratorMetadata)
 
 This option is only partially supported. Full support requires type inference by the TypeScript compiler, which is not supported. See [Oxc Transformer's documentation](https://oxc.rs/docs/guide/usage/transformer/typescript.html#decorators) for details.
 
-#### `paths`
+#### `paths` {#paths}
 
 - [TypeScript documentation](https://www.typescriptlang.org/tsconfig/#paths)
 
@@ -105,7 +105,7 @@ This option is only partially supported. Full support requires type inference by
 
 Note that this feature has a performance cost and is [discouraged by the TypeScript team to use this option to change the behavior of the external tools](https://www.typescriptlang.org/tsconfig/#paths:~:text=Note%20that%20this%20feature%20does%20not%20change%20how%20import%20paths%20are%20emitted%20by%20tsc%2C%20so%20paths%20should%20only%20be%20used%20to%20inform%20TypeScript%20that%20another%20tool%20has%20this%20mapping%20and%20will%20use%20it%20at%20runtime%20or%20when%20bundling.).
 
-#### Other Compiler Options Affecting the Build Result
+#### Other Compiler Options Affecting the Build Result {#other-compiler-options-affecting-the-build-result}
 
 - [`extends`](https://www.typescriptlang.org/tsconfig#extends)
 - [`importsNotUsedAsValues`](https://www.typescriptlang.org/tsconfig#importsNotUsedAsValues)
@@ -121,7 +121,7 @@ Note that this feature has a performance cost and is [discouraged by the TypeScr
 Vite starter templates have `"skipLibCheck": true` by default to avoid typechecking dependencies, as they may choose to only support specific versions and configurations of TypeScript. You can learn more at [vuejs/vue-cli#5688](https://github.com/vuejs/vue-cli/pull/5688).
 :::
 
-### Client Types
+### Client Types {#client-types}
 
 Vite's default types are for its Node.js API. To shim the environment of client-side code in a Vite application, you can add `vite/client` to `compilerOptions.types` inside `tsconfig.json`:
 
@@ -177,7 +177,7 @@ For example, to make the default import of `*.svg` a React component:
 
 :::
 
-## HTML
+## HTML {#html}
 
 HTML files stand [front-and-center](/guide/#index-html-and-project-root) of a Vite project, serving as the entry points for your application, making it simple to build single-page and [multi-page applications](/guide/build.html#multi-page-app).
 
@@ -221,7 +221,7 @@ Assets referenced by HTML elements such as `<script type="module" src>` and `<li
 
 To opt-out of HTML processing on certain elements, you can add the `vite-ignore` attribute on the element, which can be useful when referencing external assets or CDN.
 
-## Frameworks
+## Frameworks {#frameworks}
 
 All modern frameworks maintain integrations with Vite. Most framework plugins are maintained by each framework team, with the exception of the official Vue and React Vite plugins that are maintained in the vite org:
 
@@ -233,7 +233,7 @@ All modern frameworks maintain integrations with Vite. Most framework plugins ar
 
 Check out the [Plugins Guide](/plugins/) for more information.
 
-## JSX
+## JSX {#jsx}
 
 `.jsx` and `.tsx` files are also supported out of the box. JSX transpilation is also handled via [Oxc Transformer](https://oxc.rs/docs/guide/usage/transformer.html).
 
@@ -267,23 +267,23 @@ export default defineConfig({
 })
 ```
 
-## CSS
+## CSS {#css}
 
 Importing `.css` files will inject its content to the page via a `<style>` tag with HMR support.
 
-### `@import` Inlining and Rebasing
+### `@import` Inlining and Rebasing {#import-inlining-and-rebasing}
 
 Vite is pre-configured to support CSS `@import` inlining via `postcss-import`. Vite aliases are also respected for CSS `@import`. In addition, all CSS `url()` references, even if the imported files are in different directories, are always automatically rebased to ensure correctness.
 
 `@import` aliases and URL rebasing are also supported for Sass and Less files (see [CSS Pre-processors](#css-pre-processors)).
 
-### PostCSS
+### PostCSS {#postcss}
 
 If the project contains valid PostCSS config (any format supported by [postcss-load-config](https://github.com/postcss/postcss-load-config), e.g. `postcss.config.js`), it will be automatically applied to all imported CSS.
 
 Note that CSS minification will run after PostCSS and will use the [`build.cssTarget`](/config/build-options.md#build-csstarget) option.
 
-### CSS Modules
+### CSS Modules {#css-modules}
 
 Any CSS file ending with `.module.css` is considered a [CSS modules file](https://github.com/css-modules/css-modules). Importing such a file will return the corresponding module object:
 
@@ -312,7 +312,7 @@ import { applyColor } from './example.module.css'
 document.getElementById('foo').className = applyColor
 ```
 
-### CSS Pre-processors
+### CSS Pre-processors {#css-pre-processors}
 
 Because Vite targets modern browsers only, it is recommended to use native CSS variables with PostCSS plugins that implement CSSWG drafts (e.g. [postcss-nesting](https://github.com/csstools/postcss-plugins/tree/main/plugins/postcss-nesting)) and author plain, future-standards-compliant CSS.
 
@@ -338,7 +338,7 @@ Vite improves `@import` resolving for Sass and Less so that Vite aliases are als
 
 You can also use CSS modules combined with pre-processors by prepending `.module` to the file extension, for example `style.module.scss`.
 
-### Disabling CSS injection into the page
+### Disabling CSS injection into the page {#disabling-css-injection-into-the-page}
 
 The automatic injection of CSS contents can be turned off via the `?inline` query parameter. In this case, the processed CSS string is returned as the module's default export as usual, but the styles aren't injected to the page.
 
@@ -353,7 +353,7 @@ import otherStyles from './bar.css?inline' // will not be injected
 Default and named imports from CSS files (e.g `import style from './foo.css'`) are removed since Vite 5. Use the `?inline` query instead.
 :::
 
-### Lightning CSS
+### Lightning CSS {#lightning-css}
 
 Vite uses [Lightning CSS](https://lightningcss.dev/) to minify CSS in production builds by default. However, PostCSS is still used for other CSS processing.
 
@@ -361,7 +361,7 @@ There is experimental support for using Lightning CSS for CSS processing entirel
 
 To configure it, you can pass Lightning CSS options to the [`css.lightningcss`](../config/shared-options.md#css-lightningcss) config option. To configure CSS Modules, you should use [`css.lightningcss.cssModules`](https://lightningcss.dev/css-modules.html) instead of [`css.modules`](../config/shared-options.md#css-modules) (which configures the way PostCSS handles CSS modules).
 
-## Static Assets
+## Static Assets {#static-assets}
 
 <ScrimbaLink href="https://scrimba.com/intro-to-vite-c03p6pbbdq/~05pq?via=vite" title="Static Assets in Vite">Watch an interactive lesson on Scrimba</ScrimbaLink>
 
@@ -406,7 +406,7 @@ import InlineWorker from './worker.js?worker&inline'
 
 More details in [Static Asset Handling](./assets).
 
-## JSON
+## JSON {#json}
 
 JSON files can be directly imported - named imports are also supported:
 
@@ -419,7 +419,7 @@ import json from './example.json'
 import { field } from './example.json'
 ```
 
-## Glob Import
+## Glob Import {#glob-import}
 
 Vite supports importing multiple modules from the file system via the special `import.meta.glob` function:
 
@@ -469,7 +469,7 @@ const modules = {
 }
 ```
 
-### Multiple Patterns
+### Multiple Patterns {#multiple-patterns}
 
 The first argument can be an array of globs, for example
 
@@ -479,7 +479,7 @@ import 'vite/client'
 const modules = import.meta.glob(['./dir/*.js', './another/*.js'])
 ```
 
-### Negative Patterns
+### Negative Patterns {#negative-patterns}
 
 Negative glob patterns are also supported (prefixed with `!`). To ignore some files from the result, you can add exclude glob patterns to the first argument:
 
@@ -496,7 +496,7 @@ const modules = {
 }
 ```
 
-#### Named Imports
+#### Named Imports {#named-imports}
 
 It's possible to only import parts of the modules with the `import` options.
 
@@ -556,7 +556,7 @@ const modules = {
 }
 ```
 
-#### Custom Queries
+#### Custom Queries {#custom-queries}
 
 You can also use the `query` option to provide queries to imports, for example, to import assets [as a string](/guide/assets.html#importing-asset-as-string) or [as a url](/guide/assets.html#importing-asset-as-url):
 
@@ -595,7 +595,7 @@ const modules = import.meta.glob('./dir/*.js', {
 })
 ```
 
-#### Base Path
+#### Base Path {#base-path}
 
 You can also use the `base` option to provide base path for the imports:
 
@@ -621,7 +621,7 @@ Only the globs that are relative paths are interpreted as relative to the resolv
 
 All the resulting module keys are modified to be relative to the base if provided.
 
-#### Case Sensitive Matching
+#### Case Sensitive Matching {#case-sensitive-matching}
 
 By default, glob pattern matching is case-sensitive. You can use the `caseSensitive` option to change this behavior:
 
@@ -635,7 +635,7 @@ const modules = import.meta.glob('./dir/module*.js', {
 
 With `caseSensitive: false`, the glob will match files regardless of case (e.g., `Module.js`, `module.js`, `MODULE.js` will all be matched by `module*.js`).
 
-### Glob Import Caveats
+### Glob Import Caveats {#glob-import-caveats}
 
 Note that:
 
@@ -644,7 +644,7 @@ Note that:
 - The glob matching is done via [`tinyglobby`](https://github.com/SuperchupuDev/tinyglobby) - check out its documentation for [supported glob patterns](https://superchupu.dev/tinyglobby/comparison).
 - You should also be aware that all the arguments in the `import.meta.glob` must be **passed as literals**. You can NOT use variables or expressions in them.
 
-## Dynamic Import
+## Dynamic Import {#dynamic-import}
 
 Similar to [glob import](#glob-import), Vite also supports dynamic import with variables.
 
@@ -662,11 +662,11 @@ Also note that the dynamic import must match the following rules to be bundled:
 
 These rules are enforced to prevent accidentally importing files that are not intended to be bundled. For example, without these rules, `import(foo)` would bundle everything in the file system.
 
-## WebAssembly
+## WebAssembly {#webassembly}
 
 Vite supports importing pre-compiled `.wasm` files in two ways: directly as an [ES module](#esm-integration) when you only need the module's exports, or with [`?init`](#manual-initialization) when you need explicit control over instantiation.
 
-### ESM Integration
+### ESM Integration {#esm-integration}
 
 A `.wasm` file can be imported directly. Vite reads the module's imports and exports from the binary, instantiates it, and re-exposes its exports as named ES module exports:
 
@@ -694,7 +694,7 @@ export function add(a: number, b: number): number
 
 ::: details Source Phase Imports Support
 
-#### Source Phase Imports
+#### Source Phase Imports {#source-phase-imports}
 
 The ESM Integration proposal also defines [source phase imports](https://github.com/tc39/proposal-source-phase-imports) for `.wasm` files, giving you the compiled [`WebAssembly.Module`](https://developer.mozilla.org/en-US/docs/WebAssembly/JavaScript_interface/Module) without instantiating it, leaving instantiation entirely to you. This is the standard way to take control over instantiation and will be the recommended alternative to [`?init`](#manual-initialization) once [TypeScript 7.1](https://devblogs.microsoft.com/typescript/announcing-typescript-7-1-beta/#source-phase-imports) is released as stable:
 
@@ -728,7 +728,7 @@ const mod = await import.source('./example.wasm')
 
 :::
 
-### Manual Initialization
+### Manual Initialization {#manual-initialization}
 
 When you need control over when and how the module is instantiated, import it with `?init`. The default export will be an initialization function that returns a Promise of the [`WebAssembly.Instance`](https://developer.mozilla.org/en-US/docs/WebAssembly/JavaScript_interface/Instance):
 
@@ -767,7 +767,7 @@ Due to the lack of a universal way to load a file, the internal implementation f
 
 :::
 
-### Accessing the WebAssembly Module
+### Accessing the WebAssembly Module {#accessing-the-webassembly-module}
 
 If you need access to the `Module` object, e.g. to instantiate it multiple times, use an [explicit URL import](./assets#explicit-url-imports) to resolve the asset, and then perform the instantiation:
 
@@ -786,9 +786,9 @@ const main = async () => {
 main()
 ```
 
-## Web Workers
+## Web Workers {#web-workers}
 
-### Import with Constructors
+### Import with Constructors {#import-with-constructors}
 
 A web worker script can be imported using [`new Worker()`](https://developer.mozilla.org/en-US/docs/Web/API/Worker/Worker) and [`new SharedWorker()`](https://developer.mozilla.org/en-US/docs/Web/API/SharedWorker/SharedWorker). Compared to the worker suffixes, this syntax leans closer to the standards and is the **recommended** way to create workers.
 
@@ -806,7 +806,7 @@ const worker = new Worker(new URL('./worker.js', import.meta.url), {
 
 The worker detection will only work if the `new URL()` constructor is used directly inside the `new Worker()` declaration. Otherwise it is handled as a [static asset URL](./assets#new-url-url-import-meta-url) instead. Additionally, all options parameters must be static values (i.e. string literals).
 
-### Import with Query Suffixes
+### Import with Query Suffixes {#import-with-query-suffixes}
 
 A web worker script can be directly imported by appending `?worker` or `?sharedworker` to the import request. The default export will be a custom worker constructor:
 
@@ -838,11 +838,11 @@ import MyWorker from './worker?worker&url'
 
 See [Worker Options](/config/worker-options.md) for details on configuring the bundling of all workers.
 
-## Content Security Policy (CSP)
+## Content Security Policy (CSP) {#content-security-policy-csp}
 
 To deploy CSP, certain directives or configs must be set due to Vite's internals.
 
-### [`'nonce-{RANDOM}'`](https://developer.mozilla.org/en-US/docs/Web/HTTP/Headers/Content-Security-Policy/Sources#nonce-base64-value)
+### [`'nonce-{RANDOM}'`](https://developer.mozilla.org/en-US/docs/Web/HTTP/Headers/Content-Security-Policy/Sources#nonce-base64-value) {#nonce-random}
 
 When [`html.cspNonce`](/config/shared-options#html-cspnonce) is set, Vite adds a nonce attribute with the specified value to any `<script>` and `<style>` tags, as well as `<link>` tags for stylesheets and module preloading. Additionally, when this option is set, Vite will inject a meta tag (`<meta property="csp-nonce" nonce="PLACEHOLDER" />`).
 
@@ -852,7 +852,7 @@ The nonce value of a meta tag with `property="csp-nonce"` will be used by Vite w
 Ensure that you replace the placeholder with a unique value for each request. This is important to prevent bypassing a resource's policy, which can otherwise be easily done.
 :::
 
-### [`data:`](<https://developer.mozilla.org/en-US/docs/Web/HTTP/Headers/Content-Security-Policy/Sources#scheme-source:~:text=schemes%20(not%20recommended).-,data%3A,-Allows%20data%3A>)
+### [`data:`](<https://developer.mozilla.org/en-US/docs/Web/HTTP/Headers/Content-Security-Policy/Sources#scheme-source:~:text=schemes%20(not%20recommended).-,data%3A,-Allows%20data%3A>) {#data}
 
 By default, during build, Vite inlines small assets as data URIs. Allowing `data:` for related directives (e.g. [`img-src`](https://developer.mozilla.org/en-US/docs/Web/HTTP/Headers/Content-Security-Policy/img-src), [`font-src`](https://developer.mozilla.org/en-US/docs/Web/HTTP/Headers/Content-Security-Policy/font-src)), or, disabling it by setting [`build.assetsInlineLimit: 0`](/config/build-options#build-assetsinlinelimit) is necessary.
 
@@ -860,7 +860,7 @@ By default, during build, Vite inlines small assets as data URIs. Allowing `data
 Do not allow `data:` for [`script-src`](https://developer.mozilla.org/en-US/docs/Web/HTTP/Headers/Content-Security-Policy/script-src). It will allow injection of arbitrary scripts.
 :::
 
-## License
+## License {#license}
 
 Vite can generate a file of all the dependencies' licenses used in the build with the [`build.license`](/config/build-options.md#build-license) option. It can be hosted to display and acknowledge the dependencies used by the app.
 
@@ -896,21 +896,21 @@ MIT License
 
 To serve the file at a different path, you can pass `{ fileName: 'license.md' }` for example, so that it's served at `https://example.com/license.md`. See the [`build.license`](/config/build-options.md#build-license) docs for more information.
 
-## Build Optimizations
+## Build Optimizations {#build-optimizations}
 
 > Features listed below are automatically applied (except for the experimental chunk import map feature) as part of the build process and there is no need for explicit configuration unless you want to disable them.
 
-### CSS Code Splitting
+### CSS Code Splitting {#css-code-splitting}
 
 Vite automatically extracts the CSS used by modules in an async chunk and generates a separate file for it. The CSS file is automatically loaded via a `<link>` tag when the associated async chunk is loaded, and the async chunk is guaranteed to only be evaluated after the CSS is loaded to avoid [FOUC](https://en.wikipedia.org/wiki/Flash_of_unstyled_content#:~:text=A%20flash%20of%20unstyled%20content,before%20all%20information%20is%20retrieved.).
 
 If you'd rather have all the CSS extracted into a single file, you can disable CSS code splitting by setting [`build.cssCodeSplit`](/config/build-options.md#build-csscodesplit) to `false`.
 
-### Preload Directives Generation
+### Preload Directives Generation {#preload-directives-generation}
 
 Vite automatically generates `<link rel="modulepreload">` directives for entry chunks and their direct imports in the built HTML.
 
-### Async Chunk Loading Optimization
+### Async Chunk Loading Optimization {#async-chunk-loading-optimization}
 
 In real world applications, Rollup often generates "common" chunks - code that is shared between two or more other chunks. Combined with dynamic imports, it is quite common to have the following scenario:
 
@@ -933,7 +933,7 @@ Entry ---> (A + C)
 
 It is possible for `C` to have further imports, which will result in even more roundtrips in the un-optimized scenario. Vite's optimization will trace all the direct imports to completely eliminate the roundtrips regardless of import depth.
 
-### Chunk Import Map Optimization
+### Chunk Import Map Optimization {#chunk-import-map-optimization}
 
 To improve the cache hit rate of chunks, Vite can create an import map for chunks. This prevents the cascading cache invalidation issue, which is a problem with ES Modules.
 

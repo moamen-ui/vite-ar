@@ -1,8 +1,8 @@
-# Server Options
+# Server Options {#server-options}
 
 Unless noted, the options in this section are only applied to dev.
 
-## server.host
+## server.host {#server-host}
 
 - **Type:** `string | boolean`
 - **Default:** `'localhost'`
@@ -29,7 +29,7 @@ See [the WSL document](https://learn.microsoft.com/en-us/windows/wsl/networking#
 
 :::
 
-## server.allowedHosts
+## server.allowedHosts {#server-allowedhosts}
 
 - **Type:** `string[] | true`
 - **Default:** `[]`
@@ -60,20 +60,20 @@ Setting `server.allowedHosts` to `true` allows any website to send requests to y
 You can set the environment variable `__VITE_ADDITIONAL_SERVER_ALLOWED_HOSTS` to add additional allowed hosts. Use commas to separate multiple hosts (e.g., `host1.example.com,host2.example.com`).
 :::
 
-## server.port
+## server.port {#server-port}
 
 - **Type:** `number`
 - **Default:** `5173`
 
 Specify server port. Note if the port is already being used, Vite will automatically try the next available port so this may not be the actual port the server ends up listening on.
 
-## server.strictPort
+## server.strictPort {#server-strictport}
 
 - **Type:** `boolean`
 
 Set to `true` to exit if port is already in use, instead of automatically trying the next available port.
 
-## server.https
+## server.https {#server-https}
 
 - **Type:** `https.ServerOptions`
 
@@ -81,7 +81,7 @@ Enable TLS + HTTP/2. The value is an [options object](https://nodejs.org/api/htt
 
 A valid certificate is needed. For a basic setup, you can add [@vitejs/plugin-basic-ssl](https://github.com/vitejs/vite-plugin-basic-ssl) to the project plugins, which will automatically create and cache a self-signed certificate. But we recommend creating your own certificates.
 
-## server.open
+## server.open {#server-open}
 
 - **Type:** `boolean | string`
 
@@ -99,7 +99,7 @@ export default defineConfig({
 })
 ```
 
-## server.proxy
+## server.proxy {#server-proxy}
 
 - **Type:** `Record<string, string | ProxyOptions>`
 
@@ -166,7 +166,7 @@ Vite does not check the origin of WebSocket requests before proxying. The proxy 
 
 :::
 
-## server.cors
+## server.cors {#server-cors}
 
 - **Type:** `boolean | CorsOptions`
 - **Default:** `{ origin: /^https?:\/\/(?:(?:[^:]+\.)?localhost|127\.0\.0\.1|\[::1\])(?::\d+)?$/ }` (allows localhost, `127.0.0.1` and `::1`)
@@ -179,13 +179,13 @@ Setting `server.cors` to `true` allows any website to send requests to your dev 
 
 :::
 
-## server.headers
+## server.headers {#server-headers}
 
 - **Type:** `OutgoingHttpHeaders`
 
 Specify server response headers.
 
-## server.hmr
+## server.hmr {#server-hmr}
 
 - **Type:** `boolean | { overlay?: boolean }`
 
@@ -199,7 +199,7 @@ The WebSocket-related options (`protocol`, `host`, `port`, `path`, `clientPort`,
 
 :::
 
-## server.ws
+## server.ws {#server-ws}
 
 - **Type:** `false | { protocol?: string, host?: string, port?: number, path?: string, timeout?: number, clientPort?: number, server?: Server }`
 
@@ -245,7 +245,7 @@ The error that appears in the Browser when the fallback happens can be ignored. 
 
 :::
 
-## server.forwardConsole
+## server.forwardConsole {#server-forwardconsole}
 
 - **Type:** `boolean | { unhandledErrors?: boolean, logLevels?: ('error' | 'warn' | 'info' | 'log' | 'debug')[] }`
 - **Default:** auto (`true` when an AI coding agent is detected based on [`std-env`](https://www.npmjs.com/package/std-env), otherwise `false`)
@@ -283,7 +283,7 @@ When unhandled errors are forwarded, they are logged in the server terminal with
  > HTMLButtonElement.<anonymous> src/main.ts:6:2
 ```
 
-## server.warmup
+## server.warmup {#server-warmup}
 
 - **Type:** `{ clientFiles?: string[], ssrFiles?: string[] }`
 - **Related:** [Warm Up Frequently Used Files](/guide/performance.html#warm-up-frequently-used-files)
@@ -305,7 +305,7 @@ export default defineConfig({
 })
 ```
 
-## server.watch
+## server.watch {#server-watch}
 
 - **Type:** `object | null`
 
@@ -336,7 +336,7 @@ To fix it, you could either:
 
 :::
 
-## server.middlewareMode
+## server.middlewareMode {#server-middlewaremode}
 
 - **Type:** `boolean | { server: http.Server }`
 - **Default:** `false`
@@ -376,7 +376,7 @@ async function createServer() {
 createServer()
 ```
 
-## server.fs.strict
+## server.fs.strict {#server-fs-strict}
 
 - **Type:** `boolean | 'extended'`
 - **Default:** `true` (enabled by default since Vite 2.7)
@@ -385,7 +385,7 @@ Restrict serving files outside of [`server.fs.allow`](#server-fs-allow), which d
 
 Set to `'extended'` to also apply the access checks to modules `load`ed by plugins except with the IDs starting with `\0`.
 
-## server.fs.allow
+## server.fs.allow {#server-fs-allow}
 
 - **Type:** `string[]`
 
@@ -433,7 +433,7 @@ export default defineConfig({
 })
 ```
 
-## server.fs.deny
+## server.fs.deny {#server-fs-deny}
 
 - **Type:** `string[]`
 - **Default:** `['.env', '.env.*', '*.{crt,pem,key,p12,pfx,cer,der}', '.npmrc', '.yarnrc.yml', '**/.git/**']`
@@ -454,7 +454,7 @@ The deny filter is applied against the module id and the id with query parameter
 
 :::
 
-## server.origin
+## server.origin {#server-origin}
 
 - **Type:** `string`
 
@@ -468,7 +468,7 @@ export default defineConfig({
 })
 ```
 
-## server.sourcemapIgnoreList
+## server.sourcemapIgnoreList {#server-sourcemapignorelist}
 
 - **Type:** `false | (sourcePath: string, sourcemapPath: string) => boolean`
 - **Default:** `(sourcePath) => /(?:^|[\\/])node_modules(?:[\\/]|$)/.test(sourcePath)`

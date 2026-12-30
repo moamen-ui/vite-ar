@@ -1,8 +1,8 @@
-# SSR Options
+# SSR Options {#ssr-options}
 
 Unless noted, the options in this section are applied to both dev and build.
 
-## ssr.external
+## ssr.external {#ssr-external}
 
 - **Type:** `string[] | true`
 - **Related:** [SSR Externals](/guide/ssr#ssr-externals)
@@ -13,7 +13,7 @@ If `true`, all dependencies including linked dependencies are externalized.
 
 Note that the explicitly listed dependencies (using `string[]` type) will always take priority if they're also listed in `ssr.noExternal` (using any type).
 
-## ssr.noExternal
+## ssr.noExternal {#ssr-noexternal}
 
 - **Type:** `string | RegExp | (string | RegExp)[] | true`
 - **Related:** [SSR Externals](/guide/ssr#ssr-externals)
@@ -24,14 +24,14 @@ If `true`, no dependencies are externalized. However, dependencies explicitly li
 
 Note that if both `ssr.noExternal: true` and `ssr.external: true` are configured, `ssr.noExternal` takes priority and no dependencies are externalized.
 
-## ssr.target
+## ssr.target {#ssr-target}
 
 - **Type:** `'node' | 'webworker'`
 - **Default:** `node`
 
 Build target for the SSR server.
 
-## ssr.resolve.conditions
+## ssr.resolve.conditions {#ssr-resolve-conditions}
 
 - **Type:** `string[]`
 - **Default:** `['module', 'node', 'development|production']` (`defaultServerConditions`) (`['module', 'browser', 'development|production']` (`defaultClientConditions`) for `ssr.target === 'webworker'`)
@@ -39,7 +39,7 @@ Build target for the SSR server.
 
 These conditions are used in the plugin pipeline, and only affect non-externalized dependencies during the SSR build. Use `ssr.resolve.externalConditions` to affect externalized imports.
 
-## ssr.resolve.externalConditions
+## ssr.resolve.externalConditions {#ssr-resolve-externalconditions}
 
 - **Type:** `string[]`
 - **Default:** `['node', 'module-sync']`
@@ -54,7 +54,7 @@ For example, when setting `['node', 'custom']`, you should run `NODE_OPTIONS='--
 
 :::
 
-## ssr.resolve.mainFields
+## ssr.resolve.mainFields {#ssr-resolve-mainfields}
 
 - **Type:** `string[]`
 - **Default:** `['module', 'jsnext:main', 'jsnext']`

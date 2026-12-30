@@ -1,8 +1,8 @@
-# Preview Options
+# Preview Options {#preview-options}
 
 Unless noted, the options in this section are only applied to preview.
 
-## preview.host
+## preview.host {#preview-host}
 
 - **Type:** `string | boolean`
 - **Default:** [`server.host`](./server-options#server-host)
@@ -19,7 +19,7 @@ See [`server.host`](./server-options#server-host) for more details.
 
 :::
 
-## preview.allowedHosts
+## preview.allowedHosts {#preview-allowedhosts}
 
 - **Type:** `string[] | true`
 - **Default:** [`server.allowedHosts`](./server-options#server-allowedhosts)
@@ -28,7 +28,7 @@ The hostnames that Vite is allowed to respond to.
 
 See [`server.allowedHosts`](./server-options#server-allowedhosts) for more details.
 
-## preview.port
+## preview.port {#preview-port}
 
 - **Type:** `number`
 - **Default:** `4173`
@@ -48,14 +48,14 @@ export default defineConfig({
 })
 ```
 
-## preview.strictPort
+## preview.strictPort {#preview-strictport}
 
 - **Type:** `boolean`
 - **Default:** [`server.strictPort`](./server-options#server-strictport)
 
 Set to `true` to exit if port is already in use, instead of automatically trying the next available port.
 
-## preview.https
+## preview.https {#preview-https}
 
 - **Type:** `https.ServerOptions`
 - **Default:** [`server.https`](./server-options#server-https)
@@ -64,7 +64,7 @@ Enable TLS + HTTP/2.
 
 See [`server.https`](./server-options#server-https) for more details.
 
-## preview.open
+## preview.open {#preview-open}
 
 - **Type:** `boolean | string`
 - **Default:** [`server.open`](./server-options#server-open)
@@ -73,7 +73,7 @@ Automatically open the app in the browser on server start. When the value is a s
 
 `BROWSER` and `BROWSER_ARGS` are also special environment variables you can set in the `.env` file to configure it. See [the `open` package](https://github.com/sindresorhus/open#app) for more details.
 
-## preview.proxy
+## preview.proxy {#preview-proxy}
 
 - **Type:** `Record<string, string | ProxyOptions>`
 - **Default:** [`server.proxy`](./server-options#server-proxy)
@@ -82,7 +82,7 @@ Configure custom proxy rules for the preview server. Expects an object of `{ key
 
 Uses [`http-proxy-3`](https://github.com/sagemathinc/http-proxy-3). Full options [here](https://github.com/sagemathinc/http-proxy-3#options).
 
-## preview.cors
+## preview.cors {#preview-cors}
 
 - **Type:** `boolean | CorsOptions`
 - **Default:** [`server.cors`](./server-options#server-cors)
@@ -91,7 +91,7 @@ Configure CORS for the preview server.
 
 See [`server.cors`](./server-options#server-cors) for more details.
 
-## preview.headers
+## preview.headers {#preview-headers}
 
 - **Type:** `OutgoingHttpHeaders`
 - **Default:** [`server.headers`](./server-options#server-headers)

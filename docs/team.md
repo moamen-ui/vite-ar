@@ -10,7 +10,7 @@ import {
   VPTeamPageTitle,
   VPTeamPageSection,
   VPTeamMembers
-} from '@voidzero-dev/vitepress-theme'
+} from 'vitepress/theme-without-fonts'
 import { core, advisors, emeriti } from './_data/team'
 </script>
 

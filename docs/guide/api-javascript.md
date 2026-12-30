@@ -1,8 +1,8 @@
-# JavaScript API
+# JavaScript API {#javascript-api}
 
 Vite's JavaScript APIs are fully typed, and it's recommended to use TypeScript or enable JS type checking in VS Code to leverage the IntelliSense and validation.
 
-## `createServer`
+## `createServer` {#createserver}
 
 **Type Signature:**
 
@@ -69,20 +69,20 @@ parentServer.use(vite.middlewares)
 </details>
 :::
 
-## `InlineConfig`
+## `InlineConfig` {#inlineconfig}
 
 The `InlineConfig` interface extends `UserConfig` with additional properties:
 
 - `configFile`: specify config file to use. If not set, Vite will try to automatically resolve one from project root. Set to `false` to disable auto resolving.
 
-## `ResolvedConfig`
+## `ResolvedConfig` {#resolvedconfig}
 
 The `ResolvedConfig` interface has all the same properties of a `UserConfig`, except most properties are resolved and non-undefined. It also contains utilities like:
 
 - `config.assetsInclude`: A function to check if an `id` is considered an asset.
 - `config.logger`: Vite's internal logger object.
 
-## `ViteDevServer`
+## `ViteDevServer` {#vitedevserver}
 
 ```ts
 interface ViteDevServer {
@@ -193,7 +193,7 @@ interface ViteDevServer {
 `waitForRequestsIdle` is meant to be used as an escape hatch to improve DX for features that can't be implemented following the on-demand nature of the Vite dev server. It can be used during startup by tools like Tailwind to delay generating the app CSS classes until the app code has been seen, avoiding flashes of style changes. When this function is used in a load or transform hook, and the default HTTP1 server is used, one of the six http channels will be blocked until the server processes all static imports. Vite's dependency optimizer currently uses this function to avoid full-page reloads on missing dependencies by delaying loading of pre-bundled dependencies until all imported dependencies have been collected from static imported sources. Vite may switch to a different strategy in a future major release, setting `optimizeDeps.holdUntilCrawlEnd: false` by default to avoid the performance hit in large applications during cold start.
 :::
 
-## `build`
+## `build` {#build}
 
 **Type Signature:**
 
@@ -220,7 +220,7 @@ await build({
 })
 ```
 
-## `preview`
+## `preview` {#preview}
 
 **Type Signature:**
 
@@ -245,7 +245,7 @@ previewServer.printUrls()
 previewServer.bindCLIShortcuts({ print: true })
 ```
 
-## `PreviewServer`
+## `PreviewServer` {#previewserver}
 
 ```ts
 interface PreviewServer {
@@ -282,7 +282,7 @@ interface PreviewServer {
 }
 ```
 
-## `resolveConfig`
+## `resolveConfig` {#resolveconfig}
 
 **Type Signature:**
 
@@ -298,7 +298,7 @@ async function resolveConfig(
 
 The `command` value is `serve` in dev and preview, and `build` in build.
 
-## `mergeConfig`
+## `mergeConfig` {#mergeconfig}
 
 **Type Signature:**
 
@@ -337,7 +337,7 @@ export default defineConfig((configEnv) =>
 
 :::
 
-## `searchForWorkspaceRoot`
+## `searchForWorkspaceRoot` {#searchforworkspaceroot}
 
 **Type Signature:**
 
@@ -357,7 +357,7 @@ Search for the root of the potential workspace if it meets the following conditi
   - `lerna.json`
   - `pnpm-workspace.yaml`
 
-## `loadEnv`
+## `loadEnv` {#loadenv}
 
 **Type Signature:**
 
@@ -373,7 +373,7 @@ function loadEnv(
 
 Load `.env` files within the `envDir` and merge them with the matching variables already present in `process.env`. By default, only env variables prefixed with `VITE_` are loaded, unless `prefixes` is changed.
 
-## `normalizePath`
+## `normalizePath` {#normalizepath}
 
 **Type Signature:**
 
@@ -385,7 +385,7 @@ function normalizePath(id: string): string
 
 Normalizes a path to interoperate between Vite plugins.
 
-## `transformWithOxc`
+## `transformWithOxc` {#transformwithoxc}
 
 **Type Signature:**
 
@@ -400,7 +400,7 @@ async function transformWithOxc(
 
 Transform JavaScript or TypeScript with [Oxc Transformer](https://oxc.rs/docs/guide/usage/transformer). Useful for plugins that prefer matching Vite's internal Oxc Transformer transform.
 
-## `transformWithEsbuild`
+## `transformWithEsbuild` {#transformwithesbuild}
 
 **Type Signature:**
 
@@ -417,7 +417,7 @@ async function transformWithEsbuild(
 
 Transform JavaScript or TypeScript with esbuild. Useful for plugins that prefer matching Vite's internal esbuild transform.
 
-## `loadConfigFromFile`
+## `loadConfigFromFile` {#loadconfigfromfile}
 
 **Type Signature:**
 
@@ -437,7 +437,7 @@ async function loadConfigFromFile(
 
 Load a Vite config file manually with Rolldown.
 
-## `preprocessCSS`
+## `preprocessCSS` {#preprocesscss}
 
 - **Experimental:** [Give Feedback](https://github.com/vitejs/vite/discussions/13815)
 
@@ -464,25 +464,25 @@ The pre-processor used is inferred from the `filename` extension. If the `filena
 
 Note that pre-processing will not resolve URLs in `url()` or `image-set()`.
 
-## `version`
+## `version` {#version}
 
 **Type:** `string`
 
 The current version of Vite as a string (e.g. `"8.0.0"`).
 
-## `rolldownVersion`
+## `rolldownVersion` {#rolldownversion}
 
 **Type:** `string`
 
 The version of Rolldown used by Vite as a string (e.g. `"1.0.0"`). A re-export of [`VERSION`](https://rolldown.rs/reference/Variable.VERSION) from `rolldown`.
 
-## `esbuildVersion`
+## `esbuildVersion` {#esbuildversion}
 
 **Type:** `string`
 
 Only kept for backward compatibility.
 
-## `rollupVersion`
+## `rollupVersion` {#rollupversion}
 
 **Type:** `string`
 

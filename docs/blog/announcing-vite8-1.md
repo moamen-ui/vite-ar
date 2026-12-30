@@ -16,7 +16,7 @@ head:
       content: https://vite.dev/og-image-announcing-vite8-1.webp
   - - meta
     - property: og:url
-      content: https://vite.dev/blog/announcing-vite8-1
+      content: https://moamen-ui.github.io/vite-ar/blog/announcing-vite8-1
   - - meta
     - property: og:description
       content: Vite 8.1 Release Announcement
@@ -26,7 +26,7 @@ head:
       content: summary_large_image
 ---
 
-# Vite 8.1 is out!
+# Vite 8.1 is out! {#vite-8-1-is-out}
 
 _June 23, 2026_
 
@@ -46,9 +46,9 @@ We invite you to help us improve Vite (joining the more than [1.2K contributors 
 
 Stay updated and connect with others building on top of Vite by following us on [Bluesky](https://bsky.app/profile/vite.dev), [X](https://twitter.com/vite_js), or [Mastodon](https://webtoo.ls/@vite).
 
-## Features
+## Features {#features}
 
-### Experimental Bundled Dev Mode
+### Experimental Bundled Dev Mode {#experimental-bundled-dev-mode}
 
 Experimental support for bundled dev mode is now available. This was previously called as "Full Bundle Mode". This mode is to improve performance of huge applications that suffer from the number of modules.
 
@@ -84,7 +84,7 @@ export default defineConfig({
 
 Share your feedback in [the discussion](https://github.com/vitejs/vite/discussions/22747).
 
-### Experimental Chunk Import Map
+### Experimental Chunk Import Map {#experimental-chunk-import-map}
 
 In the output bundle, the import statement of a chunk includes the hash of that chunk. This is to ensure the new chunk is loaded if the chunk content has changed. However, this also causes the hash of the chunk importing the changed chunk to change, cascading the change to all the chunks that import the changed chunk transitively.
 
@@ -110,7 +110,7 @@ Note that `experimental.renderBuiltUrl` currently does not work with this option
 
 See [the guide](/guide/features#chunk-import-map-optimization) and [the option docs](/config/build-options#build-chunkimportmap) for more details. Share your feedback in [the discussion](https://github.com/vitejs/vite/discussions/22703).
 
-### Wasm ESM integration Support
+### Wasm ESM integration Support {#wasm-esm-integration-support}
 
 [Wasm ESM integration proposal](https://github.com/WebAssembly/esm-integration/blob/main/proposals/esm-integration/README.md) is now supported in Vite. You can now import wasm files and use the exported functions directly:
 
@@ -124,7 +124,7 @@ Huge thanks to [Menci](https://github.com/Menci) for their creation and maintena
 
 See [the guide](/guide/features#esm-integration) for more details.
 
-### One step closer to use Lightning CSS by default
+### One step closer to use Lightning CSS by default {#one-step-closer-to-use-lightning-css-by-default}
 
 We have worked with the Lightning CSS team to add features that was supported by PostCSS but was lacking in Lightning CSS. Vite 8.1 now has these two features:
 
@@ -133,7 +133,7 @@ We have worked with the Lightning CSS team to add features that was supported by
 
 We are thinking of changing the default CSS preprocessor to Lightning CSS in the next major release. Please try it out by [`css.transformer: 'lightningcss'`](/config/shared-options#css-transformer) and share your feedback in [the discussion](https://github.com/vitejs/vite/discussions/13835).
 
-### Case Insensitive Matching For `import.meta.glob`
+### Case Insensitive Matching For `import.meta.glob` {#case-insensitive-matching-for-import-meta-glob}
 
 `import.meta.glob` now supports `caseSensitive` option to match files case insensitively.
 
@@ -144,7 +144,7 @@ const modules = import.meta.glob('./dir/module*.js', {
 })
 ```
 
-### Asset Discovery For Custom HTML Elements And Attributes
+### Asset Discovery For Custom HTML Elements And Attributes {#asset-discovery-for-custom-html-elements-and-attributes}
 
 Previously, Vite would only discover assets for the elements and attributes that was pre-defined. Now, you can use the [`html.additionalAssetSources`](/config/shared-options#html-additionalassetsources) option to add more elements and attributes.
 
@@ -174,10 +174,10 @@ export default defineConfig({
 })
 ```
 
-## Other Changes
+## Other Changes {#other-changes}
 
 Check out the [Changelog](https://github.com/vitejs/vite/blob/v8.1.0/packages/vite/CHANGELOG.md) for other features and bug fixes.
 
-## Acknowledgments
+## Acknowledgments {#acknowledgments}
 
 Vite 8.1 is possible thanks to our community of contributors, maintainers in the ecosystem, and the [Vite Team](/team). Vite is brought to you by [VoidZero](https://voidzero.dev), in partnership with [Bolt](https://bolt.new/) and [Nuxt Labs](https://nuxtlabs.com/). We also want to thank our sponsors on [Vite's GitHub Sponsors](https://github.com/sponsors/vitejs) and [Vite's Open Collective](https://opencollective.com/vite).

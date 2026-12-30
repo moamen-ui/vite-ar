@@ -1,4 +1,4 @@
-# Using `Environment` Instances
+# Using `Environment` Instances {#using-environment-instances}
 
 :::info Release Candidate
 The Environment API is generally in the release candidate phase. We'll maintain stability in the APIs between major releases to allow the ecosystem to experiment and build upon them. However, note that [some specific APIs](/changes/#considering) are still considered experimental.
@@ -13,7 +13,7 @@ Resources:
 Please share your feedback with us.
 :::
 
-## Accessing the Environments
+## Accessing the Environments {#accessing-the-environments}
 
 During dev, the available environments in a dev server can be accessed using `server.environments`:
 
@@ -28,7 +28,7 @@ console.log(server.environments.ssr.moduleGraph)
 
 You can also access the current environment from plugins. See the [Environment API for Plugins](./api-environment-plugins.md#accessing-the-current-environment-in-hooks) for more details.
 
-## `DevEnvironment` class
+## `DevEnvironment` class {#devenvironment-class}
 
 During dev, each environment is an instance of the `DevEnvironment` class:
 
@@ -139,7 +139,7 @@ An environment instance in the Vite server lets you process a URL using the `env
 We are using `transformRequest(url)` and `warmupRequest(url)` in the current version of this proposal so it is easier to discuss and understand for users used to Vite's current API. Before releasing, we can take the opportunity to review these names too. For example, it could be named `environment.processModule(url)` or `environment.loadModule(url)` taking a page from Rollup's `context.load(id)` in plugin hooks. For the moment, we think keeping the current names and delaying this discussion is better.
 :::
 
-## Separate Module Graphs
+## Separate Module Graphs {#separate-module-graphs}
 
 Each environment has an isolated module graph. All module graphs have the same signature, so generic algorithms can be implemented to crawl or query the graph without depending on the environment. `hotUpdate` is a good example. When a file is modified, the module graph of each environment will be used to discover the affected modules and perform HMR for each environment independently.
 
@@ -230,7 +230,7 @@ export class EnvironmentModuleGraph {
 }
 ```
 
-## `FetchResult`
+## `FetchResult` {#fetchresult}
 
 The `environment.fetchModule` method returns a `FetchResult` that is meant to be consumed by the module runner. `FetchResult` is a union of `CachedFetchResult`, `ExternalFetchResult`, and `ViteFetchResult`.
 

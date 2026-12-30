@@ -1,28 +1,28 @@
-# Worker Options
+# Worker Options {#worker-options}
 
 Unless noted, the options in this section are applied to all dev, build, and preview.
 
-## worker.format
+## worker.format {#worker-format}
 
 - **Type:** `'es' | 'iife'`
 - **Default:** `'iife'`
 
 Output format for worker bundle.
 
-## worker.plugins
+## worker.plugins {#worker-plugins}
 
 - **Type:** [`() => (Plugin | Plugin[])[]`](./shared-options#plugins)
 
 Vite plugins that apply to the worker bundles. Note that [config.plugins](./shared-options#plugins) only applies to workers in dev, it should be configured here instead for build.
 The function should return new plugin instances as they are used in parallel rolldown worker builds. As such, modifying `config.worker` options in the `config` hook will be ignored.
 
-## worker.rolldownOptions
+## worker.rolldownOptions {#worker-rolldownoptions}
 
 - **Type:** [`RolldownOptions`](https://rolldown.rs/reference/)
 
 Rolldown options to build worker bundle.
 
-## worker.rollupOptions
+## worker.rollupOptions {#worker-rollupoptions}
 
 - **Type:** `RolldownOptions`
 - **Deprecated**

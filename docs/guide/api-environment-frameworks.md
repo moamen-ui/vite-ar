@@ -1,4 +1,4 @@
-# Environment API for Frameworks
+# Environment API for Frameworks {#environment-api-for-frameworks}
 
 :::info Release Candidate
 The Environment API is generally in the release candidate phase. We'll maintain stability in the APIs between major releases to allow the ecosystem to experiment and build upon them. However, note that [some specific APIs](/changes/#considering) are still considered experimental.
@@ -13,11 +13,11 @@ Resources:
 Please share your feedback with us.
 :::
 
-## DevEnvironment Communication Levels
+## DevEnvironment Communication Levels {#devenvironment-communication-levels}
 
 Since environments may run in different runtimes, communication against the environment may have constraints depending on the runtime. To allow frameworks to write runtime agnostic code easily, the Environment API provides three kinds of communication levels.
 
-### `RunnableDevEnvironment`
+### `RunnableDevEnvironment` {#runnabledevenvironment}
 
 `RunnableDevEnvironment` is an environment that can communicate arbitrary JavaScript values with your application code. Importing a module returns its real, live exports (functions, class instances, and any other values), so frameworks can run their server entries directly. The implicit `ssr` environment and other non-client environments use a `RunnableDevEnvironment` by default during dev. You can guard access to the runner with the `isRunnableDevEnvironment` function.
 
@@ -117,7 +117,7 @@ if (import.meta.hot) {
 }
 ```
 
-### `FetchableDevEnvironment`
+### `FetchableDevEnvironment` {#fetchabledevenvironment}
 
 :::info
 
@@ -170,7 +170,7 @@ Vite validates the input and output of the `dispatchFetch` method: the request m
 Note that although the `FetchableDevEnvironment` is implemented as a class, it is considered an implementation detail by the Vite team and might change at any moment.
 :::
 
-### raw `DevEnvironment`
+### raw `DevEnvironment` {#raw-devenvironment}
 
 If the environment does not implement the `RunnableDevEnvironment` or `FetchableDevEnvironment` interfaces, you need to set up the communication manually.
 
@@ -307,13 +307,13 @@ export function createHandler(input) {
 }
 ```
 
-## Environments During Build
+## Environments During Build {#environments-during-build}
 
 In the CLI, calling `vite build` and `vite build --ssr` will still build the client only and ssr only environments for backward compatibility.
 
 When the `builder` option is set (even to an empty object `{}`, which is what `vite build --app` does), `vite build` opts in to building the entire app instead. This will become the default in a future major. In this mode, Vite creates a `ViteBuilder` instance (the build-time equivalent of a `ViteDevServer`) and uses it to build all configured environments for production. By default, environments are built in series, following the order of the `environments` record.
 
-### Configuring the app build with `builder.buildApp`
+### Configuring the app build with `builder.buildApp` {#configuring-the-app-build-with-builder-buildapp}
 
 A framework or user can control how the environments are built through the `builder.buildApp` option. It receives the `ViteBuilder` instance (named `builder` in the example below) and is responsible for building each environment; for instance, to build some of them in parallel:
 
@@ -332,7 +332,7 @@ export default defineConfig({
 })
 ```
 
-### The `buildApp` plugin hook
+### The `buildApp` plugin hook {#the-buildapp-plugin-hook}
 
 - **Type:** `(this: MinimalPluginContextWithoutEnvironment, builder: ViteBuilder) => Promise<void>`
 - **Kind:** `async`, `sequential`
@@ -340,7 +340,7 @@ export default defineConfig({
 
 Besides the `builder.buildApp` config option, plugins can define a `buildApp` hook to participate in the app build. The config option and the plugin hooks run in a defined order: hooks with order `'pre'` or `null` run first, then the configured `builder.buildApp`, then hooks with order `'post'`. Within a hook, `environment.isBuilt` tells you whether an environment has already been built, which lets a plugin avoid building it twice.
 
-### Accessing the build manifest with `environment.manifest`
+### Accessing the build manifest with `environment.manifest` {#accessing-the-build-manifest-with-environment-manifest}
 
 Once an environment has been built, its [build manifest](/config/build-options#build-manifest) is available on `environment.manifest`. This lets a plugin read the manifest of an already built environment directly in the `buildApp` hook, without having to write to and read from the file system. It is a common pattern, for example, to use the manifest to move assets emitted in a server environment to the client bundle.
 
@@ -365,7 +365,7 @@ export default defineConfig({
 })
 ```
 
-### Building programmatically with `createBuilder`
+### Building programmatically with `createBuilder` {#building-programmatically-with-createbuilder}
 
 To trigger an app build from your own code, use `createBuilder` instead of the standalone `build` function. `createBuilder` is the build-time equivalent of `createServer`: it resolves the config and returns a `ViteBuilder`, whose `buildApp` method builds every configured environment. You can also build a single environment with `builder.build(environment)`.
 
@@ -378,6 +378,6 @@ await builder.buildApp()
 
 `createBuilder` supersedes the standalone `build` function for environment-aware builds. `build` still works as the simple entry point for the legacy client-only and ssr-only builds described above, but it cannot build arbitrary environments. Running `builder.buildApp()` is the programmatic equivalent of `vite build --app`.
 
-## Environment Agnostic Code
+## Environment Agnostic Code {#environment-agnostic-code}
 
 Most of the time, the current `environment` instance will be available as part of the context of the code being run so the need to access them through `server.environments` should be rare. For example, inside plugin hooks the environment is exposed as part of the `PluginContext`, so it can be accessed using `this.environment`. See [Environment API for Plugins](./api-environment-plugins.md) to learn about how to build environment aware plugins.

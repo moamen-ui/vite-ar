@@ -1,10 +1,10 @@
-# Getting Started
+# Getting Started {#getting-started}
 
 <audio id="vite-audio">
   <source src="/vite.mp3" type="audio/mpeg">
 </audio>
 
-## Overview
+## Overview {#overview}
 
 Vite (French word for "quick", pronounced `/viːt/`<button style="border:none;padding:3px;border-radius:4px;vertical-align:bottom" id="play-vite-audio" aria-label="pronounce" onclick="document.getElementById('vite-audio').play();"><svg style="height:2em;width:2em"><use href="../images/voice.svg?no-inline#voice" /></svg></button>, like "veet") is a build tool that aims to provide a faster and leaner development experience for modern web projects. It consists of two major parts:
 
@@ -20,13 +20,13 @@ You can learn more about the rationale behind the project in the [Why Vite](./wh
 
 <ScrimbaLink href="https://scrimba.com/intro-to-vite-c03p6pbbdq?via=vite" title="Free Vite Course on Scrimba">Learn Vite through interactive tutorials on Scrimba</ScrimbaLink>
 
-## Browser Support
+## Browser Support {#browser-support}
 
 During development, Vite assumes that a modern browser is used. This means the browser supports most of the latest JavaScript and CSS features. For that reason, Vite sets [`esnext` as the transform target](https://oxc.rs/docs/guide/usage/transformer/lowering.html#target). This prevents syntax lowering, letting Vite serve modules as close as possible to the original source code. Vite injects some runtime code to make the development server work. This code uses features included in [Baseline](https://web-platform-dx.github.io/baseline/) Newly Available at the time of each major release (2026-01-01 for this major).
 
 For production builds, Vite by default targets [Baseline](https://web-platform-dx.github.io/baseline/) Widely Available browser versions as of a date fixed for each major release. For this major, that corresponds to [browser versions released around mid-2023](https://web-platform-dx.github.io/supported-browsers/?widelyAvailableOnDate=2026-01-01). The target can be lowered via configuration. Additionally, legacy browsers can be supported via the official [@vitejs/plugin-legacy](https://github.com/vitejs/vite/tree/main/packages/plugin-legacy). See the [Building for Production](./build) section for more details.
 
-## Trying Vite Online
+## Trying Vite Online {#trying-vite-online}
 
 You can try Vite online on [StackBlitz](https://vite.new/). It runs the Vite-based build setup directly in the browser, so it is almost identical to the local setup but doesn't require installing anything on your machine. You can navigate to `vite.new/{template}` to select which framework to use.
 
@@ -43,7 +43,7 @@ The supported template presets are:
 |   [solid](https://vite.new/solid)   |   [solid-ts](https://vite.new/solid-ts)   |
 |    [qwik](https://vite.new/qwik)    |    [qwik-ts](https://vite.new/qwik-ts)    |
 
-## Scaffolding Your First Vite Project
+## Scaffolding Your First Vite Project {#scaffolding-your-first-vite-project}
 
 ::: code-group
 
@@ -114,7 +114,7 @@ To create a project without interactive prompts, you can use the `--no-interacti
 
 ::::
 
-## Community Templates
+## Community Templates {#community-templates}
 
 create-vite is a tool to quickly start a project from a basic template for popular frameworks. Check out Awesome Vite for [community maintained templates](https://github.com/vitejs/awesome-vite#templates) that include other tools or target different frameworks.
 
@@ -130,7 +130,7 @@ npm install
 npm run dev
 ```
 
-## Manual Installation
+## Manual Installation {#manual-installation}
 
 In your project, you can install the `vite` CLI using:
 
@@ -192,7 +192,7 @@ $ deno run -A npm:vite
 
 The `index.html` will be served on `http://localhost:5173`.
 
-## `index.html` and Project Root
+## `index.html` and Project Root {#index-html-and-project-root}
 
 One thing you may have noticed is that in a Vite project, `index.html` is front-and-central instead of being tucked away inside `public`. This is intentional: during development Vite is a server, and `index.html` is the entry point to your application.
 
@@ -202,12 +202,12 @@ Similar to static http servers, Vite has the concept of a "root directory" which
 
 Vite also supports [multi-page apps](./build#multi-page-app) with multiple `.html` entry points.
 
-#### Specifying Alternative Root
+#### Specifying Alternative Root {#specifying-alternative-root}
 
 Running `vite` starts the dev server using the current working directory as root. You can specify an alternative root with `vite serve some/sub/dir`.
 Note that Vite will also resolve [its config file (i.e. `vite.config.js`)](/config/#configuring-vite) inside the project root, so you'll need to move it if the root is changed.
 
-## Command Line Interface
+## Command Line Interface {#command-line-interface}
 
 In a project where Vite is installed, you can use the `vite` binary in your npm scripts, or run it directly with `npx vite`. Here are the default npm scripts in a scaffolded Vite project:
 
@@ -226,7 +226,7 @@ You can specify additional CLI options like `--port` or `--open`. For a full lis
 
 Learn more about the [Command Line Interface](./cli.md).
 
-## Using Unreleased Commits
+## Using Unreleased Commits {#using-unreleased-commits}
 
 If you can't wait for a new release to test the latest features, you can install a specific commit of Vite with https://pkg.pr.new:
 
@@ -271,6 +271,6 @@ To learn more about how and when Vite does releases, check out the [Releases](..
 To replace the Vite version used by dependencies transitively, you should use [npm overrides](https://docs.npmjs.com/cli/v11/configuring-npm/package-json#overrides) or [pnpm overrides](https://pnpm.io/settings#overrides).
 :::
 
-## Community
+## Community {#community}
 
 If you have questions or need help, reach out to the community at [Discord](https://chat.vite.dev) and [GitHub Discussions](https://github.com/vitejs/vite/discussions).

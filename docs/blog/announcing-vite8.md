@@ -16,7 +16,7 @@ head:
       content: https://vite.dev/og-image-announcing-vite8.webp
   - - meta
     - property: og:url
-      content: https://vite.dev/blog/announcing-vite8
+      content: https://moamen-ui.github.io/vite-ar/blog/announcing-vite8
   - - meta
     - property: og:description
       content: Vite 8 Release Announcement
@@ -25,7 +25,7 @@ head:
       content: summary_large_image
 ---
 
-# Vite 8.0 is out!
+# Vite 8.0 is out! {#vite-8-0-is-out}
 
 _March 12, 2026_
 
@@ -48,15 +48,15 @@ We invite you to help us improve Vite (joining the more than [1.2K contributors 
 
 Stay updated and connect with others building on top of Vite by following us on [Bluesky](https://bsky.app/profile/vite.dev), [X](https://twitter.com/vite_js), or [Mastodon](https://webtoo.ls/@vite).
 
-## The Rolldown-Powered Vite
+## The Rolldown-Powered Vite {#the-rolldown-powered-vite}
 
-### The problem
+### The problem {#the-problem}
 
 Since its earliest versions, Vite relied on two separate bundlers to serve different needs. [esbuild](https://esbuild.github.io/) handled fast compilation during development (dependency pre-bundling and TypeScript/JSX transforms) that made the dev experience feel instant. [Rollup](https://rollupjs.org/) handled production bundling, chunking, and optimization, with its rich plugin API powering the entire Vite plugin ecosystem.
 
 This dual-bundler approach served Vite well for years. It allowed us to focus on developer experience and orchestration rather than reinventing parsing and bundling from scratch. But it came with trade-offs. Two separate transformation pipelines meant two separate plugin systems, and an increasing amount of glue code needed to keep the two pipelines in sync. Edge cases around inconsistent module handling accumulated over time, and every alignment fix in one pipeline risked introducing differences in the other.
 
-### The solution
+### The solution {#the-solution}
 
 [Rolldown](https://rolldown.rs/) is a Rust-based bundler built by the [VoidZero](https://voidzero.dev) team to address these challenges head-on. It was designed with three goals:
 
@@ -64,13 +64,13 @@ This dual-bundler approach served Vite well for years. It allowed us to focus on
 - **Compatibility:** Rolldown supports the same plugin API as Rollup and Vite. Most existing Vite plugins work out of the box with Vite 8.
 - **Advanced features:** A single unified bundler unlocks capabilities that were difficult or impossible with the dual-bundler setup, including full bundle mode, more flexible chunk splitting, module-level persistent caching, and Module Federation support.
 
-### The journey to stable
+### The journey to stable {#the-journey-to-stable}
 
 The migration to Rolldown was deliberate and community-driven. First, a separate [`rolldown-vite`](https://voidzero.dev/posts/announcing-rolldown-vite) package was released as a technical preview, allowing early adopters to test Rolldown's integration without affecting the stable version of Vite. The feedback from those early adopters was invaluable. They pushed the integration through real-world codebases of every shape and size, surfacing edge cases and compatibility issues we could address before a wider release. We also set up a dedicated CI suite validating key Vite plugins and frameworks against the new bundler, catching regressions early and building confidence in the migration path.
 
 In December 2025, we shipped the [Vite 8 beta](/blog/announcing-vite8-beta) with Rolldown fully integrated. During the beta period, Rolldown itself progressed from beta to a release candidate, with continuous improvements driven by the testing and feedback of the Vite community.
 
-### Real-world performance
+### Real-world performance {#real-world-performance}
 
 During the preview and beta phases of `rolldown-vite`, several companies reported measurable reductions in production build times:
 
@@ -81,19 +81,19 @@ During the preview and beta phases of `rolldown-vite`, several companies reporte
 
 For large projects, the impact can be especially noticeable, and we expect further improvements as Rolldown continues to evolve.
 
-### A unified toolchain
+### A unified toolchain {#a-unified-toolchain}
 
 With Vite 8, Vite becomes the entry point to an end-to-end toolchain with closely collaborating teams: the build tool (Vite), the bundler (Rolldown), and the compiler ([Oxc](https://oxc.rs/)). This alignment ensures consistent behavior across the entire stack, from parsing and resolving to transforming and minifying. It also means we can rapidly adopt new language specifications as JavaScript evolves. And by integrating deeply across layers, we can pursue optimizations that were previously out of reach, such as leveraging Oxc's semantic analysis for better tree-shaking in Rolldown.
 
-### Thank you to the community
+### Thank you to the community {#thank-you-to-the-community}
 
 None of this would have been possible without the broader community. We want to extend our deep thanks to the framework teams ([SvelteKit](https://svelte.dev/docs/kit/introduction), [React Router](https://reactrouter.com/), [Storybook](https://storybook.js.org/), [Astro](https://astro.build/), [Nuxt](https://nuxt.com/), and many others) who tested `rolldown-vite` early, filed detailed bug reports, and worked with us to resolve compatibility issues. We are equally grateful to every developer who tried the beta, shared their build time improvements, and reported the rough edges that helped us polish this release. Your willingness to test the migration on real projects helped make the transition to Rolldown smoother and more reliable.
 
-## Node.js Support
+## Node.js Support {#node-js-support}
 
 Vite 8 requires Node.js 20.19+, 22.12+, the same requirements as Vite 7. These ranges ensure Node.js supports `require(esm)` without a flag, allowing Vite to be distributed as ESM only.
 
-## Additional Features
+## Additional Features {#additional-features}
 
 Beyond the Rolldown integration, Vite 8 includes several notable features:
 
@@ -107,7 +107,7 @@ Beyond the Rolldown integration, Vite 8 includes several notable features:
 
 - **Browser console forwarding:** Vite 8 can forward browser console logs and errors to the dev server terminal. This is especially useful when working with coding agents, as runtime client errors become visible in the CLI output. Enable it with [`server.forwardConsole`](/config/server-options.md#server-forwardconsole), which activates automatically when a coding agent is detected.
 
-## `@vitejs/plugin-react` v6
+## `@vitejs/plugin-react` v6 {#vitejs-plugin-react-v6}
 
 Alongside Vite 8, we are releasing `@vitejs/plugin-react` v6. The plugin uses Oxc for React Refresh transform. Babel is no longer a dependency and the installation size is smaller.
 
@@ -117,7 +117,7 @@ See [the Release Notes](https://github.com/vitejs/vite-plugin-react/releases/tag
 
 Note that v5 still works with Vite 8, so you can upgrade the plugin after upgrading Vite.
 
-## Looking Ahead
+## Looking Ahead {#looking-ahead}
 
 The Rolldown integration opens the door to improvements and optimizations. Here is what we are working on next:
 
@@ -129,7 +129,7 @@ The Rolldown integration opens the door to improvements and optimizations. Here 
 
 - **Stabilizing the Environment API**: We are working to make the Environment API stable. The ecosystem has started regular meetings to better collaborate together.
 
-## Install Size
+## Install Size {#install-size}
 
 We want to be transparent about changes to Vite's install size. Vite 8 is approximately 15 MB larger than Vite 7 on its own. This comes from two main sources:
 
@@ -138,7 +138,7 @@ We want to be transparent about changes to Vite's install size. Vite 8 is approx
 
 We will continue monitoring and working to reduce install size as Rolldown matures.
 
-## Migrating to Vite 8
+## Migrating to Vite 8 {#migrating-to-vite-8}
 
 For most projects, upgrading to Vite 8 should be a smooth process. We built a compatibility layer that auto-converts existing `esbuild` and `rollupOptions` configuration to their Rolldown and Oxc equivalents, so many projects will work without any config changes.
 
@@ -146,7 +146,7 @@ For larger or more complex projects, we recommend the gradual migration path: fi
 
 Please review the detailed [Migration Guide](/guide/migration) before upgrading. The complete list of changes is in the [Vite 8 Changelog](https://github.com/vitejs/vite/blob/main/packages/vite/CHANGELOG.md).
 
-## Thank You, Rollup and esbuild
+## Thank You, Rollup and esbuild {#thank-you-rollup-and-esbuild}
 
 As Vite moves to Rolldown, we want to take a moment to express our deep gratitude to the two projects that made Vite possible.
 
@@ -156,7 +156,7 @@ esbuild powered Vite's remarkably fast development experience from its early day
 
 Without these two projects, Vite would not exist as it does today. Even as we move forward with Rolldown, the influence of Rollup and esbuild is deeply embedded in Vite's DNA, and we are grateful for everything they have given to the ecosystem. You can learn more about all the projects and people Vite depends on at our [Acknowledgements](/acknowledgements) page.
 
-## Acknowledgments
+## Acknowledgments {#acknowledgments}
 
 Vite 8 was led by [sapphi-red](https://github.com/sapphi-red) and the [Vite Team](/team) with the help of the wide community of contributors, downstream maintainers, and plugin authors. We want to thank the [Rolldown team](https://rolldown.rs/team) for their close collaboration in making the Rolldown-powered Vite 8 possible. We are also especially grateful to everyone who participated in the `rolldown-vite` preview and the Vite 8 beta period. Your testing, bug reports, and feedback made the Rolldown migration possible and shaped this release into something we are proud of.
 

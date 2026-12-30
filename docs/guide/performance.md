@@ -1,4 +1,4 @@
-# Performance
+# Performance {#performance}
 
 While Vite is fast by default, performance issues can creep in as the project's requirements grow. This guide aims to help you identify and fix common performance issues, such as:
 
@@ -6,13 +6,13 @@ While Vite is fast by default, performance issues can creep in as the project's 
 - Slow page loads
 - Slow builds
 
-## Review Your Browser Setup
+## Review Your Browser Setup {#review-your-browser-setup}
 
 Some browser extensions may interfere with requests and slow down startup and reload times for large apps, especially when using browser dev tools. We recommend creating a dev-only profile without extensions, or switch to incognito mode, while using Vite's dev server in these cases. Incognito mode should also be faster than a regular profile without extensions.
 
 The Vite dev server does hard caching of pre-bundled dependencies and implements fast 304 responses for source code. Disabling the cache while the Browser Dev Tools are open can have a big impact on startup and full-page reload times. Please check that "Disable Cache" isn't enabled while you work with the Vite server.
 
-## Audit Configured Vite Plugins
+## Audit Configured Vite Plugins {#audit-configured-vite-plugins}
 
 Vite's internal and official plugins are optimized to do the least amount of work possible while providing compatibility with the broader ecosystem. For example, code transformations use regex in dev, but do a complete parse in build to ensure correctness.
 
@@ -32,7 +32,7 @@ However, the performance of community plugins is out of Vite's control, which ma
 You can run `vite --profile`, visit the site, and press `p + enter` in your terminal to record a `.cpuprofile`. A tool like [speedscope](https://www.speedscope.app) can then be used to inspect the profile and identify the bottlenecks. You can also [share the profiles](https://chat.vite.dev) with the Vite team to help us identify performance issues.
 :::
 
-## Reduce Resolve Operations
+## Reduce Resolve Operations {#reduce-resolve-operations}
 
 Resolving import paths can be an expensive operation when hitting its worst case often. For example, Vite supports "guessing" import paths with the [`resolve.extensions`](/config/shared-options.md#resolve-extensions) option, which defaults to `['.mjs', '.js', '.mts', '.ts', '.jsx', '.tsx', '.json']`.
 
@@ -55,7 +55,7 @@ If you're a plugin author, make sure to only call [`this.resolve`](https://rollu
 If you are using TypeScript, enable `"moduleResolution": "bundler"` and `"allowImportingTsExtensions": true` in your `tsconfig.json`'s `compilerOptions` to use `.ts` and `.tsx` extensions directly in your code.
 :::
 
-## Avoid Barrel Files
+## Avoid Barrel Files {#avoid-barrel-files}
 
 Barrel files are files that re-export the APIs of other files in the same directory. For example:
 
@@ -69,7 +69,7 @@ When you only import an individual API, e.g. `import { slash } from './utils'`, 
 
 If possible, you should avoid barrel files and import the individual APIs directly, e.g. `import { slash } from './utils/slash.js'`. You can read [issue #8237](https://github.com/vitejs/vite/issues/8237) for more information.
 
-## Warm Up Frequently Used Files
+## Warm Up Frequently Used Files {#warm-up-frequently-used-files}
 
 The Vite dev server only transforms files as requested by the browser, which allows it to start up quickly and only apply transformations for used files. It can also pre-transform files if it anticipates certain files will be requested shortly. However, request waterfalls may still happen if some files take longer to transform than others. For example:
 
@@ -108,7 +108,7 @@ Note that you should only warm up files that are frequently used to not overload
 
 Using [`--open` or `server.open`](/config/server-options.html#server-open) also provides a performance boost, as Vite will automatically warm up the entry point of your app or the provided URL to open.
 
-## Use Lesser or Native Tooling
+## Use Lesser or Native Tooling {#use-lesser-or-native-tooling}
 
 Keeping Vite fast with a growing codebase is about reducing the amount of work for the source files (JS/TS/CSS).
 

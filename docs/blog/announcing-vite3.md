@@ -16,7 +16,7 @@ head:
       content: https://vite.dev/og-image-announcing-vite3.webp
   - - meta
     - property: og:url
-      content: https://vite.dev/blog/announcing-vite3
+      content: https://moamen-ui.github.io/vite-ar/blog/announcing-vite3
   - - meta
     - property: og:description
       content: Vite 3 Release Announcement
@@ -25,7 +25,7 @@ head:
       content: summary_large_image
 ---
 
-# Vite 3.0 is out!
+# Vite 3.0 is out! {#vite-3-0-is-out}
 
 _July 23, 2022_ - Check out the [Vite 4.0 announcement](./announcing-vite4.md)
 
@@ -43,7 +43,7 @@ Quick links:
 
 If you are new to Vite, we recommend reading the [Why Vite Guide](https://vite.dev/guide/why.html). Then check out [the Getting Started](https://vite.dev/guide/) and [Features guide](https://vite.dev/guide/features) to see what Vite provides out of the box. As usual, contributions are welcome at [GitHub](https://github.com/vitejs/vite). More than [600 collaborators](https://github.com/vitejs/vite/graphs/contributors) have helped improve Vite so far. Follow the updates on [Twitter](https://twitter.com/vite_js), or join discussions with other Vite users on our [Discord chat server](https://chat.vite.dev).
 
-## New Documentation
+## New Documentation {#new-documentation}
 
 Go to [vite.dev](https://vite.dev) to enjoy the new v3 docs. Vite is now using the new [VitePress](https://vitepress.vuejs.org) default theme, with a stunning dark mode between other features.
 
@@ -59,7 +59,7 @@ There is also now an official Spanish translation, that has been added to the pr
 - [日本語](https://ja.vite.dev/)
 - [Español](https://es.vite.dev/)
 
-## Create Vite Starter Templates
+## Create Vite Starter Templates {#create-vite-starter-templates}
 
 [create-vite](/guide/#trying-vite-online) templates have been a great tool to quickly test Vite with your favorite framework. In Vite 3, all of the templates got a new theme in line with the new docs. Open them online and start playing with Vite 3 now:
 
@@ -103,9 +103,9 @@ There is also now an official Spanish translation, that has been added to the pr
 
 The theme is now shared by all templates. This should help better convey the scope for these starters as minimal templates to get started with Vite. For more complete solutions including linting, testing setup, and other features, there are official Vite-powered templates for some frameworks like [create-vue](https://github.com/vuejs/create-vue) and [create-svelte](https://github.com/sveltejs/kit). There is a community-maintained list of templates at [Awesome Vite](https://github.com/vitejs/awesome-vite#templates).
 
-## Dev Improvements
+## Dev Improvements {#dev-improvements}
 
-### Vite CLI
+### Vite CLI {#vite-cli}
 
 <pre style="background-color: var(--vp-code-block-bg);padding:2em;border-radius:8px;max-width:100%;overflow-x:auto;">
   <span style="color:lightgreen"><b>VITE</b></span> <span style="color:lightgreen">v3.0.0</span>  <span style="color:gray">ready in <b>320</b> ms</span>
@@ -116,11 +116,11 @@ The theme is now shared by all templates. This should help better convey the sco
 
 Apart from the CLI’s aesthetics improvements, you’ll notice that the default dev server port is now 5173 and the preview server listening at 4173. This change ensures Vite will avoid collisions with other tools.
 
-### Improved WebSocket Connection Strategy
+### Improved WebSocket Connection Strategy {#improved-websocket-connection-strategy}
 
 One of the pain points of Vite 2 was configuring the server when running behind a proxy. Vite 3 changes the default connection scheme so it works out of the box in most scenarios. All these setups are now tested as part of the Vite Ecosystem CI through [`vite-setup-catalogue`](https://github.com/sapphi-red/vite-setup-catalogue).
 
-### Cold Start Improvements
+### Cold Start Improvements {#cold-start-improvements}
 
 Vite now avoids full reload during cold start when imports are injected by plugins while crawling the initial statically imported modules ([#8869](https://github.com/vitejs/vite/issues/8869)).
 
@@ -133,7 +133,7 @@ In Vite 2.9, both the scanner and optimizer were run in the background. In the b
 
 <img style="background-color: var(--vp-code-block-bg);padding:4%;border-radius:8px;" width="100%" height="auto" src="../images/vite-3-cold-start.svg" alt="Two graphs comparing Vite 2.9 and Vite 3 optimization strategy">
 
-### import.meta.glob
+### import.meta.glob {#import-meta-glob}
 
 `import.meta.glob` support was rewritten. Read about the new features in the [Glob Import Guide](/guide/features.html#glob-import):
 
@@ -167,7 +167,7 @@ import.meta.glob('./dir/*.js', { query: { custom: 'data' } })
 import.meta.glob('./dir/*.js', { eager: true })
 ```
 
-### Aligning WASM Import with Future Standards
+### Aligning WASM Import with Future Standards {#aligning-wasm-import-with-future-standards}
 
 The WebAssembly import API has been revised to avoid collisions with future standards and to make it more flexible:
 
@@ -181,33 +181,33 @@ init().then((instance) => {
 
 Learn more in the [WebAssembly guide](/guide/features.html#webassembly)
 
-## Build Improvements
+## Build Improvements {#build-improvements}
 
-### ESM SSR Build by Default
+### ESM SSR Build by Default {#esm-ssr-build-by-default}
 
 Most SSR frameworks in the ecosystem were already using ESM builds. So, Vite 3 makes ESM the default format for SSR builds. This allows us to streamline previous [SSR externalization heuristics](https://vite.dev/guide/ssr.html#ssr-externals), externalizing dependencies by default.
 
-### Improved Relative Base Support
+### Improved Relative Base Support {#improved-relative-base-support}
 
 Vite 3 now properly supports relative base (using `base: ''`), allowing built assets to be deployed to different bases without re-building. This is useful when the base isn't known at build time, for example when deploying to content-addressable networks like [IPFS](https://ipfs.io/).
 
-## Experimental Features
+## Experimental Features {#experimental-features}
 
-### Built Asset Paths fine-grained Control (Experimental)
+### Built Asset Paths fine-grained Control (Experimental) {#built-asset-paths-fine-grained-control-experimental}
 
 There are other deploy scenarios where this isn't enough. For example, if the generated hashed assets need to be deployed to a different CDN from the public files, then finer-grained control is required over path generation at build time. Vite 3 provides an experimental API to modify the built file paths. Check [Build Advanced Base Options](/guide/build.html#advanced-base-options) for more information.
 
-### Esbuild Deps Optimization at Build Time (Experimental)
+### Esbuild Deps Optimization at Build Time (Experimental) {#esbuild-deps-optimization-at-build-time-experimental}
 
 One of the main differences between dev and build time is how Vite handles dependencies. During build time, [`@rollup/plugin-commonjs`](https://github.com/rollup/plugins/tree/master/packages/commonjs) is used to allow importing CJS only dependencies (like React). When using the dev server, esbuild is used instead to pre-bundle and optimize dependencies, and an inline interop scheme is applied while transforming user code importing CJS deps. During the development of Vite 3, we introduced the changes needed to also allow the use of [esbuild to optimize dependencies during build time](https://v3.vite.dev/guide/migration.html#using-esbuild-deps-optimization-at-build-time). [`@rollup/plugin-commonjs`](https://github.com/rollup/plugins/tree/master/packages/commonjs) can then be avoided, making dev and build time work in the same way.
 
 Given that Rollup v3 will be out in the next months, and we're going to follow up with another Vite major, we've decided to make this mode optional to reduce v3 scope and give Vite and the ecosystem more time to work out possible issues with the new CJS interop approach during build time. Frameworks may switch to using esbuild deps optimization during build time by default at their own pace before Vite 4.
 
-### HMR Partial Accept (Experimental)
+### HMR Partial Accept (Experimental) {#hmr-partial-accept-experimental}
 
 There is opt-in support for [HMR Partial Accept](https://github.com/vitejs/vite/pull/7324). This feature could unlock finer-grained HMR for framework components that export several bindings in the same module. You can learn more at [the discussion for this proposal](https://github.com/vitejs/vite/discussions/7309).
 
-## Bundle Size Reduction
+## Bundle Size Reduction {#bundle-size-reduction}
 
 Vite cares about its publish and install footprint; a fast installation of a new app is a feature. Vite bundles most of its dependencies and tries to use modern lightweight alternatives where possible. Continuing with this ongoing goal, Vite 3 publish size is 30% smaller than v2.
 
@@ -219,7 +219,7 @@ Vite cares about its publish and install footprint; a fast installation of a new
 
 In part, this reduction was possible by making some dependencies that most users weren't needing optional. First, [Terser](https://github.com/terser/terser) is no longer installed by default. This dependency was no longer needed since we already made esbuild the default minifier for both JS and CSS in Vite 2. If you use `build.minify: 'terser'`, you'll need to install it (`npm add -D terser`). We also moved [node-forge](https://github.com/digitalbazaar/forge) out of the monorepo, implementing support for automatic https certificate generation as a new plugin: [`@vitejs/plugin-basic-ssl`](https://v3.vite.dev/guide/migration.html#automatic-https-certificate-generation). Since this feature only creates untrusted certificates that are not added to the local store, it didn't justify the added size.
 
-## Bug Fixing
+## Bug Fixing {#bug-fixing}
 
 A triaging marathon was spearheaded by [@bluwyoo](https://twitter.com/bluwyoo), [@sapphi_red](https://twitter.com/sapphi_red), that recently joined the Vite team. During the past three months, the Vite open issues were reduced from 770 to 400. And this dive was achieved while the newly open PRs were at an all-time high. At the same time, [@haoqunjiang](https://twitter.com/haoqunjiang) had also curated a comprehensive [overview of Vite issues](https://github.com/vitejs/vite/discussions/8232).
 
@@ -227,7 +227,7 @@ A triaging marathon was spearheaded by [@bluwyoo](https://twitter.com/bluwyoo), 
 
 [![Graph of new issues and pull requests in Vite](../images/v3-new-open-issues-and-PRs.webp)](https://www.repotrends.com/vitejs/vite)
 
-## Compatibility Notes
+## Compatibility Notes {#compatibility-notes}
 
 - Vite no longer supports Node.js 12 / 13 / 15, which reached its EOL. Node.js 14.18+ / 16+ is now required.
 - Vite is now published as ESM, with a CJS proxy to the ESM entry for compatibility.
@@ -236,7 +236,7 @@ A triaging marathon was spearheaded by [@bluwyoo](https://twitter.com/bluwyoo), 
 
 Learn more in the [Migration Guide](https://v3.vite.dev/guide/migration.html).
 
-## Upgrades to Vite Core
+## Upgrades to Vite Core {#upgrades-to-vite-core}
 
 While working towards Vite 3, we also improved the contributing experience for collaborators to [Vite Core](https://github.com/vitejs/vite).
 
@@ -247,11 +247,11 @@ While working towards Vite 3, we also improved the contributing experience for c
 - The packages and playgrounds are now `"type": "module"`.
 - Plugins are now bundled using [unbuild](https://github.com/unjs/unbuild), and [plugin-vue-jsx](https://github.com/vitejs/vite-plugin-vue/tree/main/packages/plugin-vue-jsx) and [plugin-legacy](https://github.com/vitejs/vite/tree/main/packages/plugin-legacy) were moved to TypeScript.
 
-## The Ecosystem is Ready for v3
+## The Ecosystem is Ready for v3 {#the-ecosystem-is-ready-for-v3}
 
 We have worked closely with projects in the ecosystem to ensure that frameworks powered by Vite are ready for Vite 3. [vite-ecosystem-ci](https://github.com/vitejs/vite-ecosystem-ci) allows us to run the CI's from the leading players in the ecosystem against Vite's main branch and receive timely reports before introducing a regression. Today's release should soon be compatible with most projects using Vite.
 
-## Acknowledgments
+## Acknowledgments {#acknowledgments}
 
 Vite 3 is the result of the aggregate effort of members of the [Vite Team](/team) working together with ecosystem project maintainers and other collaborators to Vite core.
 
@@ -267,7 +267,7 @@ We want to thank everyone who has implemented features, and fixes, given feedbac
 
 We also want to thank individuals and companies sponsoring the Vite team, and companies investing in Vite development: some of [@antfu7](https://twitter.com/antfu7)'s work on Vite and the ecosystem is part of his job at [Nuxt Labs](https://nuxtlabs.com/), and [StackBlitz](https://stackblitz.com/) hired [@patak_dev](https://twitter.com/patak_dev) to work full time on Vite.
 
-## What's Next
+## What's Next {#what-s-next}
 
 We'll take the following months to ensure a smooth transition for all the projects built on top of Vite. So the first minors will be focused on continuing our triaging efforts with a focus on newly opened issues.
 

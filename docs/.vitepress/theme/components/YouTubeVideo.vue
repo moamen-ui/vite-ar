@@ -10,7 +10,7 @@ defineProps({
       width="560"
       height="315"
       :src="`https://www.youtube.com/embed/${videoId}`"
-      title="YouTube video player"
+      title="مشغّل فيديو YouTube"
       frameborder="0"
       allow="
         accelerometer;

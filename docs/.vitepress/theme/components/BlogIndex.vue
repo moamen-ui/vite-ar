@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import { withBase } from 'vitepress'
 import { data as posts } from '../../../_data/blog.data'
 
 function getDateTime(time: number) {
@@ -14,7 +15,7 @@ function getDateTime(time: number) {
           post.date.string
         }}</time>
         <h2 class="title">
-          <a :href="post.url">{{ post.title }}</a>
+          <a :href="withBase(post.url)">{{ post.title }}</a>
         </h2>
       </article>
     </li>

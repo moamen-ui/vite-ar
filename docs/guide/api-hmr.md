@@ -1,4 +1,4 @@
-# HMR API
+# HMR API {#hmr-api}
 
 :::tip Note
 This is the client HMR API. For handling HMR update in plugins, see [handleHotUpdate](./api-plugin#handlehotupdate).
@@ -50,7 +50,7 @@ interface ViteHotContext {
 }
 ```
 
-## Required Conditional Guard
+## Required Conditional Guard {#required-conditional-guard}
 
 First of all, make sure to guard all HMR API usage with a conditional block so that the code can be tree-shaken in production:
 
@@ -60,7 +60,7 @@ if (import.meta.hot) {
 }
 ```
 
-## IntelliSense for TypeScript
+## IntelliSense for TypeScript {#intellisense-for-typescript}
 
 Vite provides type definitions for `import.meta.hot` in [`vite/client.d.ts`](https://github.com/vitejs/vite/blob/main/packages/vite/client.d.ts). You can add "vite/client" in the `tsconfig.json` so TypeScript picks up the type definitions:
 
@@ -72,7 +72,7 @@ Vite provides type definitions for `import.meta.hot` in [`vite/client.d.ts`](htt
 }
 ```
 
-## `hot.accept(cb)`
+## `hot.accept(cb)` {#hot-accept-cb}
 
 For a module to self-accept, use `import.meta.hot.accept` with a callback which receives the updated module:
 
@@ -116,7 +116,7 @@ Vite's HMR does not actually swap the originally imported module: if an HMR boun
 
 Vite requires that the call to this function appears as `import.meta.hot.accept(` (whitespace-sensitive) in the source code in order for the module to accept update. This is a requirement of the static analysis that Vite does to enable HMR support for a module.
 
-## `hot.accept(deps, cb)`
+## `hot.accept(deps, cb)` {#hot-accept-deps-cb}
 
 A module can also accept updates from direct dependencies without reloading itself:
 
@@ -149,7 +149,7 @@ if (import.meta.hot) {
 }
 ```
 
-## `hot.dispose(cb)`
+## `hot.dispose(cb)` {#hot-dispose-cb}
 
 A self-accepting module or a module that expects to be accepted by others can use `hot.dispose` to clean-up any persistent side effects created by its updated copy:
 
@@ -167,7 +167,7 @@ if (import.meta.hot) {
 }
 ```
 
-## `hot.prune(cb)`
+## `hot.prune(cb)` {#hot-prune-cb}
 
 Register a callback that will be called when the module is no longer imported on the page. Compared to `hot.dispose`, this can be used if the source code cleans up side-effects by itself on updates and you only need to clean-up when it's removed from the page. Vite currently uses this for `.css` imports.
 
@@ -185,7 +185,7 @@ if (import.meta.hot) {
 }
 ```
 
-## `hot.data`
+## `hot.data` {#hot-data}
 
 Vite creates one `import.meta.hot.data` object for each module path. The object is persisted across successive instances of the same module during HMR. Mutations made during module execution or through the `data` argument passed to `hot.dispose` are visible to the next instance of the module.
 
@@ -203,11 +203,11 @@ import.meta.hot.data.someValue = 'hello'
 import.meta.hot.data = { someValue: 'hello' }
 ```
 
-## `hot.decline()`
+## `hot.decline()` {#hot-decline}
 
 This is currently a noop and is there for backward compatibility. This could change in the future if there is a new usage for it. To indicate that the module is not hot-updatable, use `hot.invalidate()`.
 
-## `hot.invalidate(message?: string)`
+## `hot.invalidate(message?: string)` {#hot-invalidate-message-string}
 
 A self-accepting module may realize during runtime that it can't handle a HMR update, and so the update needs to be forcefully propagated to importers. By calling `import.meta.hot.invalidate()`, the HMR server will invalidate the importers of the caller, as if the caller wasn't self-accepting. This will log a message both in the browser console and in the terminal. You can pass a message to give some context on why the invalidation happened.
 
@@ -224,7 +224,7 @@ import.meta.hot.accept((module) => {
 })
 ```
 
-## `hot.on(event, cb)`
+## `hot.on(event, cb)` {#hot-on-event-cb}
 
 Listen to an HMR event.
 
@@ -241,11 +241,11 @@ The following HMR events are dispatched by Vite automatically:
 
 Custom HMR events can also be sent from plugins. See [handleHotUpdate](./api-plugin#handlehotupdate) for more details.
 
-## `hot.off(event, cb)`
+## `hot.off(event, cb)` {#hot-off-event-cb}
 
 Remove callback from the event listeners.
 
-## `hot.send(event, data)`
+## `hot.send(event, data)` {#hot-send-event-data}
 
 Send custom events back to Vite's dev server.
 
@@ -253,7 +253,7 @@ If called before connected, the data will be buffered and sent once the connecti
 
 See [Client-server Communication](/guide/api-plugin.html#client-server-communication) for more details, including a section on [Typing Custom Events](/guide/api-plugin.html#typescript-for-custom-events).
 
-## Further Reading
+## Further Reading {#further-reading}
 
 If you'd like to learn more about how to use the HMR API and how it works under-the-hood. Check out these resources:
 

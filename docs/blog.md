@@ -8,6 +8,6 @@ outline: false
 import BlogIndex from './.vitepress/theme/components/BlogIndex.vue'
 </script>
 
-# Latest From the Vite Blog
+# Latest From the Vite Blog {#latest-from-the-vite-blog}
 
 <BlogIndex/>

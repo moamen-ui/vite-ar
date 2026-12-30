@@ -1,4 +1,4 @@
-# Environment API for Runtimes
+# Environment API for Runtimes {#environment-api-for-runtimes}
 
 :::info Release Candidate
 The Environment API is generally in the release candidate phase. We'll maintain stability in the APIs between major releases to allow the ecosystem to experiment and build upon them. However, note that [some specific APIs](/changes/#considering) are still considered experimental.
@@ -15,7 +15,7 @@ Please share your feedback with us.
 
 This page is for runtime providers, authors who integrate a JavaScript runtime with Vite. A runtime here is the JavaScript engine where transformed code executes, such as Node.js, the browser, Cloudflare's workerd, or a Worker thread. A runtime provider packages the integration for one of these runtimes, so framework authors and end users (the developers building an app) don't have to set it up themselves.
 
-## Environment Factories
+## Environment Factories {#environment-factories}
 
 Environment factories are intended to be implemented by runtime providers, not by end users. Environment factories return an `EnvironmentOptions` for the most common case of using the target runtime for both dev and build environments. The default environment options can also be set so the user doesn't need to do it.
 
@@ -74,7 +74,7 @@ and frameworks can use an environment with the workerd runtime to do SSR using:
 const ssrEnvironment = server.environments.ssr
 ```
 
-## Creating a New Environment Factory
+## Creating a New Environment Factory {#creating-a-new-environment-factory}
 
 A Vite dev server exposes two environments by default: a `client` environment and an `ssr` environment. The client environment is a browser environment by default, and the module runner is implemented by importing the virtual module `/@vite/client` to client apps. The SSR environment runs in the same Node runtime as the Vite server by default and allows application servers to be used to render requests during dev with full HMR support.
 
@@ -160,7 +160,7 @@ By default, `HotChannel` transports have `server.fs` restrictions applied, meani
 
 There are [multiple communication levels for the `DevEnvironment`](/guide/api-environment-frameworks#devenvironment-communication-levels). To make it easier for frameworks to write runtime agnostic code, we recommend to implement the most flexible communication level possible.
 
-## `ModuleRunner`
+## `ModuleRunner` {#modulerunner}
 
 A module runner is instantiated in the target runtime. All APIs in the next section are imported from `vite/module-runner` unless stated otherwise. This export entry point is kept as lightweight as possible, only exporting the minimal needed to create module runners.
 
@@ -219,7 +219,7 @@ const moduleRunner = new ModuleRunner(
 await moduleRunner.import('/src/entry-point.js')
 ```
 
-## `ModuleRunnerOptions`
+## `ModuleRunnerOptions` {#modulerunneroptions}
 
 ```ts twoslash
 import type { Debug } from '@type-challenges/utils'
@@ -267,7 +267,7 @@ interface ModuleRunnerOptions {
 }
 ```
 
-## `ModuleEvaluator`
+## `ModuleEvaluator` {#moduleevaluator}
 
 **Type Signature:**
 
@@ -304,7 +304,7 @@ export interface ModuleEvaluator {
 
 Vite exports `ESModulesEvaluator` that implements this interface by default. It uses `new AsyncFunction` to evaluate code, so if the code has inlined source map it should contain an [offset of 2 lines](https://tc39.es/ecma262/#sec-createdynamicfunction) to accommodate for new lines added. This is done automatically by the `ESModulesEvaluator`. Custom evaluators will not add additional lines.
 
-## `ModuleRunnerTransport`
+## `ModuleRunnerTransport` {#modulerunnertransport}
 
 **Type Signature:**
 

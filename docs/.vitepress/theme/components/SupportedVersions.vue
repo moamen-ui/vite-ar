@@ -7,11 +7,11 @@ declare const __VITE_VERSION__: string
 // Constants
 const supportedVersionMessage = {
   color: 'var(--vp-c-brand-1)',
-  text: 'supported',
+  text: 'مدعوم',
 }
 const notSupportedVersionMessage = {
   color: 'var(--vp-c-danger-1)',
-  text: 'not supported',
+  text: 'غير مدعوم',
 }
 const previousMajorLatestMinors: Record<string, string> = {
   '2': '2.9',
@@ -99,30 +99,32 @@ function isValidViteVersion(version: string) {
   <div>
     <ul>
       <li v-if="supportInfo.regularPatches.length">
-        Regular patches are released for
+        تصدر إصدارات patch المنتظمة لـ
         <VersionsList :versions="supportInfo.regularPatches" />.
       </li>
       <li v-if="supportInfo.importantFixes.length">
-        Important fixes and security patches are backported to
+        تُنقل الإصلاحات المهمة وتصحيحات الأمان إلى
         <VersionsList :versions="supportInfo.importantFixes" />.
       </li>
       <li v-if="supportInfo.securityPatches.length">
-        Security patches are also backported to
+        تُنقل تصحيحات الأمان أيضًا إلى
         <VersionsList :versions="supportInfo.securityPatches" />.
       </li>
       <li>
-        All versions before these are no longer supported. Users should upgrade
-        to receive updates.
+        لم تعد الإصدارات الأقدم من ذلك مدعومة، وعلى مستخدميها الترقية لتصلهم
+        التحديثات.
       </li>
     </ul>
     <p>
-      If you're using Vite
+      إذا كنت تستخدم Vite
       <input
         class="checked-input"
         type="text"
+        dir="ltr"
+        aria-label="إصدار Vite"
         v-model="checkedVersion"
         placeholder="0.0.0"
-      />, it is
+      />، فهذا الإصدار
       <strong :style="{ color: checkedResult.color }">{{
         checkedResult.text
       }}</strong

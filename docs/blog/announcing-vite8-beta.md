@@ -16,7 +16,7 @@ head:
       content: https://vite.dev/og-image-announcing-vite8-beta.webp
   - - meta
     - property: og:url
-      content: https://vite.dev/blog/announcing-vite8-beta
+      content: https://moamen-ui.github.io/vite-ar/blog/announcing-vite8-beta
   - - meta
     - property: og:description
       content: Vite 8 Beta Release Announcement
@@ -25,7 +25,7 @@ head:
       content: summary_large_image
 ---
 
-# Vite 8 Beta: The Rolldown-powered Vite
+# Vite 8 Beta: The Rolldown-powered Vite {#vite-8-beta-the-rolldown-powered-vite}
 
 _December 3, 2025_
 
@@ -37,7 +37,7 @@ TL;DR: The first beta of Vite 8, powered by [Rolldown](https://rolldown.rs/), is
 
 We're excited to release the first beta of Vite 8. This release unifies the underlying toolchain and brings better consistent behaviors, alongside significant build performance improvements. Vite now uses [Rolldown](https://rolldown.rs/) as its bundler, replacing the previous combination of esbuild and Rollup.
 
-## A new bundler for the web
+## A new bundler for the web {#a-new-bundler-for-the-web}
 
 Vite previously relied on two bundlers to meet differing requirements for development and production builds:
 
@@ -52,7 +52,7 @@ To solve this, [VoidZero team](https://voidzero.dev) has built **Rolldown**, the
 - **Compatibility**: Rolldown supports the same plugin API as Rollup and Vite. Most Vite plugins work out of the box with Vite 8.
 - **More Features**: Rolldown unlocks more advanced features for Vite, including full bundle mode, more flexible chunk split control, module-level persistent cache, Module Federation, and more.
 
-## Unifying the toolchain
+## Unifying the toolchain {#unifying-the-toolchain}
 
 The impact of Vite’s bundler swap goes beyond performance. Bundlers leverage parsers, resolvers, transformers, and minifiers. Rolldown uses Oxc, another project led by VoidZero, for these purposes.
 
@@ -60,7 +60,7 @@ The impact of Vite’s bundler swap goes beyond performance. Bundlers leverage p
 
 This alignment ensures behavior consistency across the stack, and allows us to rapidly adopt and align with new language specifications as JavaScript continues to evolve. It also unlocks a wide range of improvements that previously couldn’t be done by Vite alone. For example, we can leverage Oxc’s semantic analysis to perform better tree-shaking in Rolldown.
 
-## How Vite migrated to Rolldown
+## How Vite migrated to Rolldown {#how-vite-migrated-to-rolldown}
 
 The migration to a Rolldown-powered Vite is a foundational change. Therefore, our team took deliberate steps to implement it without sacrificing stability or ecosystem compatibility.
 
@@ -77,7 +77,7 @@ Lastly, we built a compatibility layer to help migrate developers from Rollup an
 
 As a result, there is a smooth migration path to Vite 8 for everyone.
 
-## Migrating to Vite 8 Beta
+## Migrating to Vite 8 Beta {#migrating-to-vite-8-beta}
 
 Since Vite 8 touches the core build behavior, we focused on keeping the configuration API and plugin hooks unchanged. We created a [migration guide](/guide/migration) to help you upgrade.
 
@@ -132,14 +132,14 @@ If you use a framework or tool that uses Vite as dependency, for example Astro, 
 
 After adding these overrides, reinstall your dependencies and start your development server or build your project as usual.
 
-## Additional Features in Vite 8
+## Additional Features in Vite 8 {#additional-features-in-vite-8}
 
 In addition to shipping with Rolldown, Vite 8 comes with:
 
 - **Built-in tsconfig `paths` support:** Developers can enable it by setting [`resolve.tsconfigPaths`](/config/shared-options.md#resolve-tsconfigpaths) to `true`. This feature has a small performance cost and is not enabled by default.
 - **`emitDecoratorMetadata` support:** Vite 8 now has built-in automatic support for TypeScript's [`emitDecoratorMetadata` option](https://www.typescriptlang.org/tsconfig/#emitDecoratorMetadata). See the [Features](/guide/features.md#emitdecoratormetadata) page for more details.
 
-## Looking Ahead
+## Looking Ahead {#looking-ahead}
 
 Speed has always been a defining feature for Vite. The integration with Rolldown and, by extension, Oxc means JavaScript developers benefit from Rust’s speed. Upgrading to Vite 8 should result in performance gains simply from using Rust.
 
@@ -152,7 +152,7 @@ Upcoming optimizations that are currently experimental:
 - [**Raw AST transfer**](https://github.com/oxc-project/oxc/issues/2409). Allow JavaScript plugins to access the Rust-produced AST with minimal overhead.
 - [**Native MagicString transforms**](https://rolldown.rs/in-depth/native-magic-string#native-magicstring). Simple custom transforms with logic in JavaScript but computation in Rust.
 
-## **Connect with us**
+## **Connect with us** {#connect-with-us}
 
 If you've tried Vite 8 beta, then we'd love to hear your feedback! Please report any issues or share your experience:
 

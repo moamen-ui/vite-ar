@@ -1,18 +1,74 @@
-@import '@voidzero-dev/vitepress-theme/src/styles/index.css';
-
-@source "./**/*.vue";
-
-/* Vite */
-:root[data-variant='vite'] {
-  --color-brand: #6b1eb9;
+@font-face {
+  font-family: 'Thmanyah Sans';
+  src: url('/fonts/thmanyahsans-Regular.woff2') format('woff2');
+  font-weight: 400;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'Thmanyah Sans';
+  src: url('/fonts/thmanyahsans-Medium.woff2') format('woff2');
+  font-weight: 500 600;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'Thmanyah Sans';
+  src: url('/fonts/thmanyahsans-Bold.woff2') format('woff2');
+  font-weight: 700;
+  font-display: swap;
 }
 
-:root.dark:not([data-theme])[data-variant='vite'],
-:root[data-theme='dark'][data-variant='vite'] {
-  --color-brand: var(--color-vite);
+:root {
+  --vp-font-family-base: 'Thmanyah Sans', ui-sans-serif, system-ui, sans-serif;
+  --vp-layout-top-height: 40px;
+
+  /* The colours of the Vite docs */
+  --vp-c-brand-1: #6b1eb9;
+  --vp-c-brand-2: #7e2fd0;
+  --vp-c-brand-3: #7a35cf;
+  --vp-c-brand-soft: rgba(107, 30, 185, 0.12);
+  --vp-home-hero-name-color: transparent;
+  --vp-home-hero-name-background: linear-gradient(120deg, #6b1eb9, #41a4f5);
+  --vp-home-hero-image-background-image: linear-gradient(
+    -45deg,
+    rgba(189, 52, 254, 0.35) 50%,
+    rgba(71, 202, 255, 0.35) 50%
+  );
+  --vp-home-hero-image-filter: blur(56px);
+}
+.dark {
+  --vp-c-brand-1: #c4a1ff;
+  --vp-c-brand-2: #ad82f5;
+  --vp-c-brand-3: #7a35cf;
+  --vp-c-brand-soft: rgba(166, 120, 255, 0.18);
+  --vp-home-hero-name-background: linear-gradient(120deg, #c4a1ff, #41d1ff);
+}
+@media (max-width: 640px) {
+  :root {
+    --vp-layout-top-height: 56px;
+  }
 }
 
-/* Forced light mode brand for Vite */
-:root[data-theme='light'][data-variant='vite'] {
-  --color-brand: #6b1eb9;
+/* Arabic letters join: never spread or squeeze them */
+[dir='rtl'] :where(h1, h2, h3, h4, h5, h6, p, a, span, button, summary) {
+  letter-spacing: 0;
+}
+
+/* Room for the letters below the line: the coloured name is cut at its box */
+.VPHero .name,
+.VPHero .text {
+  line-height: 1.45;
+}
+.VPHero .name {
+  padding-bottom: 0.1em;
+}
+
+/* Types and English notes shown over the code */
+.twoslash-popup-container,
+.v-popper__popper {
+  direction: ltr;
+  text-align: left;
+}
+
+.vp-code-group .tabs label::before {
+  margin-inline: 0 6px !important;
 }

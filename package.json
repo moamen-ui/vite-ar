@@ -1,0 +1,28 @@
+{
+  "name": "vite-ar",
+  "private": true,
+  "type": "module",
+  "license": "MIT",
+  "packageManager": "pnpm@12.30.1",
+  "engines": {
+    "node": ">=22.12.0"
+  },
+  "scripts": {
+    "dev": "vitepress dev docs",
+    "build": "vitepress build docs",
+    "preview": "vitepress preview docs --port 4392"
+  },
+  "devDependencies": {
+    "@shikijs/vitepress-twoslash": "4.6.1",
+    "@type-challenges/utils": "0.1.1",
+    "@types/express": "5.0.6",
+    "@types/node": "26.6.12",
+    "mark.js": "8.11.1",
+    "typescript": "6.0.3",
+    "vite": "8.4.6",
+    "vitepress": "2.0.0-alpha.21",
+    "vitepress-plugin-graphviz": "0.1.0",
+    "vitepress-plugin-group-icons": "1.8.2",
+    "vue": "3.5.48"
+  }
+}

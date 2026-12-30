@@ -16,7 +16,7 @@ head:
       content: https://vite.dev/og-image-announcing-vite4-3.webp
   - - meta
     - property: og:url
-      content: https://vite.dev/blog/announcing-vite4-3
+      content: https://moamen-ui.github.io/vite-ar/blog/announcing-vite4-3
   - - meta
     - property: og:description
       content: Vite 4.3 Release Announcement
@@ -25,7 +25,7 @@ head:
       content: summary_large_image
 ---
 
-# Vite 4.3 is out!
+# Vite 4.3 is out! {#vite-4-3-is-out}
 
 _April 20, 2023_
 
@@ -36,7 +36,7 @@ Quick links:
 - Docs: [English](/), [简体中文](https://cn.vite.dev/), [日本語](https://ja.vite.dev/), [Español](https://es.vite.dev/), [Português](https://pt.vite.dev/)
 - [Vite 4.3 Changelog](https://github.com/vitejs/vite/blob/main/packages/vite/CHANGELOG.md#430-2023-04-20)
 
-## Performance Improvements
+## Performance Improvements {#performance-improvements}
 
 In this minor, we focused on improving the dev server performance. The resolve logic got streamlined, improving hot paths and implementing smarter caching for finding `package.json`, TS config files, and resolved URL in general.
 
@@ -77,7 +77,7 @@ You can read more information about the benchmark [here](https://gist.github.com
 
 Early adopters have also reported seeing 1.5x-2x dev startup time improvement on real apps while testing the Vite 4.3 beta. We'd love to know the results for your apps.
 
-## Profiling
+## Profiling {#profiling}
 
 We'll continue to work on Vite's performance. We're working on an official [Benchmark tool](https://github.com/vitejs/vite-benchmark) for Vite that let us get performance metrics for each Pull Request.
 
@@ -85,6 +85,6 @@ And [vite-plugin-inspect](https://github.com/antfu/vite-plugin-inspect) now has 
 
 Using `vite --profile` (and then pressing `p`) once the page loads will save a CPU profile of the dev server startup. You can open them in an app as [speedscope](https://www.speedscope.app/) to identify performance issues. And you can share your findings with the Vite Team in a [Discussion](https://github.com/vitejs/vite/discussions) or in [Vite's Discord](https://chat.vite.dev).
 
-## Next Steps
+## Next Steps {#next-steps}
 
 We decided to do a single Vite Major this year aligning with the [EOL of Node.js 16](https://endoflife.date/nodejs) in September, dropping support for both Node.js 14 and 16 in it. If you would like to get involved, we started a [Vite 5 Discussion](https://github.com/vitejs/vite/discussions/12466) to gather early feedback.

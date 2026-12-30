@@ -1,4 +1,4 @@
-# Server-Side Rendering (SSR)
+# Server-Side Rendering (SSR) {#server-side-rendering-ssr}
 
 :::tip Note
 SSR specifically refers to front-end frameworks (for example React, Preact, Vue, and Svelte) that support running the same application in Node.js, pre-rendering it to HTML, and finally hydrating it on the client. If you are looking for integration with traditional server-side frameworks, check out the [Backend Integration guide](./backend-integration) instead.
@@ -12,7 +12,7 @@ This is a low-level API meant for library and framework authors. If your goal is
 Currently, Vite is working on an improved SSR API with the [Environment API](https://github.com/vitejs/vite/discussions/16358). Check out the link for more details.
 :::
 
-## Example Projects
+## Example Projects {#example-projects}
 
 Vite provides built-in support for server-side rendering (SSR). [`create-vite-extra`](https://github.com/bluwy/create-vite-extra) contains example SSR setups you can use as references for this guide:
 
@@ -25,7 +25,7 @@ Vite provides built-in support for server-side rendering (SSR). [`create-vite-ex
 
 You can also scaffold these projects locally by [running `create-vite`](./index.md#scaffolding-your-first-vite-project) and choose `Others > create-vite-extra` under the framework option.
 
-## Source Structure
+## Source Structure {#source-structure}
 
 A typical SSR application will have the following source file structure:
 
@@ -47,7 +47,7 @@ The `index.html` will need to reference `entry-client.js` and include a placehol
 
 You can use any placeholder you prefer instead of `<!--ssr-outlet-->`, as long as it can be precisely replaced.
 
-## Conditional Logic
+## Conditional Logic {#conditional-logic}
 
 If you need to perform conditional logic based on SSR vs. client, you can use
 
@@ -61,7 +61,7 @@ if (import.meta.env.SSR) {
 
 This is statically replaced during build so it will allow tree-shaking of unused branches.
 
-## Setting Up the Dev Server
+## Setting Up the Dev Server {#setting-up-the-dev-server}
 
 When building an SSR app, you likely want to have full control over your main server and decouple Vite from the production environment. It is therefore recommended to use Vite in middleware mode. Here is an example with [express](https://expressjs.com/):
 
@@ -209,7 +209,7 @@ The `dev` script in `package.json` should also be changed to use the server scri
   }
 ```
 
-## Building for Production
+## Building for Production {#building-for-production}
 
 To ship an SSR project for production, we need to:
 
@@ -240,7 +240,7 @@ Then, in `server.js` we need to add some production specific logic by checking `
 
 Refer to the [example projects](#example-projects) for a working setup.
 
-## Generating Preload Directives
+## Generating Preload Directives {#generating-preload-directives}
 
 `vite build` supports the `--ssrManifest` flag which will generate `.vite/ssr-manifest.json` in build output directory:
 
@@ -263,11 +263,11 @@ const html = await vueServerRenderer.renderToString(app, ctx)
 
 In the production branch of `server.js` we need to read and pass the manifest to the `render` function exported by `src/entry-server.js`. This would provide us with enough information to render preload directives for files used by async routes! See [demo source](https://github.com/vitejs/vite-plugin-vue/blob/main/playground/ssr-vue/src/entry-server.js) for a full example. You can also use this information for [103 Early Hints](https://developer.mozilla.org/en-US/docs/Web/HTTP/Status/103).
 
-## Pre-Rendering / SSG
+## Pre-Rendering / SSG {#pre-rendering-ssg}
 
 If the routes and the data needed for certain routes are known ahead of time, we can pre-render these routes into static HTML using the same logic as production SSR. This can also be considered a form of Static-Site Generation (SSG). See [demo pre-render script](https://github.com/vitejs/vite-plugin-vue/blob/main/playground/ssr-vue/prerender.js) for working example.
 
-## SSR Externals
+## SSR Externals {#ssr-externals}
 
 Dependencies are "externalized" from Vite's SSR transform module system by default when running SSR. This speeds up both dev and build.
 
@@ -279,7 +279,7 @@ For linked dependencies, they are not externalized by default to take advantage 
 If you have configured aliases that redirect one package to another, you may want to alias the actual `node_modules` packages instead to make it work for SSR externalized dependencies. Both [Yarn](https://classic.yarnpkg.com/en/docs/cli/add/#toc-yarn-add-alias) and [pnpm](https://pnpm.io/aliases/) support aliasing via the `npm:` prefix.
 :::
 
-## SSR-specific Plugin Logic
+## SSR-specific Plugin Logic {#ssr-specific-plugin-logic}
 
 Some frameworks such as Vue or Svelte compile components into different formats based on client vs. SSR. To support conditional transforms, Vite passes an additional `ssr` property in the `options` object of the following plugin hooks:
 
@@ -310,22 +310,22 @@ The options object in `load` and `transform` is optional, Rollup is not currentl
 Before Vite 2.7, this was informed to plugin hooks with a positional `ssr` param instead of using the `options` object. All major frameworks and plugins are updated but you may find outdated posts using the previous API.
 :::
 
-## SSR Target
+## SSR Target {#ssr-target}
 
 The default target for the SSR build is a node environment, but you can also run the server in a Web Worker. Packages entry resolution is different for each platform. You can configure the target to be Web Worker using the `ssr.target` set to `'webworker'`.
 
-## SSR Bundle
+## SSR Bundle {#ssr-bundle}
 
 In some cases like `webworker` runtimes, you might want to bundle your SSR build into a single JavaScript file. You can enable this behavior by setting `ssr.noExternal` to `true`. This will do two things:
 
 - Treat all dependencies as `noExternal`
 - Throw an error if any Node.js built-ins are imported
 
-## SSR Resolve Conditions
+## SSR Resolve Conditions {#ssr-resolve-conditions}
 
 By default package entry resolution will use the conditions set in [`resolve.conditions`](../config/shared-options.md#resolve-conditions) for the SSR build. You can use [`ssr.resolve.conditions`](../config/ssr-options.md#ssr-resolve-conditions) and [`ssr.resolve.externalConditions`](../config/ssr-options.md#ssr-resolve-externalconditions) to customize this behavior.
 
-## Vite CLI
+## Vite CLI {#vite-cli}
 
 The CLI commands `$ vite dev` and `$ vite preview` can also be used for SSR apps. You can add your SSR middlewares to the development server with [`configureServer`](/guide/api-plugin#configureserver) and to the preview server with [`configurePreviewServer`](/guide/api-plugin#configurepreviewserver).
 

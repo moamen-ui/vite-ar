@@ -1,4 +1,4 @@
-# HMR `hotUpdate` Plugin Hook
+# HMR `hotUpdate` Plugin Hook {#hmr-hotupdate-plugin-hook}
 
 ::: tip Feedback
 Give us feedback at [Environment API feedback discussion](https://github.com/vitejs/vite/discussions/16358)
@@ -12,7 +12,7 @@ Affected scope: `Vite Plugin Authors`
 `hotUpdate` was first introduced in `v6.0`. The deprecation of `handleHotUpdate` is planned for a future major. We don't recommend moving away from `handleHotUpdate` yet. If you want to experiment and give us feedback, you can use the `future.removePluginHookHandleHotUpdate` to `"warn"` in your vite config.
 :::
 
-## Motivation
+## Motivation {#motivation}
 
 The [`handleHotUpdate` hook](/guide/api-plugin.md#handlehotupdate) allows to perform custom HMR update handling. A list of modules to be updated is passed in the `HmrContext`.
 
@@ -45,7 +45,7 @@ The current dev environment can be accessed like in other Plugin hooks with `thi
 
 This hook is also now called for additional watch events and not only for `'update'`. Use `type` to differentiate between them.
 
-## Migration Guide
+## Migration Guide {#migration-guide}
 
 Filter and narrow down the affected module list so that the HMR is more accurate.
 

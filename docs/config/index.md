@@ -2,7 +2,7 @@
 title: Configuring Vite
 ---
 
-# Configuring Vite
+# Configuring Vite {#configuring-vite}
 
 When running `vite` from the command line, Vite will automatically try to resolve a config file named `vite.config.js` inside [project root](/guide/#index-html-and-project-root) (other JS and TS extensions are also supported).
 
@@ -28,7 +28,7 @@ vite --config my-config.js
 By default, Vite uses [Rolldown](https://rolldown.rs/) to bundle the config into a temporary file and load it. If you're using an environment that supports TypeScript (e.g. Node 22.18+), or if you're only writing plain JavaScript, you can specify `--configLoader native` to use the environment's native runtime to load the config file. `configLoader: 'native'` is planned to become the default in a future major version.
 :::
 
-## Config Intellisense
+## Config Intellisense {#config-intellisense}
 
 Since Vite ships with TypeScript typings, you can leverage your IDE's intellisense with JSDoc type hints:
 
@@ -59,7 +59,7 @@ export default {
 } satisfies UserConfig
 ```
 
-## Conditional Config
+## Conditional Config {#conditional-config}
 
 If the config needs to conditionally determine options based on the command (`serve` or `build`), the [mode](/guide/env-and-mode#modes) being used, if it's an SSR build (`isSsrBuild`), or is previewing the build (`isPreview`), it can export a function instead:
 
@@ -84,7 +84,7 @@ It is important to note that in Vite's API the `command` value is `serve` during
 
 `isSsrBuild` and `isPreview` are additional optional flags to differentiate the kind of `build` and `serve` commands respectively. Some tools that load the Vite config may not support these flags and will pass `undefined` instead. Hence, it's recommended to use explicit comparison against `true` and `false`.
 
-## Async Config
+## Async Config {#async-config}
 
 If the config needs to call async functions, it can export an async function instead. And this async function can also be passed through `defineConfig` for improved intellisense support:
 
@@ -99,7 +99,7 @@ export default defineConfig(async ({ command, mode }) => {
 })
 ```
 
-## Using Environment Variables in Config
+## Using Environment Variables in Config {#using-environment-variables-in-config}
 
 Environment variables available while the config itself is being evaluated are only those that already exist in the current process environment (`process.env`). Vite deliberately defers loading any `.env*` files until _after_ the user config has been resolved because the set of files to load depends on config options like [`root`](/guide/#index-html-and-project-root) and [`envDir`](/config/shared-options.md#envdir), and also on the final `mode`.
 
@@ -128,7 +128,7 @@ export default defineConfig(({ mode }) => {
 })
 ```
 
-## Debugging the Config File in VS Code
+## Debugging the Config File in VS Code {#debugging-the-config-file-in-vs-code}
 
 For the most reliable debugging experience, use the native config loader when starting Vite:
 

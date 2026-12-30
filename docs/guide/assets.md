@@ -1,9 +1,9 @@
-# Static Asset Handling
+# Static Asset Handling {#static-asset-handling}
 
 - Related: [Public Base Path](./build#public-base-path)
 - Related: [`assetsInclude` config option](/config/shared-options.md#assetsinclude)
 
-## Importing Asset as URL
+## Importing Asset as URL {#importing-asset-as-url}
 
 Importing a static asset will return the resolved public URL when it is served:
 
@@ -44,7 +44,7 @@ document.getElementById('hero-img').style.background = `url("${imgUrl}")`
 
 :::
 
-### Explicit URL Imports
+### Explicit URL Imports {#explicit-url-imports}
 
 Assets that are not included in the internal list or in `assetsInclude` can be explicitly imported as a URL using the `?url` suffix. This is useful, for example, to import [Houdini Paint Worklets](https://developer.mozilla.org/en-US/docs/Web/API/CSS/paintWorklet_static).
 
@@ -55,7 +55,7 @@ import workletURL from 'extra-scalloped-border/worklet.js?url'
 CSS.paintWorklet.addModule(workletURL)
 ```
 
-### Explicit Inline Handling
+### Explicit Inline Handling {#explicit-inline-handling}
 
 Assets can be explicitly imported with inlining or no inlining using the `?inline` or `?no-inline` suffix respectively.
 
@@ -67,7 +67,7 @@ import imgUrl1 from './img.svg?no-inline'
 import imgUrl2 from './img.png?inline'
 ```
 
-### Importing Asset as String
+### Importing Asset as String {#importing-asset-as-string}
 
 Assets can be imported as strings using the `?raw` suffix.
 
@@ -77,7 +77,7 @@ import 'vite/client'
 import shaderString from './shader.glsl?raw'
 ```
 
-### Importing Script as a Worker
+### Importing Script as a Worker {#importing-script-as-a-worker}
 
 Scripts can be imported as web workers with the `?worker` or `?sharedworker` suffix.
 
@@ -106,7 +106,7 @@ import InlineWorker from './shader.js?worker&inline'
 
 Check out the [Web Worker section](./features.md#web-workers) for more details.
 
-## The `public` Directory
+## The `public` Directory {#the-public-directory}
 
 If you have assets that are:
 
@@ -126,7 +126,7 @@ In general, prefer **importing assets** unless you specifically need the guarant
 
 :::
 
-## new URL(url, import.meta.url)
+## new URL(url, import.meta.url) {#new-url-url-import-meta-url}
 
 [import.meta.url](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Statements/import.meta) is a native ESM feature that exposes the current module's URL. Combining it with the native [URL constructor](https://developer.mozilla.org/en-US/docs/Web/API/URL), we can obtain the full, resolved URL of a static asset using relative path from a JavaScript module:
 

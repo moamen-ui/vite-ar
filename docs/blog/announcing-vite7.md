@@ -16,7 +16,7 @@ head:
       content: https://vite.dev/og-image-announcing-vite7.webp
   - - meta
     - property: og:url
-      content: https://vite.dev/blog/announcing-vite7
+      content: https://moamen-ui.github.io/vite-ar/blog/announcing-vite7
   - - meta
     - property: og:description
       content: Vite 7 Release Announcement
@@ -25,7 +25,7 @@ head:
       content: summary_large_image
 ---
 
-# Vite 7.0 is out!
+# Vite 7.0 is out! {#vite-7-0-is-out}
 
 _June 24, 2025_
 
@@ -53,13 +53,13 @@ We invite you to help us improve Vite (joining the more than [1.1K contributors 
 
 Stay updated and connect with others building on top of Vite by following us on [Bluesky](https://bsky.app/profile/vite.dev), [X](https://twitter.com/vite_js), or [Mastodon](https://webtoo.ls/@vite).
 
-## Node.js Support
+## Node.js Support {#node-js-support}
 
 Vite now requires Node.js 20.19+, 22.12+. We have dropped Node.js 18, now that it has reached its [EOL](https://endoflife.date/nodejs) at the end of April 2025.
 
 We require these new ranges so Node.js supports `require(esm)` without a flag. This allows us to distribute Vite 7.0 as ESM only without preventing the Vite JavaScript API from being required by CJS modules. Check out Anthony Fu's [Move on to ESM-only](https://antfu.me/posts/move-on-to-esm-only) for a detailed review of the current state of ESM in the ecosystem.
 
-## Default Browser Target Changed to Baseline Widely Available
+## Default Browser Target Changed to Baseline Widely Available {#default-browser-target-changed-to-baseline-widely-available}
 
 [Baseline](https://web-platform-dx.github.io/baseline/) gives us clear information about which web platform features work across their core browser set today. Baseline Widely Available indicates the feature is well-established and works across many devices and browser versions, being available across browsers for at least 30 months.
 
@@ -72,11 +72,11 @@ In Vite 7, the default browser target is changing from `'modules'` to a new defa
 
 This change adds predictability to the default browser target for future releases.
 
-## Vitest
+## Vitest {#vitest}
 
 For Vitest users, Vite 7.0 is supported from Vitest 3.2. You can read more about how the Vitest team keeps improving Vite testing story in the [Vitest 3.2 release blog post](https://vitest.dev/blog/vitest-3-2.html).
 
-## Environment API
+## Environment API {#environment-api}
 
 Vite 6 was the most significant major release since Vite 2, adding new capabilities with the [new experimental Environment API](https://vite.dev/blog/announcing-vite6.html#experimental-environment-api). We are keeping the new APIs as experimental while the ecosystem reviews how the new APIs fit on their projects and provide feedback. If you're building on top of Vite, we encourage you to test the new APIs and reach out to us in the [open Feedback discussion here](https://github.com/vitejs/vite/discussions/16358).
 
@@ -84,12 +84,12 @@ In Vite 7, we added a new `buildApp` hook to let plugins coordinate the building
 
 We want to thank the teams that have been testing the new APIs and helping us stabilize the new features. The Cloudflare team, for example, announced the 1.0 release of their Cloudflare Vite plugin, as well as official support for React Router v7. Their plugin shows the potential of Environment API for runtime providers. Learn more about their approach and future steps at ["Just use Vite”… with the Workers runtime](https://blog.cloudflare.com/introducing-the-cloudflare-vite-plugin/).
 
-## Migrating to Vite 7
+## Migrating to Vite 7 {#migrating-to-vite-7}
 
 Vite 7 should be a smooth update from Vite 6. We're removing already deprecated features, like Sass legacy API support and the `splitVendorChunkPlugin` that shouldn't affect your projects. We still suggest you review the [detailed Migration Guide](/guide/migration) before upgrading.
 
 The complete list of changes is at the [Vite 7 Changelog](https://github.com/vitejs/vite/blob/main/packages/vite/CHANGELOG.md).
 
-## Acknowledgments
+## Acknowledgments {#acknowledgments}
 
 Vite 7 was crafted by the [Vite Team](/team) with the help of the wide community of contributors, downstream maintainers, plugin authors. A special shout-out to [sapphi-red](https://github.com/sapphi-red) for his remarkable work on `rolldown-vite` and this release. Vite is brought to you by [VoidZero](https://voidzero.dev), in partnership with [Bolt](https://bolt.new/) and [Nuxt Labs](https://nuxtlabs.com/). We also want to thank our sponsors on [Vite's GitHub Sponsors](https://github.com/sponsors/vitejs) and [Vite's Open Collective](https://opencollective.com/vite).

@@ -1,22 +1,22 @@
-# Command Line Interface
+# Command Line Interface {#command-line-interface}
 
-## Process locks
+## Process locks {#process-locks}
 
 The `vite`, `vite build`, and `vite preview` commands create lock files in the `lock` subdirectory of [`cacheDir`](/config/shared-options#cachedir). If a lock belongs to another running process with the same command, project root, config file, and mode, Vite exits. To run another instance, pass `--bypass-lock`.
 
-## Dev server
+## Dev server {#dev-server}
 
-### `vite`
+### `vite` {#vite}
 
 Start Vite dev server in the current directory. `vite dev` and `vite serve` are aliases for `vite`.
 
-#### Usage
+#### Usage {#usage}
 
 ```bash
 vite [root]
 ```
 
-#### Options
+#### Options {#options}
 
 | Options                   |                                                                                                                                                                                       |
 | ------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
@@ -40,19 +40,19 @@ vite [root]
 | `-h, --help`              | Display available CLI options                                                                                                                                                         |
 | `-v, --version`           | Display version number                                                                                                                                                                |
 
-## Build
+## Build {#build}
 
-### `vite build`
+### `vite build` {#vite-build}
 
 Build for production.
 
-#### Usage
+#### Usage {#usage-1}
 
 ```bash
 vite build [root]
 ```
 
-#### Options
+#### Options {#options-1}
 
 | Options                        |                                                                                                                                                                                       |
 | ------------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
@@ -80,21 +80,21 @@ vite build [root]
 | `-h, --help`                   | Display available CLI options                                                                                                                                                         |
 | `--app`                        | Build all environments, same as `builder: {}` (`boolean`, experimental)                                                                                                               |
 
-## Others
+## Others {#others}
 
-### `vite optimize`
+### `vite optimize` {#vite-optimize}
 
 Pre-bundle dependencies.
 
 **Deprecated**: the pre-bundle process runs automatically and does not need to be called.
 
-#### Usage
+#### Usage {#usage-2}
 
 ```bash
 vite optimize [root]
 ```
 
-#### Options
+#### Options {#options-2}
 
 | Options                   |                                                                                                                   |
 | ------------------------- | ----------------------------------------------------------------------------------------------------------------- |
@@ -109,19 +109,19 @@ vite optimize [root]
 | `-m, --mode <mode>`       | Set env mode (`string`)                                                                                           |
 | `-h, --help`              | Display available CLI options                                                                                     |
 
-### `vite preview`
+### `vite preview` {#vite-preview}
 
 Locally preview the production build. Do not use this as a production server as it's not designed for it.
 
 This command starts a server in the build directory (by default `dist`). Run `vite build` beforehand to ensure that the build directory is up-to-date. Depending on the project's configured [`appType`](/config/shared-options#apptype), it makes use of certain middleware.
 
-#### Usage
+#### Usage {#usage-3}
 
 ```bash
 vite preview [root]
 ```
 
-#### Options
+#### Options {#options-3}
 
 | Options                   |                                                                                                                   |
 | ------------------------- | ----------------------------------------------------------------------------------------------------------------- |

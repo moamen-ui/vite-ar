@@ -16,7 +16,7 @@ head:
       content: https://vite.dev/og-image-cloudflare-supports-vite.webp
   - - meta
     - property: og:url
-      content: https://vite.dev/blog/cloudflare-supports-vite
+      content: https://moamen-ui.github.io/vite-ar/blog/cloudflare-supports-vite
   - - meta
     - property: og:description
       content: The VoidZero team is joining Cloudflare. Vite remains MIT, vendor-neutral and stewarded by the same wider team.
@@ -25,7 +25,7 @@ head:
       content: summary_large_image
 ---
 
-# Cloudflare supports Vite's mission
+# Cloudflare supports Vite's mission {#cloudflare-supports-vite-s-mission}
 
 _June 4, 2026_
 
@@ -41,7 +41,7 @@ Today marks the start of a new stage for Vite. VoidZero is joining Cloudflare. Y
 
 As stated in the VoidZero and Cloudflare announcements, the same applies to [Vitest](https://vitest.dev/team.html), [Rolldown](https://rolldown.rs/team), [Oxc](https://oxc.rs/team.html), and [Vite+](https://viteplus.dev/team).
 
-## Cloudflare's Vite Ecosystem Open Source Fund
+## Cloudflare's Vite Ecosystem Open Source Fund {#cloudflare-s-vite-ecosystem-open-source-fund}
 
 Cloudflare is committed to helping Vite remain neutral and has also announced a new $1M open source fund for the Vite ecosystem. Alongside Vite's Open Collective (which stays managed by the Vite team), these funds will allow us to further improve Vite and its ecosystem, including:
 
@@ -54,7 +54,7 @@ Cloudflare is committed to helping Vite remain neutral and has also announced a 
 
 Many of which we had already started working on, which will help accelerate the process.
 
-## Thank You
+## Thank You {#thank-you}
 
 We want to thank our current sponsors through [GitHub Sponsors](https://github.com/sponsors/vitejs) and [Open Collective](https://opencollective.com/vite), which remain invaluable to us. We'd also like to thank the teams from projects, ecosystem frameworks, and plugins whose collaboration helped Vite reach where it is today. And also to [the 1250+ contributors](https://github.com/vitejs/vite/graphs/contributors) to the Vite repo and the users who keep providing valuable feedback to improve Vite.
 

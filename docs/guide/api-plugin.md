@@ -1,10 +1,10 @@
-# Plugin API
+# Plugin API {#plugin-api}
 
 Vite plugins extends Rolldown's plugin interface with a few extra Vite-specific options. As a result, you can write a Vite plugin once and have it work for both dev and build.
 
 **It is recommended to go through [Rolldown's plugin documentation](https://rolldown.rs/apis/plugin-api) first before reading the sections below.**
 
-## Authoring a Plugin
+## Authoring a Plugin {#authoring-a-plugin}
 
 Vite strives to offer established patterns out of the box, so before creating a new plugin make sure that you check the [Features guide](/guide/features) to see if your need is covered. Also review available community plugins, both in the form of a [compatible Rollup plugin](https://github.com/rollup/awesome) and [Vite Specific plugins](https://github.com/vitejs/awesome-vite#plugins).
 
@@ -15,7 +15,7 @@ When learning, debugging, or authoring plugins, we suggest including [vite-plugi
 ![vite-plugin-inspect](../images/vite-plugin-inspect.webp)
 :::
 
-## Conventions
+## Conventions {#conventions}
 
 If the plugin doesn't use Vite specific hooks and can be implemented as a [Compatible Rolldown Plugin](#rolldown-plugin-compatibility), then it is recommended to use the [Rolldown Plugin naming conventions](https://rolldown.rs/apis/plugin-api#conventions).
 
@@ -38,7 +38,7 @@ If your plugin is only going to work for a particular framework, its name should
 
 See also [Virtual Modules Convention](https://rolldown.rs/apis/plugin-api#virtual-modules).
 
-## Plugins Config
+## Plugins Config {#plugins-config}
 
 Users will add plugins to the project `devDependencies` and configure them using the `plugins` array option.
 
@@ -73,13 +73,13 @@ export default defineConfig({
 })
 ```
 
-## Simple Examples
+## Simple Examples {#simple-examples}
 
 :::tip
 It is common convention to author a Vite/Rolldown/Rollup plugin as a factory function that returns the actual plugin object. The function can accept options which allows users to customize the behavior of the plugin.
 :::
 
-### Transforming Custom File Types
+### Transforming Custom File Types {#transforming-custom-file-types}
 
 ```js
 const fileRegex = /\.(my-file-ext)$/
@@ -103,7 +103,7 @@ export default function myPlugin() {
 }
 ```
 
-### Importing a Virtual File
+### Importing a Virtual File {#importing-a-virtual-file}
 
 Virtual modules allow you to pass build time information to the source files using normal ESM import syntax. See [Virtual Modules Convention](https://rolldown.rs/apis/plugin-api#virtual-modules) for the full convention.
 
@@ -142,7 +142,7 @@ console.log(msg)
 
 In Vite, since `\0` is not a permitted char in import URLs, a `\0{id}` virtual id ends up encoded as `/@id/__x00__{id}` during dev in the browser. The id is decoded back before entering the plugins pipeline, so this is not seen by plugin hooks code.
 
-## Rolldown Hooks
+## Rolldown Hooks {#rolldown-hooks}
 
 During dev, the Vite dev server creates a plugin container that invokes [Rolldown Build Hooks](https://rolldown.rs/apis/plugin-api#build-hooks) the same way Rolldown does it.
 
@@ -172,11 +172,11 @@ Note that the [`moduleParsed`](https://rolldown.rs/reference/Interface.Plugin#mo
 
 [Output Generation Hooks](https://rolldown.rs/apis/plugin-api#output-generation-hooks) (except `closeBundle`) are **not** called during dev.
 
-## Vite Specific Hooks
+## Vite Specific Hooks {#vite-specific-hooks}
 
 Vite plugins can also provide hooks that serve Vite-specific purposes. These hooks are ignored by Rollup.
 
-### `config`
+### `config` {#config}
 
 - **Type:** `(config: UserConfig, env: { mode: 'build' | 'serve', command: string, isSsrBuild?: boolean, isPreview?: boolean }) => UserConfig | null | void`
 - **Kind:** `async`, `sequential`
@@ -214,7 +214,7 @@ Vite plugins can also provide hooks that serve Vite-specific purposes. These hoo
   User plugins are resolved before running this hook so injecting other plugins inside the `config` hook will have no effect.
   :::
 
-### `configResolved`
+### `configResolved` {#configresolved}
 
 - **Type:** `(config: ResolvedConfig) => void | Promise<void>`
 - **Kind:** `async`, `parallel`
@@ -250,7 +250,7 @@ Vite plugins can also provide hooks that serve Vite-specific purposes. These hoo
 
   Note that the `command` value is `serve` in dev (in the cli `vite`, `vite dev`, and `vite serve` are aliases).
 
-### `configureServer`
+### `configureServer` {#configureserver}
 
 - **Type:** `(server: ViteDevServer) => (() => void) | void | Promise<(() => void) | void>`
 - **Kind:** `async`, `sequential`
@@ -312,7 +312,7 @@ Vite plugins can also provide hooks that serve Vite-specific purposes. These hoo
 
   Note `configureServer` is not called when running the production build so your other hooks need to guard against its absence.
 
-### `configurePreviewServer`
+### `configurePreviewServer` {#configurepreviewserver}
 
 - **Type:** `(server: PreviewServer) => (() => void) | void | Promise<(() => void) | void>`
 - **Kind:** `async`, `sequential`
@@ -336,7 +336,7 @@ Vite plugins can also provide hooks that serve Vite-specific purposes. These hoo
   })
   ```
 
-### `closeServer`
+### `closeServer` {#closeserver}
 
 - **Type:** `(context: { reason: 'restart' | 'close' }) => void | Promise<void>`
 - **Kind:** `async`, `parallel`
@@ -365,7 +365,7 @@ Vite plugins can also provide hooks that serve Vite-specific purposes. These hoo
   }
   ```
 
-### `closePreviewServer`
+### `closePreviewServer` {#closepreviewserver}
 
 - **Type:** `() => void | Promise<void>`
 - **Kind:** `async`, `parallel`
@@ -388,7 +388,7 @@ Vite plugins can also provide hooks that serve Vite-specific purposes. These hoo
   }
   ```
 
-### `transformIndexHtml`
+### `transformIndexHtml` {#transformindexhtml}
 
 - **Type:** `IndexHtmlTransformHook | { order?: 'pre' | 'post', handler: IndexHtmlTransformHook }`
 - **Kind:** `async`, `sequential`
@@ -463,7 +463,7 @@ Vite plugins can also provide hooks that serve Vite-specific purposes. These hoo
   This hook won't be called if you are using a framework that has custom handling of entry files (for example [SvelteKit](https://github.com/sveltejs/kit/discussions/8269#discussioncomment-4509145)).
   :::
 
-### `handleHotUpdate`
+### `handleHotUpdate` {#handlehotupdate}
 
 - **Type:** `(ctx: HmrContext) => Array<ModuleNode> | void | Promise<Array<ModuleNode> | void>`
 - **Kind:** `async`, `sequential`
@@ -531,7 +531,7 @@ Vite plugins can also provide hooks that serve Vite-specific purposes. These hoo
     }
     ```
 
-## Plugin Context Meta
+## Plugin Context Meta {#plugin-context-meta}
 
 For plugin hooks that have access to the plugin context, Vite exposes additional properties on `this.meta`:
 
@@ -558,7 +558,7 @@ function versionCheckPlugin(): Plugin {
 
 :::
 
-## Output Bundle Metadata
+## Output Bundle Metadata {#output-bundle-metadata}
 
 During build, Vite augments Rolldown's build output objects with a Vite-specific `viteMetadata` field.
 
@@ -597,11 +597,11 @@ function outputMetadataPlugin(): Plugin {
 }
 ```
 
-## Referencing Emitted Assets
+## Referencing Emitted Assets {#referencing-emitted-assets}
 
 To emit an asset from a plugin, call [`this.emitFile({ type: 'asset', ... })`](https://rolldown.rs/reference/Interface.PluginContext#in-depth-type-asset). It returns a `referenceId` that you can use to generate the asset's URL, since its final file name isn't known until the bundle is generated.
 
-### In JavaScript
+### In JavaScript {#in-javascript}
 
 Use `import.meta.ROLLDOWN_FILE_URL_<referenceId>`:
 
@@ -616,7 +616,7 @@ const referenceId = this.emitFile({
 return `export default import.meta.ROLLDOWN_FILE_URL_${referenceId} + '#frag'`
 ```
 
-### In CSS or HTML
+### In CSS or HTML {#in-css-or-html}
 
 `import.meta.ROLLDOWN_FILE_URL_<referenceId>` only works in JavaScript expression position. In CSS or HTML, use the `__VITE_ASSET__<referenceId>__` token instead, appending any query or hash right after it:
 
@@ -624,7 +624,7 @@ return `export default import.meta.ROLLDOWN_FILE_URL_${referenceId} + '#frag'`
 background: url(__VITE_ASSET__<referenceId>__#frag);
 ```
 
-## Plugin Ordering
+## Plugin Ordering {#plugin-ordering}
 
 A Vite plugin can additionally specify an `enforce` property (similar to webpack loaders) to adjust its application order. The value of `enforce` can be either `"pre"` or `"post"`. The resolved plugins will be in the following order:
 
@@ -638,7 +638,7 @@ A Vite plugin can additionally specify an `enforce` property (similar to webpack
 
 Note that this is separate from hooks ordering, those are still separately subject to their [`order` attribute](https://rolldown.rs/reference/TypeAlias.ObjectHook#order) as usual for Rolldown hooks.
 
-## Conditional Application
+## Conditional Application {#conditional-application}
 
 By default plugins are invoked for both serve and build. In cases where a plugin needs to be conditionally applied only during serve or build, use the `apply` property to only invoke them during `'build'` or `'serve'`:
 
@@ -660,7 +660,7 @@ apply(config, { command }) {
 }
 ```
 
-## Rolldown Plugin Compatibility
+## Rolldown Plugin Compatibility {#rolldown-plugin-compatibility}
 
 A fair number of Rolldown / Rollup plugins will work directly as a Vite plugin (e.g. `@rollup/plugin-alias` or `@rollup/plugin-json`), but not all of them, since some plugin hooks do not make sense in an unbundled dev server context.
 
@@ -689,7 +689,7 @@ export default defineConfig({
 })
 ```
 
-## Path Normalization
+## Path Normalization {#path-normalization}
 
 Vite normalizes paths while resolving ids to use POSIX separators ( / ) while preserving the volume in Windows. On the other hand, Rollup keeps resolved paths untouched by default, so resolved ids have win32 separators ( \\ ) in Windows. However, Rollup plugins use a [`normalizePath` utility function](https://github.com/rollup/plugins/tree/master/packages/pluginutils#normalizepath) from `@rollup/pluginutils` internally, which converts separators to POSIX before performing comparisons. This means that when these plugins are used in Vite, the `include` and `exclude` config pattern and other similar paths against resolved ids comparisons work correctly.
 
@@ -702,11 +702,11 @@ normalizePath('foo\\bar') // 'foo/bar'
 normalizePath('foo/bar') // 'foo/bar'
 ```
 
-## Filtering, include/exclude pattern
+## Filtering, include/exclude pattern {#filtering-include-exclude-pattern}
 
 Vite exposes [`@rollup/pluginutils`'s `createFilter`](https://github.com/rollup/plugins/tree/master/packages/pluginutils#createfilter) function to encourage Vite specific plugins and integrations to use the standard include/exclude filtering pattern, which is also used in Vite core itself.
 
-### Hook Filters
+### Hook Filters {#hook-filters}
 
 Rolldown introduced a [hook filter feature](https://rolldown.rs/apis/plugin-api/hook-filters) to reduce the communication overhead between the Rust and JavaScript runtimes. This feature allows plugins to specify patterns that determine when hooks should be called, improving performance by avoiding unnecessary hook invocations.
 
@@ -741,7 +741,7 @@ export default function myPlugin() {
 [`@rolldown/pluginutils`](https://www.npmjs.com/package/@rolldown/pluginutils) exports some utilities for hook filters like `exactRegex` and `prefixRegex`. These are also re-exported from `rolldown/filter` for convenience.
 :::
 
-## Chunk Import Map Information
+## Chunk Import Map Information {#chunk-import-map-information}
 
 :::info Experimental
 
@@ -779,11 +779,11 @@ function accessImportMap() {
 }
 ```
 
-## Client-server Communication
+## Client-server Communication {#client-server-communication}
 
 Since Vite 2.9, we provide some utilities for plugins to help handle the communication with clients.
 
-### Server to Client
+### Server to Client {#server-to-client}
 
 On the plugin side, we could use `server.ws.send` to broadcast events to the client:
 
@@ -819,7 +819,7 @@ if (import.meta.hot) {
 }
 ```
 
-### Client to Server
+### Client to Server {#client-to-server}
 
 To send events from the client to the server, we can use [`hot.send`](/guide/api-hmr.html#hot-send-event-data):
 
@@ -849,7 +849,7 @@ export default defineConfig({
 })
 ```
 
-### TypeScript for Custom Events
+### TypeScript for Custom Events {#typescript-for-custom-events}
 
 Internally, vite infers the type of a payload from the `CustomEventMap` interface, it is possible to type custom events by extending the interface:
 

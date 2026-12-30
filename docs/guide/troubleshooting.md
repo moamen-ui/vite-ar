@@ -1,12 +1,12 @@
-# Troubleshooting
+# Troubleshooting {#troubleshooting}
 
 See [Rollup's troubleshooting guide](https://rollupjs.org/troubleshooting/) for more information too.
 
 If the suggestions here don't work, please try posting questions on [GitHub Discussions](https://github.com/vitejs/vite/discussions) or in the `#help` channel of [Vite Land Discord](https://chat.vite.dev).
 
-## CLI
+## CLI {#cli}
 
-### `Error: Cannot find module 'C:\foo\bar&baz\vite\bin\vite.js'`
+### `Error: Cannot find module 'C:\foo\bar&baz\vite\bin\vite.js'` {#error-cannot-find-module-c-foo-bar-baz-vite-bin-vite-js}
 
 The path to your project folder may include `&`, which doesn't work with `npm` on Windows ([npm/cmd-shim#45](https://github.com/npm/cmd-shim/issues/45)).
 
@@ -15,9 +15,9 @@ You will need to either:
 - Switch to another package manager (e.g. `pnpm`, `yarn`)
 - Remove `&` from the path to your project
 
-## Config
+## Config {#config}
 
-### This package is ESM only
+### This package is ESM only {#this-package-is-esm-only}
 
 When importing an ESM only package by `require`, the following error happens.
 
@@ -33,9 +33,9 @@ While it may work using [`--experimental-require-module`](https://nodejs.org/doc
 - adding `"type": "module"` to the nearest `package.json`
 - renaming `vite.config.js`/`vite.config.ts` to `vite.config.mjs`/`vite.config.mts`
 
-## Dev Server
+## Dev Server {#dev-server}
 
-### Requests are stalled forever
+### Requests are stalled forever {#requests-are-stalled-forever}
 
 If you are using Linux, file descriptor limits and inotify limits may be causing the issue. As Vite does not bundle most of the files, browsers may request many files which require many file descriptors, going over the limit.
 
@@ -74,7 +74,7 @@ Note that these settings persist but a **restart is required**.
 Alternatively, if the server is running inside a VS Code devcontainer, the request may appear to be stalled. To fix this issue, see
 [Dev Containers / VS Code Port Forwarding](#dev-containers-vs-code-port-forwarding).
 
-### Vite crashes with ENOSPC error
+### Vite crashes with ENOSPC error {#vite-crashes-with-enospc-error}
 
 If you see an error like this on Linux:
 
@@ -99,7 +99,7 @@ To solve this, you can:
 - Exclude directories with many files from file watching using [`server.watch.ignored`](/config/server-options#server-watch)
 - Use polling instead of file system events with [`server.watch.usePolling`](/config/server-options#server-watch). Note that polling uses more CPU resources
 
-### Network requests stop loading
+### Network requests stop loading {#network-requests-stop-loading}
 
 When using a self-signed SSL certificate, Chrome ignores all caching directives and reloads the content. Vite relies on these caching directives.
 
@@ -107,7 +107,7 @@ To resolve the problem use a trusted SSL cert.
 
 See: [Chrome issue](https://bugs.chromium.org/p/chromium/issues/detail?id=110649#c8)
 
-#### macOS
+#### macOS {#macos}
 
 You can install a trusted cert via the CLI with this command:
 
@@ -117,7 +117,7 @@ security add-trusted-cert -d -r trustRoot -k ~/Library/Keychains/login.keychain-
 
 Or, by importing it into the Keychain Access app and updating the trust of your cert to "Always Trust."
 
-### 431 Request Header Fields Too Large
+### 431 Request Header Fields Too Large {#_431-request-header-fields-too-large}
 
 When the server / WebSocket server receives a large HTTP header, the request will be dropped and the following warning will be shown.
 
@@ -127,7 +127,7 @@ This is because Node.js limits request header size to mitigate [CVE-2018-12121](
 
 To avoid this, try to reduce your request header size. For example, if the cookie is long, delete it. Or you can use [`--max-http-header-size`](https://nodejs.org/api/cli.html#--max-http-header-sizesize) to change max header size.
 
-### Dev Containers / VS Code Port Forwarding
+### Dev Containers / VS Code Port Forwarding {#dev-containers-vs-code-port-forwarding}
 
 If you are using a Dev Container or port forwarding feature in VS Code, you may need to set the [`server.host`](/config/server-options.md#server-host) option to `127.0.0.1` in the config to make it work.
 
@@ -135,7 +135,7 @@ This is because [the port forwarding feature in VS Code does not support IPv6](h
 
 See [#16522](https://github.com/vitejs/vite/issues/16522) for more details.
 
-### Illegal operation error when watching files
+### Illegal operation error when watching files {#illegal-operation-error-when-watching-files}
 
 If the file or directory is located on a file system that does not support file system events, Vite may be unable to watch it.
 
@@ -149,9 +149,9 @@ For example, this can happen with a VirtualBox shared folder.
 
 To solve this, you can enable [`server.watch.usePolling`](/config/server-options#server-watch). Note that [`usePolling` leads to high CPU utilization](https://github.com/paulmillr/chokidar/tree/3.6.0#performance).
 
-## HMR
+## HMR {#hmr}
 
-### Vite detects a file change but the HMR is not working
+### Vite detects a file change but the HMR is not working {#vite-detects-a-file-change-but-the-hmr-is-not-working}
 
 You may be importing a file with a different case. For example, `src/foo.js` exists and `src/bar.js` contains:
 
@@ -161,19 +161,19 @@ import './Foo.js' // should be './foo.js'
 
 Related issue: [#964](https://github.com/vitejs/vite/issues/964)
 
-### Vite does not detect a file change
+### Vite does not detect a file change {#vite-does-not-detect-a-file-change}
 
 If you are running Vite with WSL2, Vite cannot watch file changes in some conditions. See [`server.watch` option](/config/server-options.md#server-watch).
 
-### A full reload happens instead of HMR
+### A full reload happens instead of HMR {#a-full-reload-happens-instead-of-hmr}
 
 If HMR is not handled by Vite or a plugin, a full reload will happen as it's the only way to refresh the state.
 
 If HMR is handled but it is within a circular dependency, a full reload will also happen to recover the execution order. To solve this, try breaking the loop. You can run `vite --debug hmr` to log the circular dependency path if a file change triggered it.
 
-## Build
+## Build {#build}
 
-### Built file does not work because of CORS error
+### Built file does not work because of CORS error {#built-file-does-not-work-because-of-cors-error}
 
 If the HTML file output was opened with `file` protocol, the scripts won't run with the following error.
 
@@ -185,11 +185,11 @@ See [Reason: CORS request not HTTP - HTTP | MDN](https://developer.mozilla.org/e
 
 You will need to access the file with `http` protocol. The easiest way to achieve this is to run `npx vite preview`.
 
-### No such file or directory error due to case sensitivity
+### No such file or directory error due to case sensitivity {#no-such-file-or-directory-error-due-to-case-sensitivity}
 
 If you encounter errors like `ENOENT: no such file or directory` or `Module not found`, this often occurs when your project was developed on a case-insensitive filesystem (Windows / macOS) but built on a case-sensitive one (Linux). Please make sure that the imports have the correct casing.
 
-### `Failed to fetch dynamically imported module` error
+### `Failed to fetch dynamically imported module` error {#failed-to-fetch-dynamically-imported-module-error}
 
 > TypeError: Failed to fetch dynamically imported module
 
@@ -199,7 +199,7 @@ This error occurs in several cases:
 - Poor network conditions
 - Browser extensions blocking requests
 
-#### Version skew
+#### Version skew {#version-skew}
 
 When you deploy a new version of your application, the HTML file and the JS files still reference old chunk names that were deleted in the new deployment. This happens when:
 
@@ -216,7 +216,7 @@ To resolve this, you can:
 - **Prefetch the dynamic chunks**: Note that this does not help if your HTML file is cached by the browser due to `Cache-Control` headers.
 - **Implement a graceful fallback**: Implement error handling for dynamic imports to reload the page when chunks are missing. See [Load Error Handling](./build.md#load-error-handling) for more details.
 
-#### Poor network conditions
+#### Poor network conditions {#poor-network-conditions}
 
 This error may occur in unstable network environments. For example, when the request fails due to network errors or server downtime.
 
@@ -224,19 +224,19 @@ Browsers that support [retriable module loading](https://developer.mozilla.org/e
 
 Retrying also does not fix [version skew](#version-skew) when a chunk has been permanently removed by a deployment.
 
-#### Browser extensions blocking requests
+#### Browser extensions blocking requests {#browser-extensions-blocking-requests}
 
 The error may also occur if the browser extensions (like ad-blockers) are blocking that request.
 
 It might be possible to work around by selecting a different chunk name by [`build.rolldownOptions.output.chunkFileNames`](../config/build-options.md#build-rolldownoptions), as these extensions often block requests based on file names (e.g. names containing `ad`, `track`).
 
-## Optimized Dependencies
+## Optimized Dependencies {#optimized-dependencies}
 
-### Outdated pre-bundled deps when linking to a local package
+### Outdated pre-bundled deps when linking to a local package {#outdated-pre-bundled-deps-when-linking-to-a-local-package}
 
 The hash key used to invalidate optimized dependencies depends on the package lock contents, the patches applied to dependencies, and the options in the Vite config file that affects the bundling of node modules. This means that Vite will detect when a dependency is overridden using a feature as [npm overrides](https://docs.npmjs.com/cli/v9/configuring-npm/package-json#overrides), and re-bundle your dependencies on the next server start. Vite won't invalidate the dependencies when you use a feature like [npm link](https://docs.npmjs.com/cli/v9/commands/npm-link). In case you link or unlink a dependency, you'll need to force re-optimization on the next server start by using `vite --force`. We recommend using overrides instead, which are supported now by every package manager (see also [pnpm overrides](https://pnpm.io/settings#overrides) and [yarn resolutions](https://yarnpkg.com/configuration/manifest/#resolutions)).
 
-## Performance Bottlenecks
+## Performance Bottlenecks {#performance-bottlenecks}
 
 If you suffer any application performance bottlenecks resulting in slow load times, you can start the built-in Node.js inspector with your Vite dev server or when building your application to create the CPU profile:
 
@@ -260,9 +260,9 @@ Node.js inspector will generate `vite-profile.cpuprofile` in the root folder. Yo
 
 You can install [vite-plugin-inspect](https://github.com/antfu/vite-plugin-inspect), which lets you inspect the intermediate state of Vite plugins and can also help you to identify which plugins or middlewares are the bottleneck in your applications. The plugin can be used in both dev and build modes. Check the readme file for more details.
 
-## Others
+## Others {#others}
 
-### Module externalized for browser compatibility
+### Module externalized for browser compatibility {#module-externalized-for-browser-compatibility}
 
 When you use a Node.js module in the browser, Vite will output the following warning.
 
@@ -272,7 +272,7 @@ This is because Vite does not automatically polyfill Node.js modules.
 
 We recommend avoiding Node.js modules for browser code to reduce the bundle size, although you can add polyfills manually. If the module is imported from a third-party library (that's meant to be used in the browser), it's advised to report the issue to the respective library.
 
-### Syntax Error / Type Error happens
+### Syntax Error / Type Error happens {#syntax-error-type-error-happens}
 
 Vite cannot handle and does not support code that only runs on non-strict mode (sloppy mode). This is because Vite uses ESM and it is always [strict mode](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Strict_mode) inside ESM.
 
@@ -284,7 +284,7 @@ For example, you might see these errors.
 
 If these codes are used inside dependencies, you could use [`patch-package`](https://github.com/ds300/patch-package) (or [`yarn patch`](https://yarnpkg.com/cli/patch) or [`pnpm patch`](https://pnpm.io/cli/patch)) for an escape hatch.
 
-### Browser extensions
+### Browser extensions {#browser-extensions}
 
 Some browser extensions (like ad-blockers) may prevent the Vite client from sending requests to the Vite dev server. You may see a white screen without logged errors in this case. You may also see the following error:
 
@@ -292,7 +292,7 @@ Some browser extensions (like ad-blockers) may prevent the Vite client from send
 
 Try disabling extensions if you have this issue.
 
-### Cross drive links on Windows
+### Cross drive links on Windows {#cross-drive-links-on-windows}
 
 If there's a cross drive links in your project on Windows, Vite may not work.
 
@@ -303,7 +303,7 @@ An example of cross drive links are:
 
 Related issue: [#10802](https://github.com/vitejs/vite/issues/10802)
 
-### Default import unexpectedly returns an object
+### Default import unexpectedly returns an object {#default-import-unexpectedly-returns-an-object}
 
 The default import returns the `module.exports` object for CJS modules, while you may expect it to return the `module.exports.default` value.
 
@@ -325,7 +325,7 @@ if (typeof window !== "undefined") {
   const version = hashForOldVersion[location.hash.slice(1)]
   if (version) {
     // update the scheme and the port as well so that it works in local preview (it is http and 4173 locally)
-    location.href = `https://v${version}.vite.dev` + location.pathname + location.search + location.hash
+    location.href = `https://v${version}.vite.dev` + location.pathname.replace('/vite-ar', '') + location.search + location.hash
   }
 }
 </script>

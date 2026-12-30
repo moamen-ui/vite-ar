@@ -1,8 +1,8 @@
-# Build Options
+# Build Options {#build-options}
 
 Unless noted, the options in this section are only applied to build.
 
-## build.target
+## build.target {#build-target}
 
 - **Type:** `string | string[]`
 - **Default:** `'baseline-widely-available'`
@@ -16,7 +16,7 @@ The transform is performed with Oxc Transformer and the value should be a valid 
 
 Note the build will output a warning if the code contains features that cannot be safely transpiled by Oxc. See [Oxc docs](https://oxc.rs/docs/guide/usage/transformer/lowering#warnings) for more details.
 
-## build.modulePreload
+## build.modulePreload {#build-modulepreload}
 
 - **Type:** `boolean | { polyfill?: boolean, resolveDependencies?: ResolveModulePreloadDependenciesFn }`
 - **Default:** `{ polyfill: true }`
@@ -66,7 +66,7 @@ modulePreload: {
 
 The resolved dependency paths can be further modified using [`experimental.renderBuiltUrl`](../guide/build.md#advanced-base-options).
 
-## build.polyfillModulePreload
+## build.polyfillModulePreload {#build-polyfillmodulepreload}
 
 - **Type:** `boolean`
 - **Default:** `true`
@@ -74,21 +74,21 @@ The resolved dependency paths can be further modified using [`experimental.rende
 
 Whether to automatically inject a [module preload polyfill](https://guybedford.com/es-module-preloading-integrity#modulepreload-polyfill).
 
-## build.outDir
+## build.outDir {#build-outdir}
 
 - **Type:** `string`
 - **Default:** `dist`
 
 Specify the output directory (relative to [project root](/guide/#index-html-and-project-root)).
 
-## build.assetsDir
+## build.assetsDir {#build-assetsdir}
 
 - **Type:** `string`
 - **Default:** `assets`
 
 Specify the directory to nest generated assets under (relative to `build.outDir`). This is not used in [Library Mode](/guide/build#library-mode).
 
-## build.assetsInlineLimit
+## build.assetsInlineLimit {#build-assetsinlinelimit}
 
 - **Type:** `number` | `((filePath: string, content: Buffer) => boolean | undefined)`
 - **Default:** `4096` (4 KiB)
@@ -103,7 +103,7 @@ Git LFS placeholders are automatically excluded from inlining because they do no
 If you specify `build.lib`, `build.assetsInlineLimit` will be ignored and assets will always be inlined, regardless of file size or being a Git LFS placeholder.
 :::
 
-## build.cssCodeSplit
+## build.cssCodeSplit {#build-csscodesplit}
 
 - **Type:** `boolean`
 - **Default:** `true`
@@ -116,7 +116,7 @@ If disabled, all CSS in the entire project will be extracted into a single CSS f
 If you specify `build.lib`, `build.cssCodeSplit` will be `false` as default.
 :::
 
-## build.cssTarget
+## build.cssTarget {#build-csstarget}
 
 - **Type:** `string | string[]`
 - **Default:** the same as [`build.target`](#build-target)
@@ -129,7 +129,7 @@ It should only be used when you are targeting a non-mainstream browser.
 One example is Android WeChat WebView, which supports most modern JavaScript features but not the [`#RGBA` hexadecimal color notation in CSS](https://developer.mozilla.org/en-US/docs/Web/CSS/color_value#rgb_colors).
 In this case, you need to set `build.cssTarget` to `chrome61` to prevent Vite from transforming `rgba()` colors into `#RGBA` hexadecimal notations.
 
-## build.cssMinify
+## build.cssMinify {#build-cssminify}
 
 - **Type:** `boolean | 'lightningcss' | 'esbuild'`
 - **Default:** `'lightningcss'`, but `false` if [`build.minify`](#build-minify) is disabled for client build
@@ -142,14 +142,14 @@ esbuild must be installed when it is set to `'esbuild'`.
 npm add -D esbuild
 ```
 
-## build.sourcemap
+## build.sourcemap {#build-sourcemap}
 
 - **Type:** `boolean | 'inline' | 'hidden'`
 - **Default:** `false`
 
 Generate production source maps. If `true`, a separate sourcemap file will be created. If `'inline'`, the sourcemap will be appended to the resulting output file as a data URI. `'hidden'` works like `true` except that the corresponding sourcemap comments in the bundled files are suppressed.
 
-## build.chunkImportMap
+## build.chunkImportMap {#build-chunkimportmap}
 
 - **Type:** `boolean`
 - **Default:** `false`
@@ -160,7 +160,7 @@ Whether to use import maps feature to optimize chunk caching efficiency.
 
 Note that this option requires [`import.meta.resolve` support](https://caniuse.com/mdn-javascript_operators_import_meta_resolve). If you need to support older browsers, check out [`@vitejs/plugin-legacy`](https://github.com/vitejs/vite/tree/main/packages/plugin-legacy).
 
-## build.rolldownOptions
+## build.rolldownOptions {#build-rolldownoptions}
 
 - **Type:** [`RolldownOptions`](https://rolldown.rs/reference/)
 
@@ -170,21 +170,21 @@ Vite overrides Rolldown's default for `preserveEntrySignatures`. When this optio
 
 Instead of `build.rolldownOptions.input`, it is recommended to set the top-level [`input`](/config/shared-options#input) option, because it will be used in dev as well. If `build.rolldownOptions.input` is set, it overrides the top-level `input` option for build only.
 
-## build.rollupOptions
+## build.rollupOptions {#build-rollupoptions}
 
 - **Type:** `RolldownOptions`
 - **Deprecated**
 
 This option is an alias of `build.rolldownOptions` option. Use `build.rolldownOptions` option instead.
 
-## build.dynamicImportVarsOptions
+## build.dynamicImportVarsOptions {#build-dynamicimportvarsoptions}
 
 - **Type:** `{ include?: string | RegExp | (string | RegExp)[], exclude?: string | RegExp | (string | RegExp)[] }`
 - **Related:** [Dynamic Import](/guide/features#dynamic-import)
 
 Whether to transform dynamic imports with variables.
 
-## build.lib
+## build.lib {#build-lib}
 
 - **Type:** `{ entry?: string | string[] | { [entryAlias: string]: string }, name?: string, formats?: ('es' | 'cjs' | 'umd' | 'iife')[], fileName?: string | ((format: ModuleFormat, entryName: string) => string), cssFileName?: string }`
 - **Related:** [Library Mode](/guide/build#library-mode)
@@ -209,7 +209,7 @@ export default defineConfig({
 })
 ```
 
-## build.license
+## build.license {#build-license}
 
 - **Type:** `boolean | { fileName?: string }`
 - **Default:** `false`
@@ -258,7 +258,7 @@ export default defineConfig({
 
 :::
 
-## build.manifest
+## build.manifest {#build-manifest}
 
 - **Type:** `boolean | string`
 - **Default:** `false`
@@ -270,7 +270,7 @@ When the value is a string, it will be used as the manifest file path relative t
 
 If you are writing a plugin and need to inspect each output chunk or asset's related CSS and static assets during the build, you can also use [`viteMetadata` output bundle metadata API](/guide/api-plugin#output-bundle-metadata).
 
-## build.ssrManifest
+## build.ssrManifest {#build-ssrmanifest}
 
 - **Type:** `boolean | string`
 - **Default:** `false`
@@ -280,7 +280,7 @@ Whether to generate a SSR manifest file for determining style links and asset pr
 
 When the value is a string, it will be used as the manifest file path relative to `build.outDir`. When set to `true`, the path would be `.vite/ssr-manifest.json`.
 
-## build.ssr
+## build.ssr {#build-ssr}
 
 - **Type:** `boolean | string`
 - **Default:** `false`
@@ -288,21 +288,21 @@ When the value is a string, it will be used as the manifest file path relative t
 
 Produce SSR-oriented build. The value can be a string to directly specify the SSR entry, or `true`, which requires specifying the SSR entry via [`input`](/config/shared-options#input) or `build.rolldownOptions.input`.
 
-## build.emitAssets
+## build.emitAssets {#build-emitassets}
 
 - **Type:** `boolean`
 - **Default:** `false`
 
 During non-client builds, static assets aren't emitted as it is assumed they would be emitted as part of the client build. This option allows frameworks to force emitting them in other environments build. It is responsibility of the framework to merge the assets with a post build step.
 
-## build.ssrEmitAssets
+## build.ssrEmitAssets {#build-ssremitassets}
 
 - **Type:** `boolean`
 - **Default:** `false`
 
 During the SSR build, static assets aren't emitted as it is assumed they would be emitted as part of the client build. This option allows frameworks to force emitting them in both the client and SSR build. It is responsibility of the framework to merge the assets with a post build step. This option will be replaced by `build.emitAssets` once Environment API is stable.
 
-## build.minify
+## build.minify {#build-minify}
 
 - **Type:** `boolean | 'oxc' | 'terser' | 'esbuild'`
 - **Default:** `'oxc'` for client build, `false` for SSR build
@@ -320,7 +320,7 @@ npm add -D esbuild
 npm add -D terser
 ```
 
-## build.terserOptions
+## build.terserOptions {#build-terseroptions}
 
 - **Type:** `TerserOptions`
 
@@ -328,42 +328,42 @@ Additional [minify options](https://terser.org/docs/api-reference#minify-options
 
 In addition, you can also pass a `maxWorkers: number` option to specify the max number of workers to spawn. Defaults to the number of CPUs minus 1.
 
-## build.write
+## build.write {#build-write}
 
 - **Type:** `boolean`
 - **Default:** `true`
 
 Set to `false` to disable writing the bundle to disk. This is mostly used in [programmatic `build()` calls](/guide/api-javascript#build) where further post processing of the bundle is needed before writing to disk.
 
-## build.emptyOutDir
+## build.emptyOutDir {#build-emptyoutdir}
 
 - **Type:** `boolean`
 - **Default:** `true` if `outDir` is inside `root`
 
 By default, Vite will empty the `outDir` on build if it is inside project root. It will emit a warning if `outDir` is outside of root to avoid accidentally removing important files. You can explicitly set this option to suppress the warning. This is also available via command line as `--emptyOutDir`.
 
-## build.copyPublicDir
+## build.copyPublicDir {#build-copypublicdir}
 
 - **Type:** `boolean`
 - **Default:** `true`
 
 By default, Vite will copy files from the `publicDir` into the `outDir` on build. Set to `false` to disable this.
 
-## build.reportCompressedSize
+## build.reportCompressedSize {#build-reportcompressedsize}
 
 - **Type:** `boolean`
 - **Default:** `true`
 
 Enable/disable gzip-compressed size reporting. Compressing large output files can be slow, so disabling this may increase build performance for large projects.
 
-## build.chunkSizeWarningLimit
+## build.chunkSizeWarningLimit {#build-chunksizewarninglimit}
 
 - **Type:** `number`
 - **Default:** `500`
 
 Limit for chunk size warnings (in kB). It is compared against the uncompressed chunk size as the [JavaScript size itself is related to the execution time](https://v8.dev/blog/cost-of-javascript-2019).
 
-## build.watch
+## build.watch {#build-watch}
 
 - **Type:** [`WatcherOptions`](https://rolldown.rs/reference/InputOptions.watch)`| null`
 - **Default:** `null`

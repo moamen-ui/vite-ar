@@ -18,7 +18,7 @@
   If a section is removed, we will ping the original PR authors before doing so.
 -->
 
-# Deploying a Static Site
+# Deploying a Static Site {#deploying-a-static-site}
 
 The following guides are based on some shared assumptions:
 
@@ -41,7 +41,7 @@ It is important to note that `vite preview` is intended for previewing the build
 These guides provide instructions for performing a static deployment of your Vite site. Vite also supports Server-Side Rendering. SSR refers to front-end frameworks that support running the same application in Node.js, pre-rendering it to HTML, and finally hydrating it on the client. Check out the [SSR Guide](./ssr) to learn about this feature. On the other hand, if you are looking for integration with traditional server-side frameworks, check out the [Backend Integration guide](./backend-integration) instead.
 :::
 
-## Building the App
+## Building the App {#building-the-app}
 
 You may run `npm run build` command to build the app.
 
@@ -51,7 +51,7 @@ $ npm run build
 
 By default, the build output will be placed at `dist`. You may deploy this `dist` folder to any of your preferred platforms.
 
-### Testing the App Locally
+### Testing the App Locally {#testing-the-app-locally}
 
 Once you've built the app, you may test it locally by running `npm run preview` command.
 
@@ -73,7 +73,7 @@ You may configure the port of the server by passing the `--port` flag as an argu
 
 Now the `preview` command will launch the server at `http://localhost:8080`.
 
-## GitHub Pages
+## GitHub Pages {#github-pages}
 
 1. **Update Vite Config**
 
@@ -97,7 +97,7 @@ Now the `preview` command will launch the server at `http://localhost:8080`.
 
    <<< ./static-deploy-github-pages.yaml#content [.github/workflows/deploy.yml]
 
-## GitLab Pages and GitLab CI
+## GitLab Pages and GitLab CI {#gitlab-pages-and-gitlab-ci}
 
 1. Set the correct `base` in `vite.config.js`.
 
@@ -129,9 +129,9 @@ Now the `preview` command will launch the server at `http://localhost:8080`.
        - if: $CI_COMMIT_BRANCH == $CI_DEFAULT_BRANCH
    ```
 
-## Netlify
+## Netlify {#netlify}
 
-### Netlify CLI
+### Netlify CLI {#netlify-cli}
 
 1. Install the [Netlify CLI](https://docs.netlify.com/api-and-cli-guides/cli-guides/get-started-with-cli/) via `npm install -g netlify-cli`.
 2. Create a new site using `netlify init`.
@@ -139,7 +139,7 @@ Now the `preview` command will launch the server at `http://localhost:8080`.
 
 The Netlify CLI will share with you a preview URL to inspect. When you are ready to go into production, use the `prod` flag: `netlify deploy --prod`.
 
-### Netlify with Git
+### Netlify with Git {#netlify-with-git}
 
 1. Push your code to a git repository (GitHub, GitLab, BitBucket, Azure DevOps).
 2. [Import the project](https://app.netlify.com/start) to Netlify.
@@ -149,15 +149,15 @@ The Netlify CLI will share with you a preview URL to inspect. When you are ready
 
 After your project has been imported and deployed, all subsequent pushes to branches other than the production branch along with pull requests will generate [Preview Deployments](https://docs.netlify.com/deploy/deploy-types/deploy-previews/), and all changes made to the Production Branch (commonly “main”) will result in a [Production Deployment](https://docs.netlify.com/deploy/deploy-overview/#definitions).
 
-## Vercel
+## Vercel {#vercel}
 
-### Vercel CLI
+### Vercel CLI {#vercel-cli}
 
 1. Install the [Vercel CLI](https://vercel.com/cli) via `npm i -g vercel` and run `vercel` to deploy.
 2. Vercel will detect that you are using Vite and will enable the correct settings for your deployment.
 3. Your application is deployed! (e.g. [vite-vue-template.vercel.app](https://vite-vue-template.vercel.app/))
 
-### Vercel with Git
+### Vercel with Git {#vercel-with-git}
 
 1. Push your code to your git repository (GitHub, GitLab, Bitbucket).
 2. [Import your Vite project](https://vercel.com/new) into Vercel.
@@ -168,9 +168,9 @@ After your project has been imported and deployed, all subsequent pushes to bran
 
 Learn more about Vercel’s [Git Integration](https://vercel.com/docs/concepts/git).
 
-## Cloudflare
+## Cloudflare {#cloudflare}
 
-### Cloudflare Workers
+### Cloudflare Workers {#cloudflare-workers}
 
 The [Cloudflare Vite plugin](https://developers.cloudflare.com/workers/vite-plugin/) provides integration with Cloudflare Workers and uses Vite's Environment API to run your server-side code in the Cloudflare Workers runtime during development.
 
@@ -199,9 +199,9 @@ After running `npm run build`, your application can now be deployed with `npx wr
 
 You can also easily add backend APIs to your Vite application to securely communicate with Cloudflare resources. This runs in the Workers runtime during development and deploys alongside your frontend. See the [Cloudflare Vite plugin tutorial](https://developers.cloudflare.com/workers/vite-plugin/tutorial/) for a complete walkthrough.
 
-### Cloudflare Pages
+### Cloudflare Pages {#cloudflare-pages}
 
-#### Cloudflare Pages with Git
+#### Cloudflare Pages with Git {#cloudflare-pages-with-git}
 
 Cloudflare Pages gives you a way to deploy directly to Cloudflare without having to manage a Wrangler file.
 
@@ -217,7 +217,7 @@ After your project has been imported and deployed, all subsequent pushes to bran
 
 You can also add custom domains and handle custom build settings on Pages. Learn more about [Cloudflare Pages Git Integration](https://developers.cloudflare.com/pages/configuration/git-integration/).
 
-## Google Firebase
+## Google Firebase {#google-firebase}
 
 1. Install [firebase-tools](https://www.npmjs.com/package/firebase-tools) via `npm i -g firebase-tools`.
 
@@ -252,7 +252,7 @@ You can also add custom domains and handle custom build settings on Pages. Learn
 
 3. After running `npm run build`, deploy using the command `firebase deploy`.
 
-## Surge
+## Surge {#surge}
 
 1. Install [surge](https://www.npmjs.com/package/surge) via `npm i -g surge`.
 2. Run `npm run build`.
@@ -260,7 +260,7 @@ You can also add custom domains and handle custom build settings on Pages. Learn
 
 You can also deploy to a [custom domain](https://surge.sh/help/adding-a-custom-domain) by adding `surge dist yourdomain.com`.
 
-## Azure Static Web Apps
+## Azure Static Web Apps {#azure-static-web-apps}
 
 You can quickly deploy your Vite app with Microsoft Azure [Static Web Apps](https://aka.ms/staticwebapps) service. You need:
 
@@ -274,7 +274,7 @@ Follow the wizard started by the extension to give your app a name, choose a fra
 
 The action will work to deploy your app (watch its progress in your repo's Actions tab) and, when successfully completed, you can view your app in the address provided in the extension's progress window by clicking the 'Browse Website' button that appears when the GitHub action has run.
 
-## Render
+## Render {#render}
 
 You can deploy your Vite app as a Static Site on [Render](https://render.com/).
 
@@ -294,15 +294,15 @@ By default, any new commit pushed to the specified branch will automatically tri
 
 You can also add a [custom domain](https://render.com/docs/custom-domains) to your project.
 
-## Flightcontrol
+## Flightcontrol {#flightcontrol}
 
 Deploy your static site using [Flightcontrol](https://www.flightcontrol.dev/?ref=docs-vite) by following these [instructions](https://www.flightcontrol.dev/docs/reference/examples/vite?ref=docs-vite).
 
-## xmit Static Site Hosting
+## xmit Static Site Hosting {#xmit-static-site-hosting}
 
 Deploy your static site using [xmit](https://xmit.co) by following this [guide](https://xmit.dev/guides/vite-quickstart/).
 
-## Zephyr Cloud
+## Zephyr Cloud {#zephyr-cloud}
 
 [Zephyr Cloud](https://zephyr-cloud.io) is a deployment platform that integrates directly into your build process and provides global edge distribution for module federation and other kind of applications.
 
@@ -310,6 +310,6 @@ Zephyr follows a different approach than other cloud providers. It integrates di
 
 Follow the steps in [the Vite deployment guide](https://docs.zephyr-cloud.io/bundlers/vite) to get started.
 
-## EdgeOne Pages
+## EdgeOne Pages {#edgeone-pages}
 
 Deploy your static site using [EdgeOne Pages](https://edgeone.ai/products/pages) by following these [instructions](https://pages.edgeone.ai/document/vite).

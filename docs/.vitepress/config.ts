@@ -1,211 +1,170 @@
+import { createRequire } from 'node:module'
 import { transformerTwoslash } from '@shikijs/vitepress-twoslash'
-import type { FooterLink } from '@voidzero-dev/vitepress-theme'
-import { extendConfig } from '@voidzero-dev/vitepress-theme/config'
-import type { HeadConfig } from 'vitepress'
 import { defineConfig } from 'vitepress'
 import { graphvizMarkdownPlugin } from 'vitepress-plugin-graphviz'
 import {
   groupIconMdPlugin,
   groupIconVitePlugin,
 } from 'vitepress-plugin-group-icons'
-import llmstxt from 'vitepress-plugin-llms'
-import packageJson from '../../packages/vite/package.json' with { type: 'json' }
-import { buildEnd } from './buildEnd.config.ts'
+import { highlightArabic, searchTerm } from './search.ts'
 
-const viteVersion = packageJson.version
-const viteMajorVersion = +viteVersion.split('.')[0]
+// The English docs this translation is based on: the one file to change at a sync.
+const upstream = createRequire(import.meta.url)('./translation-base.json')
+const viteMajorVersion = +upstream.version.split('.')[0]
 
-const ogDescription = 'Next Generation Frontend Tooling'
-const ogImage = 'https://vite.dev/og-image.jpg'
-const ogTitle = 'Vite'
-const ogUrl = 'https://vite.dev'
+const base = '/vite-ar/'
+const site = 'https://moamen-ui.github.io/vite-ar/'
+const repo = 'https://github.com/moamen-ui/vite-ar'
+const description = 'ترجمة عربية غير رسمية من المجتمع لتوثيق Vite'
 
-// netlify envs
-const deployURL = process.env.DEPLOY_PRIME_URL || ''
-const commitRef = process.env.COMMIT_REF?.slice(0, 8) || 'dev'
-
-const deployType = (() => {
-  switch (deployURL) {
-    case 'https://main--vite-docs-main.netlify.app':
-      return 'main'
-    case '':
-      return 'local'
-    default:
-      return 'release'
-  }
-})()
-const additionalTitle = ((): string => {
-  switch (deployType) {
-    case 'main':
-      return ' (main branch)'
-    case 'local':
-      return ' (local)'
-    case 'release':
-      return ''
-  }
-})()
-const versionLinks = (() => {
-  const links: FooterLink[] = []
-
-  if (deployType !== 'main') {
-    links.push({
-      text: 'Unreleased Docs',
-      link: 'https://main.vite.dev',
-    })
-  }
-
-  if (deployType === 'main' || deployType === 'local') {
-    links.push({
-      text: `Vite ${viteMajorVersion} Docs (release)`,
-      link: 'https://vite.dev',
-    })
-  }
-
-  // Create version links from v2 onwards
-  for (let i = viteMajorVersion - 1; i >= 2; i--) {
-    links.push({
-      text: `Vite ${i} Docs`,
-      link: `https://v${i}.vite.dev`,
-    })
-  }
-
-  return links
-})()
-
-const config = defineConfig({
-  title: `Vite${additionalTitle}`,
-  description: 'Next Generation Frontend Tooling',
-  cleanUrls: true,
-  sitemap: {
-    hostname: 'https://vite.dev',
+const versionLinks = [
+  { text: 'توثيق Vite الأصلي (بالإنجليزية)', link: 'https://vite.dev' },
+  {
+    text: 'توثيق ما لم يصدر بعد (بالإنجليزية)',
+    link: 'https://main.vite.dev',
   },
+]
+for (let i = viteMajorVersion - 1; i >= 2; i--) {
+  versionLinks.push({
+    text: `توثيق Vite ${i} (بالإنجليزية)`,
+    link: `https://v${i}.vite.dev`,
+  })
+}
+
+export default defineConfig({
+  base,
+  lang: 'ar',
+  dir: 'rtl',
+  title: 'Vite بالعربية',
+  description,
+  cleanUrls: true,
+  sitemap: { hostname: site },
   head: [
     [
       'link',
-      { rel: 'icon', type: 'image/svg+xml', href: '/logo-without-border.svg' },
+      {
+        rel: 'icon',
+        type: 'image/svg+xml',
+        href: `${base}logo-without-border.svg`,
+      },
     ],
     [
       'link',
-      { rel: 'alternate', type: 'application/rss+xml', href: '/blog.rss' },
+      {
+        rel: 'preload',
+        href: `${base}fonts/thmanyahsans-Regular.woff2`,
+        as: 'font',
+        type: 'font/woff2',
+        crossorigin: '',
+      },
     ],
-    ['link', { rel: 'preconnect', href: 'https://fonts.googleapis.com' }],
-    ['link', { rel: 'me', href: 'https://m.webtoo.ls/@vite' }],
     ['meta', { property: 'og:type', content: 'website' }],
-    ['meta', { property: 'og:title', content: ogTitle }],
-    ['meta', { property: 'og:image', content: ogImage }],
-    ['meta', { property: 'og:url', content: ogUrl }],
-    ['meta', { property: 'og:description', content: ogDescription }],
-    ['meta', { property: 'og:site_name', content: 'vitejs' }],
-    ['meta', { name: 'twitter:card', content: 'summary_large_image' }],
-    ['meta', { name: 'twitter:site', content: '@vite_js' }],
+    ['meta', { property: 'og:locale', content: 'ar' }],
+    ['meta', { property: 'og:site_name', content: 'Vite بالعربية' }],
     ['meta', { name: 'theme-color', content: '#646cff' }],
+    // Page views (GoatCounter) and readers' remarks (PinSay); does nothing on other hosts.
+    ['script', { defer: '', src: `${base}stats.js` }],
   ],
 
   locales: {
-    root: { label: 'English' },
-    zh: { label: '简体中文', link: 'https://cn.vite.dev' },
-    ja: { label: '日本語', link: 'https://ja.vite.dev' },
-    es: { label: 'Español', link: 'https://es.vite.dev' },
-    ko: { label: '한국어', link: 'https://ko.vite.dev' },
-    de: { label: 'Deutsch', link: 'https://de.vite.dev' },
+    root: { label: 'العربية', lang: 'ar', dir: 'rtl' },
+    en: { label: 'English', lang: 'en', link: 'https://vite.dev' },
   },
 
   themeConfig: {
-    variant: 'vite',
+    logo: '/logo-without-border.svg',
+    i18nRouting: false,
     editLink: {
-      pattern: 'https://github.com/vitejs/vite/edit/main/docs/:path',
-      text: 'Suggest changes to this page',
+      pattern: `${repo}/edit/main/docs/:path`,
+      text: 'اقترح تعديلًا على ترجمة هذه الصفحة',
+    },
+    outline: { level: [2, 3], label: 'في هذه الصفحة' },
+    docFooter: { prev: 'الصفحة السابقة', next: 'الصفحة التالية' },
+    darkModeSwitchLabel: 'المظهر',
+    lightModeSwitchTitle: 'التبديل إلى المظهر الفاتح',
+    darkModeSwitchTitle: 'التبديل إلى المظهر الداكن',
+    sidebarMenuLabel: 'القائمة',
+    returnToTopLabel: 'العودة إلى الأعلى',
+    langMenuLabel: 'تغيير اللغة',
+    navMenuLabel: 'التنقل الرئيسي',
+    mobileMenuLabel: 'القائمة',
+    extraMenuLabel: 'خيارات أخرى',
+    skipToContentLabel: 'انتقل إلى المحتوى',
+    externalLinkIcon: false,
+    notFound: {
+      title: 'الصفحة غير موجودة',
+      quote: 'ربما تغيّر عنوان الصفحة، أو كُتب الرابط خطأً.',
+      linkLabel: 'العودة إلى الصفحة الرئيسية',
+      linkText: 'الصفحة الرئيسية',
     },
 
-    socialLinks: [
-      { icon: 'bluesky', link: 'https://bsky.app/profile/vite.dev' },
-      { icon: 'mastodon', link: 'https://elk.zone/m.webtoo.ls/@vite' },
-      { icon: 'x', link: 'https://x.com/vite_js' },
-      { icon: 'discord', link: 'https://chat.vite.dev' },
-      { icon: 'github', link: 'https://github.com/vitejs/vite' },
-    ],
+    socialLinks: [{ icon: 'github', link: repo }],
 
     search: {
       provider: 'local',
       options: {
         miniSearch: {
+          options: { processTerm: searchTerm },
           searchOptions: {
-            boostDocument(page) {
-              if (page.startsWith('/guide/')) return 2 // Prefer guide pages
-              if (page.startsWith('/config/')) return 1.5 // Then config pages
-              if (page.startsWith('/blog/')) return 0 // Do not index blog posts
+            boostDocument(page: string) {
+              if (page.includes('/guide/glossary')) return 1
+              if (page.includes('/guide/')) return 2 // Prefer guide pages
+              if (page.includes('/config/')) return 1.5 // Then config pages
+              if (page.includes('/blog/')) return 0 // Do not index blog posts
               return 1
+            },
+          },
+        },
+        translations: {
+          button: { buttonText: 'بحث', buttonAriaLabel: 'البحث في التوثيق' },
+          modal: {
+            displayDetails: 'عرض التفاصيل',
+            resetButtonTitle: 'مسح البحث',
+            backButtonTitle: 'إغلاق البحث',
+            noResultsText: 'لا توجد نتائج لـ',
+            footer: {
+              selectText: 'للاختيار',
+              selectKeyAriaLabel: 'مفتاح الإدخال',
+              navigateText: 'للتنقل',
+              navigateUpKeyAriaLabel: 'سهم إلى الأعلى',
+              navigateDownKeyAriaLabel: 'سهم إلى الأسفل',
+              closeText: 'للإغلاق',
+              closeKeyAriaLabel: 'مفتاح الخروج',
             },
           },
         },
       },
     },
 
-    carbonAds: {
-      code: 'CEBIEK3N',
-      placement: 'vitejsdev',
-    },
-
-    footer: {
-      copyright: `© 2019-present VoidZero Inc. and Vite contributors. (${commitRef})`,
-      nav: [
-        {
-          title: 'Vite',
-          items: [
-            { text: 'Guide', link: '/guide/' },
-            { text: 'Config', link: '/config/' },
-            { text: 'Plugins', link: '/plugins/' },
-          ],
-        },
-        {
-          title: 'Resources',
-          items: [
-            { text: 'Team', link: '/team' },
-            { text: 'Blog', link: '/blog' },
-            {
-              text: 'Releases',
-              link: 'https://github.com/vitejs/vite/releases',
-            },
-          ],
-        },
-        {
-          title: 'Versions',
-          items: versionLinks,
-        },
-      ],
-      social: [
-        { icon: 'github', link: 'https://github.com/vitejs/vite' },
-        { icon: 'discord', link: 'https://chat.vite.dev' },
-        { icon: 'bluesky', link: 'https://bsky.app/profile/vite.dev' },
-        { icon: 'x', link: 'https://x.com/vite_js' },
-      ],
-    },
-
     nav: [
-      { text: 'Guide', link: '/guide/', activeMatch: '/guide/' },
-      { text: 'Config', link: '/config/', activeMatch: '/config/' },
-      { text: 'Plugins', link: '/plugins/', activeMatch: '/plugins/' },
+      { text: 'الدليل', link: '/guide/', activeMatch: '/guide/' },
+      { text: 'الإعدادات', link: '/config/', activeMatch: '/config/' },
+      { text: 'الـ plugins', link: '/plugins/', activeMatch: '/plugins/' },
       {
-        text: 'Resources',
+        text: 'موارد',
         items: [
-          { text: 'Team', link: '/team' },
-          { text: 'Blog', link: '/blog' },
-          { text: 'Releases', link: '/releases' },
-          { text: 'Acknowledgements', link: '/acknowledgements' },
+          { text: 'المصطلحات', link: '/guide/glossary' },
+          { text: 'الفريق', link: '/team' },
+          { text: 'المدونة', link: '/blog' },
+          { text: 'الإصدارات', link: '/releases' },
+          { text: 'شكر وتقدير', link: '/acknowledgements' },
           {
-            text: 'Code of Conduct',
+            text: 'قواعد السلوك (بالإنجليزية)',
             link: 'https://github.com/vitejs/.github/blob/main/CODE_OF_CONDUCT.md',
           },
           {
-            text: 'Plugin Registry',
+            text: 'سجل الـ plugins (بالإنجليزية)',
             link: 'https://registry.vite.dev/plugins',
           },
           {
-            text: 'The Documentary',
+            text: 'الفيلم الوثائقي عن Vite (بالإنجليزية)',
             link: 'https://www.youtube.com/watch?v=bmWQqAKLgT4',
           },
           {
+            text: 'مجتمع Vite (بالإنجليزية)',
             items: [
+              { text: 'GitHub', link: 'https://github.com/vitejs/vite' },
+              { text: 'Discord', link: 'https://chat.vite.dev' },
               {
                 text: 'Bluesky',
                 link: 'https://bsky.app/profile/vite.dev',
@@ -214,44 +173,29 @@ const config = defineConfig({
                 text: 'Mastodon',
                 link: 'https://elk.zone/m.webtoo.ls/@vite',
               },
-              {
-                text: 'X',
-                link: 'https://x.com/vite_js',
-              },
-              {
-                text: 'Discord Chat',
-                link: 'https://chat.vite.dev',
-              },
+              { text: 'X', link: 'https://x.com/vite_js' },
               {
                 text: 'Awesome Vite',
                 link: 'https://github.com/vitejs/awesome-vite',
               },
-              {
-                text: 'ViteConf',
-                link: 'https://viteconf.org',
-              },
-              {
-                text: 'DEV Community',
-                link: 'https://dev.to/t/vite',
-              },
+              { text: 'ViteConf', link: 'https://viteconf.org' },
+              { text: 'DEV Community', link: 'https://dev.to/t/vite' },
             ],
           },
         ],
       },
       {
-        text: `v${viteVersion}`,
+        text: `v${upstream.version}`,
         items: [
           {
-            text: 'Changelog',
+            text: 'سجل التغييرات (بالإنجليزية)',
             link: 'https://github.com/vitejs/vite/blob/main/packages/vite/CHANGELOG.md',
           },
           {
-            text: 'Contributing',
+            text: 'المساهمة في Vite (بالإنجليزية)',
             link: 'https://github.com/vitejs/vite/blob/main/CONTRIBUTING.md',
           },
-          {
-            items: versionLinks,
-          },
+          { items: versionLinks },
         ],
       },
     ],
@@ -259,125 +203,66 @@ const config = defineConfig({
     sidebar: {
       '/guide/': [
         {
-          text: 'Introduction',
+          text: 'مقدمة',
           items: [
-            {
-              text: 'Getting Started',
-              link: '/guide/',
-            },
-            {
-              text: 'Philosophy',
-              link: '/guide/philosophy',
-            },
-            {
-              text: 'Why Vite',
-              link: '/guide/why',
-            },
+            { text: 'البدء', link: '/guide/' },
+            { text: 'فلسفة المشروع', link: '/guide/philosophy' },
+            { text: 'لماذا Vite؟', link: '/guide/why' },
+            { text: 'المصطلحات', link: '/guide/glossary' },
           ],
         },
         {
-          text: 'Guide',
+          text: 'الدليل',
           items: [
+            { text: 'الميزات', link: '/guide/features' },
+            { text: 'سطر الأوامر (CLI)', link: '/guide/cli' },
+            { text: 'استخدام الـ plugins', link: '/guide/using-plugins' },
             {
-              text: 'Features',
-              link: '/guide/features',
-            },
-            {
-              text: 'CLI',
-              link: '/guide/cli',
-            },
-            {
-              text: 'Using Plugins',
-              link: '/guide/using-plugins',
-            },
-            {
-              text: 'Dependency Pre-Bundling',
+              text: 'الـ pre-bundling للـ dependencies',
               link: '/guide/dep-pre-bundling',
             },
+            { text: 'التعامل مع الـ assets الثابتة', link: '/guide/assets' },
+            { text: 'البناء للإنتاج', link: '/guide/build' },
+            { text: 'نشر موقع ثابت', link: '/guide/static-deploy' },
+            { text: 'متغيرات البيئة والأوضاع', link: '/guide/env-and-mode' },
+            { text: 'الـ SSR (Server-Side Rendering)', link: '/guide/ssr' },
             {
-              text: 'Static Asset Handling',
-              link: '/guide/assets',
-            },
-            {
-              text: 'Building for Production',
-              link: '/guide/build',
-            },
-            {
-              text: 'Deploying a Static Site',
-              link: '/guide/static-deploy',
-            },
-            {
-              text: 'Env Variables and Modes',
-              link: '/guide/env-and-mode',
-            },
-            {
-              text: 'Server-Side Rendering (SSR)',
-              link: '/guide/ssr',
-            },
-            {
-              text: 'Backend Integration',
+              text: 'التكامل مع الـ backend',
               link: '/guide/backend-integration',
             },
             {
-              text: 'Troubleshooting',
+              text: 'استكشاف الأخطاء وإصلاحها',
               link: '/guide/troubleshooting',
             },
+            { text: 'الأداء', link: '/guide/performance' },
             {
-              text: 'Performance',
-              link: '/guide/performance',
-            },
-            {
-              text: `Migration from v${viteMajorVersion - 1}`,
+              text: `الـ migration من v${viteMajorVersion - 1}`,
               link: '/guide/migration',
             },
-            {
-              text: 'Breaking Changes',
-              link: '/changes/',
-            },
+            { text: 'التغييرات الكاسرة', link: '/changes/' },
           ],
         },
         {
-          text: 'APIs',
+          text: 'الـ APIs',
           items: [
-            {
-              text: 'Plugin API',
-              link: '/guide/api-plugin',
-            },
-            {
-              text: 'HMR API',
-              link: '/guide/api-hmr',
-            },
-            {
-              text: 'JavaScript API',
-              link: '/guide/api-javascript',
-            },
-            {
-              text: 'Config Reference',
-              link: '/config/',
-            },
+            { text: 'الـ Plugin API', link: '/guide/api-plugin' },
+            { text: 'الـ HMR API', link: '/guide/api-hmr' },
+            { text: 'الـ JavaScript API', link: '/guide/api-javascript' },
+            { text: 'مرجع الإعدادات', link: '/config/' },
           ],
         },
         {
-          text: 'Environment API',
+          text: 'الـ Environment API',
           items: [
+            { text: 'مقدمة', link: '/guide/api-environment' },
+            { text: 'نسخ البيئات', link: '/guide/api-environment-instances' },
+            { text: 'للـ plugins', link: '/guide/api-environment-plugins' },
             {
-              text: 'Introduction',
-              link: '/guide/api-environment',
-            },
-            {
-              text: 'Environment Instances',
-              link: '/guide/api-environment-instances',
-            },
-            {
-              text: 'Plugins',
-              link: '/guide/api-environment-plugins',
-            },
-            {
-              text: 'Frameworks',
+              text: 'لأطر العمل',
               link: '/guide/api-environment-frameworks',
             },
             {
-              text: 'Runtimes',
+              text: 'لبيئات التشغيل',
               link: '/guide/api-environment-runtimes',
             },
           ],
@@ -385,120 +270,76 @@ const config = defineConfig({
       ],
       '/config/': [
         {
-          text: 'Config',
+          text: 'الإعدادات',
           items: [
+            { text: 'ضبط Vite', link: '/config/' },
+            { text: 'الخيارات المشتركة', link: '/config/shared-options' },
+            { text: 'خيارات الخادم', link: '/config/server-options' },
+            { text: 'خيارات البناء', link: '/config/build-options' },
+            { text: 'خيارات المعاينة', link: '/config/preview-options' },
             {
-              text: 'Configuring Vite',
-              link: '/config/',
-            },
-            {
-              text: 'Shared Options',
-              link: '/config/shared-options',
-            },
-            {
-              text: 'Server Options',
-              link: '/config/server-options',
-            },
-            {
-              text: 'Build Options',
-              link: '/config/build-options',
-            },
-            {
-              text: 'Preview Options',
-              link: '/config/preview-options',
-            },
-            {
-              text: 'Dep Optimization Options',
+              text: 'خيارات تحسين الـ dependencies',
               link: '/config/dep-optimization-options',
             },
-            {
-              text: 'SSR Options',
-              link: '/config/ssr-options',
-            },
-            {
-              text: 'Worker Options',
-              link: '/config/worker-options',
-            },
+            { text: 'خيارات الـ SSR', link: '/config/ssr-options' },
+            { text: 'خيارات الـ worker', link: '/config/worker-options' },
           ],
         },
       ],
       '/changes/': [
+        { text: 'التغييرات الكاسرة', link: '/changes/' },
         {
-          text: 'Breaking Changes',
-          link: '/changes/',
-        },
-        {
-          text: 'Current',
-          items: [],
-        },
-        {
-          text: 'Future',
+          text: 'المستقبلية',
           items: [
             {
-              text: 'this.environment in Hooks',
+              text: 'استخدام this.environment في الـ hooks',
               link: '/changes/this-environment-in-hooks',
             },
             {
-              text: 'HMR hotUpdate Plugin Hook',
+              text: 'الـ plugin hook المسمّى hotUpdate للـ HMR',
               link: '/changes/hotupdate-hook',
             },
             {
-              text: 'Move to Per-environment APIs',
+              text: 'الانتقال إلى APIs لكل بيئة',
               link: '/changes/per-environment-apis',
             },
             {
-              text: 'SSR Using ModuleRunner API',
+              text: 'الـ SSR باستخدام ModuleRunner API',
               link: '/changes/ssr-using-modulerunner',
             },
             {
-              text: 'Shared Plugins During Build',
+              text: 'مشاركة الـ plugins أثناء البناء',
               link: '/changes/shared-plugins-during-build',
             },
           ],
         },
-        {
-          text: 'Past',
-          items: [],
-        },
       ],
     },
-
-    outline: {
-      level: [2, 3],
-    },
   },
+
   transformHead(ctx) {
     const path = ctx.page.replace(/(^|\/)index\.md$/, '$1').replace(/\.md$/, '')
-
-    if (path !== '404') {
-      const canonicalUrl = path ? `${ogUrl}/${path}` : ogUrl
-      ctx.head.push(
-        ['link', { rel: 'canonical', href: canonicalUrl }],
-        ['meta', { property: 'og:title', content: ctx.pageData.title }],
-      )
-    }
-
-    // For the landing page, move the google font links to the top for better performance
-    if (path === '') {
-      const googleFontLinks: HeadConfig[] = []
-      for (let i = 0; i < ctx.head.length; i++) {
-        const tag = ctx.head[i]
-        if (
-          tag[0] === 'link' &&
-          (tag[1]?.href?.includes('fonts.googleapis.com') ||
-            tag[1]?.href?.includes('fonts.gstatic.com'))
-        ) {
-          ctx.head.splice(i, 1)
-          googleFontLinks.push(tag)
-          i--
-        }
-      }
-      ctx.head.unshift(...googleFontLinks)
-    }
+    if (path === '404') return
+    ctx.head.push(
+      ['link', { rel: 'canonical', href: site + path }],
+      ['meta', { property: 'og:title', content: ctx.pageData.title }],
+    )
   },
+
   markdown: {
     // languages used for twoslash and jsdocs in twoslash
     languages: ['ts', 'js', 'json'],
+    codeCopyButton: { tooltipText: 'نسخ الشيفرة', copiedText: 'نُسخت' },
+    container: {
+      tipLabel: 'نصيحة',
+      warningLabel: 'تحذير',
+      dangerLabel: 'خطر',
+      infoLabel: 'معلومة',
+      detailsLabel: 'التفاصيل',
+      noteLabel: 'ملاحظة',
+      importantLabel: 'مهم',
+      cautionLabel: 'تنبيه',
+    },
     codeTransformers: [
       transformerTwoslash({
         twoslashOptions: {
@@ -528,14 +369,23 @@ const config = defineConfig({
       },
     ],
     async config(md) {
-      md.use(groupIconMdPlugin, {
-        titleBar: {
-          includeSnippet: true,
-        },
-      })
+      md.use(groupIconMdPlugin, { titleBar: { includeSnippet: true } })
       await graphvizMarkdownPlugin(md)
+      // «الـ» stays on one line with the English word or the code after it.
+      md.core.ruler.push('arabic-article', (state) => {
+        for (const { children } of state.tokens) {
+          children?.forEach((token, i) => {
+            if (token.type !== 'text') return
+            token.content = token.content.replace(/ـ (?=[A-Za-z@])/g, 'ـ\u00a0')
+            if (children[i + 1]) {
+              token.content = token.content.replace(/ـ $/, 'ـ\u00a0')
+            }
+          })
+        }
+      })
     },
   },
+
   vite: {
     plugins: [
       groupIconVitePlugin({
@@ -544,34 +394,13 @@ const config = defineConfig({
           '.gitlab-ci.yml': 'vscode-icons:file-type-gitlab',
         },
       }),
-      llmstxt({
-        ignoreFiles: ['blog/*', 'blog.md', 'index.md', 'team.md'],
-        description: 'The Build Tool for the Web',
-        details: `\
-- 💡 Instant Server Start
-- ⚡️ Lightning Fast HMR
-- 🛠️ Rich Features
-- 📦 Optimized Build
-- 🔩 Universal Plugin Interface
-- 🔑 Fully Typed APIs
-
-Vite is a build tool that aims to provide a faster and leaner development experience for modern web projects. It consists of two major parts:
-
-- A dev server that provides [rich feature enhancements](https://vite.dev/guide/features.md) over [native ES modules](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide/Modules), for example extremely fast [Hot Module Replacement (HMR)](https://vite.dev/guide/features.md#hot-module-replacement).
-
-- A build command that bundles your code with [Rolldown](https://rolldown.rs), pre-configured to output highly optimized static assets for production.
-
-In addition, Vite is highly extensible via its [Plugin API](https://vite.dev/guide/api-plugin.md) and [JavaScript API](https://vite.dev/guide/api-javascript.md) with full typing support.`,
-      }),
+      highlightArabic(),
     ],
     optimizeDeps: {
       include: ['@shikijs/vitepress-twoslash/client'],
     },
     define: {
-      __VITE_VERSION__: JSON.stringify(viteVersion),
+      __VITE_VERSION__: JSON.stringify(upstream.version),
     },
   },
-  buildEnd,
 })
-
-export default extendConfig(config)

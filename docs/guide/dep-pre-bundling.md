@@ -1,8 +1,8 @@
-# Dependency Pre-Bundling
+# Dependency Pre-Bundling {#dependency-pre-bundling}
 
 When you run `vite` for the first time, Vite prebundles your project dependencies before loading your site locally. It is done automatically and transparently by default.
 
-## The Why
+## The Why {#the-why}
 
 This is Vite performing what we call "dependency pre-bundling". This process serves two purposes:
 
@@ -25,13 +25,13 @@ This is Vite performing what we call "dependency pre-bundling". This process ser
 Dependency pre-bundling only applies in development mode.
 :::
 
-## Automatic Dependency Discovery
+## Automatic Dependency Discovery {#automatic-dependency-discovery}
 
 If an existing cache is not found, Vite will crawl your source code and automatically discover dependency imports (i.e. "bare imports" that expect to be resolved from `node_modules`) and use these found imports as entry points for the pre-bundle. The pre-bundling is performed with [Rolldown](https://rolldown.rs/), so it's typically very fast.
 
 After the server has already started, if a new dependency import is encountered that isn't already in the cache, Vite will re-run the dep bundling process and reload the page if needed.
 
-## Monorepos and Linked Dependencies
+## Monorepos and Linked Dependencies {#monorepos-and-linked-dependencies}
 
 In a monorepo setup, a dependency may be a linked package from the same repo. Vite automatically detects dependencies that are not resolved from `node_modules` and treats the linked dep as source code. It will not attempt to bundle the linked dep, and will analyze the linked dep's dependency list instead.
 
@@ -49,7 +49,7 @@ export default defineConfig({
 
 When making changes to the linked dep, restart the dev server with the `--force` command line option for the changes to take effect.
 
-## Customizing the Behavior
+## Customizing the Behavior {#customizing-the-behavior}
 
 The default dependency discovery heuristics may not always be desirable. In cases where you want to explicitly include/exclude dependencies from the list, use the [`optimizeDeps` config options](/config/dep-optimization-options.md).
 
@@ -59,9 +59,9 @@ Both `include` and `exclude` can be used to deal with this. If the dependency is
 
 You can further customize Rolldown too with the [`optimizeDeps.rolldownOptions` option](/config/dep-optimization-options.md#optimizedeps-rolldownoptions). For example, adding a Rolldown plugin to handle special files in dependencies or changing the [build `target`](https://rolldown.rs/reference/InputOptions.transform#target).
 
-## Caching
+## Caching {#caching}
 
-### File System Cache
+### File System Cache {#file-system-cache}
 
 Vite caches the pre-bundled dependencies in `node_modules/.vite`. It determines whether it needs to re-run the pre-bundling step based on a few sources:
 
@@ -74,7 +74,7 @@ The pre-bundling step will only need to be re-run when one of the above has chan
 
 If for some reason you want to force Vite to re-bundle deps, you can either start the dev server with the `--force` command line option, or manually delete the `node_modules/.vite` cache directory.
 
-### Browser Cache
+### Browser Cache {#browser-cache}
 
 Resolved dependency requests are strongly cached with HTTP headers `max-age=31536000,immutable` to improve page reload performance during dev. Once cached, these requests will never hit the dev server again. They are auto invalidated by the appended version query if a different version is installed (as reflected in your package manager lockfile). If you want to debug your dependencies by making local edits, you can:
 

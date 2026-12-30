@@ -1,4 +1,4 @@
-# Shared Plugins during Build
+# Shared Plugins during Build {#shared-plugins-during-build}
 
 ::: tip Feedback
 Give us feedback at [Environment API feedback discussion](https://github.com/vitejs/vite/discussions/16358)
@@ -12,11 +12,11 @@ Affected scope: `Vite Plugin Authors`
 `builder.sharedConfigBuild` was first introduced in `v6.0`. You can set it true to check how your plugins work with a shared config. We're looking for feedback about changing the default in a future major once the plugin ecosystem is ready.
 :::
 
-## Motivation
+## Motivation {#motivation}
 
 Align dev and build plugin pipelines.
 
-## Migration Guide
+## Migration Guide {#migration-guide}
 
 To be able to share plugins across environments, plugin state must be keyed by the current environment. A plugin of the following form will count the number of transformed modules across all environments.
 

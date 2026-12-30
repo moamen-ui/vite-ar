@@ -1,4 +1,4 @@
-# Env Variables and Modes
+# Env Variables and Modes {#env-variables-and-modes}
 
 Vite exposes certain constants under the special `import.meta.env` object. These constants are defined as global variables during dev and statically replaced at build time to make tree-shaking effective.
 
@@ -15,7 +15,7 @@ if (import.meta.env.DEV) {
 
 <ScrimbaLink href="https://scrimba.com/intro-to-vite-c03p6pbbdq/~05an?via=vite" title="Env Variables in Vite">Watch an interactive lesson on Scrimba</ScrimbaLink>
 
-## Built-in Constants
+## Built-in Constants {#built-in-constants}
 
 Some built-in constants are available in all cases:
 
@@ -29,7 +29,7 @@ Some built-in constants are available in all cases:
 
 - **`import.meta.env.SSR`**: {boolean} whether the app is running in the [server](./ssr.md#conditional-logic).
 
-## Env Variables
+## Env Variables {#env-variables}
 
 Vite exposes env variables under the `import.meta.env` object as strings automatically.
 
@@ -59,7 +59,7 @@ As shown above, `VITE_SOME_KEY` is a number but returns a string when parsed. Th
 
 :::
 
-### `.env` Files
+### `.env` Files {#env-files}
 
 Vite uses [dotenv](https://github.com/motdotla/dotenv) to load additional environment variables from the following files in your [environment directory](/config/shared-options.md#envdir):
 
@@ -122,7 +122,7 @@ To avoid interop issues, it is recommended to avoid relying on this behavior. Vi
 
 :::
 
-## IntelliSense for TypeScript
+## IntelliSense for TypeScript {#intellisense-for-typescript}
 
 By default, Vite provides type definitions for `import.meta.env` in [`vite/client.d.ts`](https://github.com/vitejs/vite/blob/main/packages/vite/client.d.ts). While you can define more custom env variables in `.env.[mode]` files, you may want to get TypeScript IntelliSense for user-defined env variables that are prefixed with `VITE_`.
 
@@ -159,7 +159,7 @@ If the `ImportMetaEnv` augmentation does not work, make sure you do not have any
 
 :::
 
-## HTML Constant Replacement
+## HTML Constant Replacement {#html-constant-replacement}
 
 Vite also supports replacing constants in HTML files. Any properties in `import.meta.env` can be used in HTML files with a special `%CONST_NAME%` syntax:
 
@@ -172,7 +172,7 @@ If the env doesn't exist in `import.meta.env`, e.g. `%NON_EXISTENT%`, it will be
 
 Given that Vite is used by many frameworks, it is intentionally unopinionated about complex replacements like conditionals. Vite can be extended using [an existing userland plugin](https://github.com/vitejs/awesome-vite#transformers) or a custom plugin that implements the [`transformIndexHtml` hook](./api-plugin#transformindexhtml).
 
-## Modes
+## Modes {#modes}
 
 By default, the dev server (`dev` command) runs in `development` mode and the `build` command runs in `production` mode.
 
@@ -202,7 +202,7 @@ As `vite build` runs a production build by default, you can also change this and
 NODE_ENV=development
 ```
 
-### NODE_ENV and Modes
+### NODE_ENV and Modes {#node-env-and-modes}
 
 It's important to note that `NODE_ENV` (`process.env.NODE_ENV`) and modes are two different concepts. Here's how different commands affect the `NODE_ENV` and mode:
 

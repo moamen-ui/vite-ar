@@ -11,7 +11,7 @@ defineProps<{
       <span class="play-icon"></span>
     </span>
     <a :href="href" target="_blank" rel="sponsored noopener" :title="title">
-      <slot>Watch an interactive lesson on Scrimba</slot>
+      <slot>شاهد درسًا تفاعليًا على Scrimba (بالإنجليزية)</slot>
     </a>
   </div>
 </template>
@@ -41,7 +41,7 @@ defineProps<{
 .play-icon {
   width: 0;
   height: 0;
-  margin-left: 2px;
+  transform: translateX(1px);
   border-style: solid;
   border-width: 5px 0 5px 8px;
   border-color: transparent transparent transparent #fff;

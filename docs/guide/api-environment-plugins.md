@@ -1,4 +1,4 @@
-# Environment API for Plugins
+# Environment API for Plugins {#environment-api-for-plugins}
 
 :::info Release Candidate
 The Environment API is generally in the release candidate phase. We'll maintain stability in the APIs between major releases to allow the ecosystem to experiment and build upon them. However, note that [some specific APIs](/changes/#considering) are still considered experimental.
@@ -13,7 +13,7 @@ Resources:
 Please share your feedback with us.
 :::
 
-## Per-environment Hooks and Global Hooks
+## Per-environment Hooks and Global Hooks {#per-environment-hooks-and-global-hooks}
 
 Plugins run on a shared pipeline, but their hooks fall into two categories depending on whether they run once for the whole server or once for each environment.
 
@@ -21,7 +21,7 @@ Global hooks are called a single time, independent of the configured environment
 
 Per-environment hooks are called once for each environment, and expose the current environment through `this.environment` in their context. All [Rolldown hooks](/guide/api-plugin#rolldown-hooks) are per-environment, as are other Vite-specific hooks that handle modules. However, note that `buildStart` and `buildEnd` are only called for the client environment without [the `perEnvironmentStartEndDuringDev: true` flag](#per-environment-state-in-plugins).
 
-## Accessing the Current Environment in Hooks
+## Accessing the Current Environment in Hooks {#accessing-the-current-environment-in-hooks}
 
 Given that there were only two Environments until Vite 6 (`client` and `ssr`), a `ssr` boolean was enough to identify the current environment in Vite APIs. Plugin Hooks received a `ssr` boolean in the last options parameter, and several APIs expected an optional last `ssr` parameter to properly associate modules to the correct environment (for example `server.moduleGraph.getModuleByUrl(url, { ssr })`).
 
@@ -37,7 +37,7 @@ A plugin could use the `environment` instance to change how a module is processe
   }
 ```
 
-## Registering Safe Modules
+## Registering Safe Modules {#registering-safe-modules}
 
 During dev, plugins can call `this.environment.addSafeModule(id)` to allow a resolved module ID to be loaded outside [`server.fs.allow`](/config/server-options#server-fs-allow).
 
@@ -66,7 +66,7 @@ function runtimePlugin(runtimeId: string, runtimeUrl: string): Plugin {
 }
 ```
 
-## Registering New Environments Using Hooks
+## Registering New Environments Using Hooks {#registering-new-environments-using-hooks}
 
 Plugins can add new environments in the `config` hook. For example, [RSC support](/plugins/#vitejs-plugin-rsc) uses an additional environment to have a separate module graph with the `react-server` condition:
 
@@ -86,7 +86,7 @@ Plugins can add new environments in the `config` hook. For example, [RSC support
 
 An empty object is enough to register the environment, using default values from the root level environment config.
 
-## Configuring Environment Using the `configEnvironment` Hook
+## Configuring Environment Using the `configEnvironment` Hook {#configuring-environment-using-the-configenvironment-hook}
 
 - **Type:** `(name: string, config: EnvironmentOptions, env: { mode: string, command: 'build' | 'serve', isSsrBuild?: boolean, isPreview?: boolean, isSsrTargetWebworker?: boolean }) => EnvironmentOptions | null | void`
 - **Kind:** `async`, `sequential`
@@ -108,7 +108,7 @@ Plugins should set default values using the `config` hook. To configure each env
   }
 ```
 
-## The `hotUpdate` Hook
+## The `hotUpdate` Hook {#the-hotupdate-hook}
 
 - **Type:** `(this: { environment: DevEnvironment }, options: HotUpdateOptions) => Array<EnvironmentModuleNode> | void | Promise<Array<EnvironmentModuleNode> | void>`
 - **Kind:** `async`, `sequential`
@@ -186,7 +186,7 @@ The hook can choose to:
   }
   ```
 
-## Per-environment State in Plugins
+## Per-environment State in Plugins {#per-environment-state-in-plugins}
 
 Given that the same plugin instance is used for different environments, the plugin state needs to be keyed with `this.environment`. This is the same pattern the ecosystem has already been using to keep state about modules using the `ssr` boolean as key to avoid mixing client and ssr modules state. A `Map<Environment, State>` can be used to keep the state for each environment separately. Note that for backward compatibility, `buildStart` and `buildEnd` are only called for the client environment without the `perEnvironmentStartEndDuringDev: true` flag. Same for `watchChange` and the `perEnvironmentWatchChangeDuringDev: true` flag.
 
@@ -209,7 +209,7 @@ function PerEnvironmentCountTransformedModulesPlugin() {
 }
 ```
 
-## Per-environment Plugins Using the `applyToEnvironment` Hook
+## Per-environment Plugins Using the `applyToEnvironment` Hook {#per-environment-plugins-using-the-applytoenvironment-hook}
 
 - **Type:** `(environment: PartialEnvironment) => boolean | PluginOption | Promise<boolean>`
 - **Kind:** `async`, `sequential`
@@ -275,7 +275,7 @@ Note that the plugin returned from `applyToEnvironment` or `perEnvironmentPlugin
 
 The `applyToEnvironment` hook is called at config time, currently after `configResolved` due to projects in the ecosystem modifying the plugins in it. Environment plugins resolution may be moved before `configResolved` in the future.
 
-## Application-Plugin Communication
+## Application-Plugin Communication {#application-plugin-communication}
 
 `environment.hot` allows plugins to communicate with the code on the application side for a given environment. This is the equivalent of [the Client-server Communication feature](/guide/api-plugin#client-server-communication), but supports environments other than the client environment.
 
@@ -285,7 +285,7 @@ Note that this feature is only available for environments that support HMR.
 
 :::
 
-### Managing the Application Instances
+### Managing the Application Instances {#managing-the-application-instances}
 
 Be aware that there might be multiple application instances running in the same environment. For example, if you have multiple tabs open in the browser, each tab is a separate application instance and has a separate connection to the server.
 
@@ -293,7 +293,7 @@ When a new connection is established, a `vite:client:connect` event is emitted o
 
 Each event handler receives the `NormalizedHotChannelClient` as the second argument. The client is an object with a `send` method that can be used to send messages to that specific application instance. The client reference is always the same for the same connection, so you can keep it to track the connection.
 
-### Example Usage
+### Example Usage {#example-usage}
 
 The plugin side:
 
@@ -312,12 +312,12 @@ configureServer(server) {
 
 The application side is same with the Client-server Communication feature. You can use the `import.meta.hot` object to send messages to the plugin.
 
-## Environment in Build Hooks
+## Environment in Build Hooks {#environment-in-build-hooks}
 
 In the same way as during dev, plugin hooks also receive the environment instance during build, replacing the `ssr` boolean.
 This also works for `renderChunk`, `generateBundle`, and other build only hooks.
 
-## Shared Plugins During Build
+## Shared Plugins During Build {#shared-plugins-during-build}
 
 Before Vite 6, the plugins pipelines worked in a different way during dev and build:
 
