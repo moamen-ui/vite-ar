@@ -1,21 +1,21 @@
-# Why Vite {#why-vite}
+# لماذا Vite؟ {#why-vite}
 
-As web applications have grown in size and complexity, the tools used to build them have struggled to keep up. Developers working on large projects have experienced painfully slow dev server startups, sluggish hot updates, and long production build times. Each generation of build tooling has improved on the last, but these problems have persisted.
+مع نمو تطبيقات الويب حجمًا وتعقيدًا، واجهت الأدوات المستخدمة في بنائها صعوبة في مواكبتها. فقد عانى المطورون العاملون على المشاريع الكبيرة من بطء مؤلم في تشغيل الـ dev server، وتأخر في الـ hot updates، وطول في أوقات البناء للإنتاج. وحسّن كل جيل من أدوات البناء ما سبقه، لكن هذه المشكلات بقيت.
 
-Vite was created to address this. Rather than incrementally improving existing approaches, it rethought how code should be served during development. Since then, Vite has evolved through multiple major versions, each time adapting to new capabilities in the ecosystem: from leveraging native ES modules in the browser, to adopting a fully Rust-powered toolchain.
+وقد أُنشئ Vite لمعالجتها. فبدلًا من تحسين الأساليب القائمة تدريجيًا، أعاد التفكير في الطريقة التي ينبغي أن تُقدَّم بها الشيفرة أثناء التطوير. ومنذ ذلك الحين تطوّر Vite عبر عدة إصدارات major، متكيفًا في كل مرة مع إمكانات جديدة في المنظومة: من الاستفادة من native ES modules في المتصفح، إلى اعتماد toolchain مبني بالكامل على Rust.
 
-Today, Vite powers many frameworks and tools. Its architecture is designed to evolve with the web platform rather than lock into any single approach, making it a foundation you can build on for the long term.
+اليوم يشغّل Vite كثيرًا من أطر العمل (framework) والأدوات. وقد صُممت بنيته لتتطور مع منصة الويب بدلًا من الارتباط بأسلوب واحد، فتكون أساسًا يمكنك البناء عليه على المدى البعيد.
 
-## The Origins {#the-origins}
+## الأصول {#the-origins}
 
-When Vite was first created, browsers had just gained wide support for [ES modules](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide/Modules) (ESM), a way to load JavaScript files directly, without needing a tool to bundle them into a single file first. Traditional build tools (often called _bundlers_) would process your entire application upfront before anything could be shown in the browser. The larger the app, the longer you waited.
+عندما أُنشئ Vite أول مرة، كانت المتصفحات قد حصلت للتو على دعم واسع لـ [ES modules](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide/Modules) (ESM)، وهي طريقة لتحميل ملفات JavaScript مباشرةً دون الحاجة إلى أداة تعمل bundle لها في ملف واحد أولًا. أما أدوات البناء التقليدية (التي تُسمّى غالبًا _bundlers_) فكانت تعالج تطبيقك كاملًا مسبقًا قبل أن يظهر أي شيء في المتصفح. وكلما كبر التطبيق طال انتظارك.
 
-Vite took a different approach. It split the work into two parts:
+واتبع Vite نهجًا مختلفًا. فقد قسّم العمل إلى جزأين:
 
-- **Dependencies** (libraries that rarely change) are [pre-bundled](./dep-pre-bundling.md) once using fast native tooling, so they're ready instantly.
-- **Source code** (your application code that changes frequently) is served on-demand over native ESM. The browser loads only what it needs for the current page, and Vite transforms each file as it's requested.
+- **الـ dependencies** (مكتبات نادرًا ما تتغير) يعمل Vite [pre-bundle](./dep-pre-bundling.md) لها مرة واحدة باستخدام أدوات أصلية سريعة، فتكون جاهزة فورًا.
+- **الشيفرة المصدرية** (شيفرة تطبيقك التي تتغير باستمرار) تُقدَّم عند الطلب عبر native ESM. فلا يحمّل المتصفح إلا ما يحتاج إليه للصفحة الحالية، ويحوّل Vite كل ملف عند طلبه.
 
-This meant dev server startup was nearly instant, regardless of application size. When you edited a file, Vite used [Hot Module Replacement](./features.md#hot-module-replacement) (HMR) over native ESM to update just that module in the browser, without a full page reload or waiting for a rebuild.
+وهذا يعني أن تشغيل الـ dev server يكاد يكون فوريًا مهما كان حجم التطبيق. وعندما تعدّل ملفًا، يستخدم Vite الـ [Hot Module Replacement](./features.md#hot-module-replacement) (HMR) عبر native ESM لتحديث ذلك الـ module وحده في المتصفح، دون إعادة تحميل الصفحة كاملة ودون انتظار إعادة البناء.
 
 <script setup>
 import bundlerSvg from '../images/bundler.svg?raw'
@@ -23,38 +23,38 @@ import esmSvg from '../images/esm.svg?raw'
 </script>
 <svg-image :svg="bundlerSvg" />
 
-_In a bundle-based dev server, the entire application is bundled before it can be served._
+_في الـ dev server القائم على الـ bundle، يعمل الـ dev server bundle للتطبيق كاملًا قبل أن يتمكن من تقديمه._
 
 <svg-image :svg="esmSvg" />
 
-_In an ESM-based dev server, modules are served on-demand as the browser requests them._
+_في الـ dev server المعتمد على ESM، تُقدَّم الـ modules عند الطلب بحسب ما يطلبه المتصفح._
 
-Vite was not the first tool to explore this approach. [Snowpack](https://www.snowpack.dev/) pioneered unbundled development and inspired Vite's dependency pre-bundling. [WMR](https://github.com/preactjs/wmr) by the Preact team inspired the universal plugin API that works in both dev and build. [@web/dev-server](https://modern-web.dev/docs/dev-server/overview/) influenced Vite 1.0's server architecture. Vite built on these ideas and carried them forward.
+لم يكن Vite أول أداة تستكشف هذا النهج. فقد كان [Snowpack](https://www.snowpack.dev/) رائدًا في التطوير unbundled وألهم الـ pre-bundling للـ dependencies في Vite. وألهمت أداة [WMR](https://github.com/preactjs/wmr) من فريق Preact الـ plugin API الموحّد الذي يعمل في التطوير والبناء معًا. وأثّرت أداة [@web/dev-server](https://modern-web.dev/docs/dev-server/overview/) في بنية الخادم (server) في Vite 1.0. وقد بنى Vite على هذه الأفكار وواصل السير بها.
 
-Even though unbundled ESM works well during development, shipping it in production is still inefficient due to additional network round trips from nested imports. That's [why bundling is still necessary](https://rolldown.rs/in-depth/why-bundlers) for optimized production builds.
+ورغم أن الـ unbundled ESM يعمل جيدًا أثناء التطوير، فإن تقديمه في الإنتاج ما زال غير فعّال بسبب الـ round trips الإضافية على الشبكة الناتجة عن الـ imports المتداخلة (nested). ولهذا [لا يزال الـ bundling ضروريًا](https://rolldown.rs/in-depth/why-bundlers) لبناء محسّن للإنتاج.
 
-## Growing with the Ecosystem {#growing-with-the-ecosystem}
+## النمو مع المنظومة {#growing-with-the-ecosystem}
 
-As Vite matured, frameworks began adopting it as their build layer. Its [plugin API](./api-plugin.md), based on Rollup's conventions, made integration natural without requiring frameworks to work around Vite's internals. [Nuxt](https://nuxt.com/), [SvelteKit](https://svelte.dev/docs/kit), [Astro](https://astro.build/), [React Router](https://reactrouter.com/), [Analog](https://analogjs.org/), [SolidStart](https://start.solidjs.com/), and others chose Vite as their foundation. Tools like [Vitest](https://vitest.dev/) and [Storybook](https://storybook.js.org/) built on it too, extending Vite's reach beyond app bundling. Backend frameworks like [Laravel](https://laravel.com/docs/vite) and [Ruby on Rails](https://vite-ruby.netlify.app/) integrated Vite for their frontend asset pipelines.
+مع نضج Vite، بدأت أطر العمل (framework) تتبناه طبقةَ بناء لها. فقد جعل [الـ plugin API](./api-plugin.md) فيه، القائم على أعراف Rollup، التكامل طبيعيًا دون أن تضطر أطر العمل إلى الالتفاف حول الأجزاء الداخلية في Vite. واختار [Nuxt](https://nuxt.com/) و[SvelteKit](https://svelte.dev/docs/kit) و[Astro](https://astro.build/) و[React Router](https://reactrouter.com/) و[Analog](https://analogjs.org/) و[SolidStart](https://start.solidjs.com/) وغيرها Vite أساسًا لها. وبنت عليه أدوات مثل [Vitest](https://vitest.dev/) و[Storybook](https://storybook.js.org/) أيضًا، فامتد أثر Vite إلى ما هو أبعد من الـ bundling للتطبيقات. وكذلك دمجت أطر الـ backend مثل [Laravel](https://laravel.com/docs/vite) و[Ruby on Rails](https://vite-ruby.netlify.app/) أداة Vite في مسارات الـ assets الخاصة بالـ frontend لديها.
 
-This growth was not one-directional. The ecosystem shaped Vite as much as Vite shaped the ecosystem. The Vite team runs [vite-ecosystem-ci](https://github.com/vitejs/vite-ecosystem-ci), which tests major ecosystem projects against every Vite change. Ecosystem health is not an afterthought. It is part of the release process.
+ولم يكن هذا النمو في اتجاه واحد. فقد شكّلت المنظومة Vite بقدر ما شكّل Vite المنظومة. يدير فريق Vite المشروع [vite-ecosystem-ci](https://github.com/vitejs/vite-ecosystem-ci) الذي يختبر المشاريع الكبرى في المنظومة مقابل كل تغيير في Vite. فسلامة المنظومة ليست أمرًا ثانويًا، بل هي جزء من عملية الإصدار.
 
-## A Unified Toolchain {#a-unified-toolchain}
+## الـ toolchain الموحّد {#a-unified-toolchain}
 
-Vite originally relied on two separate tools under the hood: [esbuild](https://esbuild.github.io/) for fast compilation during development, and [Rollup](https://rollupjs.org/) for thorough optimization in production builds. This worked, but maintaining two pipelines introduced inconsistencies: different transformation behaviors, separate plugin systems, and growing glue code to keep them aligned.
+اعتمد Vite في الأصل داخليًا على أداتين منفصلتين: [esbuild](https://esbuild.github.io/) للتصريف السريع أثناء التطوير، و[Rollup](https://rollupjs.org/) للتحسين الشامل في البناء للإنتاج. وقد نجح هذا، لكن صيانة مسارين أدخلت تباينات: اختلافًا في سلوك التحويل، وأنظمة منفصلة للـ plugins، وشيفرة ربط متزايدة للحفاظ على اتساقهما.
 
-[Rolldown](https://rolldown.rs/) was built to unify both into a single bundler: written in Rust for native speed, and compatible with the same plugin API the ecosystem already relied on. It uses [Oxc](https://oxc.rs/) for parsing, transforming, and minifying. This gives Vite an end-to-end toolchain where the build tool, bundler, and compiler are maintained together and evolve as a unit.
+وقد بُني [Rolldown](https://rolldown.rs/) ليوحّد الاثنين في bundler واحد: مكتوب بلغة Rust لسرعة أصلية، ومتوافق مع الـ plugin API نفسه الذي اعتمدت عليه المنظومة. ويستخدم [Oxc](https://oxc.rs/) للـ parsing والتحويل والـ minification. وهذا يمنح Vite toolchain متكاملًا من البداية إلى النهاية، تُصان فيه أداة البناء والـ bundler والمصرّف (compiler) معًا وتتطور كوحدة واحدة.
 
-The result is one consistent pipeline from development to [production](./build.md). The migration was done carefully: a [technical preview](https://voidzero.dev/posts/announcing-rolldown-vite) shipped first so early adopters could validate the change, ecosystem CI caught compatibility issues early, and a compatibility layer preserved existing configurations.
+والنتيجة مسار واحد متسق من التطوير إلى [الإنتاج](./build.md). وأُجري الـ migration بعناية: فقد صدرت أولًا [نسخة تقنية تجريبية](https://voidzero.dev/posts/announcing-rolldown-vite) ليتحقق المتبنّون الأوائل من التغيير، وكشف ecosystem CI مشكلات التوافق مبكرًا، وحافظت طبقة توافق على الإعدادات الحالية.
 
-## Where Vite is Heading {#where-vite-is-heading}
+## إلى أين يتجه Vite {#where-vite-is-heading}
 
-Vite's architecture continues to evolve. Several efforts are shaping its future:
+لا تزال بنية Vite تتطور. وتشكّل جهود عدة مستقبله:
 
-- **Full bundle mode**: Unbundled ESM was the right tradeoff when Vite was created because no tool was both fast enough and had the HMR and plugin capabilities needed to bundle during dev. Rolldown changes that. Since exceptionally large codebases can experience slow page loads due to the high number of unbundled network requests, the team is exploring a mode where the dev server bundles code similarly to production, reducing network overhead.
+- **وضع الـ full bundle**: كان الـ unbundled ESM هو المقايضة (trade-off) الصحيحة عندما أُنشئ Vite، لأنه لم تكن هناك أداة سريعة بما يكفي وتملك في الوقت نفسه إمكانات الـ HMR والـ plugins اللازمة لعمل bundle أثناء التطوير. أما Rolldown فيغيّر ذلك. ولأن قواعد الشيفرة الكبيرة جدًا قد تعاني من بطء تحميل الصفحات بسبب العدد الكبير من طلبات (request) الشبكة الـ unbundled، يستكشف الفريق وضعًا يعمل فيه الـ dev server bundle للشيفرة بصورة مماثلة للإنتاج، فيقلل العبء الإضافي (overhead) على الشبكة.
 
-- **Environment API**: Instead of treating "client" and "SSR" as the only two build targets, the [Environment API](./api-environment-instances.md) lets frameworks define custom environments (edge runtimes, service workers, and other deployment targets), each with their own module resolution and execution rules. As where and how code runs continues to diversify, Vite's model expands with it.
+- **الـ Environment API**: بدلًا من اعتبار «client» و«SSR» الـ targets الوحيدين للبناء، يتيح [الـ Environment API](./api-environment-instances.md) لأطر العمل (framework) تعريف بيئات (environment) مخصصة (مثل edge runtimes وservice workers وغيرها من أهداف النشر)، لكل منها قواعدها الخاصة في resolve الـ modules وتنفيذها. ومع استمرار تنوّع أماكن تشغيل الشيفرة وكيفية تشغيلها، يتوسع نموذج Vite معه.
 
-- **Evolving with JavaScript**: With Oxc and Rolldown closely collaborating with Vite, new language features and standards can be adopted quickly across the entire toolchain, without waiting on upstream dependencies.
+- **التطور مع JavaScript**: بفضل التعاون الوثيق بين Oxc وRolldown وVite، يمكن تبنّي ميزات اللغة والمعايير الجديدة بسرعة في الـ toolchain كاملًا، دون انتظار الـ dependencies في المشاريع الأصلية.
 
-Vite's goal is not to be the final tool, but to be one that keeps evolving with the web platform, and with the developers building on it.
+ليس هدف Vite أن يكون الأداة الأخيرة، بل أداة تواصل التطور مع منصة الويب ومع المطورين الذين يبنون عليها.

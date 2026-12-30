@@ -1,41 +1,41 @@
-# Dependency Pre-Bundling {#dependency-pre-bundling}
+# الـ pre-bundling للـ dependencies {#dependency-pre-bundling}
 
-When you run `vite` for the first time, Vite prebundles your project dependencies before loading your site locally. It is done automatically and transparently by default.
+عند تشغيل `vite` للمرة الأولى، يعمل Vite pre-bundle للـ dependencies في مشروعك قبل تحميل موقعك محليًا. ويحدث ذلك تلقائيًا وبشفافية افتراضيًا.
 
-## The Why {#the-why}
+## السبب {#the-why}
 
-This is Vite performing what we call "dependency pre-bundling". This process serves two purposes:
+هذا ما يقوم به Vite فيما نسميه «الـ pre-bundling للـ dependencies». وتخدم هذه العملية غرضين:
 
-1. **CommonJS and UMD compatibility:** During development, Vite serves all code as native ESM. Therefore, Vite must convert dependencies that are shipped as CommonJS or UMD into ESM first.
+1. **التوافق مع CommonJS وUMD:** أثناء التطوير، يقدّم Vite كل الشيفرة بصيغة native ESM. ولذلك يجب أن يحوّل Vite أولًا الـ dependencies المنشورة بصيغة CommonJS أو UMD إلى ESM.
 
-   When converting CommonJS dependencies, Vite performs smart import analysis so that named imports to CommonJS modules will work as expected even if the exports are dynamically assigned (e.g. React):
+   وعند تحويل الـ dependencies بصيغة CommonJS، يجري Vite تحليلًا ذكيًا للـ imports بحيث تعمل الـ named imports من modules بصيغة CommonJS كما هو متوقع حتى لو أُسندت الـ exports ديناميكيًا (مثل React):
 
    ```js
    // works as expected
    import React, { useState } from 'react'
    ```
 
-2. **Performance:** Vite converts ESM dependencies with many internal modules into a single module to improve subsequent page load performance.
+2. **الأداء:** يحوّل Vite الـ dependencies بصيغة ESM التي تضم modules داخلية كثيرة إلى module واحد لتحسين أداء تحميل الصفحة لاحقًا.
 
-   Some packages ship their ES modules builds as many separate files importing one another. For example, [`lodash-es` has over 600 internal modules](https://unpkg.com/browse/lodash-es/)! When we do `import { debounce } from 'lodash-es'`, the browser fires off 600+ HTTP requests at the same time! Even though the server has no problem handling them, the large number of requests creates network congestion on the browser side, causing the page to load noticeably slower.
+   تنشر بعض الـ packages نسخها المبنية بصيغة ES modules في صورة ملفات منفصلة كثيرة يستورد بعضها بعضًا. فمثلًا، [تضم `lodash-es` أكثر من 600 module داخلي](https://unpkg.com/browse/lodash-es/)! وعندما ننفّذ `import { debounce } from 'lodash-es'`، يُطلق المتصفح أكثر من 600 طلب HTTP في الوقت نفسه! ورغم أن الخادم (server) يتعامل معها دون مشكلة، فإن العدد الكبير من الطلبات يسبب ازدحامًا في الشبكة من جهة المتصفح، فيصبح تحميل الصفحة أبطأ بوضوح.
 
-   By pre-bundling `lodash-es` into a single module, we now only need one HTTP request instead!
+   وبعمل pre-bundle لـ `lodash-es` في module واحد، لا نحتاج الآن إلا إلى طلب HTTP واحد!
 
-::: tip NOTE
-Dependency pre-bundling only applies in development mode.
+::: tip ملاحظة
+لا يُطبَّق الـ pre-bundling للـ dependencies إلا في وضع التطوير.
 :::
 
-## Automatic Dependency Discovery {#automatic-dependency-discovery}
+## الاكتشاف التلقائي للـ dependencies {#automatic-dependency-discovery}
 
-If an existing cache is not found, Vite will crawl your source code and automatically discover dependency imports (i.e. "bare imports" that expect to be resolved from `node_modules`) and use these found imports as entry points for the pre-bundle. The pre-bundling is performed with [Rolldown](https://rolldown.rs/), so it's typically very fast.
+إذا لم يجد Vite cache موجودًا، فسيفحص شيفرتك المصدرية ويكتشف تلقائيًا الـ imports الخاصة بالـ dependencies (أي الـ «bare imports» التي يُنتظر أن يعمل Vite resolve لها من `node_modules`) ويستخدم هذه الـ imports المكتشفة بوصفها entry points للـ pre-bundle. ويجري الـ pre-bundling باستخدام [Rolldown](https://rolldown.rs/)، لذا يكون سريعًا جدًا عادةً.
 
-After the server has already started, if a new dependency import is encountered that isn't already in the cache, Vite will re-run the dep bundling process and reload the page if needed.
+وبعد أن يكون الخادم (server) قد بدأ بالفعل، إذا صادف Vite import لـ dependency جديد غير موجود في الـ cache، فسيعيد تشغيل عملية الـ bundling للـ dependencies ويعيد تحميل الصفحة عند الحاجة.
 
-## Monorepos and Linked Dependencies {#monorepos-and-linked-dependencies}
+## الـ monorepos والـ dependencies المرتبطة {#monorepos-and-linked-dependencies}
 
-In a monorepo setup, a dependency may be a linked package from the same repo. Vite automatically detects dependencies that are not resolved from `node_modules` and treats the linked dep as source code. It will not attempt to bundle the linked dep, and will analyze the linked dep's dependency list instead.
+في إعداد monorepo، قد يكون الـ dependency عبارة عن package مرتبط (linked) من المستودع نفسه. ويكتشف Vite تلقائيًا الـ dependencies التي لا يعمل resolve لها من `node_modules` ويتعامل مع الـ dependency المرتبط على أنه شيفرة مصدرية. فلا يحاول عمل bundle له، بل يحلل قائمة الـ dependencies الخاصة به.
 
-However, this requires the linked dep to be exported as ESM. If not, you can add the dependency to [`optimizeDeps.include`](/config/dep-optimization-options.md#optimizedeps-include) in your config.
+لكن هذا يتطلب أن يُصدَّر الـ dependency المرتبط بصيغة ESM. وإن لم يكن كذلك، يمكنك إضافته إلى [`optimizeDeps.include`](/config/dep-optimization-options.md#optimizedeps-include) في إعداداتك.
 
 ```js twoslash [vite.config.js]
 import { defineConfig } from 'vite'
@@ -47,37 +47,37 @@ export default defineConfig({
 })
 ```
 
-When making changes to the linked dep, restart the dev server with the `--force` command line option for the changes to take effect.
+وعند إجراء تغييرات على الـ dependency المرتبط، أعد تشغيل الـ dev server بالخيار `--force` في سطر الأوامر كي تسري التغييرات.
 
-## Customizing the Behavior {#customizing-the-behavior}
+## تخصيص السلوك {#customizing-the-behavior}
 
-The default dependency discovery heuristics may not always be desirable. In cases where you want to explicitly include/exclude dependencies from the list, use the [`optimizeDeps` config options](/config/dep-optimization-options.md).
+قد لا تكون الاستدلالات الافتراضية لاكتشاف الـ dependencies مناسبة دائمًا. وفي الحالات التي تريد فيها تضمين dependencies في القائمة أو استبعادها منها صراحةً، استخدم [خيارات الإعدادات `optimizeDeps`](/config/dep-optimization-options.md).
 
-A typical use case for `optimizeDeps.include` or `optimizeDeps.exclude` is when you have an import that is not directly discoverable in the source code. For example, maybe the import is created as a result of a plugin transform. This means Vite won't be able to discover the import on the initial scan - it can only discover it after the file is requested by the browser and transformed. This will cause the server to immediately re-bundle after server start.
+ومن الحالات المعتادة لاستخدام `optimizeDeps.include` أو `optimizeDeps.exclude` أن يكون لديك import لا يمكن اكتشافه مباشرةً في الشيفرة المصدرية. فمثلًا، قد يكون الـ import ناتجًا عن تحويل يجريه plugin. وهذا يعني أن Vite لن يستطيع اكتشاف الـ import في الفحص الأولي، ولن يكتشفه إلا بعد أن يطلب المتصفح الملف ويجري تحويله. وسيؤدي ذلك إلى أن يعيد الخادم (server) عمل bundle فورًا بعد بدء التشغيل.
 
-Both `include` and `exclude` can be used to deal with this. If the dependency is large (with many internal modules) or is CommonJS, then you should include it; If the dependency is small and is already valid ESM, you can exclude it and let the browser load it directly.
+ويمكن استخدام `include` و`exclude` كليهما لمعالجة ذلك. فإذا كان الـ dependency كبيرًا (يضم modules داخلية كثيرة) أو بصيغة CommonJS، فينبغي أن تضمّنه بـ `include`؛ أما إذا كان صغيرًا وبصيغة ESM صالحة أصلًا، فيمكنك استبعاده وترك المتصفح يحمّله مباشرةً.
 
-You can further customize Rolldown too with the [`optimizeDeps.rolldownOptions` option](/config/dep-optimization-options.md#optimizedeps-rolldownoptions). For example, adding a Rolldown plugin to handle special files in dependencies or changing the [build `target`](https://rolldown.rs/reference/InputOptions.transform#target).
+ويمكنك أيضًا تخصيص Rolldown أكثر عبر [الخيار `optimizeDeps.rolldownOptions`](/config/dep-optimization-options.md#optimizedeps-rolldownoptions). فمثلًا، يمكنك إضافة plugin لـ Rolldown للتعامل مع ملفات خاصة داخل الـ dependencies، أو تغيير [الـ `target` الخاص بالبناء](https://rolldown.rs/reference/InputOptions.transform#target).
 
-## Caching {#caching}
+## الـ caching {#caching}
 
-### File System Cache {#file-system-cache}
+### الـ cache في نظام الملفات {#file-system-cache}
 
-Vite caches the pre-bundled dependencies in `node_modules/.vite`. It determines whether it needs to re-run the pre-bundling step based on a few sources:
+يحفظ Vite الـ dependencies بعد الـ pre-bundling في `node_modules/.vite`. ويحدد ما إذا كان يلزمه إعادة تشغيل خطوة الـ pre-bundling بالاعتماد على عدة مصادر:
 
-- Package manager lockfile content, e.g. `package-lock.json`, `yarn.lock`, `pnpm-lock.yaml`, `bun.lock`, `aube-lock.yaml` or `nub.lock`.
-- Patches folder modification time.
-- Relevant fields in your `vite.config.js`, if present.
-- `NODE_ENV` value.
+- محتوى ملف الـ lockfile الخاص بالـ package manager، مثل `package-lock.json` أو `yarn.lock` أو `pnpm-lock.yaml` أو `bun.lock` أو `aube-lock.yaml` أو `nub.lock`.
+- وقت تعديل مجلد الـ patches.
+- الحقول ذات الصلة في ملف `vite.config.js`، إن وُجد.
+- قيمة `NODE_ENV`.
 
-The pre-bundling step will only need to be re-run when one of the above has changed.
+ولا يلزم إعادة تشغيل خطوة الـ pre-bundling إلا عند تغيّر أحد ما سبق.
 
-If for some reason you want to force Vite to re-bundle deps, you can either start the dev server with the `--force` command line option, or manually delete the `node_modules/.vite` cache directory.
+وإذا أردت لسبب ما أن تجبر Vite على إعادة عمل bundle للـ dependencies، فيمكنك إما تشغيل الـ dev server بالخيار `--force` في سطر الأوامر، أو حذف مجلد الـ cache المسمى `node_modules/.vite` يدويًا.
 
-### Browser Cache {#browser-cache}
+### الـ cache في المتصفح {#browser-cache}
 
-Resolved dependency requests are strongly cached with HTTP headers `max-age=31536000,immutable` to improve page reload performance during dev. Once cached, these requests will never hit the dev server again. They are auto invalidated by the appended version query if a different version is installed (as reflected in your package manager lockfile). If you want to debug your dependencies by making local edits, you can:
+يحفظ المتصفح طلبات الـ dependencies بعد الـ resolve في الـ cache حفظًا قويًا عبر الـ HTTP headers التالية: `max-age=31536000,immutable`، لتحسين أداء إعادة تحميل الصفحة أثناء التطوير. وبعد تخزينها لن تصل هذه الطلبات إلى الـ dev server مرة أخرى. وتُبطَل تلقائيًا عبر الـ query الخاص بالإصدار المُلحَق إذا ثُبّت إصدار مختلف (بحسب ما يظهر في الـ lockfile الخاص بالـ package manager). وإذا أردت تصحيح أخطاء الـ dependencies بإجراء تعديلات محلية عليها، يمكنك:
 
-1. Temporarily disable cache via the Network tab of your browser devtools.
-2. Restart Vite dev server with the `--force` flag to re-bundle the deps.
-3. Reload the page.
+1. تعطيل الـ cache مؤقتًا من تبويب Network في الـ devtools بالمتصفح.
+2. إعادة تشغيل الـ dev server بالخيار `--force` لإعادة عمل bundle للـ dependencies.
+3. إعادة تحميل الصفحة.

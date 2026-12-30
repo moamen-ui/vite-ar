@@ -81,32 +81,32 @@
   "pastNotableDependencies": [
     {
       "name": "esbuild",
-      "description": "JavaScript/TypeScript bundler and minifier (now using Rolldown, Oxc, and LightningCSS)",
+      "description": "bundler وminifier لـ JavaScript/TypeScript (يستخدم Vite الآن Rolldown وOxc وLightning CSS)",
       "repository": "https://github.com/evanw/esbuild"
     },
     {
       "name": "rollup",
-      "description": "ES module bundler (now using Rolldown)",
+      "description": "bundler لـ ES modules (يستخدم Vite الآن Rolldown)",
       "repository": "https://github.com/rollup/rollup"
     },
     {
       "name": "http-proxy",
-      "description": "HTTP proxying (now using http-proxy-3)",
+      "description": "عمل proxy لطلبات HTTP (يستخدم Vite الآن http-proxy-3)",
       "repository": "https://github.com/http-party/node-http-proxy"
     },
     {
       "name": "acorn",
-      "description": "JavaScript parser",
+      "description": "parser لـ JavaScript",
       "repository": "https://github.com/acornjs/acorn"
     },
     {
       "name": "fast-glob",
-      "description": "Fast glob matching (now using tinyglobby/fdir)",
+      "description": "مطابقة glob السريعة (يستخدم Vite الآن tinyglobby/fdir)",
       "repository": "https://github.com/mrmlnc/fast-glob"
     },
     {
       "name": "debug",
-      "description": "Debug logging (now using obug)",
+      "description": "تسجيل معلومات تصحيح الأخطاء (يستخدم Vite الآن obug)",
       "repository": "https://github.com/debug-js/debug"
     }
   ],

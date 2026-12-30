@@ -1,12 +1,12 @@
-# Using Plugins {#using-plugins}
+# استخدام الـ plugins {#using-plugins}
 
-Vite can be extended using plugins, which are based on Rollup's well-designed plugin interface with a few extra Vite-specific options. This means that Vite users can rely on the mature ecosystem of Rollup plugins, while also being able to extend the dev server and SSR functionality as needed.
+يمكن توسعة Vite باستخدام الـ plugins، وهي مبنية على واجهة (interface) الـ plugins المصممة بإتقان في Rollup مع بعض الخيارات الإضافية الخاصة بـ Vite. وهذا يعني أن مستخدمي Vite يستطيعون الاعتماد على منظومة Rollup plugins الناضجة، وفي الوقت نفسه توسعة وظائف الـ dev server والـ SSR بحسب الحاجة.
 
-<ScrimbaLink href="https://scrimba.com/intro-to-vite-c03p6pbbdq/~0y4g?via=vite" title="Using Plugins in Vite">Watch an interactive lesson on Scrimba</ScrimbaLink>
+<ScrimbaLink href="https://scrimba.com/intro-to-vite-c03p6pbbdq/~0y4g?via=vite" title="استخدام الـ plugins في Vite">شاهد درسًا تفاعليًا على Scrimba (بالإنجليزية)</ScrimbaLink>
 
-## Adding a Plugin {#adding-a-plugin}
+## إضافة plugin {#adding-a-plugin}
 
-To use a plugin, it needs to be added to the `devDependencies` of the project and included in the `plugins` array in the `vite.config.js` config file. For example, to provide support for legacy browsers, the official [@vitejs/plugin-legacy](https://github.com/vitejs/vite/tree/main/packages/plugin-legacy) can be used:
+لاستخدام plugin، يجب إضافته إلى `devDependencies` في المشروع وإدراجه في المصفوفة (array) `plugins` داخل ملف الإعدادات `vite.config.js`. فمثلًا، لتوفير دعم المتصفحات القديمة، يمكن استخدام الـ plugin الرسمي [@vitejs/plugin-legacy](https://github.com/vitejs/vite/tree/main/packages/plugin-legacy):
 
 ```bash
 $ npm add -D @vitejs/plugin-legacy
@@ -25,25 +25,25 @@ export default defineConfig({
 })
 ```
 
-`plugins` also accepts presets including several plugins as a single element. This is useful for complex features (like framework integration) that are implemented using several plugins. The array will be flattened internally.
+تقبل `plugins` أيضًا الـ presets التي تضم عدة plugins في عنصر (element) واحد. وهذا مفيد للميزات المعقدة (مثل التكامل مع أطر العمل (framework)) التي تُنفَّذ باستخدام عدة plugins. وتُسطَّح المصفوفة داخليًا.
 
-Falsy plugins will be ignored, which can be used to easily activate or deactivate plugins.
+وتُتجاهل الـ plugins ذات القيمة الخاطئة (falsy)، ويمكن استغلال ذلك لتفعيل الـ plugins أو تعطيلها بسهولة.
 
-## Finding Plugins {#finding-plugins}
+## البحث عن الـ plugins {#finding-plugins}
 
-:::tip NOTE
-Vite aims to provide out-of-the-box support for common web development patterns. Before searching for a Vite or compatible Rollup plugin, check out the [Features Guide](../guide/features.md). A lot of the cases where a plugin would be needed in a Rollup project are already covered in Vite.
+:::tip ملاحظة
+يهدف Vite إلى توفير دعم دون إعداد لأنماط (pattern) تطوير الويب الشائعة. وقبل البحث عن plugin لـ Vite أو plugin متوافق من Rollup، اطّلع على [دليل الميزات](../guide/features.md). فكثير من الحالات التي تحتاج فيها إلى plugin في مشروع Rollup مغطّى أصلًا في Vite.
 :::
 
-Check out the [Plugins section](../plugins/) for information about official plugins. Community plugins that are published to npm are listed in [Vite Plugin Registry](https://registry.vite.dev/plugins).
+اطّلع على [قسم الـ plugins](../plugins/) لمعرفة معلومات عن الـ plugins الرسمية. أما الـ plugins المجتمعية المنشورة على npm فهي مدرجة في [سجل الـ plugins لـ Vite](https://registry.vite.dev/plugins).
 
-## Enforcing Plugin Ordering {#enforcing-plugin-ordering}
+## فرض ترتيب الـ plugins {#enforcing-plugin-ordering}
 
-For compatibility with some Rollup plugins, it may be needed to enforce the order of the plugin or only apply at build time. This should be an implementation detail for Vite plugins. You can enforce the position of a plugin with the `enforce` modifier:
+لضمان التوافق مع بعض Rollup plugins، قد يلزم فرض ترتيب الـ plugin أو تطبيقه وقت البناء فقط. ويُفترض أن يكون هذا تفصيلًا داخليًا في تنفيذ الـ plugins الخاصة بـ Vite. ويمكنك فرض موضع الـ plugin بالمعدِّل `enforce`:
 
-- `pre`: invoke plugin before Vite core plugins
-- default: invoke plugin after Vite core plugins
-- `post`: invoke plugin after Vite build plugins
+- `pre`: استدعاء الـ plugin قبل الـ plugins الأساسية في Vite
+- الافتراضي: استدعاء الـ plugin بعد الـ plugins الأساسية في Vite
+- `post`: استدعاء الـ plugin بعد الـ plugins الخاصة ببناء Vite
 
 ```js twoslash [vite.config.js]
 import image from '@rollup/plugin-image'
@@ -59,11 +59,11 @@ export default defineConfig({
 })
 ```
 
-Check out [Plugins API Guide](./api-plugin.md#plugin-ordering) for detailed information.
+لمزيد من التفاصيل، اطّلع على [دليل الـ Plugin API](./api-plugin.md#plugin-ordering).
 
-## Conditional Application {#conditional-application}
+## التطبيق المشروط {#conditional-application}
 
-By default, plugins are invoked for both serve and build. In cases where a plugin needs to be conditionally applied only during serve or build, use the `apply` property to only invoke them during `'build'` or `'serve'`:
+افتراضيًا تُستدعى الـ plugins في الوضعين serve وbuild. وفي الحالات التي تحتاج فيها إلى تطبيق plugin أثناء serve أو build فقط، استخدم الخاصية (property) `apply` لاستدعائه أثناء `'build'` أو `'serve'` فقط:
 
 ```js twoslash [vite.config.js]
 import typescript2 from 'rollup-plugin-typescript2'
@@ -79,6 +79,6 @@ export default defineConfig({
 })
 ```
 
-## Building Plugins {#building-plugins}
+## بناء الـ plugins {#building-plugins}
 
-Check out the [Plugins API Guide](./api-plugin.md) for documentation about creating plugins.
+اطّلع على [دليل الـ Plugin API](./api-plugin.md) لقراءة التوثيق الخاص بإنشاء الـ plugins.

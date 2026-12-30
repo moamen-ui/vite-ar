@@ -89,6 +89,9 @@ Names stay English without «الـ»: Vite, Rolldown, Rollup, Oxc, esbuild, Lig
 |---|---|
 | the hook / plugin / option … called X | «الـ hook المسمّى `transform`»؛ «الخيار `server.open`» |
 | static assets | «الـ assets الثابتة (static)» |
+| unbundled ESM, unbundled dev; full bundle mode | «ESM دون bundling»، «التطوير دون bundling» (not غير المجمّع)؛ وضع الـ full bundle |
+| the native tooling, native speed; natively | أدوات native، سرعة native؛ «يدعمه المتصفح مباشرةً» |
+| toolchain | «الـ toolchain» is masculine like every English term: «toolchain متكامل» |
 | full reload, page reload | إعادة تحميل الصفحة كاملة؛ إعادة تحميل الصفحة |
 | source files; served files | الملفات المصدرية؛ الملفات التي يقدّمها الخادم |
 | build command | أمر البناء |
