@@ -248,7 +248,7 @@ Direct websocket connection fallback. Check out https://vite.dev/config/server-o
 ## server.forwardConsole {#server-forwardconsole}
 
 - **النوع:** `boolean | { unhandledErrors?: boolean, logLevels?: ('error' | 'warn' | 'info' | 'log' | 'debug')[] }`
-- **الافتراضي:** تلقائي (`true` عند اكتشاف مساعد برمجة بالذكاء الاصطناعي اعتمادًا على [`std-env`](https://www.npmjs.com/package/std-env)، و`false` في غير ذلك)
+- **الافتراضي:** تلقائي (`true` عند اكتشاف الـ coding agent اعتمادًا على [`std-env`](https://www.npmjs.com/package/std-env)، و`false` في غير ذلك)
 
 يعيد توجيه أحداث (event) المتصفح أثناء التشغيل إلى طرفية خادم (server) Vite أثناء التطوير.
 
@@ -311,7 +311,7 @@ export default defineConfig({
 
 خيارات الـ file system watcher التي تُمرَّر إلى [chokidar](https://github.com/paulmillr/chokidar/tree/3.6.0#api).
 
-وعند تفعيل bundled-dev mode، تُقبل أيضًا [خيارات المراقبة في Rolldown](https://rolldown.rs/reference/InputOptions.watch) (مثل `watcher.usePolling` و`watcher.pollInterval` و`watcher.useDebounce` و`watcher.debounceDuration` و`include` و`exclude`). ولا تزال الخيارات الخاصة بـ chokidar وحدها تُستخدم في الـ watcher المبني على chokidar، الذي يواصل مراقبة الملفات الواقعة خارج الـ module graph، مثل الملفات التي يعتمد عليها ملف الإعدادات وملفات env.
+وعند تفعيل وضع الـ bundled dev، تُقبل أيضًا [خيارات المراقبة في Rolldown](https://rolldown.rs/reference/InputOptions.watch) (مثل `watcher.usePolling` و`watcher.pollInterval` و`watcher.useDebounce` و`watcher.debounceDuration` و`include` و`exclude`). ولا تزال الخيارات الخاصة بـ chokidar وحدها تُستخدم في الـ watcher المبني على chokidar، الذي يواصل مراقبة الملفات الواقعة خارج الـ module graph، مثل الملفات التي يعتمد عليها ملف الإعدادات وملفات env.
 
 يراقب الـ watcher في خادم (server) Vite المجلد `root` ويتخطى افتراضيًا المجلدات `.git/` و`node_modules/` و`test-results/` والمجلدين `cacheDir` و`build.outDir` الخاصين بـ Vite. وعند تحديث ملف مراقَب، يطبّق Vite الـ HMR ويحدّث الصفحة عند الحاجة فقط.
 
@@ -473,7 +473,7 @@ export default defineConfig({
 - **النوع:** `false | (sourcePath: string, sourcemapPath: string) => boolean`
 - **الافتراضي:** `(sourcePath) => /(?:^|[\\/])node_modules(?:[\\/]|$)/.test(sourcePath)`
 
-يحدّد ما إذا كانت الملفات المصدرية تُتجاهل في الـ sourcemap الخاص بالخادم (server)، ويُستخدم لملء الحقل `ignoreList` في الـ source map (كان يُعرف سابقًا باسم [امتداد `x_google_ignoreList` للـ source map](https://developer.chrome.com/articles/x-google-ignore-list/)).
+يحدّد ما إذا كانت الملفات المصدرية تُتجاهل في الـ sourcemap الخاص بالخادم (server)، ويُستخدم لملء الحقل `ignoreList` في الـ source map (كان يُعرف سابقًا باسم [الـ extension المسمّى `x_google_ignoreList` للـ source map](https://developer.chrome.com/articles/x-google-ignore-list/)).
 
 الخيار `server.sourcemapIgnoreList` هو المكافئ للخيار [`build.rolldownOptions.output.sourcemapIgnoreList`](https://rolldown.rs/reference/OutputOptions.sourcemapIgnoreList) في الـ dev server. والفرق بين الخيارين أن الدالة (function) في Rolldown تُستدعى بمسار نسبي للمعامل `sourcePath`، أما `server.sourcemapIgnoreList` فتُستدعى بمسار مطلق. وأثناء التطوير تقع الخريطة والمصدر في المجلد نفسه لدى معظم الـ modules، فيكون المسار النسبي لـ `sourcePath` هو اسم الملف نفسه. وفي هذه الحالات يكون المسار المطلق أنسب للاستخدام.
 

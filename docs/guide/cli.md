@@ -33,7 +33,7 @@ vite [root]
 | `-l, --logLevel <level>` | info \| warn \| error \| silent (`string`) |
 | `--clearScreen` | اسمح بمسح الشاشة عند تسجيل الرسائل أو عطّله (`boolean`) |
 | `--configLoader <loader>` | استخدم `bundle` لعمل bundle لملف الإعدادات باستخدام Rolldown، أو `native` لتحميله باستخدام بيئة التشغيل (runtime) native (الافتراضي: `bundle`) |
-| `--profile [name]` | شغّل الـ inspector المدمج في Node.js واكتب ملف التحليل في `<name>.cpuprofile` (راجع [عنق الزجاجة في الأداء](/guide/troubleshooting#performance-bottlenecks)) (`boolean \| string`) |
+| `--profile [name]` | شغّل الـ inspector المدمج في Node.js واكتب ملف التحليل في `<name>.cpuprofile` (راجع [اختناقات الأداء](/guide/troubleshooting#performance-bottlenecks)) (`boolean \| string`) |
 | `-d, --debug [feat]` | اعرض سجلات تصحيح الأخطاء (`string \| boolean`) |
 | `-f, --filter <filter>` | صفِّ سجلات تصحيح الأخطاء (`string`) |
 | `-m, --mode <mode>` | حدّد وضع البيئة (`string`) |
@@ -73,12 +73,12 @@ vite build [root]
 | `-l, --logLevel <level>` | info \| warn \| error \| silent (`string`) |
 | `--clearScreen` | اسمح بمسح الشاشة عند تسجيل الرسائل أو عطّله (`boolean`) |
 | `--configLoader <loader>` | استخدم `bundle` لعمل bundle لملف الإعدادات باستخدام Rolldown، أو `native` لتحميله باستخدام بيئة التشغيل (runtime) native (الافتراضي: `bundle`) |
-| `--profile [name]` | شغّل الـ inspector المدمج في Node.js واكتب ملف التحليل في `<name>.cpuprofile` (راجع [عنق الزجاجة في الأداء](/guide/troubleshooting#performance-bottlenecks)) (`boolean \| string`) |
+| `--profile [name]` | شغّل الـ inspector المدمج في Node.js واكتب ملف التحليل في `<name>.cpuprofile` (راجع [اختناقات الأداء](/guide/troubleshooting#performance-bottlenecks)) (`boolean \| string`) |
 | `-d, --debug [feat]` | اعرض سجلات تصحيح الأخطاء (`string \| boolean`) |
 | `-f, --filter <filter>` | صفِّ سجلات تصحيح الأخطاء (`string`) |
 | `-m, --mode <mode>` | حدّد وضع البيئة (`string`) |
 | `-h, --help` | اعرض خيارات الـ CLI المتاحة |
-| `--app` | ابنِ جميع البيئات، مثل `builder: {}` (`boolean`، تجريبي (experimental)) |
+| `--app` | ابنِ جميع البيئات، مثل `builder: {}` (`boolean`، تجريبي) |
 
 ## أخرى {#others}
 

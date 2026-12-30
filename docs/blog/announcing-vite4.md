@@ -71,7 +71,7 @@ _9 ديسمبر 2022_ - اطّلع على [الإعلان عن Vite 5.0](./annou
 
 ### @vitejs/plugin-react-swc (جديد) {#vitejs-plugin-react-swc-new}
 
-[@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react-swc) هو plugin جديد يستخدم esbuild أثناء البناء، لكنه يستبدل Babel بـ SWC أثناء التطوير. وفي المشاريع الكبيرة التي لا تحتاج إلى امتدادات React غير القياسية، قد يصبح الـ cold start والـ Hot Module Replacement (HMR) أسرع بكثير.
+[@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react-swc) هو plugin جديد يستخدم esbuild أثناء البناء، لكنه يستبدل Babel بـ SWC أثناء التطوير. وفي المشاريع الكبيرة التي لا تحتاج إلى الـ extensions غير القياسية الخاصة بـ React، قد يصبح الـ cold start والـ Hot Module Replacement (HMR) أسرع بكثير.
 
 ## توافق المتصفحات {#browser-compatibility}
 
@@ -125,13 +125,13 @@ import stuff from './global.css?inline'
 
 ### تحسينات في vite-ecosystem-ci {#vite-ecosystem-ci-improvements}
 
-يوسّع [vite-ecosystem-ci](https://github.com/vitejs/vite-ecosystem-ci) نطاق الـ CI الخاص بـ Vite، إذ يوفّر عند الطلب تقارير عن حالة الـ CI في [معظم المشاريع الرئيسية التابعة (downstream)](https://github.com/vitejs/vite-ecosystem-ci/tree/main/tests). ونشغّل vite-ecosystem-ci ثلاث مرات في الأسبوع على الفرع الرئيسي لـ Vite، فنتلقى تقارير في وقتها قبل أن نُدخل أي regression. وسيصبح Vite 4 قريبًا متوافقًا مع معظم المشاريع التي تستخدم Vite، وقد جهّزت هذه المشاريع فروعًا فيها التغييرات اللازمة وستصدرها خلال الأيام القليلة القادمة. ونستطيع أيضًا تشغيل vite-ecosystem-ci عند الطلب على الـ PRs بكتابة `/ecosystem-ci run` في تعليق، فنعرف [أثر التغييرات](https://github.com/vitejs/vite/pull/11269#issuecomment-1343365064) قبل أن تصل إلى الفرع الرئيسي.
+يوسّع [vite-ecosystem-ci](https://github.com/vitejs/vite-ecosystem-ci) نطاق الـ CI الخاص بـ Vite، إذ يوفّر عند الطلب تقارير عن حالة الـ CI في [معظم المشاريع الرئيسية الـ downstream](https://github.com/vitejs/vite-ecosystem-ci/tree/main/tests). ونشغّل vite-ecosystem-ci ثلاث مرات في الأسبوع على الفرع الرئيسي لـ Vite، فنتلقى تقارير في وقتها قبل أن نُدخل أي regression. وسيصبح Vite 4 قريبًا متوافقًا مع معظم المشاريع التي تستخدم Vite، وقد جهّزت هذه المشاريع فروعًا فيها التغييرات اللازمة وستصدرها خلال الأيام القليلة القادمة. ونستطيع أيضًا تشغيل vite-ecosystem-ci عند الطلب على الـ PRs بكتابة `/ecosystem-ci run` في تعليق، فنعرف [أثر التغييرات](https://github.com/vitejs/vite/pull/11269#issuecomment-1343365064) قبل أن تصل إلى الفرع الرئيسي.
 
 ## شكر وتقدير {#acknowledgments}
 
 ما كان Vite 4 ليصدر لولا ساعات العمل التي لا تُحصى من مساهمي Vite، وكثير منهم من القائمين على مشاريع وplugins تابعة، ولولا جهود [فريق Vite](/team). فقد عملنا جميعًا معًا لتحسين تجربة المطور (DX) في Vite مرة أخرى، لكل إطار عمل (framework) وتطبيق يستخدمه. ونحن ممتنون لأننا نستطيع تطوير أساس مشترك لمنظومة بهذه الحيوية.
 
-ونشكر أيضًا الأفراد والشركات الذين يرعون فريق Vite، والشركات التي تستثمر مباشرةً في مستقبله: فعمل [@antfu7](https://twitter.com/antfu7) على Vite والمنظومة جزء من وظيفته في [Nuxt Labs](https://nuxtlabs.com/)، وتموّل [Astro](https://astro.build) عمل [@bluwyoo](https://twitter.com/bluwyoo) على نواة Vite، وتوظّف [StackBlitz](https://stackblitz.com/) [@patak_dev](https://twitter.com/patak_dev) للعمل بدوام كامل على Vite.
+ونشكر أيضًا الأفراد والشركات الذين يرعون فريق Vite، والشركات التي تستثمر مباشرةً في مستقبله: فعمل [@antfu7](https://twitter.com/antfu7) على Vite والمنظومة يندرج ضمن الوظيفة في [Nuxt Labs](https://nuxtlabs.com/)، وتموّل [Astro](https://astro.build) عمل [@bluwyoo](https://twitter.com/bluwyoo) على نواة Vite، وتوظّف [StackBlitz](https://stackblitz.com/) [@patak_dev](https://twitter.com/patak_dev) للعمل بدوام كامل على Vite.
 
 ## الخطوات التالية {#next-steps}
 

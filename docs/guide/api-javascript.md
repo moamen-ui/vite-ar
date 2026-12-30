@@ -190,7 +190,7 @@ interface ViteDevServer {
 ```
 
 :::info
-صُممت `waitForRequestsIdle` لتكون مخرجًا (escape hatch) لتحسين تجربة المطور في الميزات التي لا يمكن تنفيذها وفق طبيعة الـ dev server في Vite القائمة على الطلب. ويمكن لأدوات مثل Tailwind استخدامها أثناء بدء التشغيل لتأجيل توليد أصناف (class) CSS الخاصة بالتطبيق إلى أن تُرى شيفرة التطبيق، فتتجنب وميض تغيّر الأنماط. وعند استخدام هذه الدالة (function) داخل hook الـ load أو الـ transform مع الخادم الافتراضي القائم على HTTP1، تُحجز واحدة من قنوات http الست إلى أن يعالج الخادم كل الـ static imports. ويستخدم محسّن الـ dependencies في Vite هذه الدالة حاليًا لتفادي إعادة تحميل الصفحة كاملة عند وجود dependencies ناقصة، إذ يؤجل تحميل الـ dependencies بعد الـ pre-bundling إلى أن تُجمع كل الـ dependencies المستوردة من المصادر ذات الـ static imports. وقد يعتمد Vite استراتيجية مختلفة في إصدار major مستقبلي، فيضبط `optimizeDeps.holdUntilCrawlEnd: false` افتراضيًا لتفادي تراجع الأداء في التطبيقات الكبيرة أثناء الـ cold start.
+صُممت `waitForRequestsIdle` لتكون مخرجًا (escape hatch) لتحسين تجربة المطور في الميزات التي لا يمكن تنفيذها وفق طبيعة الـ dev server في Vite القائمة على الطلب. ويمكن لأدوات مثل Tailwind استخدامها أثناء بدء التشغيل لتأجيل توليد أصناف (class) CSS الخاصة بالتطبيق إلى أن تُرى شيفرة التطبيق، فتتجنب وميض تغيّر الأنماط. وعند استخدام هذه الدالة (function) داخل الـ hooks الخاصة بـ load وtransform مع الخادم الافتراضي القائم على HTTP1، تُحجز واحدة من قنوات http الست إلى أن يعالج الخادم كل الـ static imports. ويستخدم محسّن الـ dependencies في Vite هذه الدالة حاليًا لتفادي إعادة تحميل الصفحة كاملة عند وجود dependencies ناقصة، إذ يؤجل تحميل الـ dependencies بعد الـ pre-bundling إلى أن تُجمع كل الـ dependencies المستوردة من المصادر ذات الـ static imports. وقد يعتمد Vite استراتيجية مختلفة في إصدار major مستقبلي، فيضبط `optimizeDeps.holdUntilCrawlEnd: false` افتراضيًا لتفادي تراجع الأداء في التطبيقات الكبيرة أثناء الـ cold start.
 :::
 
 ## `build` {#build}
@@ -371,7 +371,7 @@ function loadEnv(
 
 **ذو صلة:** [ملفات `.env`](./env-and-mode.md#env-files)
 
-تحمّل ملفات `.env` الموجودة في `envDir` وتدمجها مع المتغيرات (variable) المطابقة الموجودة أصلًا في `process.env`. وافتراضيًا لا تُحمَّل إلا متغيرات البيئة التي تبدأ بالبادئة (prefix) `VITE_`، ما لم تغيّر `prefixes`.
+تحمّل ملفات `.env` الموجودة في `envDir` وتدمجها مع المتغيرات (variable) المطابقة الموجودة أصلًا في `process.env`. وافتراضيًا لا تُحمَّل إلا متغيرات البيئة (environment variable) التي تبدأ بالبادئة (prefix) `VITE_`، ما لم تغيّر `prefixes`.
 
 ## `normalizePath` {#normalizepath}
 

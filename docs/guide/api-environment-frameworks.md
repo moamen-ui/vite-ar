@@ -1,16 +1,16 @@
 # الـ Environment API لأطر العمل {#environment-api-for-frameworks}
 
 :::info Release candidate
-الـ Environment API في مرحلة الـ release candidate عمومًا. وسنحافظ على استقرار الـ APIs بين إصدارات major لإتاحة المجال للمنظومة كي تجرّب وتبني عليها. غير أن [بعض الـ APIs المحددة](/changes/#considering) لا تزال تجريبية.
+الـ Environment API في مرحلة الـ release candidate عمومًا. سنحافظ على استقرار الـ APIs بين إصدارات major لإتاحة الفرصة للمنظومة كي تجرّب عليها وتبني فوقها. لكن لاحظ أن [بعض الـ APIs المحددة](/changes/#considering) لا تزال تُعدّ تجريبية.
 
-نخطط لتثبيت هذه الـ APIs الجديدة (مع احتمال إجراء تغييرات كاسرة) في إصدار major قادم، بعد أن تتاح للمشاريع downstream فرصة تجربة الميزات الجديدة والتحقق منها.
+نخطط لتثبيت هذه الـ APIs الجديدة، مع احتمال حدوث تغييرات كاسرة (breaking change)، في إصدار major مستقبلي، بعد أن يتاح للمشاريع downstream وقت لتجربة الميزات الجديدة والتحقق منها.
 
-المراجع:
+الموارد:
 
 - [نقاش الملاحظات](https://github.com/vitejs/vite/discussions/16358) الذي نجمع فيه الملاحظات حول الـ APIs الجديدة.
-- [الـ pull request الخاص بالـ Environment API](https://github.com/vitejs/vite/pull/16471) الذي نُفّذت فيه الـ APIs الجديدة وروجعت.
+- [الـ PR الخاص بالـ Environment API](https://github.com/vitejs/vite/pull/16471) حيث نُفّذت الـ APIs الجديدة وروجعت.
 
-يرجى مشاركتنا ملاحظاتكم.
+نرجو أن تشاركنا ملاحظاتك.
 :::
 
 ## مستويات التواصل مع `DevEnvironment` {#devenvironment-communication-levels}
@@ -19,7 +19,7 @@
 
 ### `RunnableDevEnvironment` {#runnabledevenvironment}
 
-`RunnableDevEnvironment` بيئة (environment) تستطيع تمرير أي قيم JavaScript مع شيفرة تطبيقك. فاستيراد الـ module يُرجع الـ exports الفعلية الحية له (دوال (function) ونسخ (instance) من أصناف (class) وأي قيم أخرى)، وبذلك تستطيع أطر العمل (framework) تشغيل الـ entries الخاصة بالخادم مباشرةً. وتستخدم البيئة الضمنية `ssr` وسائر البيئات غير بيئة العميل `RunnableDevEnvironment` افتراضيًا أثناء التطوير. ويمكنك حماية الوصول إلى الـ runner باستخدام الدالة `isRunnableDevEnvironment`.
+تُعدّ `RunnableDevEnvironment` بيئة (environment) تستطيع تمرير أي قيم JavaScript مع شيفرة تطبيقك. فاستيراد الـ module يُرجع الـ exports الفعلية الحية له، من دوال (function) ونسخ (instance) من أصناف (class) وأي قيم أخرى، وبذلك تستطيع أطر العمل (framework) تشغيل الـ entries الخاصة بالخادم مباشرةً. وتستخدم البيئة الضمنية `ssr` وسائر البيئات غير بيئة العميل `RunnableDevEnvironment` افتراضيًا أثناء التطوير. ويمكنك حماية الوصول إلى الـ runner باستخدام الدالة `isRunnableDevEnvironment`.
 
 والـ `runner` فيها هو `ModuleRunner`. وتستورد الـ modules عبره باستخدام `runner.import(url)`، الذي يجلب module من الـ module graph في Vite ويحوّله وينفّذه (ويقبل `url` مسار ملف أو مسار خادم أو معرّفًا نسبيًا إلى الجذر)، ثم يُرجع الـ module بعد إنشائه مع دعم كامل للـ HMR. وهو البديل الحديث لـ `server.ssrLoadModule`، ولذلك يمكن لأطر العمل الانتقال إليه لتفعيل الـ HMR في تجربة التطوير للـ SSR لديها.
 
@@ -125,7 +125,7 @@ if (import.meta.hot) {
 
 :::
 
-`FetchableDevEnvironment` بيئة (environment) تستطيع التواصل مع بيئة التشغيل (runtime) الخاصة بها عبر واجهة (interface) [Fetch API](https://developer.mozilla.org/en-US/docs/Web/API/Window/fetch). ولأن `RunnableDevEnvironment` لا يمكن تنفيذها إلا في مجموعة محدودة من بيئات التشغيل، نوصي باستخدام `FetchableDevEnvironment` بدلًا منها.
+تُعدّ `FetchableDevEnvironment` بيئة (environment) تستطيع التواصل مع بيئة التشغيل (runtime) الخاصة بها عبر واجهة (interface) [Fetch API](https://developer.mozilla.org/en-US/docs/Web/API/Window/fetch). ولأن `RunnableDevEnvironment` لا يمكن تنفيذها إلا في مجموعة محدودة من بيئات التشغيل، نوصي باستخدام `FetchableDevEnvironment` بدلًا منها.
 
 ومن الأسباب الشائعة للجوء إليها أن يريد إطار عمل (framework) دعم بيئة تشغيل لا تستطيع تشغيل Vite مباشرةً (مثل Cloudflare Workers). فلا يمكن استخدام `RunnableDevEnvironment` هناك، لأنها تتطلب أن يشترك الـ runner مع خادم Vite في بيئة التشغيل نفسها كي تعبر القيم الحدّ بينهما داخل العملية. أما اعتماد Fetch API معيارًا فيتيح لإطار العمل أن يحتفظ بمسار واحد لمعالجة الطلبات (request) في كل بيئات التشغيل التي يستهدفها: إذ يمرّر الـ middleware الخاص به في التطوير كل طلب يصل من المتصفح على هيئة `Request`، ثم يعيد `Response` المُرجَعة إلى المتصفح، بما يحاكي طريقة معالجة التطبيق للطلبات في الإنتاج.
 
@@ -174,7 +174,7 @@ if (isFetchableDevEnvironment(server.environments.custom)) {
 
 إذا لم تنفّذ البيئة (environment) الواجهتين `RunnableDevEnvironment` و`FetchableDevEnvironment`، فعليك إعداد التواصل يدويًا.
 
-وإذا كان بإمكان شيفرتك العمل في بيئة التشغيل (runtime) نفسها التي تعمل فيها modules المستخدم (أي أنها لا تعتمد على APIs خاصة بـ Node.js)، فيمكنك استخدام virtual module. ويغنيك هذا النهج عن الوصول إلى القيمة من الشيفرة التي تستخدم APIs الخاصة بـ Vite.
+وإذا كان بإمكان شيفرتك العمل في بيئة التشغيل (runtime) نفسها التي تعمل فيها الـ modules الخاصة بالمستخدم (أي أنها لا تعتمد على APIs خاصة بـ Node.js)، فيمكنك استخدام virtual module. ويغنيك هذا النهج عن الوصول إلى القيمة من الشيفرة التي تستخدم APIs الخاصة بـ Vite.
 
 ```ts
 // code using the Vite's APIs
@@ -215,7 +215,7 @@ export function createHandler(input) {
 }
 ```
 
-فمثلًا لاستدعاء `transformIndexHtml` على module المستخدم، يمكن استخدام الـ plugin التالي:
+فمثلًا لاستدعاء `transformIndexHtml` على الـ module الخاص بالمستخدم، يمكن استخدام الـ plugin التالي:
 
 ```ts {13-21}
 function vitePluginVirtualIndexHtml(): Plugin {
@@ -246,7 +246,7 @@ function vitePluginVirtualIndexHtml(): Plugin {
 }
 ```
 
-وإذا كانت شيفرتك تتطلب APIs خاصة بـ Node.js، فيمكنك استخدام `hot.send` للتواصل مع الشيفرة التي تستخدم APIs الخاصة بـ Vite من modules المستخدم. لكن انتبه إلى أن هذا النهج قد لا يعمل بالطريقة نفسها بعد عملية البناء.
+وإذا كانت شيفرتك تتطلب APIs خاصة بـ Node.js، فيمكنك استخدام `hot.send` للتواصل مع الشيفرة التي تستخدم APIs الخاصة بـ Vite من الـ modules الخاصة بالمستخدم. لكن انتبه إلى أن هذا النهج قد لا يعمل بالطريقة نفسها بعد عملية البناء.
 
 ```ts
 // code using the Vite's APIs
@@ -311,7 +311,7 @@ export function createHandler(input) {
 
 في الـ CLI، سيظل استدعاء `vite build` و`vite build --ssr` يبني بيئة (environment) العميل وحدها وبيئة الـ ssr وحدها، حفاظًا على التوافق مع الإصدارات السابقة.
 
-وعند ضبط الخيار `builder` (حتى لو كان كائنًا (object) فارغًا `{}`، وهو ما يفعله `vite build --app`)، يفعّل `vite build` صراحةً (opt in) بناء التطبيق كله بدلًا من ذلك. وسيصبح هذا هو الافتراضي في إصدار major قادم. وفي هذا الوضع ينشئ Vite نسخة `ViteBuilder` (المكافئ وقت البناء لـ `ViteDevServer`) ويستخدمها لبناء كل البيئات المضبوطة للإنتاج. وتُبنى البيئات افتراضيًا على التوالي بحسب ترتيبها في السجل `environments`.
+وعند ضبط الخيار `builder`، حتى لو كان كائنًا (object) فارغًا `{}` كما يفعل `vite build --app`، يفعّل `vite build` صراحةً (opt in) بناء التطبيق كله بدلًا من ذلك. وسيصبح هذا هو الافتراضي في إصدار major قادم. وفي هذا الوضع ينشئ Vite نسخة `ViteBuilder`، وهي المكافئ وقت البناء (build time) لـ `ViteDevServer`، ويستخدمها لبناء كل البيئات المضبوطة للإنتاج. وتُبنى البيئات افتراضيًا على التوالي بحسب ترتيبها في السجل `environments`.
 
 ### ضبط بناء التطبيق باستخدام `builder.buildApp` {#configuring-the-app-build-with-builder-buildapp}
 
@@ -367,7 +367,7 @@ export default defineConfig({
 
 ### البناء برمجيًا باستخدام `createBuilder` {#building-programmatically-with-createbuilder}
 
-لتشغيل بناء التطبيق من شيفرتك، استخدم `createBuilder` بدلًا من الدالة (function) المستقلة `build`. فـ `createBuilder` هي المكافئ وقت البناء لـ `createServer`: إذ تعمل resolve للإعدادات وتُرجع `ViteBuilder`، وتبني دالته `buildApp` كل البيئات (environment) المضبوطة. ويمكنك أيضًا بناء بيئة واحدة بـ `builder.build(environment)`.
+لتشغيل بناء التطبيق من شيفرتك، استخدم `createBuilder` بدلًا من الدالة (function) المستقلة `build`. فـ `createBuilder` هي المكافئ وقت البناء (build time) لـ `createServer`: إذ تعمل resolve للإعدادات وتُرجع `ViteBuilder`، وتبني دالته `buildApp` كل البيئات (environment) المضبوطة. ويمكنك أيضًا بناء بيئة واحدة بـ `builder.build(environment)`.
 
 ```js [build.js]
 import { createBuilder } from 'vite'

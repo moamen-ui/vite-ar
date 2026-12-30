@@ -14,7 +14,7 @@
 
 ## الدافع {#motivation}
 
-مواءمة خطَّي معالجة الـ plugins في التطوير والبناء.
+مواءمة خطَّي معالجة الـ plugins (pipeline) في التطوير والبناء.
 
 ## دليل الـ migration {#migration-guide}
 

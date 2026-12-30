@@ -81,7 +81,7 @@ export const onClick = async () => {
 
 ونوصي الآن باستخدام الـ subpath imports بدلًا من [`resolve.alias`](/config/shared-options#resolve-alias) أو [tsconfig paths](/config/shared-options#resolve-tsconfigpaths)، لأنها مدعومة في Node.js وTypeScript.
 
-### اكتشاف عمليات CLI المكررة {#duplicate-cli-process-detection}
+### اكتشاف عمليات الـ CLI المكررة {#duplicate-cli-process-detection}
 
 يكتشف Vite الآن عمليات الـ CLI المكررة. فإذا شغّلت dev server للمشروع نفسه بخيار مشابه بينما هناك واحد قيد العمل، ينتهي Vite بخطأ مع رسالة توضّح ذلك، فيتجنب تشغيل المشروع نفسه مرتين:
 
@@ -106,9 +106,9 @@ const instance = await WebAssembly.instantiate(mod, {
 
 لمزيد من التفاصيل، انظر [الدليل](/guide/features#esm-integration).
 
-### وضع التطوير المعتمد على الـ bundle للـ SSR (تجريبي إلى حد كبير) {#highly-experimental-bundled-dev-mode-for-ssr}
+### وضع الـ bundled dev للـ SSR (تجريبي إلى حد كبير) {#highly-experimental-bundled-dev-mode-for-ssr}
 
-صار متاحًا دعم تجريبي إلى حد كبير لوضع التطوير المعتمد على الـ bundle للـ SSR. وهذا هو الأساس لدعم هذا الوضع في الـ metaframeworks. وسنواصل العمل عليه.
+صار متاحًا دعم تجريبي إلى حد كبير لوضع الـ bundled dev للـ SSR. وهذا هو الأساس لدعم هذا الوضع في الـ metaframeworks. وسنواصل العمل عليه.
 
 ## تغييرات أخرى {#other-changes}
 

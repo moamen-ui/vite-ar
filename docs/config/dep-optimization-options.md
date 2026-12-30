@@ -87,7 +87,7 @@ export default defineConfig({
 - **النوع:** `boolean`
 - **الافتراضي:** `true`
 
-عند تفعيل هذا الخيار، يحتجز Vite نتائج أول تحسين للـ dependencies إلى أن تُفحص جميع الـ static imports عند الـ cold start. وهذا يتجنب الحاجة إلى إعادة تحميل الصفحة كاملة عند اكتشاف dependencies جديدة تؤدي إلى توليد chunks مشتركة جديدة. وإذا كان الـ scanner يعثر على جميع الـ dependencies، إضافةً إلى ما حُدِّد صراحةً في `include`، فمن الأفضل تعطيل هذا الخيار ليعالج المتصفح مزيدًا من الطلبات (request) بالتوازي.
+عند تفعيل هذا الخيار، يحتجز Vite نتائج أول تحسين للـ dependencies إلى أن تُفحص جميع الـ static imports عند الـ cold start. وهذا يتجنب الحاجة إلى إعادة تحميل الصفحة كاملة عند اكتشاف dependencies جديدة تؤدي إلى توليد chunks مشتركة جديدة. وإذا كان الـ scanner يعثر على جميع الـ dependencies، إضافةً إلى ما حُدِّد صراحةً في `include`، فمن الأفضل تعطيل هذا الخيار ليعالج المتصفح مزيدًا من الطلبات (request) بالتوازي (parallel).
 
 ## optimizeDeps.disabled <NonInheritBadge /> {#optimizedeps-disabled}
 

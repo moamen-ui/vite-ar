@@ -72,7 +72,7 @@ export default defineConfig({
 
 ولا يلزم إعادة تشغيل خطوة الـ pre-bundling إلا عند تغيّر أحد ما سبق.
 
-وإذا أردت لسبب ما أن تجبر Vite على إعادة عمل bundle للـ dependencies، فيمكنك إما تشغيل الـ dev server بالخيار `--force` في سطر الأوامر، أو حذف مجلد الـ cache المسمى `node_modules/.vite` يدويًا.
+وإذا أردت لسبب ما أن تجبر Vite على إعادة عمل bundle للـ dependencies، فيمكنك إما تشغيل الـ dev server بالخيار `--force` في سطر الأوامر، أو حذف مجلد الـ cache المسمّى `node_modules/.vite` يدويًا.
 
 ### الـ cache في المتصفح {#browser-cache}
 

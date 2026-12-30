@@ -45,7 +45,7 @@ _23 يوليو 2022_ - اطّلع على [الإعلان عن Vite 4.0](./announ
 
 ## توثيق جديد {#new-documentation}
 
-انتقل إلى [vite.dev](https://vite.dev) لتستمتع بتوثيق الإصدار 3 الجديد. يستخدم Vite الآن السمة الافتراضية الجديدة من [VitePress](https://vitepress.vuejs.org)، وفيها وضع داكن مذهل إلى جانب ميزات أخرى.
+انتقل إلى [vite.dev](https://vite.dev) لتستمتع بتوثيق الإصدار 3 الجديد. يستخدم Vite الآن الـ theme الافتراضي الجديد من [VitePress](https://vitepress.vuejs.org)، وفيها وضع داكن مذهل إلى جانب ميزات أخرى.
 
 [![الصفحة الرئيسية لتوثيق Vite](../images/v3-docs.webp)](https://vite.dev)
 
@@ -61,7 +61,7 @@ _23 يوليو 2022_ - اطّلع على [الإعلان عن Vite 4.0](./announ
 
 ## قوالب Vite الأولية في create-vite {#create-vite-starter-templates}
 
-كانت قوالب (template) [create-vite](/guide/#trying-vite-online) أداة رائعة لتجربة Vite بسرعة مع إطار العمل (framework) المفضل لديك. وفي Vite 3 حصلت جميع القوالب على سمة جديدة تنسجم مع التوثيق الجديد. افتحها على الإنترنت وابدأ تجربة Vite 3 الآن:
+كانت قوالب (template) [create-vite](/guide/#trying-vite-online) أداة رائعة لتجربة Vite بسرعة مع إطار العمل (framework) المفضل لديك. وفي Vite 3 حصلت جميع القوالب على theme جديد ينسجم مع التوثيق الجديد. افتحها على الإنترنت وابدأ تجربة Vite 3 الآن:
 
 <div class="stackblitz-links">
 <a target="_blank" href="https://vite.new"><img width="75" height="75" src="../images/vite.svg" alt="شعار Vite"></a>
@@ -101,7 +101,7 @@ _23 يوليو 2022_ - اطّلع على [الإعلان عن Vite 4.0](./announ
 }
 </style>
 
-صارت السمة مشتركة بين جميع القوالب. وهذا يساعد على إيضاح نطاق هذه القوالب الأولية بوصفها قوالب بسيطة للبدء مع Vite. أما للحصول على حلول أكمل تشمل الـ linting وإعداد الاختبارات وميزات أخرى، فتوجد قوالب رسمية مبنية على Vite لبعض الأطر، مثل [create-vue](https://github.com/vuejs/create-vue) و[create-svelte](https://github.com/sveltejs/kit). وهناك قائمة يصونها المجتمع للقوالب في [Awesome Vite](https://github.com/vitejs/awesome-vite#templates).
+صار الـ theme مشتركًا بين جميع القوالب. وهذا يساعد على إيضاح نطاق هذه القوالب الأولية بوصفها قوالب بسيطة للبدء مع Vite. أما للحصول على حلول أكمل تشمل الـ linting وإعداد الاختبارات وميزات أخرى، فتوجد قوالب رسمية مبنية على Vite لبعض الأطر، مثل [create-vue](https://github.com/vuejs/create-vue) و[create-svelte](https://github.com/sveltejs/kit). وهناك قائمة يصونها المجتمع للقوالب في [Awesome Vite](https://github.com/vitejs/awesome-vite#templates).
 
 ## تحسينات التطوير {#dev-improvements}
 
@@ -221,7 +221,7 @@ init().then((instance) => {
 
 ## إصلاح الأخطاء {#bug-fixing}
 
-قاد [@bluwyoo](https://twitter.com/bluwyoo) و[@sapphi_red](https://twitter.com/sapphi_red)، اللذان انضما إلى فريق Vite حديثًا، ماراثونًا لفرز الـ issues. وخلال الأشهر الثلاثة الماضية انخفض عدد الـ issues المفتوحة في Vite من 770 إلى 400. وتحقق هذا الانخفاض في وقت كان فيه عدد الـ PRs المفتوحة حديثًا في أعلى مستوياته على الإطلاق. وفي الوقت نفسه أعدّ [@haoqunjiang](https://twitter.com/haoqunjiang) [نظرة شاملة على الـ issues الخاصة بـ Vite](https://github.com/vitejs/vite/discussions/8232).
+بعد انضمام [@bluwyoo](https://twitter.com/bluwyoo) و[@sapphi_red](https://twitter.com/sapphi_red) حديثًا إلى فريق Vite، أُطلق بقيادتهما ماراثون لفرز الـ issues. وخلال الأشهر الثلاثة الماضية انخفض عدد الـ issues المفتوحة في Vite من 770 إلى 400. وتحقق هذا الانخفاض في وقت كان فيه عدد الـ PRs المفتوحة حديثًا في أعلى مستوياته على الإطلاق. وفي الوقت نفسه أعدّ [@haoqunjiang](https://twitter.com/haoqunjiang) [نظرة شاملة على الـ issues الخاصة بـ Vite](https://github.com/vitejs/vite/discussions/8232).
 
 [![رسم بياني للـ issues والـ pull requests المفتوحة في Vite](../images/v3-open-issues-and-PRs.webp)](https://www.repotrends.com/vitejs/vite)
 
@@ -232,7 +232,7 @@ init().then((instance) => {
 - لم يعد Vite يدعم Node.js 12 / 13 / 15 بعدما بلغت نهاية دعمها (EOL). صار Node.js 14.18+ / 16+ مطلوبًا الآن.
 - يُنشر Vite الآن بصيغة ESM، مع proxy بصيغة CJS يشير إلى الـ entry الخاص بـ ESM للحفاظ على التوافق.
 - يستهدف الحد الأدنى للمتصفحات الحديثة الآن المتصفحات التي تدعم ميزات [native ES Modules](https://caniuse.com/es6-module) و[native ESM dynamic import](https://caniuse.com/es6-module-dynamic-import) و[`import.meta`](https://caniuse.com/mdn-javascript_operators_import_meta).
-- صارت امتدادات ملفات JS في الـ SSR ووضع الـ library mode تستخدم امتدادًا صالحًا (`js` أو `mjs` أو `cjs`) لـ entries وchunks الـ JS الناتجة، بحسب صيغتها ونوع الـ package.
+- صارت امتدادات ملفات JS في الـ SSR والـ library mode تستخدم امتدادًا صالحًا (`js` أو `mjs` أو `cjs`) لـ entries وchunks الـ JS الناتجة، بحسب صيغتها ونوع الـ package.
 
 لمزيد من التفاصيل، انظر [دليل الـ migration](https://v3.vite.dev/guide/migration.html).
 
@@ -245,7 +245,7 @@ init().then((instance) => {
 - رقّى Vite إلى [pnpm 7](https://pnpm.io/) تماشيًا مع بقية المنظومة.
 - نُقلت الـ playgrounds إلى [`/playgrounds`](https://github.com/vitejs/vite/tree/main/playground) خارج مجلد الـ packages.
 - صارت الـ packages والـ playgrounds `"type": "module"`.
-- صار الـ bundling للـ plugins يتم الآن باستخدام [unbuild](https://github.com/unjs/unbuild)، ونُقل [plugin-vue-jsx](https://github.com/vitejs/vite-plugin-vue/tree/main/packages/plugin-vue-jsx) و[plugin-legacy](https://github.com/vitejs/vite/tree/main/packages/plugin-legacy) إلى TypeScript.
+- صار Vite يعمل bundle للـ plugins الآن باستخدام [unbuild](https://github.com/unjs/unbuild)، ونُقل [plugin-vue-jsx](https://github.com/vitejs/vite-plugin-vue/tree/main/packages/plugin-vue-jsx) و[plugin-legacy](https://github.com/vitejs/vite/tree/main/packages/plugin-legacy) إلى TypeScript.
 
 ## المنظومة جاهزة للإصدار 3 {#the-ecosystem-is-ready-for-v3}
 
@@ -253,19 +253,19 @@ init().then((instance) => {
 
 ## شكر وتقدير {#acknowledgments}
 
-Vite 3 ثمرة جهد جماعي لأعضاء [فريق Vite](/team) الذين عملوا مع القائمين على مشاريع المنظومة وغيرهم من المساهمين في نواة Vite.
+جاء Vite 3 ثمرة جهد جماعي لأعضاء [فريق Vite](/team) الذين عملوا مع القائمين على مشاريع المنظومة وغيرهم من المساهمين في نواة Vite.
 
 نريد أن نشكر كل من نفّذ ميزات وإصلاحات، وقدّم ملاحظات، وشارك في Vite 3:
 
 - أعضاء فريق Vite [@youyuxi](https://twitter.com/youyuxi) و[@patak_dev](https://twitter.com/patak_dev) و[@antfu7](https://twitter.com/antfu7) و[@bluwyoo](https://twitter.com/bluwyoo) و[@sapphi_red](https://twitter.com/sapphi_red) و[@haoqunjiang](https://twitter.com/haoqunjiang) و[@poyoho](https://github.com/poyoho) و[@Shini_92](https://twitter.com/Shini_92) و[@retropragma](https://twitter.com/retropragma).
 - [@benmccann](https://github.com/benmccann) و[@danielcroe](https://twitter.com/danielcroe) و[@brillout](https://twitter.com/brillout) و[@sheremet_va](https://twitter.com/sheremet_va) و[@userquin](https://twitter.com/userquin) و[@enzoinnocenzi](https://twitter.com/enzoinnocenzi) و[@maximomussini](https://twitter.com/maximomussini) و[@IanVanSchooten](https://twitter.com/IanVanSchooten) و[فريق Astro](https://astro.build/)، وجميع القائمين الآخرين على أطر العمل (framework) والـ plugins في المنظومة ممن ساعدوا في تشكيل الإصدار 3.
-- [@dominikg](https://github.com/dominikg) على عمله في vite-ecosystem-ci.
-- [@ZoltanKochan](https://twitter.com/ZoltanKochan) على عمله في [pnpm](https://pnpm.io/)، وعلى سرعة استجابته حين احتجنا إلى دعم فيه.
+- [@dominikg](https://github.com/dominikg) على العمل في vite-ecosystem-ci.
+- [@ZoltanKochan](https://twitter.com/ZoltanKochan) على العمل في [pnpm](https://pnpm.io/)، وعلى سرعة الاستجابة حين احتجنا إلى دعم.
 - [@rixo](https://github.com/rixo) على دعم HMR Partial Accept.
-- [@KiaKing85](https://twitter.com/KiaKing85) على تجهيز السمة لإصدار Vite 3، و[@\_brc_dd](https://twitter.com/_brc_dd) على عمله في الأجزاء الداخلية من VitePress.
+- [@KiaKing85](https://twitter.com/KiaKing85) على تجهيز الـ theme لإصدار Vite 3، و[@\_brc_dd](https://twitter.com/_brc_dd) على العمل في الأجزاء الداخلية من VitePress.
 - [@CodingWithCego](https://twitter.com/CodingWithCego) على الترجمة الإسبانية الجديدة، و[@ShenQingchuan](https://twitter.com/ShenQingchuan) و[@hiro-lapis](https://github.com/hiro-lapis) وغيرهما في فريقي الترجمة الصينية واليابانية على إبقاء التوثيق المترجم محدّثًا.
 
-ونشكر أيضًا الأفراد والشركات الذين يرعون فريق Vite، والشركات التي تستثمر في تطوير Vite: فبعض عمل [@antfu7](https://twitter.com/antfu7) على Vite والمنظومة جزء من وظيفته في [Nuxt Labs](https://nuxtlabs.com/)، وقد وظّفت [StackBlitz](https://stackblitz.com/) [@patak_dev](https://twitter.com/patak_dev) للعمل بدوام كامل على Vite.
+ونشكر أيضًا الأفراد والشركات الذين يرعون فريق Vite، والشركات التي تستثمر في تطوير Vite: فبعض عمل [@antfu7](https://twitter.com/antfu7) على Vite والمنظومة يندرج ضمن الوظيفة في [Nuxt Labs](https://nuxtlabs.com/)، وقد وظّفت [StackBlitz](https://stackblitz.com/) [@patak_dev](https://twitter.com/patak_dev) للعمل بدوام كامل على Vite.
 
 ## ما التالي {#what-s-next}
 

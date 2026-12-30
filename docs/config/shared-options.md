@@ -70,7 +70,7 @@ export default defineConfig({
 ```
 
 ::: tip ملاحظة
-إذا كنت تستخدم TypeScript، فتأكد من إضافة تعريفات الأنواع (type declarations) في الملف `vite-env.d.ts` للحصول على فحص الأنواع والإكمال التلقائي (IntelliSense).
+إذا كنت تستخدم TypeScript، فتأكد من إضافة تعريفات الأنواع (type declarations) في الملف `vite-env.d.ts` للحصول على فحص الأنواع (type checking) والإكمال التلقائي (IntelliSense).
 
 مثال:
 
@@ -114,7 +114,7 @@ declare const __APP_VERSION__: string
 
 ترتيب المدخلات مهم، إذ تُطبَّق القواعد المعرّفة أولًا قبل غيرها.
 
-عند عمل alias إلى مسارات في نظام الملفات، استخدم دائمًا مسارات مطلقة. فقيم الـ alias النسبية تُستخدم كما هي ولا يعمل Vite resolve لها إلى مسارات في نظام الملفات.
+عند عمل alias إلى مسارات في نظام الملفات، استخدم دائمًا مسارات مطلقة (absolute). فقيم الـ alias النسبية (relative) تُستخدم كما هي ولا يعمل Vite resolve لها إلى مسارات في نظام الملفات.
 
 ويمكن تحقيق الـ resolution المخصص الأكثر تقدمًا عبر [الـ plugins](/guide/api-plugin).
 
@@ -171,7 +171,7 @@ resolve: {
 
 شروط (conditions) إضافية مسموح بها عند عمل resolve لـ [Conditional Exports](https://nodejs.org/api/packages.html#packages_conditional_exports) من الـ package.
 
-قد تحتوي الـ package ذات الـ conditional exports على الحقل `exports` التالي في ملف `package.json`:
+قد يحتوي الـ package ذو الـ conditional exports على الحقل `exports` التالي في ملف `package.json`:
 
 ```json
 {
@@ -211,7 +211,7 @@ resolve: {
 - **النوع:** `boolean`
 - **الافتراضي:** `false`
 
-يجعل تفعيل هذا الإعداد Vite يحدّد هوية الملف بمساره الأصلي (أي المسار دون اتباع الروابط الرمزية (symlink)) بدلًا من مساره الحقيقي (أي المسار بعد اتباع الروابط الرمزية).
+يجعل تفعيل هذا الإعداد Vite يحدّد هوية الملف بمساره الأصلي، أي المسار دون اتباع الروابط الرمزية (symlink)، بدلًا من مساره الحقيقي، أي المسار بعد اتباع الروابط الرمزية.
 
 - **ذو صلة:** [esbuild#preserve-symlinks](https://esbuild.github.io/api/#preserve-symlinks)، [webpack#resolve.symlinks
   ](https://webpack.js.org/configuration/resolve/#resolvesymlinks)
@@ -337,7 +337,7 @@ export default defineConfig({
 
 - **النوع:** `Record<string, object>`
 
-يحدّد الخيارات التي تُمرَّر إلى معالجات CSS المسبقة (pre-processors). وتُستخدم امتدادات الملفات مفاتيح (key) لهذه الخيارات. ويمكن الاطلاع على الخيارات المدعومة لكل معالج في توثيقه الخاص:
+يحدّد الخيارات التي تُمرَّر إلى معالجات CSS المسبقة (pre-processor). وتُستخدم امتدادات الملفات مفاتيح (key) لهذه الخيارات. ويمكن الاطلاع على الخيارات المدعومة لكل معالج في توثيقه الخاص:
 
 - `sass`/`scss`:
   - يستخدم `sass-embedded` إذا كان مثبّتًا، وإلا فيستخدم `sass`. وللحصول على أفضل أداء يُنصح بتثبيت الـ package المسمّى `sass-embedded`.
@@ -373,7 +373,7 @@ export default defineConfig({
 
 - **النوع:** `string | ((source: string, filename: string) => (string | { content: string; map?: SourceMap }))`
 
-يمكن استخدام هذا الخيار لحقن شيفرة إضافية في محتوى كل ملف أنماط. لاحظ أنه إذا أضفت أنماطًا فعلية وليس مجرد متغيرات، فستتكرر تلك الأنماط في الـ bundle النهائي.
+يمكن استخدام هذا الخيار لحقن شيفرة إضافية في محتوى كل ملف أنماط. لاحظ أنه إذا أضفت أنماطًا فعلية وليس مجرد متغيرات (variable)، فستتكرر تلك الأنماط في الـ bundle النهائي.
 
 **مثال:**
 
@@ -390,7 +390,7 @@ export default defineConfig({
 ```
 
 ::: tip استيراد الملفات
-بما أن الشيفرة نفسها تُضاف في مقدمة ملفات موجودة في مجلدات مختلفة، فلن يعمل Vite resolve للمسارات النسبية بشكل صحيح. استخدم بدلًا منها مسارات مطلقة أو [الـ aliases](#resolve-alias).
+بما أن الشيفرة نفسها تُضاف في مقدمة ملفات موجودة في مجلدات مختلفة، فلن يعمل Vite resolve للمسارات النسبية (relative) بشكل صحيح. استخدم بدلًا منها مسارات مطلقة (absolute) أو [الـ aliases](#resolve-alias).
 :::
 
 ## css.preprocessorMaxWorkers {#css-preprocessormaxworkers}
@@ -518,7 +518,7 @@ export default defineConfig({
 
 يحدّد [أنماط picomatch](https://github.com/micromatch/picomatch#globbing-features) إضافية تُعامَل على أنها من الـ assets الثابتة (static)، بحيث:
 
-- تُستثنى من سلسلة تحويل الـ plugins عند الإشارة إليها من HTML أو طلبها مباشرةً عبر `fetch` أو XHR.
+- تُستثنى من خط معالجة الـ plugins (pipeline) عند الإشارة إليها من ملف HTML أو طلبها مباشرةً عبر `fetch` أو XHR.
 
 - يُرجع استيرادها من JS سلسلة نصية (string) تمثّل الـ URL الذي عمل Vite resolve له (يمكن تجاوز هذا السلوك إذا كان لديك plugin يستخدم `enforce: 'pre'` ليعالج نوع الـ asset بطريقة مختلفة).
 
@@ -593,7 +593,7 @@ export default defineConfig({
 - **النوع:** `string | string[]`
 - **الافتراضي:** `VITE_`
 
-تُتاح متغيرات البيئة (environment variable) التي تبدأ بـ `envPrefix` للشيفرة المصدرية في جهة العميل عبر `import.meta.env`.
+تُتاح متغيرات البيئة (environment variable) التي تبدأ بـ `envPrefix` للشيفرة المصدرية في جهة العميل (client) عبر `import.meta.env`.
 
 :::warning ملاحظات أمنية
 يجب ألا تُضبط `envPrefix` على `''`، لأن ذلك يكشف جميع متغيرات البيئة لديك ويتسبب في تسرّب غير متوقع لمعلومات حساسة. وسيرمي Vite خطأ عند اكتشاف `''`.
@@ -632,7 +632,7 @@ define: {
 
 لا يمكن للـ hooks المسمّاة `config` في الـ plugins تغيير الخيار `devtools`. اضبطه في إعدادات المستخدم بدلًا من ذلك.
 
-عند تثبيته، يوفّر `@vitejs/devtools` تعريفات الأنواع الخاصة بهذا الخيار:
+عند تثبيته، يوفّر `@vitejs/devtools` تعريفات الأنواع (type definitions) الخاصة بهذا الخيار:
 
 ```ts
 import { defineConfig } from 'vite'
@@ -650,7 +650,7 @@ export default defineConfig({
 
 - **النوع:** `string`
 
-مسار ملف إعدادات TypeScript الذي يستخدمه Vite. يعمل Vite resolve للمسارات النسبية انطلاقًا من [جذر المشروع (`root`)](#root).
+مسار ملف إعدادات TypeScript الذي يستخدمه Vite. يعمل Vite resolve للمسارات النسبية (relative) انطلاقًا من [جذر المشروع (`root`)](#root).
 
 عندما لا يُضبط هذا الخيار، يكتشف Vite أقرب `tsconfig.json` مطابق لكل ملف. لمزيد من التفاصيل، انظر [خيارات مصرّف TypeScript](/guide/features#typescript-compiler-options).
 
@@ -665,6 +665,6 @@ export default defineConfig({
 - **النوع:** `Record<string, 'warn' | undefined>`
 - **ذو صلة:** [التغييرات الكاسرة](/changes/)
 
-يفعّل تغييرات كاسرة (breaking change) مستقبلية للتحضير لـ migration سلسة إلى الإصدار major التالي من Vite. وقد تُحدَّث القائمة أو تُضاف إليها عناصر أو تُحذف منها في أي وقت مع تطوير ميزات جديدة.
+يفعّل تغييرات كاسرة (breaking change) مستقبلية للتحضير لـ migration سلس إلى الإصدار major التالي من Vite. وقد تُحدَّث القائمة أو تُضاف إليها عناصر أو تُحذف منها في أي وقت مع تطوير ميزات جديدة.
 
 انظر صفحة [التغييرات الكاسرة](/changes/) لتفاصيل الخيارات الممكنة.

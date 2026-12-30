@@ -6,10 +6,10 @@
 ويفترض هذا الدليل أيضًا أن لديك خبرة سابقة في العمل مع الـ SSR في إطار العمل الذي تختاره، ولذلك يركّز فقط على تفاصيل التكامل الخاصة بـ Vite.
 :::
 
-:::warning API منخفضة المستوى
-هذه الـ API منخفضة المستوى، وهي موجهة لمؤلفي المكتبات وأطر العمل. وإذا كان هدفك إنشاء تطبيق، فاطّلع أولًا على الـ plugins والأدوات الأعلى مستوى للـ SSR في [قسم Awesome Vite SSR](https://github.com/vitejs/awesome-vite#ssr). ومع ذلك، فقد بُنيت تطبيقات كثيرة بنجاح مباشرةً على الـ API منخفضة المستوى الأصلية في Vite.
+:::warning الـ API منخفض المستوى
+هذا الـ API منخفض المستوى، وهو موجّه لمؤلفي المكتبات وأطر العمل. وإذا كان هدفك إنشاء تطبيق، فاطّلع أولًا على الـ plugins والأدوات الأعلى مستوى للـ SSR في [قسم Awesome Vite SSR](https://github.com/vitejs/awesome-vite#ssr). ومع ذلك، فقد بُنيت تطبيقات كثيرة بنجاح مباشرةً على الـ API منخفض المستوى الأصلي في Vite.
 
-ويعمل Vite حاليًا على API محسّنة للـ SSR عبر [الـ Environment API](https://github.com/vitejs/vite/discussions/16358). افتح الرابط لمزيد من التفاصيل.
+ويعمل Vite حاليًا على API محسّن للـ SSR عبر [الـ Environment API](https://github.com/vitejs/vite/discussions/16358). افتح الرابط لمزيد من التفاصيل.
 :::
 
 ## مشاريع تجريبية {#example-projects}
@@ -49,7 +49,7 @@
 
 ## المنطق الشرطي {#conditional-logic}
 
-إذا احتجت إلى تنفيذ منطق شرطي بحسب ما إذا كانت الشيفرة تعمل في الـ SSR أو في العميل، فيمكنك استخدام:
+إذا احتجت إلى تنفيذ منطق شرطي بحسب ما إذا كانت الشيفرة تعمل في الـ SSR أو في العميل (client)، فيمكنك استخدام:
 
 ```js twoslash
 import 'vite/client'
@@ -59,7 +59,7 @@ if (import.meta.env.SSR) {
 }
 ```
 
-وتُستبدل هذه القيمة استبدالًا ثابتًا أثناء البناء، ولذلك تتيح الـ tree-shaking للفروع غير المستخدمة.
+وتُستبدل هذه القيمة أثناء البناء استبدالًا ثابتًا (static)، ولذلك تتيح الـ tree-shaking للفروع غير المستخدمة.
 
 ## إعداد الـ dev server {#setting-up-the-dev-server}
 
@@ -269,11 +269,11 @@ const html = await vueServerRenderer.renderToString(app, ctx)
 
 ## الـ dependencies الخارجية في الـ SSR {#ssr-externals}
 
-افتراضيًا، يعمل Vite externalize للـ dependencies وإخراجها من نظام الـ modules المحوَّلة الخاص بالـ SSR في Vite عند تشغيل الـ SSR. وهذا يسرّع التطوير والبناء معًا.
+افتراضيًا، يعمل Vite externalize للـ dependencies عند تشغيل الـ SSR، فتبقى خارج نظام تحويل الـ modules الخاص بالـ SSR في Vite. وهذا يسرّع التطوير والبناء معًا.
 
-وإذا احتاجت dependency إلى أن يحوّلها مسار Vite، كأن تستخدم ميزات Vite دون تصريف، فيمكن إضافتها إلى [`ssr.noExternal`](../config/ssr-options.md#ssr-noexternal).
+وإذا احتاجت dependency إلى أن يحوّلها مسار Vite، كأن تستخدم ميزات Vite دون transpile، فيمكن إضافتها إلى [`ssr.noExternal`](../config/ssr-options.md#ssr-noexternal).
 
-أما الـ linked dependencies فلا يعمل Vite externalize لها افتراضيًا للاستفادة من الـ HMR. وإذا لم يكن ذلك مرغوبًا، كأن تريد اختبار الـ dependencies كما لو لم تكن مرتبطة (linked)، فيمكنك إضافتها إلى [`ssr.external`](../config/ssr-options.md#ssr-external).
+أما الـ linked dependencies فلا يعمل Vite externalize لها افتراضيًا للاستفادة من الـ HMR. وإذا لم يكن ذلك مرغوبًا، كأن تريد اختبار الـ dependencies كما لو لم تكن linked، فيمكنك إضافتها إلى [`ssr.external`](../config/ssr-options.md#ssr-external).
 
 :::warning العمل مع الـ aliases
 إذا ضبطت aliases تعيد توجيه package إلى آخر، فقد يلزمك عمل alias للـ packages الفعلية في `node_modules` بدلًا من ذلك، حتى تعمل مع الـ dependencies التي يعمل Vite externalize لها في الـ SSR. ويدعم كل من [Yarn](https://classic.yarnpkg.com/en/docs/cli/add/#toc-yarn-add-alias) و[pnpm](https://pnpm.io/aliases/) عمل alias عبر البادئة (prefix) `npm:`.
@@ -307,12 +307,12 @@ export function mySSRPlugin() {
 والكائن options في `load` و`transform` اختياري. ولا يستخدمه Rollup حاليًا، لكنه قد يوسّع هذه الـ hooks بمعلومات إضافية (metadata) في المستقبل.
 
 :::tip ملاحظة
-قبل Vite 2.7، كان يُبلَّغ الـ plugin hooks بذلك عبر المعامل (parameter) الموضعي `ssr` بدلًا من الكائن `options`. وقد حُدّثت كل أطر العمل والـ plugins الرئيسية، لكنك قد تجد مقالات قديمة تستخدم الـ API السابقة.
+قبل Vite 2.7، كان يُبلَّغ الـ plugin hooks بذلك عبر المعامل (parameter) الموضعي `ssr` بدلًا من الكائن `options`. وقد حُدّثت كل أطر العمل والـ plugins الرئيسية، لكنك قد تجد مقالات قديمة تستخدم الـ API السابق.
 :::
 
-## هدف الـ SSR {#ssr-target}
+## الـ SSR target {#ssr-target}
 
-الهدف الافتراضي لبناء الـ SSR هو بيئة (environment) Node، لكن يمكنك أيضًا تشغيل الخادم في Web Worker. ويختلف resolve لـ entry الـ packages من منصة إلى أخرى. ويمكنك ضبط الهدف ليكون Web Worker بتعيين `ssr.target` إلى `'webworker'`.
+الـ target الافتراضي لبناء الـ SSR هو بيئة (environment) Node، لكن يمكنك أيضًا تشغيل الخادم في Web Worker. ويختلف resolve لـ entry الـ packages من منصة إلى أخرى. ويمكنك ضبط الـ target ليكون Web Worker بتعيين `ssr.target` إلى `'webworker'`.
 
 ## الـ SSR Bundle {#ssr-bundle}
 

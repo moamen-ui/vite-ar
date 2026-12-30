@@ -98,6 +98,20 @@ Names stay English without «الـ»: Vite, Rolldown, Rollup, Oxc, esbuild, Lig
 | base path, public base path | المسار الأساسي؛ المسار الأساسي العام |
 | URL, HTML, CSS, JSON | «الـ URL»؛ «ملف HTML»؛ «ملف CSS» |
 | conditional config, intellisense | إعدادات مشروطة؛ الإكمال التلقائي (IntelliSense) |
+| extension of a browser, of React | «الـ extensions في المتصفح» (English, kind 1); of a file name: «امتداد الملف» |
+| plugin pipeline, transform pipeline | «خط معالجة الـ plugins»، «خط التحويل»; (pipeline) in brackets at the first use in a section |
+| technical preview | «نسخة تقنية تجريبية» |
+| regression | «الـ regressions» (English, kind 1) |
+| theme | «الـ theme» (English, kind 1; «سمة» is an HTML attribute) |
+| (AI) coding agent | «الـ coding agent»، «الـ coding agents» (English, kind 1) |
+| cold start, warm start | «الـ cold start»، «الـ warm start», no Arabic beside them |
+| rebase, rebasing of URLs | «يعمل rebase للـ URLs»، «الـ rebasing» (English, kind 1) |
+| bundled dev mode | «وضع الـ bundled dev»; the other name stays «وضع الـ full bundle» |
+| Deprecations (heading) | «الميزات المهملة» |
+| resolve a module, a path, options; resolved | «يعمل Vite resolve لـ…»، «بعد الـ resolve», never «يُحلّ», «المحلول» (a promise and DNS may keep «يُحلّ») |
+| bottleneck, performance bottlenecks | «عنق الزجاجة»، «اختناقات الأداء» (the heading and links to it) |
+| the Release Candidate box of the Environment API pages | the same Arabic on all five pages |
+| people who are thanked | no guess of their gender: «على العمل في …», not «على عمله» |
 
 ## Writing
 

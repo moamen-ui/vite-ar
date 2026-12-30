@@ -213,8 +213,8 @@ export { Foo, Bar }
 
 يستخدم تشغيل `vite build` بهذه الإعدادات Rollup preset موجّهًا لشحن المكتبات، ويُنتج صيغتين من الـ bundle:
 
-- `es` و`umd` (لـ entry واحد)
-- `es` و`cjs` (لعدة entries)
+- الصيغتان `es` و`umd` (لـ entry واحد)
+- الصيغتان `es` و`cjs` (لعدة entries)
 
 ويمكن ضبط الصيغ عبر الخيار [`build.lib.formats`](/config/build-options.md#build-lib).
 

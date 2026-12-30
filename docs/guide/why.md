@@ -12,7 +12,7 @@
 
 واتبع Vite نهجًا مختلفًا. فقد قسّم العمل إلى جزأين:
 
-- **الـ dependencies** (مكتبات نادرًا ما تتغير) يعمل Vite [pre-bundle](./dep-pre-bundling.md) لها مرة واحدة باستخدام أدوات أصلية سريعة، فتكون جاهزة فورًا.
+- **الـ dependencies** (مكتبات نادرًا ما تتغير) يعمل Vite [pre-bundle](./dep-pre-bundling.md) لها مرة واحدة باستخدام أدوات native سريعة، فتكون جاهزة فورًا.
 - **الشيفرة المصدرية** (شيفرة تطبيقك التي تتغير باستمرار) تُقدَّم عند الطلب عبر native ESM. فلا يحمّل المتصفح إلا ما يحتاج إليه للصفحة الحالية، ويحوّل Vite كل ملف عند طلبه.
 
 وهذا يعني أن تشغيل الـ dev server يكاد يكون فوريًا مهما كان حجم التطبيق. وعندما تعدّل ملفًا، يستخدم Vite الـ [Hot Module Replacement](./features.md#hot-module-replacement) (HMR) عبر native ESM لتحديث ذلك الـ module وحده في المتصفح، دون إعادة تحميل الصفحة كاملة ودون انتظار إعادة البناء.
@@ -29,9 +29,9 @@ _في الـ dev server القائم على الـ bundle، يعمل الـ dev 
 
 _في الـ dev server المعتمد على ESM، تُقدَّم الـ modules عند الطلب بحسب ما يطلبه المتصفح._
 
-لم يكن Vite أول أداة تستكشف هذا النهج. فقد كان [Snowpack](https://www.snowpack.dev/) رائدًا في التطوير unbundled وألهم الـ pre-bundling للـ dependencies في Vite. وألهمت أداة [WMR](https://github.com/preactjs/wmr) من فريق Preact الـ plugin API الموحّد الذي يعمل في التطوير والبناء معًا. وأثّرت أداة [@web/dev-server](https://modern-web.dev/docs/dev-server/overview/) في بنية الخادم (server) في Vite 1.0. وقد بنى Vite على هذه الأفكار وواصل السير بها.
+لم يكن Vite أول أداة تستكشف هذا النهج. فقد كان [Snowpack](https://www.snowpack.dev/) رائدًا في التطوير دون bundling وألهم الـ pre-bundling للـ dependencies في Vite. وألهمت أداة [WMR](https://github.com/preactjs/wmr) من فريق Preact الـ plugin API الموحّد الذي يعمل في التطوير والبناء معًا. وأثّرت أداة [@web/dev-server](https://modern-web.dev/docs/dev-server/overview/) في بنية الخادم (server) في Vite 1.0. وقد بنى Vite على هذه الأفكار وواصل السير بها.
 
-ورغم أن الـ unbundled ESM يعمل جيدًا أثناء التطوير، فإن تقديمه في الإنتاج ما زال غير فعّال بسبب الـ round trips الإضافية على الشبكة الناتجة عن الـ imports المتداخلة (nested). ولهذا [لا يزال الـ bundling ضروريًا](https://rolldown.rs/in-depth/why-bundlers) لبناء محسّن للإنتاج.
+ورغم أن ESM دون bundling يعمل جيدًا أثناء التطوير، فإن تقديمه في الإنتاج ما زال غير فعّال بسبب الـ round trips الإضافية على الشبكة الناتجة عن الـ imports المتداخلة (nested). ولهذا [لا يزال الـ bundling ضروريًا](https://rolldown.rs/in-depth/why-bundlers) لبناء محسّن للإنتاج.
 
 ## النمو مع المنظومة {#growing-with-the-ecosystem}
 
@@ -43,7 +43,7 @@ _في الـ dev server المعتمد على ESM، تُقدَّم الـ module
 
 اعتمد Vite في الأصل داخليًا على أداتين منفصلتين: [esbuild](https://esbuild.github.io/) للتصريف السريع أثناء التطوير، و[Rollup](https://rollupjs.org/) للتحسين الشامل في البناء للإنتاج. وقد نجح هذا، لكن صيانة مسارين أدخلت تباينات: اختلافًا في سلوك التحويل، وأنظمة منفصلة للـ plugins، وشيفرة ربط متزايدة للحفاظ على اتساقهما.
 
-وقد بُني [Rolldown](https://rolldown.rs/) ليوحّد الاثنين في bundler واحد: مكتوب بلغة Rust لسرعة أصلية، ومتوافق مع الـ plugin API نفسه الذي اعتمدت عليه المنظومة. ويستخدم [Oxc](https://oxc.rs/) للـ parsing والتحويل والـ minification. وهذا يمنح Vite toolchain متكاملًا من البداية إلى النهاية، تُصان فيه أداة البناء والـ bundler والمصرّف (compiler) معًا وتتطور كوحدة واحدة.
+وقد بُني [Rolldown](https://rolldown.rs/) ليوحّد الاثنين في bundler واحد: مكتوب بلغة Rust لسرعة native، ومتوافق مع الـ plugin API نفسه الذي اعتمدت عليه المنظومة. ويستخدم [Oxc](https://oxc.rs/) للـ parsing والتحويل والـ minification. وهذا يمنح Vite toolchain متكاملًا من البداية إلى النهاية، تُصان فيه أداة البناء والـ bundler والمصرّف (compiler) معًا وتتطور كوحدة واحدة.
 
 والنتيجة مسار واحد متسق من التطوير إلى [الإنتاج](./build.md). وأُجري الـ migration بعناية: فقد صدرت أولًا [نسخة تقنية تجريبية](https://voidzero.dev/posts/announcing-rolldown-vite) ليتحقق المتبنّون الأوائل من التغيير، وكشف ecosystem CI مشكلات التوافق مبكرًا، وحافظت طبقة توافق على الإعدادات الحالية.
 
@@ -51,9 +51,9 @@ _في الـ dev server المعتمد على ESM، تُقدَّم الـ module
 
 لا تزال بنية Vite تتطور. وتشكّل جهود عدة مستقبله:
 
-- **وضع الـ full bundle**: كان الـ unbundled ESM هو المقايضة (trade-off) الصحيحة عندما أُنشئ Vite، لأنه لم تكن هناك أداة سريعة بما يكفي وتملك في الوقت نفسه إمكانات الـ HMR والـ plugins اللازمة لعمل bundle أثناء التطوير. أما Rolldown فيغيّر ذلك. ولأن قواعد الشيفرة الكبيرة جدًا قد تعاني من بطء تحميل الصفحات بسبب العدد الكبير من طلبات (request) الشبكة الـ unbundled، يستكشف الفريق وضعًا يعمل فيه الـ dev server bundle للشيفرة بصورة مماثلة للإنتاج، فيقلل العبء الإضافي (overhead) على الشبكة.
+- **وضع الـ full bundle**: كان ESM دون bundling هو المقايضة (trade-off) الصحيحة عندما أُنشئ Vite، لأنه لم تكن هناك أداة سريعة بما يكفي وتملك في الوقت نفسه إمكانات الـ HMR والـ plugins اللازمة لعمل bundle أثناء التطوير. أما Rolldown فيغيّر ذلك. ولأن قواعد الشيفرة الكبيرة جدًا قد تعاني من بطء تحميل الصفحات بسبب العدد الكبير من طلبات (request) الشبكة دون bundling، يستكشف الفريق وضعًا يعمل فيه الـ dev server bundle للشيفرة بصورة مماثلة للإنتاج، فيقلل العبء الإضافي (overhead) على الشبكة.
 
-- **الـ Environment API**: بدلًا من اعتبار «client» و«SSR» الـ targets الوحيدين للبناء، يتيح [الـ Environment API](./api-environment-instances.md) لأطر العمل (framework) تعريف بيئات (environment) مخصصة (مثل edge runtimes وservice workers وغيرها من أهداف النشر)، لكل منها قواعدها الخاصة في resolve الـ modules وتنفيذها. ومع استمرار تنوّع أماكن تشغيل الشيفرة وكيفية تشغيلها، يتوسع نموذج Vite معه.
+- **الـ Environment API**: بدلًا من اعتبار «client» و«SSR» الـ targets الوحيدة للبناء، يتيح [الـ Environment API](./api-environment-instances.md) لأطر العمل (framework) تعريف بيئات (environment) مخصصة (مثل edge runtimes وservice workers وغيرها من أهداف النشر)، لكل منها قواعدها الخاصة في resolve الـ modules وتنفيذها. ومع استمرار تنوّع أماكن تشغيل الشيفرة وكيفية تشغيلها، يتوسع نموذج Vite معه.
 
 - **التطور مع JavaScript**: بفضل التعاون الوثيق بين Oxc وRolldown وVite، يمكن تبنّي ميزات اللغة والمعايير الجديدة بسرعة في الـ toolchain كاملًا، دون انتظار الـ dependencies في المشاريع الأصلية.
 

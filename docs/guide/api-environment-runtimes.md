@@ -3,7 +3,7 @@
 :::info Release candidate
 الـ Environment API في مرحلة الـ release candidate عمومًا. سنحافظ على استقرار الـ APIs بين إصدارات major لإتاحة الفرصة للمنظومة كي تجرّب عليها وتبني فوقها. لكن لاحظ أن [بعض الـ APIs المحددة](/changes/#considering) لا تزال تُعدّ تجريبية.
 
-نخطط لتثبيت هذه الـ APIs الجديدة (مع احتمال حدوث تغييرات كاسرة (breaking change)) في إصدار major مستقبلي، بعد أن يتاح للمشاريع downstream وقت لتجربة الميزات الجديدة والتحقق منها.
+نخطط لتثبيت هذه الـ APIs الجديدة، مع احتمال حدوث تغييرات كاسرة (breaking change)، في إصدار major مستقبلي، بعد أن يتاح للمشاريع downstream وقت لتجربة الميزات الجديدة والتحقق منها.
 
 الموارد:
 
@@ -80,7 +80,7 @@ const ssrEnvironment = server.environments.ssr
 
 تُسمّى الشيفرة المصدرية المحوّلة module، وتُحفظ العلاقات بين الـ modules المعالجة في كل بيئة داخل module graph. وتُرسل الشيفرة المحوّلة لهذه الـ modules إلى بيئات التشغيل المرتبطة بكل بيئة لتنفيذها. وعندما يُنفَّذ module في بيئة التشغيل، تُطلب الـ modules التي يستوردها، فتُشغَّل معالجة جزء من الـ module graph.
 
-يتيح الـ Module Runner في Vite تشغيل أي شيفرة بعد معالجتها أولًا بالـ plugins الخاصة بـ Vite. ويختلف عن `server.ssrLoadModule` لأن تنفيذ الـ runner منفصل عن الخادم. وهذا يتيح لمؤلفي المكتبات وأطر العمل (framework) بناء طبقة الاتصال الخاصة بهم بين خادم Vite والـ runner. ويتواصل المتصفح مع بيئته المقابلة عبر WebSocket الخاص بالخادم وعبر طلبات HTTP. أما الـ Module Runner في Node فيستطيع استدعاء الدوال (function) مباشرةً لمعالجة الـ modules لأنه يعمل في العملية نفسها. ويمكن لبيئات أخرى تشغيل الـ modules عبر الاتصال ببيئة تشغيل JavaScript مثل workerd أو Worker Thread كما يفعل Vitest.
+يتيح الـ Module Runner في Vite تشغيل أي شيفرة بعد معالجتها أولًا بالـ plugins الخاصة بـ Vite. ويختلف عن `server.ssrLoadModule` لأن تنفيذ الـ runner منفصل عن الخادم. وهذا يتيح لمؤلفي المكتبات وأطر العمل (framework) بناء طبقة الاتصال الخاصة بهم بين خادم Vite والـ runner. ويتواصل المتصفح مع بيئته المقابلة عبر الـ WebSocket الخاص بالخادم وعبر طلبات HTTP. أما الـ Module Runner في Node فيستطيع استدعاء الدوال (function) مباشرةً لمعالجة الـ modules لأنه يعمل في العملية نفسها. ويمكن لبيئات أخرى تشغيل الـ modules عبر الاتصال ببيئة تشغيل JavaScript مثل workerd أو Worker Thread كما يفعل Vitest.
 
 ```dot
 digraph module_runner {
@@ -194,7 +194,7 @@ export class ModuleRunner {
 }
 ```
 
-يتولى module evaluator في `ModuleRunner` تنفيذ الشيفرة. ويصدّر Vite `ESModulesEvaluator` دون إعداد، وهو يستخدم `new AsyncFunction` لتنفيذ الشيفرة. ويمكنك توفير تنفيذ خاص بك إذا كانت بيئة تشغيل JavaScript لديك لا تدعم تنفيذ الشيفرة غير الآمن (unsafe evaluation).
+يتولى الـ module evaluator في `ModuleRunner` تنفيذ الشيفرة. ويصدّر Vite `ESModulesEvaluator` دون إعداد، وهو يستخدم `new AsyncFunction` لتنفيذ الشيفرة. ويمكنك توفير تنفيذ خاص بك إذا كانت بيئة تشغيل JavaScript لديك لا تدعم تنفيذ الشيفرة غير الآمن (unsafe evaluation).
 
 يوفّر الـ module runner الدالة `import`. وعندما يطلق خادم Vite حدث (event) HMR المسمّى `full-reload`، يُعاد تنفيذ كل الـ modules المتأثرة. لاحظ أن الـ Module Runner لا يحدّث كائن (object) `exports` عند حدوث ذلك (بل يستبدله)، لذا ستحتاج إلى استدعاء `import` مرة أخرى أو جلب الـ module من `evaluatedModules` من جديد إذا كنت تعتمد على أحدث كائن `exports`.
 
@@ -433,7 +433,7 @@ await createServer({
 
 احرص على تنفيذ الحدثين `vite:client:connect` و`vite:client:disconnect` في الدالتين `on` و`off` عندما تكونان موجودتين. فيجب إصدار الحدث `vite:client:connect` عند إنشاء الاتصال، والحدث `vite:client:disconnect` عند إغلاقه. ويجب أن يحمل الكائن `HotChannelClient` الممرَّر إلى معالج (handler) الحدث (event) المرجع (reference) نفسه للاتصال نفسه.
 
-ومثال آخر يستخدم طلب HTTP للتواصل بين الـ runner والخادم:
+ومثال آخر يستخدم طلب (request) HTTP للتواصل بين الـ runner والخادم:
 
 ```ts
 import { ESModulesEvaluator, ModuleRunner } from 'vite/module-runner'

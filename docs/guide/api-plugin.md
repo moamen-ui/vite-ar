@@ -53,7 +53,7 @@ export default defineConfig({
 
 تُتجاهل الـ plugins ذات القيم falsy، ويمكن الاستفادة من ذلك لتفعيل الـ plugins أو تعطيلها بسهولة.
 
-ويقبل الخيار `plugins` أيضًا الـ presets التي تضم عدة plugins في عنصر واحد. وهذا مفيد للميزات المعقدة (مثل التكامل مع أطر العمل (framework)) التي تُنفَّذ باستخدام عدة plugins. وتُسوّى المصفوفة داخليًا إلى مصفوفة مسطحة.
+ويقبل الخيار `plugins` أيضًا الـ presets التي تضم عدة plugins في عنصر واحد. وهذا مفيد للميزات المعقدة، مثل التكامل مع أطر العمل (framework)، التي تُنفَّذ باستخدام عدة plugins. وتُسوّى المصفوفة داخليًا إلى مصفوفة مسطحة.
 
 ```js
 import frameworkDevTools from 'vite-plugin-framework-devtools'
@@ -140,7 +140,7 @@ import { msg } from 'virtual:my-module'
 console.log(msg)
 ```
 
-بما أن المحرف `\0` غير مسموح به في الـ URLs الخاصة بالـ imports في Vite، فإن المعرّف الافتراضي (virtual id) على الصورة `\0{id}` يُرمَّز أثناء التطوير في المتصفح إلى `/@id/__x00__{id}`. ويُفكّ ترميز المعرّف قبل دخوله إلى مسار معالجة الـ plugins، فلا تراه شيفرة الـ hooks في الـ plugins.
+بما أن المحرف `\0` غير مسموح به في الـ URLs الخاصة بالـ imports في Vite، فإن المعرّف الافتراضي (virtual id) على الصورة `\0{id}` يُرمَّز أثناء التطوير في المتصفح إلى `/@id/__x00__{id}`. ويُفكّ ترميز المعرّف قبل دخوله إلى خط معالجة الـ plugins (pipeline)، فلا تراه شيفرة الـ hooks في الـ plugins.
 
 ## الـ hooks الخاصة بـ Rolldown {#rolldown-hooks}
 
@@ -394,14 +394,14 @@ console.log(msg)
 - **الطريقة:** `async`، `sequential`
 - **النطاق:** [لكل بيئة](/guide/api-environment-plugins#per-environment-hooks-and-global-hooks)
 
-  يُستخدم هذا الـ hook المخصص لتحويل ملفات HTML التي تمثّل نقاط الدخول (entry point) مثل `index.html`. يستقبل الـ hook سلسلة نصية (string) تمثّل الـ HTML الحالي وسياق تحويل (transform context). ويكشف السياق عن نسخة [`ViteDevServer`](./api-javascript#vitedevserver) أثناء التطوير، وعن الـ output bundle الخاص بـ Rollup أثناء البناء.
+  يُستخدم هذا الـ hook المخصص لتحويل ملفات HTML التي تمثّل الـ entry points مثل `index.html`. يستقبل الـ hook سلسلة نصية (string) تمثّل ملف HTML الحالي وسياق تحويل (transform context). ويكشف السياق عن نسخة [`ViteDevServer`](./api-javascript#vitedevserver) أثناء التطوير، وعن الـ output bundle الخاص بـ Rollup أثناء البناء.
 
-  يمكن أن يكون الـ hook غير متزامن (async)، ويمكنه أن يُرجع أحد ما يلي:
+  يمكن أن يكون الـ hook غير متزامن (asynchronous)، ويمكنه أن يُرجع أحد ما يلي:
   - سلسلة HTML محوَّلة
-  - مصفوفة (array) من كائنات (object) وصف الوسوم (tag descriptor) على الصورة (`{ tag, attrs, children }`) لحقنها في الـ HTML الحالي. ويمكن لكل وسم أن يحدد أيضًا موضع حقنه (والافتراضي إضافته في بداية `<head>`)
+  - مصفوفة (array) من كائنات (object) وصف الوسوم (tag descriptor) على الصورة (`{ tag, attrs, children }`) لحقنها في ملف HTML الحالي. ويمكن لكل وسم أن يحدد أيضًا موضع حقنه (والافتراضي إضافته في بداية `<head>`)
   - كائنًا يضم الاثنين معًا على الصورة `{ html, tags }`
 
-  افتراضيًا تكون قيمة `order` هي `undefined`، فيُطبَّق هذا الـ hook بعد تحويل الـ HTML. ولحقن script ينبغي أن يمرّ عبر مسار معالجة الـ plugins في Vite، يطبّق `order: 'pre'` الـ hook قبل معالجة الـ HTML. أما `order: 'post'` فيطبّق الـ hook بعد تطبيق جميع الـ hooks التي قيمة `order` فيها `undefined`.
+  افتراضيًا تكون قيمة `order` هي `undefined`، فيُطبَّق هذا الـ hook بعد تحويل ملف HTML. ولحقن script ينبغي أن يمرّ عبر خط معالجة الـ plugins (pipeline) في Vite، يطبّق `order: 'pre'` الـ hook قبل معالجة ملف HTML. أما `order: 'post'` فيطبّق الـ hook بعد تطبيق جميع الـ hooks التي قيمة `order` فيها `undefined`.
 
   **مثال أساسي:**
 
@@ -482,9 +482,9 @@ console.log(msg)
   }
   ```
 
-  - `modules` مصفوفة (array) من الـ modules المتأثرة بالملف الذي تغيّر. وهي مصفوفة لأن الملف الواحد قد يقابل عدة modules يقدّمها الخادم (مثل Vue SFCs).
+  - الخاصية `modules` هي مصفوفة (array) من الـ modules المتأثرة بالملف الذي تغيّر. وهي مصفوفة لأن الملف الواحد قد يقابل عدة modules يقدّمها الخادم (مثل Vue SFCs).
 
-  - `read` دالة (function) قراءة غير متزامنة تُرجع محتوى الملف. وهي موفَّرة لأن الـ callback الخاص بتغيّر الملف قد يُطلَق في بعض الأنظمة بسرعة كبيرة قبل أن ينتهي المحرر من تحديث الملف، فيُرجع `fs.readFile` المباشر محتوى فارغًا. وتوحّد دالة `read` الممرَّرة هذا السلوك.
+  - الدالة `read` غير متزامنة (asynchronous) وتُرجع محتوى الملف. وهي موفَّرة لأن الـ callback الخاص بتغيّر الملف قد يُطلَق في بعض الأنظمة بسرعة كبيرة قبل أن ينتهي المحرر من تحديث الملف، فيُرجع `fs.readFile` المباشر محتوى فارغًا. وتوحّد دالة `read` الممرَّرة هذا السلوك.
 
   ويمكن للـ hook أن يختار أحد ما يلي:
   - تصفية قائمة الـ modules المتأثرة وتضييقها ليكون الـ HMR أدق.

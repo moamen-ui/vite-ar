@@ -44,7 +44,7 @@
 
    ولتقديم الـ assets بالشكل الصحيح، لديك خياران:
    - تأكد من ضبط الخادم ليعمل proxy لطلبات الـ assets الثابتة (static) إلى خادم Vite
-   - اضبط [`server.origin`](/config/server-options.md#server-origin) حتى تُحلَّل عناوين URL الخاصة بالـ assets المولَّدة باستخدام عنوان URL لخادم الـ backend بدلًا من مسار نسبي (relative)
+   - اضبط [`server.origin`](/config/server-options.md#server-origin) حتى يعمل Vite resolve لعناوين URL الخاصة بالـ assets المولَّدة باستخدام عنوان URL لخادم الـ backend بدلًا من مسار نسبي (relative)
 
    وهذا ضروري كي تُحمَّل الـ assets، مثل الصور، تحميلًا صحيحًا.
 
@@ -185,18 +185,18 @@
    ```
 
    ويمثّل كل عنصر في الـ manifest أحد الأنواع التالية:
-   - **الـ entry chunks**: تُولَّد من الملفات المحددة في [`build.rolldownOptions.input`](https://rolldown.rs/reference/InputOptions.input#input). تحمل هذه الـ chunks القيمة `isEntry: true`، ومفتاحها هو مسار المصدر النسبي من جذر المشروع.
+   - **الـ entry chunks**: تُولَّد من الملفات المحددة في [`build.rolldownOptions.input`](https://rolldown.rs/reference/InputOptions.input#input). تحمل هذه الـ chunks القيمة `isEntry: true`، ومفتاحها (key) هو مسار المصدر النسبي من جذر المشروع.
    - **الـ dynamic entry chunks**: تُولَّد من الـ dynamic imports. تحمل هذه الـ chunks القيمة `isDynamicEntry: true`، ومفتاحها هو مسار المصدر النسبي من جذر المشروع.
    - **الـ chunks غير الـ entry**: مفتاحها هو الاسم الأساسي للملف المولَّد مسبوقًا بـ `_`.
-   - **الـ worker chunks**: تُولَّد من الـ Web Workers المستوردة. تحمل هذه الـ chunks القيمة `isWorker: true`، وتحمل مداخل الـ worker أيضًا `isWorkerEntry: true`. وتستخدم مفاتيحها اسم الملف المولَّد مسبوقًا بـ `_worker_`.
+   - **الـ worker chunks**: تُولَّد من الـ Web Workers المستوردة. تحمل هذه الـ chunks القيمة `isWorker: true`، وتحمل الـ worker entries أيضًا `isWorkerEntry: true`. وتستخدم مفاتيحها اسم الملف المولَّد مسبوقًا بـ `_worker_`.
    - **الـ asset chunks**: تُولَّد من الـ assets المستوردة مثل الصور والخطوط. مفتاحها هو مسار المصدر النسبي من جذر المشروع.
-   - **ملفات CSS**: عندما يكون [`build.cssCodeSplit`](/config/build-options.md#build-csscodesplit) هو `false`، يُولَّد ملف CSS واحد مفتاحه `style.css`. وعندما لا يكون `build.cssCodeSplit` هو `false`، يُولَّد المفتاح بطريقة مشابهة لـ chunks الـ JS (أي أن الـ entry chunks لا تحمل البادئة `_`، بينما تحملها الـ chunks غير الـ entry).
+   - **ملفات CSS**: عندما يكون [`build.cssCodeSplit`](/config/build-options.md#build-csscodesplit) هو `false`، يُولَّد ملف CSS واحد مفتاحه `style.css`. وعندما لا يكون `build.cssCodeSplit` هو `false`، يُولَّد المفتاح بطريقة مشابهة للـ JS chunks (أي أن الـ entry chunks لا تحمل البادئة `_`، بينما تحملها الـ chunks غير الـ entry).
 
-   وتحتوي chunks الـ JS (أي الـ chunks عدا الـ assets وملفات CSS) على معلومات عن الـ imports الثابتة والديناميكية فيها (وكلتاهما مفاتيح تشير إلى الـ chunk المقابل في الـ manifest). كما تسرد الـ chunks ملفات CSS والـ assets المرتبطة بها إن وُجدت.
+   وتحتوي الـ JS chunks (أي الـ chunks عدا الـ assets وملفات CSS) على معلومات عن الـ static imports والـ dynamic imports فيها (وكلتاهما مفاتيح تشير إلى الـ chunk المقابل في الـ manifest). كما تسرد الـ chunks ملفات CSS والـ assets المرتبطة بها إن وُجدت.
 
-4. يمكنك استخدام هذا الملف لعرض روابط أو توجيهات preload بأسماء ملفات تتضمن الـ hash.
+4. يمكنك استخدام هذا الملف لعرض روابط أو توجيهات (directive) الـ preload بأسماء ملفات تتضمن الـ hash.
 
-   وفيما يلي مثال لقالب HTML يعرض الروابط الصحيحة. والصياغة هنا للتوضيح
+   وفيما يلي مثال لقالب HTML يعرض الروابط الصحيحة. والصياغة (syntax) هنا للتوضيح
    فقط، فاستبدلها بلغة القوالب في خادمك. أما الدالة `importedChunks`
    فهي للتوضيح ولا يوفّرها Vite.
 
@@ -216,7 +216,7 @@
    <link rel="modulepreload" href="/{{ chunk.file }}" />
    ```
 
-   وتحديدًا، ينبغي أن يضمّن الـ backend الذي يولّد HTML الوسوم التالية بالاعتماد على ملف
+   وتحديدًا، ينبغي أن يضمّن الـ backend الذي يولّد HTML الوسوم (tag) التالية بالاعتماد على ملف
    الـ manifest ونقطة الـ entry. لاحظ أن اتباع هذا الترتيب موصى به للحصول على أفضل أداء:
    1. وسم `<link rel="stylesheet">` لكل ملف في قائمة `css` الخاصة بـ chunk نقطة الـ entry (إن وُجدت)
    2. اتباع كل الـ chunks في قائمة `imports` الخاصة بنقطة الـ entry بصورة تعاودية (recursive)، وتضمين

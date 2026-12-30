@@ -1,6 +1,6 @@
 # الـ migration من v7 {#migration-from-v7}
 
-إذا كنت تنتقل من `rolldown-vite`، وهو الإصدار التقني التجريبي (technical preview) من Vite المتكامل مع Rolldown للإصدارين v6 وv7، فالأقسام التي يظهر في عنوانها الشارة <Badge text="NRV" type="warning" /> هي وحدها التي تنطبق عليك.
+إذا كنت تنتقل من `rolldown-vite`، وهو نسخة تقنية تجريبية (technical preview) من Vite المتكامل مع Rolldown للإصدارين v6 وv7، فالأقسام التي يظهر في عنوانها الشارة <Badge text="NRV" type="warning" /> هي وحدها التي تنطبق عليك.
 
 ## تغيير الـ target الافتراضي للمتصفحات [<Badge text="NRV" type="warning" />](#migration-from-v7) {#default-browser-target-change}
 
@@ -181,7 +181,7 @@ export default defineConfig({
 
 لمزيد من التفاصيل، انظر توثيق Rolldown: [`require` external modules - Bundling CJS | Rolldown](https://rolldown.rs/in-depth/bundling-cjs#require-external-modules).
 
-### `import.meta.url` في صيغتي UMD / IIFE {#import-meta-url-in-umd-iife}
+### الخاصية `import.meta.url` في صيغتي UMD / IIFE {#import-meta-url-in-umd-iife}
 
 لم يعد `import.meta.url` يحصل على polyfill في صيغتي الإخراج UMD / IIFE، وسيُستبدل افتراضيًا بالقيمة `undefined`. وإذا فضّلت السلوك السابق، فيمكنك استخدام الخيار [`define`](/config/shared-options#define) مع الخيار [`build.rolldownOptions.output.intro`](https://rolldown.rs/reference/OutputOptions.intro). لمزيد من التفاصيل، انظر توثيق Rolldown: [Well-known `import.meta` properties - Non ESM Output Formats | Rolldown](https://rolldown.rs/in-depth/non-esm-output-formats#well-known-import-meta-properties).
 
@@ -235,15 +235,15 @@ const plugin = {
 }
 ```
 
-### إهمالات أخرى ذات صلة {#other-related-deprecations}
+### الميزات المهملة الأخرى ذات الصلة {#other-related-deprecations}
 
 الخيارات التالية مهملة (deprecated) وستُزال مستقبلًا:
 
-- `build.rollupOptions`: أُعيدت تسميته إلى `build.rolldownOptions`
-- `worker.rollupOptions`: أُعيدت تسميته إلى `worker.rolldownOptions`
-- `build.commonjsOptions`: لم يعد له أي أثر
-- `build.dynamicImportVarsOptions.warnOnError`: لم يعد له أي أثر
-- `resolve.alias[].customResolver`: استخدم بدلًا منه plugin مخصصًا فيه الـ hook المسمّى `resolveId` مع `enforce: 'pre'`
+- الخيار `build.rollupOptions`: أُعيدت تسميته إلى `build.rolldownOptions`
+- الخيار `worker.rollupOptions`: أُعيدت تسميته إلى `worker.rolldownOptions`
+- الخيار `build.commonjsOptions`: لم يعد له أي أثر
+- الخيار `build.dynamicImportVarsOptions.warnOnError`: لم يعد له أي أثر
+- الخيار `resolve.alias[].customResolver`: استخدم بدلًا منه plugin مخصصًا فيه الـ hook المسمّى `resolveId` مع `enforce: 'pre'`
 
 ## إزالة الميزات المهملة [<Badge text="NRV" type="warning" />](#migration-from-v7) {#removed-deprecated-features}
 

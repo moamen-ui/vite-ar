@@ -37,7 +37,7 @@ _24 يونيو 2025_
 
 وتواصل [VoidZero](https://voidzero.dev/posts/announcing-voidzero-inc) إحراز تقدم كبير في مهمتها لبناء toolchain تطوير موحّد ومفتوح المصدر لمنظومة JavaScript. وعلى مدى العام الماضي عمل فريق VoidZero على [Rolldown](https://rolldown.rs/)، وهو bundler من الجيل التالي مكتوب بلغة Rust، ضمن جهد أوسع لتحديث نواة Vite. ويمكنك تجربة Vite المعتمد على Rolldown اليوم باستخدام الـ package المسمّى `rolldown-vite` بدلًا من الـ package الافتراضي `vite`. وهو بديل مباشر، إذ سيصبح Rolldown الـ bundler الافتراضي لـ Vite مستقبلًا. ومن المتوقع أن يقلل التحويل إليه وقت البناء (build time)، خصوصًا في المشاريع الكبيرة. اقرأ المزيد في [المقال الإعلاني عن Rolldown-vite](https://voidzero.dev/posts/announcing-rolldown-vite) وفي [دليل الـ migration](https://vite.dev/rolldown) لدينا.
 
-وبفضل شراكة بين VoidZero و[NuxtLabs](https://nuxtlabs.com/)، يعمل Anthony Fu على إنشاء Vite DevTools. وستتيح تصحيحًا للأخطاء وتحليلًا أعمق وأكثر إفادة لكل المشاريع وأطر العمل القائمة على Vite. ويمكنك قراءة المزيد في مقال [VoidZero وNuxtLabs توحدان جهودهما في Vite Devtools](https://voidzero.dev/posts/voidzero-nuxtlabs-vite-devtools).
+وبفضل شراكة بين VoidZero و[NuxtLabs](https://nuxtlabs.com/)، يعمل Anthony Fu على إنشاء Vite DevTools. وسيتيح تصحيحًا للأخطاء وتحليلًا أعمق وأكثر إفادة لكل المشاريع وأطر العمل القائمة على Vite. ويمكنك قراءة المزيد في مقال [VoidZero وNuxtLabs توحدان جهودهما في Vite Devtools](https://voidzero.dev/posts/voidzero-nuxtlabs-vite-devtools).
 
 روابط سريعة:
 
@@ -92,4 +92,4 @@ _24 يونيو 2025_
 
 ## شكر وتقدير {#acknowledgments}
 
-صاغ [فريق Vite](/team) إصدار Vite 7 بمساعدة مجتمع واسع من المساهمين، والقائمين على المشاريع التي تعتمد على Vite، ومؤلفي الـ plugins. وتحية خاصة إلى [sapphi-red](https://github.com/sapphi-red) على عمله الرائع في `rolldown-vite` وفي هذا الإصدار. ويأتيكم Vite من [VoidZero](https://voidzero.dev) بالشراكة مع [Bolt](https://bolt.new/) و[Nuxt Labs](https://nuxtlabs.com/). ونود أيضًا أن نشكر رعاتنا على [GitHub Sponsors الخاص بـ Vite](https://github.com/sponsors/vitejs) و[Open Collective الخاص بـ Vite](https://opencollective.com/vite).
+صاغ [فريق Vite](/team) إصدار Vite 7 بمساعدة مجتمع واسع من المساهمين، والقائمين على المشاريع التي تعتمد على Vite، ومؤلفي الـ plugins. وتحية خاصة إلى [sapphi-red](https://github.com/sapphi-red) على العمل الرائع في `rolldown-vite` وفي هذا الإصدار. ويأتيكم Vite من [VoidZero](https://voidzero.dev) بالشراكة مع [Bolt](https://bolt.new/) و[Nuxt Labs](https://nuxtlabs.com/). ونود أيضًا أن نشكر رعاتنا على [GitHub Sponsors الخاص بـ Vite](https://github.com/sponsors/vitejs) و[Open Collective الخاص بـ Vite](https://opencollective.com/vite).

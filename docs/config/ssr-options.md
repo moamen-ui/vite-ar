@@ -5,18 +5,18 @@
 ## ssr.external {#ssr-external}
 
 - **النوع:** `string[] | true`
-- **ذو صلة:** [الـ externals في الـ SSR](/guide/ssr#ssr-externals)
+- **ذو صلة:** [الـ dependencies الخارجية في الـ SSR](/guide/ssr#ssr-externals)
 
 يعمل externalize للـ dependencies المحدَّدة وللـ dependencies المتفرعة عنها في الـ SSR. وافتراضيًا تُعامَل جميع الـ dependencies بهذه الطريقة باستثناء الـ linked dependencies (من أجل الـ HMR). وإذا أردت أن يعمل Vite externalize للـ linked dependency، فمرّر اسمها إلى هذا الخيار.
 
 وإذا كانت القيمة `true`، فسيعمل Vite externalize لجميع الـ dependencies، بما فيها الـ linked dependencies.
 
-لاحظ أن الـ dependencies المذكورة صراحةً (باستخدام النوع (type) `string[]`) لها الأولوية دائمًا إذا كانت مذكورة أيضًا في `ssr.noExternal` (بأي نوع).
+لاحظ أن الـ dependencies المذكورة صراحةً بالنوع `string[]` لها الأولوية دائمًا إذا كانت مذكورة أيضًا في `ssr.noExternal` بأي نوع (type).
 
 ## ssr.noExternal {#ssr-noexternal}
 
 - **النوع:** `string | RegExp | (string | RegExp)[] | true`
-- **ذو صلة:** [الـ externals في الـ SSR](/guide/ssr#ssr-externals)
+- **ذو صلة:** [الـ dependencies الخارجية في الـ SSR](/guide/ssr#ssr-externals)
 
 يمنع Vite من عمل externalize للـ dependencies المذكورة في الـ SSR، فيعمل لها bundle أثناء البناء. وافتراضيًا لا يعمل Vite externalize للـ linked dependencies وحدها (من أجل الـ HMR). وإذا أردت أن يعمل externalize للـ linked dependency، فمرّر اسمها إلى الخيار `ssr.external`.
 
@@ -37,14 +37,14 @@
 - **الافتراضي:** `['module', 'node', 'development|production']` (`defaultServerConditions`) (و`['module', 'browser', 'development|production']` (`defaultClientConditions`) عندما `ssr.target === 'webworker'`)
 - **ذو صلة:** [شروط الـ resolve](./shared-options.md#resolve-conditions)
 
-تُستخدم هذه الشروط (conditions) في مسار الـ plugins، ولا تؤثر إلا في الـ dependencies التي لا يعمل لها Vite externalize أثناء بناء الـ SSR. أما للتأثير في الـ imports التي يعمل لها Vite externalize فاستخدم `ssr.resolve.externalConditions`.
+تُستخدم هذه الشروط (conditions) في خط معالجة الـ plugins (pipeline)، ولا تؤثر إلا في الـ dependencies التي لا يعمل لها Vite externalize أثناء بناء الـ SSR. أما للتأثير في الـ imports التي يعمل لها Vite externalize فاستخدم `ssr.resolve.externalConditions`.
 
 ## ssr.resolve.externalConditions {#ssr-resolve-externalconditions}
 
 - **النوع:** `string[]`
 - **الافتراضي:** `['node', 'module-sync']`
 
-الشروط (conditions) المستخدمة أثناء import في الـ SSR (بما في ذلك `ssrLoadModule`) للـ dependencies المباشرة التي يعمل لها Vite externalize (أي الـ external dependencies التي يستوردها Vite).
+الشروط (conditions) المستخدمة أثناء الـ import في الـ SSR (بما في ذلك `ssrLoadModule`) للـ dependencies المباشرة التي يعمل لها Vite externalize (أي الـ external dependencies التي يستوردها Vite).
 
 :::tip
 

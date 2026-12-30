@@ -83,7 +83,7 @@ _20 أبريل 2023_
 
 وصار لدى [vite-plugin-inspect](https://github.com/antfu/vite-plugin-inspect) الآن مزيد من الميزات المتعلقة بالأداء لمساعدتك على معرفة أي الـ plugins أو الـ middlewares تمثل عنق الزجاجة (bottleneck) في تطبيقاتك.
 
-يؤدي استخدام `vite --profile` (ثم الضغط على `p`) بعد تحميل الصفحة إلى حفظ CPU profile لبدء تشغيل الـ dev server. ويمكنك فتحها في تطبيق مثل [speedscope](https://www.speedscope.app/) لاكتشاف مشكلات الأداء. ويمكنك مشاركة ما توصلت إليه مع فريق Vite في [Discussion](https://github.com/vitejs/vite/discussions) أو في [Discord الخاص بـ Vite](https://chat.vite.dev).
+يؤدي استخدام `vite --profile` (ثم الضغط على `p`) بعد تحميل الصفحة إلى حفظ CPU profile لبدء تشغيل الـ dev server. ويمكنك فتحه في تطبيق مثل [speedscope](https://www.speedscope.app/) لاكتشاف مشكلات الأداء. ويمكنك مشاركة ما توصلت إليه مع فريق Vite في [Discussion](https://github.com/vitejs/vite/discussions) أو في [Discord الخاص بـ Vite](https://chat.vite.dev).
 
 ## الخطوات التالية {#next-steps}
 

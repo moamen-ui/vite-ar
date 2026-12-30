@@ -35,7 +35,7 @@
 
 ## الـ dev server {#dev-server}
 
-### الطلبات تتعلق إلى الأبد {#requests-are-stalled-forever}
+### تظل الطلبات معلّقة إلى الأبد {#requests-are-stalled-forever}
 
 إذا كنت تستخدم Linux، فقد يكون سبب المشكلة حدود الـ file descriptors وحدود inotify. ولأن Vite لا يعمل bundle لمعظم الملفات، فقد يطلب المتصفح ملفات كثيرة تحتاج إلى عدد كبير من الـ file descriptors، فيتجاوز الحد.
 
@@ -62,16 +62,16 @@
   $ sudo sysctl fs.inotify.max_user_watches=524288
   ```
 
-وإذا لم تنفع الخطوات أعلاه، فجرّب إضافة `DefaultLimitNOFILE=65536` سطرًا غير معلَّق (un-commented) في الملفين التاليين:
+وإذا لم تنفع الخطوات أعلاه، فجرّب إضافة `DefaultLimitNOFILE=65536` إعدادًا فعّالًا لا تسبقه علامة التعليق في الملفين التاليين:
 
 - /etc/systemd/system.conf
 - /etc/systemd/user.conf
 
 وفي Ubuntu Linux، قد تحتاج إلى إضافة السطر `* - nofile 65536` إلى الملف `/etc/security/limits.conf` بدلًا من تعديل ملفات إعدادات systemd.
 
-لاحظ أن هذه الإعدادات تبقى بعد حفظها، لكن **إعادة التشغيل مطلوبة**.
+لاحظ أن هذه الإعدادات دائمة، لكن **إعادة التشغيل مطلوبة**.
 
-وبدلًا من ذلك، إذا كان الخادم (server) يعمل داخل devcontainer في VS Code، فقد تبدو الطلبات (request) متعلّقة. ولإصلاح ذلك، انظر
+وبدلًا من ذلك، إذا كان الخادم (server) يعمل داخل devcontainer في VS Code، فقد تبدو الطلبات (request) معلّقة. ولإصلاح ذلك، انظر
 [الـ Dev Containers وتمرير المنافذ في VS Code](#dev-containers-vs-code-port-forwarding).
 
 ### ينهار Vite مع الخطأ ENOSPC {#vite-crashes-with-enospc-error}
@@ -101,7 +101,7 @@
 
 ### توقف تحميل طلبات الشبكة {#network-requests-stop-loading}
 
-عند استخدام شهادة SSL موقَّعة ذاتيًا، يتجاهل Chrome كل توجيهات الـ caching ويعيد تحميل المحتوى. ويعتمد Vite على هذه التوجيهات.
+عند استخدام شهادة SSL موقَّعة ذاتيًا، يتجاهل Chrome كل توجيهات (directive) الـ caching ويعيد تحميل المحتوى. ويعتمد Vite على هذه التوجيهات.
 
 ولحل المشكلة استخدم شهادة SSL موثوقة.
 
@@ -133,9 +133,9 @@ security add-trusted-cert -d -r trustRoot -k ~/Library/Keychains/login.keychain-
 
 والسبب أن [ميزة تمرير المنافذ في VS Code لا تدعم IPv6](https://github.com/microsoft/vscode-remote-release/issues/7029).
 
-انظر [#16522](https://github.com/vitejs/vite/issues/16522) لمزيد من التفاصيل.
+لمزيد من التفاصيل، انظر [#16522](https://github.com/vitejs/vite/issues/16522).
 
-### خطأ العملية غير المسموح بها عند مراقبة الملفات {#illegal-operation-error-when-watching-files}
+### خطأ العملية غير الصالحة عند مراقبة الملفات {#illegal-operation-error-when-watching-files}
 
 إذا كان الملف أو المجلد موجودًا على نظام ملفات لا يدعم أحداث (event) نظام الملفات، فقد يتعذر على Vite مراقبته.
 
@@ -196,10 +196,10 @@ import './Foo.js' // should be './foo.js'
 يحدث هذا الخطأ في عدة حالات:
 
 - عدم تطابق الإصدارات (version skew)
-- سوء حالة الشبكة
+- ظروف الشبكة السيئة
 - الـ extensions في المتصفح التي تحجب الطلبات
 
-#### عدم تطابق الإصدارات (version skew) {#version-skew}
+#### عدم تطابق الإصدارات {#version-skew}
 
 عندما تنشر إصدارًا جديدًا من تطبيقك، يظل ملف HTML وملفات JS تشير إلى أسماء chunks قديمة حُذفت في النشر الجديد. ويحدث هذا عندما:
 
@@ -211,34 +211,34 @@ import './Foo.js' // should be './foo.js'
 
 ولحل ذلك، يمكنك:
 
-- **الإبقاء على الـ chunks القديمة مؤقتًا**: فكّر في الاحتفاظ بـ chunks النشر السابق مدة من الزمن ليتمكن المستخدمون الذين لديهم نسخة في الـ cache من الانتقال بسلاسة.
+- **الإبقاء على الـ chunks القديمة مؤقتًا**: فكّر في الاحتفاظ بالـ chunks الخاصة بالنشر السابق مدة من الزمن ليتمكن المستخدمون الذين لديهم نسخة في الـ cache من الانتقال بسلاسة.
 - **استخدام service worker**: نفّذ service worker يجلب كل الـ assets مسبقًا (prefetch) ويحفظها في الـ cache.
-- **عمل prefetch للـ chunks الديناميكية**: لاحظ أن هذا لا يفيد إذا كان المتصفح يحفظ ملف HTML في الـ cache بسبب ترويسات `Cache-Control`.
+- **عمل prefetch للـ chunks الديناميكية (dynamic)**: لاحظ أن هذا لا يفيد إذا كان المتصفح يحفظ ملف HTML في الـ cache بسبب الـ headers من نوع `Cache-Control`.
 - **تنفيذ بديل احتياطي (fallback) سلس**: نفّذ معالجة للأخطاء في الـ dynamic imports تعيد تحميل الصفحة عند فقدان الـ chunks. انظر [معالجة أخطاء التحميل](./build.md#load-error-handling) لمزيد من التفاصيل.
 
-#### سوء حالة الشبكة {#poor-network-conditions}
+#### ظروف الشبكة السيئة {#poor-network-conditions}
 
 قد يحدث هذا الخطأ في ظروف الشبكة غير المستقرة، مثلًا عندما يفشل الطلب بسبب أخطاء في الشبكة أو توقف الخادم.
 
-لا تحفظ المتصفحات التي تدعم [إعادة محاولة تحميل الـ modules](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Operators/import#browser_compatibility) أخطاء الشبكة وأخطاء HTTP في خريطة الـ modules. وفي هذه المتصفحات يمكن لتطبيقك أو لإطار العمل (framework) إعادة محاولة الـ dynamic import الأصلي. أما المتصفحات الأقدم فتحفظ الفشل في الـ cache، ولذلك تبقى إعادة تحميل الصفحة هي الحل البديل.
+لا تحفظ المتصفحات التي تدعم [إعادة محاولة تحميل الـ modules](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Operators/import#browser_compatibility) أخطاء الشبكة وأخطاء HTTP في خريطة الـ modules. وفي هذه المتصفحات يمكن لتطبيقك أو لإطار العمل (framework) إعادة محاولة الـ dynamic import الأصلي. أما المتصفحات الأقدم فتحفظ الفشل في الـ cache، ولذلك تبقى إعادة تحميل الصفحة هي البديل الاحتياطي (fallback).
 
 كما أن إعادة المحاولة لا تعالج [عدم تطابق الإصدارات](#version-skew) عندما يُحذف chunk نهائيًا بسبب عملية نشر.
 
 #### الـ extensions في المتصفح التي تحجب الطلبات {#browser-extensions-blocking-requests}
 
-قد يحدث الخطأ أيضًا إذا كانت extensions المتصفح (مثل مانعات الإعلانات) تحجب ذلك الطلب.
+قد يحدث الخطأ أيضًا إذا كانت الـ extensions في المتصفح (مثل مانعات الإعلانات) تحجب ذلك الطلب.
 
 وقد يمكن تجاوز ذلك باختيار اسم مختلف للـ chunk عبر [`build.rolldownOptions.output.chunkFileNames`](../config/build-options.md#build-rolldownoptions)، لأن هذه الـ extensions تحجب الطلبات غالبًا بحسب أسماء الملفات (مثل الأسماء التي تحتوي على `ad` أو `track`).
 
 ## الـ dependencies المحسَّنة {#optimized-dependencies}
 
-### الـ dependencies المعمول لها pre-bundle قديمة عند الربط بـ package محلي {#outdated-pre-bundled-deps-when-linking-to-a-local-package}
+### تقادم الـ dependencies بعد الـ pre-bundling عند الربط بـ package محلي {#outdated-pre-bundled-deps-when-linking-to-a-local-package}
 
-يعتمد مفتاح الـ hash المستخدم لإبطال الـ dependencies المحسَّنة على محتوى ملف الـ lock الخاص بالـ package، وعلى الـ patches المطبّقة على الـ dependencies، وعلى الخيارات في ملف إعدادات Vite التي تؤثر في عمل bundle لـ modules Node.js. وهذا يعني أن Vite يكتشف متى تُستبدل dependency باستخدام ميزة مثل [npm overrides](https://docs.npmjs.com/cli/v9/configuring-npm/package-json#overrides)، ويعيد عمل bundle للـ dependencies عند تشغيل الخادم في المرة التالية. أما عند استخدام ميزة مثل [npm link](https://docs.npmjs.com/cli/v9/commands/npm-link) فلا يبطل Vite الـ dependencies. وفي حال ربطت dependency أو ألغيت ربطها، فعليك فرض إعادة التحسين عند تشغيل الخادم في المرة التالية باستخدام `vite --force`. ونوصي باستخدام الـ overrides بدلًا من ذلك، فهي مدعومة الآن في كل package manager (انظر أيضًا [pnpm overrides](https://pnpm.io/settings#overrides) و[yarn resolutions](https://yarnpkg.com/configuration/manifest/#resolutions)).
+يعتمد مفتاح الـ hash المستخدم لإبطال الـ dependencies المحسَّنة على محتوى الـ lockfile، وعلى الـ patches المطبّقة على الـ dependencies، وعلى الخيارات في ملف إعدادات Vite التي تؤثر في الـ bundling الخاص بالـ node modules. وهذا يعني أن Vite يكتشف متى تُستبدل dependency باستخدام ميزة مثل [npm overrides](https://docs.npmjs.com/cli/v9/configuring-npm/package-json#overrides)، ويعيد عمل bundle للـ dependencies عند تشغيل الخادم في المرة التالية. أما عند استخدام ميزة مثل [npm link](https://docs.npmjs.com/cli/v9/commands/npm-link) فلا يبطل Vite الـ dependencies. وفي حال ربطت dependency أو ألغيت ربطها، فعليك فرض إعادة التحسين عند تشغيل الخادم في المرة التالية باستخدام `vite --force`. ونوصي باستخدام الـ overrides بدلًا من ذلك، فهي مدعومة الآن في كل package manager (انظر أيضًا [pnpm overrides](https://pnpm.io/settings#overrides) و[yarn resolutions](https://yarnpkg.com/configuration/manifest/#resolutions)).
 
 ## اختناقات الأداء {#performance-bottlenecks}
 
-إذا واجهت اختناقات (bottleneck) في أداء التطبيق تؤدي إلى بطء التحميل، فيمكنك تشغيل Node.js inspector المدمج مع الـ dev server أو عند بناء التطبيق لإنشاء CPU profile:
+إذا واجهت عنق الزجاجة (bottleneck) في أداء التطبيق يؤدي إلى بطء التحميل، فيمكنك تشغيل Node.js inspector المدمج مع الـ dev server أو عند بناء التطبيق لإنشاء CPU profile:
 
 ::: code-group
 
@@ -258,7 +258,7 @@ vite build --profile
 
 يولّد Node.js inspector الملف `vite-profile.cpuprofile` في المجلد الجذر. ويمكنك تمرير `--profile <name>` (أو `--profile=<name>`) ليُكتب `<name>.cpuprofile` بدلًا منه. افتح https://www.speedscope.app/ وارفع الـ CPU profile باستخدام الزر `BROWSE` لفحص النتيجة.
 
-ويمكنك تثبيت [vite-plugin-inspect](https://github.com/antfu/vite-plugin-inspect)، وهو يتيح لك فحص الحالة الوسيطة للـ plugins في Vite، ويساعدك كذلك في تحديد الـ plugins أو الـ middlewares التي تشكّل عنق الزجاجة في تطبيقاتك. ويعمل هذا الـ plugin في وضعي التطوير والبناء. راجع ملف readme لمزيد من التفاصيل.
+ويمكنك تثبيت [vite-plugin-inspect](https://github.com/antfu/vite-plugin-inspect)، وهو يتيح لك فحص الحالة (state) الوسيطة للـ plugins في Vite، ويساعدك كذلك في تحديد الـ plugins أو الـ middlewares التي تشكّل عنق الزجاجة في تطبيقاتك. ويعمل هذا الـ plugin في وضعي التطوير والبناء. راجع ملف readme لمزيد من التفاصيل.
 
 ## أخرى {#others}
 
@@ -270,7 +270,7 @@ vite build --profile
 
 والسبب أن Vite لا يعمل polyfill للـ modules الخاصة بـ Node.js تلقائيًا.
 
-ونوصي بتجنب modules الـ Node.js في شيفرة المتصفح لتقليل حجم الـ bundle، مع أنه يمكنك إضافة الـ polyfills يدويًا. وإذا كان الـ module مستوردًا من مكتبة تابعة لجهة خارجية (ومخصصة للاستخدام في المتصفح)، فيُنصح بالإبلاغ عن المشكلة لدى تلك المكتبة.
+ونوصي بتجنب الـ modules الخاصة بـ Node.js في شيفرة المتصفح لتقليل حجم الـ bundle، مع أنه يمكنك إضافة الـ polyfills يدويًا. وإذا كان الـ module مستوردًا من مكتبة تابعة لجهة خارجية (ومخصصة للاستخدام في المتصفح)، فيُنصح بالإبلاغ عن المشكلة لدى تلك المكتبة.
 
 ### حدوث Syntax Error أو Type Error {#syntax-error-type-error-happens}
 
@@ -286,7 +286,7 @@ vite build --profile
 
 ### الـ extensions في المتصفح {#browser-extensions}
 
-قد تمنع بعض extensions المتصفح (مثل مانعات الإعلانات) عميل Vite من إرسال الطلبات إلى الـ dev server. وقد ترى في هذه الحالة شاشة بيضاء دون أي أخطاء مسجَّلة. وقد يظهر لك أيضًا الخطأ التالي:
+قد تمنع بعض الـ extensions في المتصفح (مثل مانعات الإعلانات) عميل Vite من إرسال الطلبات إلى الـ dev server. وقد ترى في هذه الحالة شاشة بيضاء دون أي أخطاء مسجَّلة. وقد يظهر لك أيضًا الخطأ التالي:
 
 > TypeError: Failed to fetch dynamically imported module
 
@@ -305,7 +305,7 @@ vite build --profile
 
 ### الـ default import يُرجع كائنًا على غير المتوقع {#default-import-unexpectedly-returns-an-object}
 
-يُرجع الـ default import الكائن `module.exports` لـ modules الـ CJS، بينما قد تتوقع أن يُرجع القيمة `module.exports.default`.
+يُرجع الـ default import الكائن `module.exports` للـ modules بصيغة CJS، بينما قد تتوقع أن يُرجع القيمة `module.exports.default`.
 
 وقد يسبب هذا أخطاء مثل:
 
@@ -313,7 +313,7 @@ vite build --profile
 
 > foo is not a function
 
-انظر توثيق Rolldown عن هذه المشكلة لمزيد من التفاصيل: [Ambiguous `default` import from CJS modules - Bundling CJS | Rolldown](https://rolldown.rs/in-depth/bundling-cjs#ambiguous-default-import-from-cjs-modules).
+لمزيد من التفاصيل عن هذه المشكلة، انظر توثيق Rolldown: [Ambiguous `default` import from CJS modules - Bundling CJS | Rolldown](https://rolldown.rs/in-depth/bundling-cjs#ambiguous-default-import-from-cjs-modules).
 
 <script setup lang="ts">
 // redirect old links with hash to old version docs

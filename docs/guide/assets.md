@@ -128,7 +128,7 @@ import InlineWorker from './shader.js?worker&inline'
 
 ## استخدام new URL(url, import.meta.url) {#new-url-url-import-meta-url}
 
-[import.meta.url](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Statements/import.meta) ميزة في native ESM تكشف عن الـ URL الخاص بالـ module الحالي. وبدمجها مع [مُنشئ URL (URL constructor)](https://developer.mozilla.org/en-US/docs/Web/API/URL) الذي يدعمه المتصفح مباشرةً، يمكننا الحصول على الـ URL الكامل بعد الـ resolve لأي asset ثابت، انطلاقًا من مسار نسبي داخل module بلغة JavaScript:
+تُعد [import.meta.url](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Statements/import.meta) ميزة في native ESM تكشف عن الـ URL الخاص بالـ module الحالي. وبدمجها مع [مُنشئ URL (URL constructor)](https://developer.mozilla.org/en-US/docs/Web/API/URL) الذي يدعمه المتصفح مباشرةً، يمكننا الحصول على الـ URL الكامل بعد الـ resolve لأي asset ثابت، انطلاقًا من مسار نسبي داخل module بلغة JavaScript:
 
 ```js
 const imgUrl = new URL('./img.png', import.meta.url).href

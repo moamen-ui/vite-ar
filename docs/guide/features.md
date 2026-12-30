@@ -4,7 +4,7 @@
 
 ## الـ resolution والـ pre-bundling للـ dependencies من npm {#npm-dependency-resolving-and-pre-bundling}
 
-لا تدعم الـ imports الأصلية في ES الـ bare imports للـ modules، مثل ما يلي:
+لا تدعم الـ imports في native ESM الـ bare imports للـ modules، مثل ما يلي:
 
 ```js
 import { someMethod } from 'my-dep'
@@ -12,7 +12,7 @@ import { someMethod } from 'my-dep'
 
 سيرمي الـ import أعلاه خطأ في المتصفح. يكتشف Vite هذه الـ bare imports في جميع الملفات المصدرية التي يقدّمها، ثم ينفّذ ما يلي:
 
-1. يعمل [pre-bundle](./dep-pre-bundling) لها لتحسين سرعة تحميل الصفحة وتحويل الـ modules بصيغة CommonJS / UMD إلى ESM. تتم خطوة الـ pre-bundling باستخدام [Rolldown](https://rolldown.rs/)، وهي تجعل الـ cold start في Vite أسرع بكثير من أي bundler مكتوب بلغة JavaScript.
+1. يعمل [pre-bundle](./dep-pre-bundling) لها لتحسين سرعة تحميل الصفحة وتحويل الـ modules بصيغة CommonJS / UMD إلى ESM. ينفّذ Vite خطوة الـ pre-bundling باستخدام [Rolldown](https://rolldown.rs/)، وهي تجعل الـ cold start في Vite أسرع بكثير من أي bundler مكتوب بلغة JavaScript.
 
 2. يعيد كتابة الـ imports إلى عناوين URL صالحة مثل `/node_modules/.vite/deps/my-dep.js?v=f3sf2ebd` ليتمكن المتصفح من استيرادها بشكل صحيح.
 
@@ -34,7 +34,7 @@ import { someMethod } from 'my-dep'
 
 لاحظ أن Vite يعمل transpile لملفات `.ts` فقط ولا يجري فحص الأنواع (type checking) **إطلاقًا**. فهو يفترض أن فحص الأنواع تتولاه الـ IDE وعملية البناء لديك.
 
-السبب في أن Vite لا يجري فحص الأنواع ضمن عملية التحويل هو أن المهمتين تعملان بطريقة مختلفة جذريًا. فالـ transpilation تعمل على مستوى كل ملف على حدة، وتتوافق تمامًا مع نموذج التصريف (compile) عند الطلب في Vite. أما فحص الأنواع فيحتاج إلى معرفة الـ module graph بأكمله. وإقحام فحص الأنواع في خط التحويل (pipeline) في Vite سيضر حتمًا بمزايا السرعة فيه.
+السبب في أن Vite لا يجري فحص الأنواع ضمن عملية التحويل هو أن المهمتين تعملان بطريقة مختلفة جذريًا. فالـ transpilation يعمل على مستوى كل ملف على حدة، ويتوافق تمامًا مع نموذج التصريف (compile) عند الطلب في Vite. أما فحص الأنواع فيحتاج إلى معرفة الـ module graph بأكمله. وإقحام فحص الأنواع في خط التحويل (pipeline) في Vite سيضر حتمًا بمزايا السرعة فيه.
 
 مهمة Vite هي أن يحوّل الـ modules المصدرية إلى صيغة يمكن تشغيلها في المتصفح بأسرع ما يمكن. ولهذا ننصح بفصل فحوصات التحليل الثابت (static) عن خط التحويل في Vite. ويسري هذا المبدأ على فحوصات التحليل الثابت الأخرى مثل ESLint.
 
@@ -67,7 +67,7 @@ export type { T }
 
 والسبب أن الـ Oxc transformer ينفّذ الـ transpilation فقط دون معلومات الأنواع (type)، ولذلك لا يدعم بعض الميزات مثل const enum والـ imports الضمنية للأنواع فقط.
 
-يجب أن تضبط `"isolatedModules": true` في `tsconfig.json` ضمن `compilerOptions`، لكي ينبّهك TS إلى الميزات التي لا تعمل مع الـ transpilation المعزولة.
+يجب أن تضبط `"isolatedModules": true` في `tsconfig.json` ضمن `compilerOptions`، لكي ينبّهك TS إلى الميزات التي لا تعمل مع الـ transpilation المعزول.
 
 إذا كانت dependency لا تعمل جيدًا مع `"isolatedModules": true`، فيمكنك استخدام `"skipLibCheck": true` لإخفاء الأخطاء مؤقتًا إلى أن تُعالج في المشروع الأصلي.
 
@@ -156,7 +156,7 @@ export type { T }
 
 فمثلًا، لجعل الـ default import لـ `*.svg` عبارة عن component في React:
 
-- `vite-env-override.d.ts` (الملف الذي يحتوي على أنواعك):
+- الملف `vite-env-override.d.ts` (الذي يحتوي على أنواعك):
   ```ts
   declare module '*.svg' {
     const content: React.FC<React.SVGProps<SVGElement>>
@@ -255,7 +255,7 @@ export default defineConfig({
 
 لمزيد من التفاصيل، انظر [توثيق Oxc Transformer](https://oxc.rs/docs/guide/usage/transformer/jsx.html).
 
-يمكنك حقن مساعدات (helper) JSX باستخدام `jsxInject` (وهو خيار خاص بـ Vite) لتفادي الـ imports اليدوية:
+يمكنك حقن الـ helpers الخاصة بـ JSX باستخدام `jsxInject` (وهو خيار خاص بـ Vite) لتفادي الـ imports اليدوية:
 
 ```js twoslash [vite.config.js]
 import { defineConfig } from 'vite'
@@ -273,9 +273,9 @@ export default defineConfig({
 
 ### تضمين `@import` وإعادة تأسيس المسارات {#import-inlining-and-rebasing}
 
-يأتي Vite مضبوطًا مسبقًا لدعم تضمين `@import` في CSS عبر `postcss-import`. كما تُحترم الـ aliases في Vite داخل `@import` في CSS. إضافةً إلى ذلك، تُعاد دائمًا وتلقائيًا كتابة جميع مراجع `url()` في CSS نسبةً إلى موقعها الصحيح (rebase) لضمان سلامتها، حتى لو كانت الملفات المستوردة في مجلدات مختلفة.
+يأتي Vite مضبوطًا مسبقًا لدعم تضمين `@import` في CSS عبر `postcss-import`. كما تُحترم الـ aliases في Vite داخل `@import` في CSS. إضافةً إلى ذلك، يعمل Vite دائمًا وتلقائيًا rebase لجميع مراجع `url()` في CSS لضمان سلامتها، حتى لو كانت الملفات المستوردة في مجلدات مختلفة.
 
-وتُدعم الـ aliases في `@import` والـ rebase للـ URLs في ملفات Sass وLess أيضًا (انظر [الـ pre-processors في CSS](#css-pre-processors)).
+وتُدعم الـ aliases في `@import` والـ rebasing للـ URLs في ملفات Sass وLess أيضًا (انظر [الـ pre-processors في CSS](#css-pre-processors)).
 
 ### PostCSS {#postcss}
 
@@ -314,7 +314,7 @@ document.getElementById('foo').className = applyColor
 
 ### الـ pre-processors في CSS {#css-pre-processors}
 
-بما أن Vite يستهدف المتصفحات الحديثة فقط، يُنصح باستخدام متغيرات (variable) CSS الأصلية مع plugins لـ PostCSS تنفّذ مسودات CSSWG (مثل [postcss-nesting](https://github.com/csstools/postcss-plugins/tree/main/plugins/postcss-nesting))، وكتابة CSS عادي متوافق مع المعايير المستقبلية.
+بما أن Vite يستهدف المتصفحات الحديثة فقط، يُنصح باستخدام متغيرات (variable) CSS native مع plugins لـ PostCSS تنفّذ مسودات CSSWG (مثل [postcss-nesting](https://github.com/csstools/postcss-plugins/tree/main/plugins/postcss-nesting))، وكتابة CSS عادي متوافق مع المعايير المستقبلية.
 
 ومع ذلك، يوفّر Vite دعمًا مدمجًا لملفات `.scss` و`.sass` و`.less` و`.styl` و`.stylus`. لا حاجة إلى تثبيت plugins خاصة بـ Vite لها، لكن يجب تثبيت الـ pre-processor نفسه:
 
@@ -332,9 +332,9 @@ npm add -D stylus
 
 إذا كنت تستخدم Vue single file components، فهذا يفعّل تلقائيًا أيضًا `<style lang="sass">` وما شابهه.
 
-يحسّن Vite الـ resolution لـ `@import` في Sass وLess بحيث تُحترم الـ aliases في Vite أيضًا. وإضافةً إلى ذلك، تُعاد تلقائيًا كتابة مراجع `url()` النسبية (relative) داخل ملفات Sass/Less المستوردة والموجودة في مجلدات مختلفة عن الملف الجذر (rebase) لضمان سلامتها. أما الـ rebase لمراجع `url()` التي تبدأ بمتغير أو بـ interpolation فغير مدعومة بسبب قيود الـ API في هذه الأدوات.
+يحسّن Vite الـ resolution لـ `@import` في Sass وLess بحيث تُحترم الـ aliases في Vite أيضًا. وإضافةً إلى ذلك، يعمل Vite تلقائيًا rebase لمراجع `url()` النسبية (relative) داخل ملفات Sass/Less المستوردة والموجودة في مجلدات مختلفة عن الملف الجذر لضمان سلامتها. أما الـ rebasing لمراجع `url()` التي تبدأ بمتغير أو بـ interpolation فغير مدعوم بسبب قيود الـ API في هذه الأدوات.
 
-والـ aliases في `@import` والـ rebase للـ URLs غير مدعومة في Stylus بسبب قيود الـ API فيه.
+ولا يدعم Stylus الـ aliases في `@import` ولا الـ rebasing للـ URLs بسبب قيود الـ API فيه.
 
 يمكنك أيضًا استخدام CSS modules مع الـ pre-processors بإضافة `.module` قبل امتداد الملف، مثل `style.module.scss`.
 
@@ -640,8 +640,8 @@ const modules = import.meta.glob('./dir/module*.js', {
 لاحظ ما يلي:
 
 - هذه ميزة خاصة بـ Vite وليست من معايير الويب أو ES.
-- تُعامل أنماط (pattern) glob معاملة الـ import specifiers: يجب أن تكون إما نسبية (relative) (تبدأ بـ `./`) أو مطلقة (absolute) (تبدأ بـ `/` وتُحلّ نسبةً إلى جذر المشروع) أو مسارًا يستخدم alias (انظر [الخيار `resolve.alias`](/config/shared-options.md#resolve-alias)).
-- تتم مطابقة glob عبر [`tinyglobby`](https://github.com/SuperchupuDev/tinyglobby)، فاطلع على توثيقه لمعرفة [أنماط glob المدعومة](https://superchupu.dev/tinyglobby/comparison).
+- تُعامل أنماط (pattern) glob معاملة الـ import specifiers: يجب أن تكون إما نسبية (relative) (تبدأ بـ `./`) أو مطلقة (absolute) (تبدأ بـ `/` ويعمل Vite resolve لها نسبةً إلى جذر المشروع) أو مسارًا يستخدم alias (انظر [الخيار `resolve.alias`](/config/shared-options.md#resolve-alias)).
+- يجري Vite مطابقة glob عبر [`tinyglobby`](https://github.com/SuperchupuDev/tinyglobby)، فاطلع على توثيقه لمعرفة [أنماط glob المدعومة](https://superchupu.dev/tinyglobby/comparison).
 - ويجب أن تنتبه أيضًا إلى أن جميع الوسائط (argument) في `import.meta.glob` يجب أن **تُمرَّر كقيم حرفية (literal)**. فلا يمكنك استخدام متغيرات (variable) أو تعبيرات فيها.
 
 ## الـ Dynamic Import {#dynamic-import}
@@ -679,7 +679,7 @@ import { add } from './add.wasm'
 console.log(add(1, 2)) // 3
 ```
 
-إذا كان الـ module في WebAssembly يعلن عن imports خاصة به، فيعمل Vite resolve لها من modules JavaScript. يُعامل اسم الـ module في كل import بوصفه import specifier (يُحَلّ نسبةً إلى ملف `.wasm`)، وتُوصَّل الأعضاء المطلوبة بالنسخة تلقائيًا.
+إذا كان الـ module في WebAssembly يعلن عن imports خاصة به، فيعمل Vite resolve لها من modules JavaScript. يُعامل اسم الـ module في كل import بوصفه import specifier (يعمل Vite resolve له نسبةً إلى ملف `.wasm`)، وتُوصَّل الأعضاء المطلوبة بالنسخة تلقائيًا.
 
 يتبع هذا [مقترح WebAssembly/ES Module Integration](https://github.com/WebAssembly/esm-integration). ولأن الـ module في WebAssembly يُنشأ بصورة غير متزامنة (asynchronous)، فإن ملف `.wasm` المستورَد مباشرةً يتصرف كـ module غير متزامن ويتطلب دعم `await` على المستوى الأعلى (top-level).
 
@@ -901,13 +901,13 @@ MIT License
 
 ## تحسينات البناء {#build-optimizations}
 
-> تُطبَّق التحسينات المذكورة أدناه تلقائيًا (باستثناء ميزة chunk import map التجريبية (experimental)) ضمن عملية البناء، ولا حاجة إلى إعداد صريح لها ما لم ترد تعطيلها.
+> تُطبَّق التحسينات المذكورة أدناه تلقائيًا ضمن عملية البناء، باستثناء ميزة chunk import map التجريبية (experimental)، ولا حاجة إلى إعداد صريح لها ما لم ترد تعطيلها.
 
-### الـ CSS Code Splitting {#css-code-splitting}
+### الـ code splitting لملفات CSS {#css-code-splitting}
 
 يستخرج Vite تلقائيًا ملفات CSS التي تستخدمها الـ modules في chunk غير متزامن (async)، ويولّد لها ملفًا منفصلًا. ويُحمَّل ملف CSS تلقائيًا عبر وسم `<link>` عند تحميل الـ async chunk المرتبط به، ويُضمن ألا يُنفَّذ (evaluate) الـ async chunk إلا بعد تحميل CSS، لتفادي [FOUC](https://en.wikipedia.org/wiki/Flash_of_unstyled_content#:~:text=A%20flash%20of%20unstyled%20content,before%20all%20information%20is%20retrieved.).
 
-وإذا فضّلت استخراج كل CSS في ملف واحد، فيمكنك تعطيل الـ CSS code splitting بضبط [`build.cssCodeSplit`](/config/build-options.md#build-csscodesplit) على `false`.
+وإذا فضّلت استخراج كل CSS في ملف واحد، فيمكنك تعطيل الـ code splitting لملفات CSS بضبط [`build.cssCodeSplit`](/config/build-options.md#build-csscodesplit) على `false`.
 
 ### توليد توجيهات الـ preload {#preload-directives-generation}
 

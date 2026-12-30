@@ -39,7 +39,7 @@ _16 نوفمبر 2023_
 
 نضع اليوم علامة فارقة أخرى في مسيرة Vite. ويسعد [فريق](/team) Vite و[المساهمين](https://github.com/vitejs/vite/graphs/contributors) وشركاء المنظومة أن يعلنوا عن صدور Vite 5. يستخدم Vite الآن [Rollup 4](https://github.com/vitejs/vite/pull/14508)، وهذا وحده يمثل تحسنًا كبيرًا في أداء البناء. كما توجد خيارات جديدة لتحسين أداء الـ dev server.
 
-يركّز Vite 5 على تنظيف الـ API (بإزالة الميزات المهملة (deprecated)) وتبسيط عدة ميزات وإغلاق issues قديمة، ومن ذلك مثلًا تحويل `define` إلى استبدالات AST صحيحة بدلًا من الـ regexes. ونواصل أيضًا اتخاذ خطوات تجعل Vite جاهزًا للمستقبل (إذ صار Node.js 18 أو أحدث مطلوبًا الآن، و[أُهمل الـ CJS Node API](https://v5.vite.dev/guide/migration#deprecate-cjs-node-api)).
+يركّز Vite 5 على تنظيف الـ API بإزالة الميزات المهملة (deprecated)، وتبسيط عدة ميزات، وإغلاق issues قديمة، ومن ذلك مثلًا تحويل `define` إلى استبدالات AST صحيحة بدلًا من الـ regexes. ونواصل أيضًا اتخاذ خطوات تجعل Vite جاهزًا للمستقبل (إذ صار Node.js 18 أو أحدث مطلوبًا الآن، و[أُهمل الـ CJS Node API](https://v5.vite.dev/guide/migration#deprecate-cjs-node-api)).
 
 روابط سريعة:
 
@@ -97,14 +97,14 @@ _16 نوفمبر 2023_
 
 ## الانتقال إلى Vite 5 {#migrating-to-vite-5}
 
-عملنا مع شركاء المنظومة لضمان انتقال سلس إلى هذا الإصدار major الجديد. وقد كان [vite-ecosystem-ci](https://www.youtube.com/watch?v=7L4I4lDzO48) حاسمًا مرة أخرى في مساعدتنا على إجراء تغييرات أجرأ مع تفادي التراجعات. ويسعدنا أن نرى منظومات أخرى تعتمد أساليب مشابهة لتحسين التعاون بين مشاريعها والقائمين على المشاريع الـ downstream.
+عملنا مع شركاء المنظومة لضمان انتقال سلس إلى هذا الإصدار major الجديد. وقد كان [vite-ecosystem-ci](https://www.youtube.com/watch?v=7L4I4lDzO48) حاسمًا مرة أخرى في مساعدتنا على إجراء تغييرات أجرأ مع تفادي الـ regressions. ويسعدنا أن نرى منظومات أخرى تعتمد أساليب مشابهة لتحسين التعاون بين مشاريعها والقائمين على المشاريع الـ downstream.
 
 وفي معظم المشاريع، ينبغي أن تكون الترقية إلى Vite 5 سهلة. لكننا ننصحك بمراجعة [دليل الـ migration المفصّل](/guide/migration) قبل الترقية.
 
-ويمكنك الاطلاع على تفصيل منخفض المستوى (low-level) بالقائمة الكاملة للتغييرات في نواة Vite في [سجل التغييرات الخاص بـ Vite 5](https://github.com/vitejs/vite/blob/main/packages/vite/CHANGELOG.md#500-2023-11-16).
+ويمكنك الاطلاع على تفصيل منخفض المستوى بالقائمة الكاملة للتغييرات في نواة Vite في [سجل التغييرات الخاص بـ Vite 5](https://github.com/vitejs/vite/blob/main/packages/vite/CHANGELOG.md#500-2023-11-16).
 
 ## شكر وتقدير {#acknowledgments}
 
-Vite 5 ثمرة ساعات طويلة من العمل بذلها مجتمع المساهمين والقائمين على المشاريع الـ downstream وكتّاب الـ plugins و[فريق Vite](/team). وتحية كبيرة إلى [Bjorn Lu](https://twitter.com/bluwyoo) لقيادته عملية إصدار هذا الإصدار major.
+جاء Vite 5 ثمرة ساعات طويلة من العمل بذلها مجتمع المساهمين والقائمين على المشاريع الـ downstream وكتّاب الـ plugins و[فريق Vite](/team). وتحية كبيرة إلى [Bjorn Lu](https://twitter.com/bluwyoo) على قيادة عملية إصدار هذا الإصدار major.
 
-ونشكر كذلك الأفراد والشركات الذين يرعون تطوير Vite. فما زالت [StackBlitz](https://stackblitz.com/) و[Nuxt Labs](https://nuxtlabs.com/) و[Astro](https://astro.build) تستثمر في Vite بتوظيف أعضاء من فريقه. وتحية إلى الرعاة على [GitHub Sponsors الخاص بـ Vite](https://github.com/sponsors/vitejs) و[Open Collective الخاص بـ Vite](https://opencollective.com/vite) و[GitHub Sponsors الخاص بـ Evan You](https://github.com/sponsors/yyx990803). ونخص بالذكر [Remix](https://remix.run/) لانضمامها راعيًا ذهبيًا (Gold) ولمساهمتها في المشروع بعد انتقالها إلى Vite.
+ونشكر كذلك الأفراد والشركات الذين يرعون تطوير Vite. فما زالت [StackBlitz](https://stackblitz.com/) و[Nuxt Labs](https://nuxtlabs.com/) و[Astro](https://astro.build) تستثمر في Vite بتوظيف أعضاء من فريقه. وتحية إلى الرعاة على [GitHub Sponsors الخاص بـ Vite](https://github.com/sponsors/vitejs) و[Open Collective الخاص بـ Vite](https://opencollective.com/vite) و[GitHub Sponsors الخاص بـ Evan You](https://github.com/sponsors/yyx990803). ونخص بالذكر [Remix](https://remix.run/) لانضمامه راعيًا ذهبيًا (Gold) ولمساهمته في المشروع بعد انتقاله إلى Vite.

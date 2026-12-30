@@ -1,21 +1,21 @@
 # الـ Environment API للـ plugins {#environment-api-for-plugins}
 
 :::info Release candidate
-الـ Environment API في مرحلة الـ release candidate عمومًا. وسنحافظ على استقرار الـ APIs بين إصدارات major لإتاحة المجال للمنظومة كي تجرّب وتبني عليها. غير أن [بعض الـ APIs المحددة](/changes/#considering) لا تزال تجريبية.
+الـ Environment API في مرحلة الـ release candidate عمومًا. سنحافظ على استقرار الـ APIs بين إصدارات major لإتاحة الفرصة للمنظومة كي تجرّب عليها وتبني فوقها. لكن لاحظ أن [بعض الـ APIs المحددة](/changes/#considering) لا تزال تُعدّ تجريبية.
 
-نخطط لتثبيت هذه الـ APIs الجديدة (مع احتمال إجراء تغييرات كاسرة) في إصدار major قادم، بعد أن تتاح للمشاريع downstream فرصة تجربة الميزات الجديدة والتحقق منها.
+نخطط لتثبيت هذه الـ APIs الجديدة، مع احتمال حدوث تغييرات كاسرة (breaking change)، في إصدار major مستقبلي، بعد أن يتاح للمشاريع downstream وقت لتجربة الميزات الجديدة والتحقق منها.
 
-المراجع:
+الموارد:
 
 - [نقاش الملاحظات](https://github.com/vitejs/vite/discussions/16358) الذي نجمع فيه الملاحظات حول الـ APIs الجديدة.
-- [الـ pull request الخاص بالـ Environment API](https://github.com/vitejs/vite/pull/16471) الذي نُفّذت فيه الـ APIs الجديدة وروجعت.
+- [الـ PR الخاص بالـ Environment API](https://github.com/vitejs/vite/pull/16471) حيث نُفّذت الـ APIs الجديدة وروجعت.
 
-يرجى مشاركتنا ملاحظاتكم.
+نرجو أن تشاركنا ملاحظاتك.
 :::
 
 ## الـ hooks لكل بيئة والـ hooks العامة {#per-environment-hooks-and-global-hooks}
 
-تعمل الـ plugins ضمن خط معالجة (pipeline) مشترك، لكن الـ hooks فيها تنقسم إلى فئتين بحسب ما إذا كانت تعمل مرة واحدة للخادم (server) كله أو مرة لكل بيئة (environment).
+تعمل الـ plugins ضمن خط معالجة الـ plugins (pipeline) المشترك، لكن الـ hooks فيها تنقسم إلى فئتين بحسب ما إذا كانت تعمل مرة واحدة للخادم (server) كله أو مرة لكل بيئة (environment).
 
 الـ hooks العامة تُستدعى مرة واحدة بصرف النظر عن البيئات المضبوطة. وهي تتولى شؤون التطبيق ككل، مثل عمل resolve للإعدادات أو تهيئة الـ dev server والـ preview server، ولذلك لا علاقة لها بـ `this.environment`. والـ hooks المتعلقة بـ resolve الإعدادات والـ hooks المتعلقة بالخادم كلها hooks عامة.
 
@@ -27,7 +27,7 @@
 
 ومع ظهور البيئات القابلة للضبط، صار لدينا طريقة موحدة للوصول إلى خياراتها ونسختها (instance) داخل الـ plugins. فالـ plugin hooks تتيح الآن `this.environment` في سياقها، وصارت الـ APIs التي كانت تتوقع القيمة المنطقية `ssr` مرتبطة بالبيئة المناسبة (مثل `environment.moduleGraph.getModuleByUrl(url)`).
 
-لدى خادم Vite خط معالجة مشترك للـ plugins، لكن عند معالجة أي module تتم المعالجة دائمًا في سياق بيئة معيّنة. ونسخة `environment` متاحة في سياق الـ plugin.
+لدى خادم Vite خط معالجة الـ plugins (pipeline) المشترك، لكن أي module يُعالَج دائمًا في سياق بيئة معيّنة. ونسخة `environment` متاحة في سياق الـ plugin.
 
 ويمكن للـ plugin استخدام نسخة `environment` لتغيير طريقة معالجة الـ module بحسب إعدادات البيئة، وهي متاحة عبر `environment.config`.
 
@@ -128,11 +128,11 @@ interface HotUpdateOptions {
 }
 ```
 
-- `this.environment` هي بيئة تنفيذ الـ modules التي تجري فيها حاليًا معالجة تحديث الملف.
+- الخاصية `this.environment` هي بيئة تنفيذ الـ modules التي تجري فيها حاليًا معالجة تحديث الملف.
 
-- `modules` مصفوفة (array) بالـ modules في هذه البيئة المتأثرة بالملف الذي تغيّر. وهي مصفوفة لأن ملفًا واحدًا قد يقابل عدة modules مقدَّمة (مثل Vue SFCs).
+- الخاصية `modules` هي مصفوفة (array) بالـ modules في هذه البيئة المتأثرة بالملف الذي تغيّر. وهي مصفوفة لأن ملفًا واحدًا قد يقابل عدة modules مقدَّمة (مثل Vue SFCs).
 
-- `read` دالة (function) قراءة غير متزامنة (asynchronous) تُرجع محتوى الملف. وهي موجودة لأن callback تغيّر الملف قد يُستدعى في بعض الأنظمة بسرعة كبيرة قبل أن ينتهي المحرر من تحديث الملف، فيُرجع `fs.readFile` المباشر محتوى فارغًا. أما دالة القراءة الممرَّرة فتوحّد هذا السلوك.
+- الدالة `read` غير متزامنة (asynchronous) وتُرجع محتوى الملف. وهي موجودة لأن callback تغيّر الملف قد يُستدعى في بعض الأنظمة بسرعة كبيرة قبل أن ينتهي المحرر من تحديث الملف، فيُرجع `fs.readFile` المباشر محتوى فارغًا. أما دالة القراءة الممرَّرة فتوحّد هذا السلوك.
 
 ويمكن للـ hook أن يختار أحد الأمور التالية:
 
@@ -215,7 +215,7 @@ function PerEnvironmentCountTransformedModulesPlugin() {
 - **الطريقة:** `async`, `sequential`
 - **النطاق:** [لكل بيئة](#per-environment-hooks-and-global-hooks)
 
-يمكن للـ plugin أن يحدد البيئات (environment) التي ينبغي أن يُطبَّق عليها بواسطة الدالة `applyToEnvironment`.
+يمكن للـ plugin أن يحدد البيئات (environment) التي ينبغي أن يُطبَّق عليها بواسطة الـ hook المسمّى `applyToEnvironment`.
 
 ```js
 const UnoCssPlugin = () => {
@@ -319,7 +319,7 @@ configureServer(server) {
 
 ## مشاركة الـ plugins أثناء البناء {#shared-plugins-during-build}
 
-قبل Vite 6 كان خط معالجة الـ plugins يعمل بطريقة مختلفة في التطوير وفي البناء:
+قبل Vite 6 كان خط معالجة الـ plugins (pipeline) يعمل بطريقة مختلفة في التطوير وفي البناء:
 
 - **أثناء التطوير:** الـ plugins مشتركة
 - **أثناء البناء:** الـ plugins معزولة لكل بيئة (environment) (في عمليات مختلفة: `vite build` ثم `vite build --ssr`).

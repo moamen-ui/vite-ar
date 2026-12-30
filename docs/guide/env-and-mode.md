@@ -202,7 +202,7 @@ VITE_APP_TITLE=My App (staging)
 NODE_ENV=development
 ```
 
-### NODE_ENV والأوضاع {#node-env-and-modes}
+### المتغير NODE_ENV والأوضاع {#node-env-and-modes}
 
 من المهم أن تلاحظ أن `NODE_ENV` (أي `process.env.NODE_ENV`) والأوضاع مفهومان مختلفان. وفيما يلي تأثير كل أمر في `NODE_ENV` وفي الوضع:
 

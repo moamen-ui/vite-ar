@@ -154,7 +154,7 @@ npm add -D esbuild
 - **النوع:** `boolean`
 - **الافتراضي:** `false`
 - **تجريبي**
-- **ذو صلة:** [تحسين الـ import map للـ chunks](/guide/features#chunk-import-map-optimization)
+- **ذو صلة:** [تحسين الـ Chunk Import Map](/guide/features#chunk-import-map-optimization)
 
 يحدد هذا الخيار ما إذا كانت ميزة الـ import maps ستُستخدم لتحسين كفاءة حفظ الـ chunks في الـ cache.
 
@@ -189,7 +189,7 @@ npm add -D esbuild
 - **النوع:** `{ entry?: string | string[] | { [entryAlias: string]: string }, name?: string, formats?: ('es' | 'cjs' | 'umd' | 'iife')[], fileName?: string | ((format: ModuleFormat, entryName: string) => string), cssFileName?: string }`
 - **ذو صلة:** [الـ library mode](/guide/build#library-mode)
 
-ابنِ المشروع على هيئة مكتبة. القيمة الافتراضية للخيار `entry` هي الخيار [`input`](/config/shared-options#input) في المستوى الأعلى، ويلزم تحديد أحدهما لأن المكتبة لا تستطيع استخدام HTML كـ entry. أما `name` فهو اسم المتغير العام (variable) الذي تكشفه المكتبة، وهو مطلوب عندما تتضمن `formats` القيمة `'umd'` أو `'iife'`. والقيمة الافتراضية للخيار `formats` هي `['es', 'umd']`، أو `['es', 'cjs']` إذا استُخدمت عدة entries.
+ابنِ المشروع على هيئة مكتبة. القيمة الافتراضية للخيار `entry` هي الخيار [`input`](/config/shared-options#input) في المستوى الأعلى، ويلزم تحديد أحدهما لأن المكتبة لا تستطيع استخدام ملف HTML كـ entry. أما `name` فهو اسم المتغير العام (variable) الذي تكشفه المكتبة، وهو مطلوب عندما تتضمن `formats` القيمة `'umd'` أو `'iife'`. والقيمة الافتراضية للخيار `formats` هي `['es', 'umd']`، أو `['es', 'cjs']` إذا استُخدمت عدة entries.
 
 الخيار `fileName` هو اسم ملف ناتج الـ package، وقيمته الافتراضية هي `"name"` في `package.json`. ويمكن أيضًا تعريفه كدالة (function) تستقبل `format` و`entryName` وسيطين (argument) وتُرجع اسم الملف.
 

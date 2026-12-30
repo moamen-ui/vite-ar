@@ -25,7 +25,7 @@ export default defineConfig({
 })
 ```
 
-تقبل `plugins` أيضًا الـ presets التي تضم عدة plugins في عنصر (element) واحد. وهذا مفيد للميزات المعقدة (مثل التكامل مع أطر العمل (framework)) التي تُنفَّذ باستخدام عدة plugins. وتُسطَّح المصفوفة داخليًا.
+تقبل `plugins` أيضًا الـ presets التي تضم عدة plugins في عنصر (element) واحد. وهذا مفيد للميزات المعقدة التي تُنفَّذ باستخدام عدة plugins، مثل التكامل مع أطر العمل (framework). وتُسطَّح المصفوفة داخليًا.
 
 وتُتجاهل الـ plugins ذات القيمة الخاطئة (falsy)، ويمكن استغلال ذلك لتفعيل الـ plugins أو تعطيلها بسهولة.
 
@@ -41,9 +41,9 @@ export default defineConfig({
 
 لضمان التوافق مع بعض Rollup plugins، قد يلزم فرض ترتيب الـ plugin أو تطبيقه وقت البناء فقط. ويُفترض أن يكون هذا تفصيلًا داخليًا في تنفيذ الـ plugins الخاصة بـ Vite. ويمكنك فرض موضع الـ plugin بالمعدِّل `enforce`:
 
-- `pre`: استدعاء الـ plugin قبل الـ plugins الأساسية في Vite
+- القيمة `pre`: استدعاء الـ plugin قبل الـ plugins الأساسية في Vite
 - الافتراضي: استدعاء الـ plugin بعد الـ plugins الأساسية في Vite
-- `post`: استدعاء الـ plugin بعد الـ plugins الخاصة ببناء Vite
+- القيمة `post`: استدعاء الـ plugin بعد الـ plugins الخاصة ببناء Vite
 
 ```js twoslash [vite.config.js]
 import image from '@rollup/plugin-image'

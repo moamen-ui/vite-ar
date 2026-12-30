@@ -80,7 +80,7 @@ export default defineConfig(({ command, mode, isSsrBuild, isPreview }) => {
 })
 ```
 
-من المهم أن تعرف أن قيمة `command` في الـ API الخاص بـ Vite تكون `serve` أثناء التطوير (في سطر الأوامر، الأمر [`vite`](/guide/cli#vite) و`vite dev` و`vite serve` أسماء بديلة لأمر واحد)، وتكون `build` عند البناء للإنتاج ([`vite build`](/guide/cli#vite-build)).
+من المهم أن تعرف أن قيمة `command` في الـ API الخاص بـ Vite تكون `serve` أثناء التطوير (في سطر الأوامر، الأمر [`vite`](/guide/cli#vite) و`vite dev` و`vite serve` هي aliases لأمر واحد)، وتكون `build` عند البناء للإنتاج ([`vite build`](/guide/cli#vite-build)).
 
 أما `isSsrBuild` و`isPreview` فهما خياران اختياريان إضافيان للتمييز بين نوعَي الأمرين `build` و`serve` على التوالي. وقد لا تدعم بعض الأدوات التي تحمّل إعدادات Vite هذين الخيارين، فتمرّر `undefined` بدلًا منهما. لذلك يُنصح بالمقارنة الصريحة مع `true` و`false`.
 
@@ -138,7 +138,7 @@ vite --configLoader native
 
 ينفّذ المحمّل native ملف الإعدادات الأصلي مباشرةً، فترتبط نقاط التوقف (breakpoints) في ملف الإعدادات وفي الـ plugin hooks مثل `transform` بالشيفرة المصدرية الأصلية. ويتطلب بيئة تشغيل (runtime) تدعم الصياغة المستخدمة في ملف الإعدادات، مثل Node.js 22.18 أو أحدث لملفات TypeScript.
 
-وعند استخدام `--configLoader bundle` (وهو الافتراضي حاليًا، مع أن المخطط أن يصبح `native` هو الافتراضي في إصدار major قادم)، يولّد Vite source map مضمّنة (inline) ويكتب الإعدادات بعد الـ bundling في `node_modules/.vite-temp` قبل تحميلها. وإذا احتجت إلى استخدام محمّل الـ bundle، فأضف المجلد المؤقت إلى JavaScript Debug Terminal في `.vscode/settings.json`:
+وعند استخدام `--configLoader bundle` (وهو الافتراضي حاليًا، مع أن المخطط أن يصبح `native` هو الافتراضي في إصدار major قادم)، يولّد Vite source map مضمّنًا (inline) ويكتب الإعدادات بعد الـ bundling في `node_modules/.vite-temp` قبل تحميلها. وإذا احتجت إلى استخدام محمّل الـ bundle، فأضف المجلد المؤقت إلى JavaScript Debug Terminal في `.vscode/settings.json`:
 
 ```json
 {

@@ -3,7 +3,7 @@
 :::info Release candidate
 الـ Environment API في مرحلة الـ release candidate عمومًا. سنحافظ على استقرار الـ APIs بين إصدارات major لإتاحة الفرصة للمنظومة كي تجرّب عليها وتبني فوقها. لكن لاحظ أن [بعض الـ APIs المحددة](/changes/#considering) لا تزال تُعدّ تجريبية.
 
-نخطط لتثبيت هذه الـ APIs الجديدة (مع احتمال حدوث تغييرات كاسرة (breaking change)) في إصدار major مستقبلي، بعد أن يتاح للمشاريع downstream وقت لتجربة الميزات الجديدة والتحقق منها.
+نخطط لتثبيت هذه الـ APIs الجديدة، مع احتمال حدوث تغييرات كاسرة (breaking change)، في إصدار major مستقبلي، بعد أن يتاح للمشاريع downstream وقت لتجربة الميزات الجديدة والتحقق منها.
 
 الموارد:
 
@@ -133,7 +133,7 @@ interface TransformResult {
 }
 ```
 
-تتيح لك نسخة البيئة في خادم (server) Vite معالجة URL باستخدام `environment.transformRequest(url)`. وتستخدم هذه الدالة (function) الـ plugin pipeline لعمل resolve للـ `url` إلى `id` الخاص بالـ module، ثم تحمّله (بقراءة الملف من نظام الملفات أو عبر plugin ينفّذ virtual module)، ثم تحوّل الشيفرة. وأثناء تحويل الـ module تُسجَّل الـ imports وبقية البيانات الوصفية (metadata) في الـ module graph الخاص بالبيئة، بإنشاء عقدة (node) الـ module المقابلة أو تحديثها. وعند انتهاء المعالجة يُخزَّن ناتج التحويل في الـ module أيضًا.
+تتيح لك نسخة البيئة في خادم (server) Vite معالجة URL باستخدام `environment.transformRequest(url)`. وتستخدم هذه الدالة (function) خط معالجة الـ plugins (pipeline) لعمل resolve للـ `url` إلى `id` الخاص بالـ module، ثم تحمّله (بقراءة الملف من نظام الملفات أو عبر plugin ينفّذ virtual module)، ثم تحوّل الشيفرة. وأثناء تحويل الـ module تُسجَّل الـ imports وبقية البيانات الوصفية (metadata) في الـ module graph الخاص بالبيئة، بإنشاء عقدة (node) الـ module المقابلة أو تحديثها. وعند انتهاء المعالجة يُخزَّن ناتج التحويل في الـ module أيضًا.
 
 :::info تسمية transformRequest
 نستخدم `transformRequest(url)` و`warmupRequest(url)` في الإصدار الحالي من هذا المقترح ليسهل نقاشها وفهمها على المستخدمين المعتادين على الـ API الحالي في Vite. وقبل الإصدار يمكننا اغتنام الفرصة لمراجعة هذين الاسمين أيضًا. فمثلًا قد تُسمّى `environment.processModule(url)` أو `environment.loadModule(url)` اقتداءً بـ `context.load(id)` في Rollup ضمن الـ hooks الخاصة بالـ plugins. ونرى في الوقت الحالي أن الأفضل إبقاء الأسماء الحالية وتأجيل هذا النقاش.
@@ -246,7 +246,7 @@ export interface CachedFetchResult {
 }
 ```
 
-يوجّه `ExternalFetchResult` الـ module runner إلى استيراد الـ module باستخدام الدالة `runExternalModule` في [`ModuleEvaluator`](/guide/api-environment-runtimes#moduleevaluator). وفي هذه الحالة سيستخدم module evaluator الافتراضي `import` الأصلي (native) في بيئة التشغيل (runtime) بدل معالجة الملف عبر Vite.
+يوجّه `ExternalFetchResult` الـ module runner إلى استيراد الـ module باستخدام الدالة `runExternalModule` في [`ModuleEvaluator`](/guide/api-environment-runtimes#moduleevaluator). وفي هذه الحالة سيستخدم الـ module evaluator الافتراضي `import` native في بيئة التشغيل (runtime) بدل معالجة الملف عبر Vite.
 
 ```ts
 export interface ExternalFetchResult {

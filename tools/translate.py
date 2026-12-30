@@ -55,7 +55,7 @@ def front_keys(lines):
     out = []
     for i, l in enumerate(lines):
         if re.match(r'(title|titleTemplate|description):', l): l = l.split(':')[0] + ': …'
-        elif re.match(r'\s+name: The Vite Team$|\s+name: فريق Vite$', l): l = '  name: …'
+        elif re.match(r'\s+(- )?name: (The Vite Team|فريق Vite)$', l): l = '  name: …'
         elif i and re.search(r'(property|name): (' + FREE + r'|description)$', lines[i - 1]) and re.match(r'\s+content:', l): l = '      content: …'
         out.append(l)
     return out

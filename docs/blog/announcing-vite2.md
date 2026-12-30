@@ -1,7 +1,7 @@
 ---
 title: الإعلان عن Vite 2.0
 author:
-  - name: The Vite Team
+  - name: فريق Vite
 sidebar: false
 date: 2021-02-16
 head:
@@ -60,12 +60,12 @@ Vite (كلمة فرنسية تعني «سريع»، وتُنطق `/vit/`) نوع
 يتعامل Vite مع CSS بوصفه جزءًا أصيلًا من الـ module graph، ويدعم ما يلي دون إعداد:
 
 - **تحسين الـ resolver**: تُحسَّن مسارات `@import` و`url()` في CSS بواسطة الـ resolver في Vite لتراعي الـ aliases والـ dependencies من npm.
-- **الـ URL rebasing**: يعيد Vite تلقائيًا احتساب (rebase) مسارات `url()` بغض النظر عن المكان الذي يُستورد منه الملف.
-- **الـ code splitting في CSS**: يُصدر الـ JS chunk المقسَّم (code-split) أيضًا ملف CSS مقابلًا له، يُحمَّل تلقائيًا بالتوازي (parallel) مع الـ JS chunk عند طلبه.
+- **الـ URL rebasing**: يعمل Vite تلقائيًا rebase لمسارات `url()` بغض النظر عن المكان الذي يُستورد منه الملف.
+- **الـ code splitting في CSS**: يُصدر الـ JS chunk الذي يخضع للـ code splitting أيضًا ملف CSS مقابلًا له، يُحمَّل تلقائيًا بالتوازي (parallel) مع الـ JS chunk عند طلبه.
 
 ### دعم الـ SSR (Server-Side Rendering) {#server-side-rendering-ssr-support}
 
-يأتي Vite 2.0 مع [دعم تجريبي (experimental) للـ SSR](https://vite.dev/guide/ssr.html). يوفّر Vite APIs لتحميل الشيفرة المصدرية القائمة على ESM وتحديثها بكفاءة في Node.js أثناء التطوير (أشبه بالـ HMR على جانب الخادم (server))، ويعمل تلقائيًا externalize للـ dependencies المتوافقة مع CommonJS لتحسين سرعة التطوير وسرعة بناء الـ SSR. ويمكن فصل خادم الإنتاج عن Vite فصلًا تامًا، ويمكن تكييف الإعداد نفسه بسهولة لإجراء prerender / SSG.
+يأتي Vite 2.0 مع [دعم تجريبي (experimental) للـ SSR](https://vite.dev/guide/ssr.html). يوفّر Vite APIs لتحميل الشيفرة المصدرية القائمة على ESM وتحديثها بكفاءة في Node.js أثناء التطوير، وهو أشبه بالـ HMR على جانب الخادم (server)، ويعمل تلقائيًا externalize للـ dependencies المتوافقة مع CommonJS لتحسين سرعة التطوير وسرعة بناء الـ SSR. ويمكن فصل خادم الإنتاج عن Vite فصلًا تامًا، ويمكن تكييف الإعداد نفسه بسهولة لإجراء prerender / SSG.
 
 يُقدَّم الـ SSR في Vite ميزةً منخفضة المستوى، ونتوقع أن نرى أطر عمل (framework) عالية المستوى تستفيد منه داخليًا.
 

@@ -27,4 +27,4 @@
 - **النوع:** `RolldownOptions`
 - **مهمل (deprecated)**
 
-هذا الخيار اسم بديل للخيار `worker.rolldownOptions`. استخدم `worker.rolldownOptions` بدلًا منه.
+هذا الخيار alias للخيار `worker.rolldownOptions`. استخدم `worker.rolldownOptions` بدلًا منه.

@@ -116,7 +116,7 @@ $ deno init --npm vite my-vue-app --template vue
 
 ## قوالب المجتمع {#community-templates}
 
-create-vite أداة تبدأ بها مشروعًا بسرعة من قالب (template) أساسي لأشهر أطر العمل (framework). وتصفّح Awesome Vite لتجد [قوالب يديرها المجتمع](https://github.com/vitejs/awesome-vite#templates) وتتضمن أدوات أخرى أو تستهدف أطر عمل مختلفة.
+أداة create-vite تبدأ بها مشروعًا بسرعة من قالب (template) أساسي لأشهر أطر العمل (framework). وتصفّح Awesome Vite لتجد [قوالب يديرها المجتمع](https://github.com/vitejs/awesome-vite#templates) وتتضمن أدوات أخرى أو تستهدف أطر عمل مختلفة.
 
 وإذا كان القالب على العنوان `https://github.com/user/project`، يمكنك تجربته عبر الإنترنت باستخدام `https://github.stackblitz.com/user/project` (بإضافة `.stackblitz` بعد `github` في الـ URL الخاص بالمشروع).
 

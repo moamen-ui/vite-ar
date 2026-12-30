@@ -88,7 +88,7 @@ _26 نوفمبر 2024_
 
 وإذا كنت مؤلف إطار عمل أو قائمًا على أحد الـ plugins في Vite وتريد الاستفادة من الـ APIs الجديدة، فيمكنك معرفة المزيد في [أدلة الـ Environment API](https://main.vite.dev/guide/api-environment).
 
-ونشكر كل من شارك في تحديد الـ APIs الجديدة وتنفيذها. تبدأ القصة مع Vite 2 الذي تبنّى نموذج تطوير الـ SSR دون bundling الذي ابتكره [Rich Harris](https://github.com/Rich-Harris) وفريق [SvelteKit](https://svelte.dev/docs/kit). ثم فتح تحويل الـ SSR في Vite الباب أمام [Anthony Fu](https://github.com/antfu/) و[Pooya Parsa](https://github.com/pi0) لإنشاء vite-node وتحسين [تجربة الـ SSR أثناء التطوير في Nuxt](https://antfu.me/posts/dev-ssr-on-nuxt). واستخدم Anthony الأداة vite-node لتشغيل [Vitest](https://vitest.dev)، وواصل [Vladimir Sheremet](https://github.com/sheremet-va) تحسينها ضمن عمله على صيانة Vitest. وفي بداية 2023 بدأ Vladimir العمل على نقل vite-node إلى Vite Core، وأصدرناها بعد عام باسم Runtime API في Vite 5.1. ودفعتنا ملاحظات شركاء المنظومة (وتحية خاصة لفريق Cloudflare) إلى إعادة بناء بيئات Vite بصورة أكثر طموحًا. ويمكنك معرفة المزيد عن القصة في [كلمة Patak في ViteConf 24](https://www.youtube.com/watch?v=WImor3HDyqU?si=EZ-rFJn4pDW3tUvp).
+ونشكر كل من شارك في تحديد الـ APIs الجديدة وتنفيذها. تبدأ القصة مع Vite 2 الذي تبنّى نموذج تطوير الـ SSR دون bundling الذي ابتكره [Rich Harris](https://github.com/Rich-Harris) وفريق [SvelteKit](https://svelte.dev/docs/kit). ثم فتح تحويل الـ SSR في Vite الباب أمام [Anthony Fu](https://github.com/antfu/) و[Pooya Parsa](https://github.com/pi0) لإنشاء vite-node وتحسين [تجربة الـ SSR أثناء التطوير في Nuxt](https://antfu.me/posts/dev-ssr-on-nuxt). واستخدم Anthony الأداة vite-node لتشغيل [Vitest](https://vitest.dev)، وواصل [Vladimir Sheremet](https://github.com/sheremet-va) تحسينها ضمن العمل على صيانة Vitest. وفي بداية 2023 بدأ Vladimir العمل على نقل vite-node إلى Vite Core، وأصدرناه بعد عام باسم Runtime API في Vite 5.1. ودفعتنا ملاحظات شركاء المنظومة (وتحية خاصة لفريق Cloudflare) إلى إعادة بناء بيئات Vite بصورة أكثر طموحًا. ويمكنك معرفة المزيد عن القصة في [كلمة Patak في ViteConf 24](https://www.youtube.com/watch?v=WImor3HDyqU?si=EZ-rFJn4pDW3tUvp).
 
 وشارك كل أعضاء فريق Vite في تحديد الـ API الجديد، وصُمّم بالتعاون مع ملاحظات من مشاريع كثيرة في المنظومة. شكرًا لكل من شارك! وندعوك إلى المشاركة إن كنت تبني إطار عمل أو plugin أو أداة فوق Vite. فالـ APIs الجديدة تجريبية. وسنعمل مع المنظومة لمراجعة كيفية استخدام هذه الـ APIs ثم نثبّتها في الإصدار major القادم. وإن أردت طرح أسئلة أو تقديم ملاحظات، فهناك [نقاش مفتوح على GitHub هنا](https://github.com/vitejs/vite/discussions/16358).
 
@@ -99,7 +99,7 @@ _26 نوفمبر 2024_
 - [دعم أوسع للإشارات إلى الـ assets في عناصر HTML](https://v6.vite.dev/guide/migration#extended-support-of-asset-references-in-html-elements)
 - [postcss-load-config](https://v6.vite.dev/guide/migration#postcss-load-config)
 - [يستخدم Sass الآن الـ API الحديث افتراضيًا](https://v6.vite.dev/guide/migration#sass-now-uses-modern-api-by-default)
-- [تخصيص اسم ملف ناتج CSS في library mode](https://v6.vite.dev/guide/migration#customize-css-output-file-name-in-library-mode)
+- [تخصيص اسم ملف ناتج CSS في الـ library mode](https://v6.vite.dev/guide/migration#customize-css-output-file-name-in-library-mode)
 - [وتغييرات أخرى لا يُتوقع أن تؤثر إلا في قلة من المستخدمين](https://v6.vite.dev/guide/migration#advanced)
 
 وهناك أيضًا صفحة جديدة هي [التغييرات الكاسرة](/changes/) تسرد كل التغييرات المخطط لها والمدروسة والسابقة في Vite.
