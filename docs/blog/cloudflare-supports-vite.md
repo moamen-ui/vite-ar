@@ -16,7 +16,7 @@ head:
       content: https://vite.dev/og-image-cloudflare-supports-vite.webp
   - - meta
     - property: og:url
-      content: https://moamen-ui.github.io/vite-ar/blog/cloudflare-supports-vite
+      content: https://vite.dev/blog/cloudflare-supports-vite
   - - meta
     - property: og:description
       content: ينضم فريق VoidZero إلى Cloudflare. ويظل Vite بترخيص MIT ومحايدًا تجاه أي جهة تجارية، ويواصل الفريق الأوسع نفسه رعايته.

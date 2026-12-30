@@ -1,4 +1,5 @@
 import { createRequire } from 'node:module'
+import type { HeadConfig } from 'vitepress'
 import { transformerTwoslash } from '@shikijs/vitepress-twoslash'
 import { defineConfig } from 'vitepress'
 import { graphvizMarkdownPlugin } from 'vitepress-plugin-graphviz'
@@ -12,9 +13,10 @@ import { highlightArabic, searchTerm } from './search.ts'
 const upstream = createRequire(import.meta.url)('./translation-base.json')
 const viteMajorVersion = +upstream.version.split('.')[0]
 
-const base = '/vite-ar/'
-const site = 'https://moamen-ui.github.io/vite-ar/'
-const repo = 'https://github.com/moamen-ui/vite-ar'
+// Where the site is published and what is added to it: the one file to change for another address.
+const settings = createRequire(import.meta.url)('./site.json')
+const { url: site, repo } = settings
+const base = new URL(site).pathname
 const description = 'ترجمة عربية غير رسمية من المجتمع لتوثيق Vite'
 
 const versionLinks = [
@@ -63,7 +65,29 @@ export default defineConfig({
     ['meta', { property: 'og:site_name', content: 'Vite بالعربية' }],
     ['meta', { name: 'theme-color', content: '#646cff' }],
     // Page views (GoatCounter) and readers' remarks (PinSay); does nothing on other hosts.
-    ['script', { defer: '', src: `${base}stats.js` }],
+    ...(settings.counter || settings.pinsay
+      ? [
+          [
+            'script',
+            {
+              defer: '',
+              src: `${base}stats.js`,
+              ...(!settings.counter && { 'data-counter': 'off' }),
+              ...(!settings.pinsay && { 'data-pinsay': 'off' }),
+            },
+          ] as HeadConfig,
+        ]
+      : []),
+    // Room for the strip at the top.
+    ...(settings.strip
+      ? []
+      : [
+          [
+            'style',
+            {},
+            ':root:root{--vp-layout-top-height:0px}',
+          ] as HeadConfig,
+        ]),
   ],
 
   locales: {
@@ -315,6 +339,15 @@ export default defineConfig({
         },
       ],
     },
+  },
+
+  // The posts carry their address on vite.dev.
+  transformPageData({ frontmatter }) {
+    for (const [, attrs] of (frontmatter.head ?? []) as HeadConfig[]) {
+      if (attrs.property === 'og:url') {
+        attrs.content = attrs.content.replace('https://vite.dev/', site)
+      }
+    }
   },
 
   transformHead(ctx) {

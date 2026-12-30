@@ -13,7 +13,7 @@ head:
       content: الإعلان عن Vite 2.0
   - - meta
     - property: og:url
-      content: https://moamen-ui.github.io/vite-ar/blog/announcing-vite2
+      content: https://vite.dev/blog/announcing-vite2
   - - meta
     - property: og:description
       content: إعلان إصدار Vite 2

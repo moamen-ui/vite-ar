@@ -5,6 +5,7 @@ import 'virtual:group-icons.css'
 import 'vitepress-plugin-graphviz/style.css'
 import type { EnhanceAppContext } from 'vitepress'
 import { h } from 'vue'
+import site from '../site.json'
 import './styles.css'
 
 // components
@@ -19,8 +20,8 @@ export default {
   extends: Theme,
   Layout() {
     return h(Theme.Layout, null, {
-      'layout-top': () => h(TranslationStrip),
-      'layout-bottom': () => h(TranslationNote),
+      'layout-top': () => (site.strip ? h(TranslationStrip) : null),
+      'layout-bottom': () => (site.footer ? h(TranslationNote) : null),
     })
   },
   enhanceApp({ app }: EnhanceAppContext) {

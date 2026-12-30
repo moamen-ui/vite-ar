@@ -16,7 +16,7 @@ head:
       content: https://vite.dev/og-image-announcing-vite7.webp
   - - meta
     - property: og:url
-      content: https://moamen-ui.github.io/vite-ar/blog/announcing-vite7
+      content: https://vite.dev/blog/announcing-vite7
   - - meta
     - property: og:description
       content: إعلان إصدار Vite 7

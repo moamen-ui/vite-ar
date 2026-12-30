@@ -18,7 +18,6 @@ def pages(): return sorted(x[5:-3] for x in git('ls-tree', '-r', '--name-only', 
 def source(p): return git('show', f'{BASE}:docs/{p}.md')
 
 # Places that differ from vite.dev on purpose, replaced after join (English text of the code or tag -> ours).
-SITE = 'https://moamen-ui.github.io/vite-ar/'
 PATCH = {
     'team': [("} from '@voidzero-dev/vitepress-theme'", "} from 'vitepress/theme-without-fonts'")],
     'acknowledgements': [
@@ -147,7 +146,6 @@ def join(p):
     if len(names) != len(heads): raise SystemExit(f'{p}: {len(names)} heading ids, {len(heads)} headings')
     names = iter(names)
     body = re.sub(HEAD, lambda m: f'{m[1]} {m[2]} {{#{next(names)}}}', body)
-    f = [re.sub(r'(content: )https://vite\.dev/(blog/\S+)$', rf'\1{SITE}\2', l) if i and f[i - 1].endswith('property: og:url') else l for i, l in enumerate(f)]
     t = ('---\n' + '\n'.join(f) + '\n---\n' if f else '') + body
     t = re.sub(r'⟦CODE (\d+)⟧', lambda m: code[int(m[1]) - 1], t)
     for x, y in PATCH.get(p, ()):

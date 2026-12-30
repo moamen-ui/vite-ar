@@ -1,5 +1,6 @@
 <script setup lang="ts">
 import { useLayout } from 'vitepress/theme-without-fonts'
+import site from '../../site.json'
 
 const { hasSidebar } = useLayout()
 </script>
@@ -19,8 +20,10 @@ const { hasSidebar } = useLayout()
     <p>
       أُنجزت الترجمة ضمن مشروع
       <a href="https://github.com/moamen-ui/taareeb">تعريب</a>. وجدت خطأ؟
-      <a href="https://github.com/moamen-ui/vite-ar/issues">أبلغنا به</a>. نعدّ
-      الزيارات بأداة GoatCounter دون ملفات تعريف ارتباط.
+      <a :href="`${site.repo}/issues`">أبلغنا به</a>.
+      <template v-if="site.counter">
+        نعدّ الزيارات بأداة GoatCounter دون ملفات تعريف ارتباط.
+      </template>
     </p>
   </footer>
 </template>

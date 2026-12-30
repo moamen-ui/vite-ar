@@ -1,6 +1,7 @@
 """python3 tools/check-site.py <built site>: every internal link, file and #anchor of every page exists; heading ids are those of vite.dev (work/ids.json)."""
 import sys, os, re, json, html, glob, urllib.parse
-D = sys.argv[1].rstrip('/'); B = '/vite-ar/'; R = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+D = sys.argv[1].rstrip('/'); R = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+SITE = json.load(open(R + '/docs/.vitepress/site.json'))['url']; HOST, B = re.match(r'(https://[^/]+)(/.*)', SITE).groups()
 rd = lambda p: open(p, encoding='utf8').read()
 P = {f[len(D) + 1:-5]: rd(f) for f in glob.glob(D + '/**/*.html', recursive=True)}
 ids = {p: set(re.findall(r'\bid="([^"]*)"', s)) for p, s in P.items()}; bad = []; n = 0
@@ -13,9 +14,9 @@ for p, s in P.items():
     here = B + re.sub(r'(^|/)index$', r'\1', p)
     for u in set(re.findall(r'\b(?:href|src)="([^"]*)"', s)):
         u = html.unescape(u)
-        if re.match(r'(https?:|//|mailto:|data:|javascript:)', u) and not u.startswith('https://moamen-ui.github.io/vite-ar/'): continue
-        u = urllib.parse.urljoin('https://moamen-ui.github.io' + here, u); n += 1
-        path, _, frag = u[len('https://moamen-ui.github.io'):].partition('#')
+        if re.match(r'(https?:|//|mailto:|data:|javascript:)', u) and not u.startswith(SITE): continue
+        u = urllib.parse.urljoin(HOST + here, u); n += 1
+        path, _, frag = u[len(HOST):].partition('#')
         if not path.startswith(B): bad.append((p, u, 'outside the site')); continue
         t = find(urllib.parse.unquote(path.split('?')[0]))
         if t is None: bad.append((p, u, 'no such page or file'))

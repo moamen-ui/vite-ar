@@ -4,6 +4,7 @@
 ;(function () {
   try {
     if (location.hostname !== 'moamen-ui.github.io') return
+    if (document.currentScript && document.currentScript.dataset.counter === 'off') return
     window.goatcounter = {no_onload: true, no_events: true, endpoint: 'https://taareeb.goatcounter.com/count'}
 // GoatCounter: https://www.goatcounter.com
 // This file is released under the ISC license: https://opensource.org/licenses/ISC
@@ -370,6 +371,7 @@
 ;(function () {
   try {
     if (location.hostname !== 'moamen-ui.github.io') return
+    if (document.currentScript && document.currentScript.dataset.pinsay === 'off') return
     var add = function () {
       try {
         if (document.querySelector('pinsay-feedback')) return
