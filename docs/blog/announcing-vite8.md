@@ -33,7 +33,7 @@ _12 مارس 2026_
 
 يسعدنا أن نعلن عن الإصدار المستقر من Vite 8! عندما أُطلق Vite أول مرة، راهنّا رهانًا عمليًا على اثنين من الـ bundlers: esbuild للسرعة أثناء التطوير، وRollup لعمليات البناء المحسّنة للإنتاج. وقد أفادنا هذا الرهان سنوات طويلة. ونحن ممتنون جدًا للقائمين على Rollup وesbuild، فلولاهم ما نجح Vite. واليوم يصبح الاثنان واحدًا: يأتي Vite 8 مع [Rolldown](https://rolldown.rs/) بوصفه الـ bundler الوحيد الموحّد، المبني بلغة Rust، ويوفّر عمليات بناء أسرع بما يصل إلى 10-30 ضعفًا مع الحفاظ على التوافق الكامل مع الـ plugins. وهذا أهم تغيير معماري منذ Vite 2.
 
-يُنزَّل Vite الآن 65 مليون مرة في الأسبوع، وتواصل المنظومة نموها مع كل إصدار. ولمساعدة المطورين على التنقل بين الـ plugins المتزايدة باستمرار، أطلقنا أيضًا [registry.vite.dev](https://registry.vite.dev)، وهو دليل قابل للبحث عن الـ plugins الخاصة بـ Vite وRolldown وRollup، ويجمع بيانات الـ plugins من npm يوميًا.
+يُنزَّل Vite الآن 65 مليون مرة في الأسبوع، وتواصل المنظومة نموها مع كل إصدار. ولمساعدة المطورين على التنقل بين الـ plugins المتزايدة باستمرار، أطلقنا أيضًا [registry.vite.dev](https://registry.vite.dev)، وهو دليل يمكن البحث فيه عن الـ plugins الخاصة بـ Vite وRolldown وRollup، ويجمع بيانات الـ plugins من npm يوميًا.
 
 روابط سريعة:
 
@@ -44,7 +44,7 @@ _12 مارس 2026_
 
 جرّب Vite 8 على الإنترنت عبر [vite.new](https://vite.new)، أو أنشئ هيكل تطبيق Vite محليًا مع إطار العمل (framework) الذي تفضّله بتشغيل الأمر `pnpm create vite`. وللمزيد من المعلومات، راجع [دليل البدء](/guide/).
 
-ندعوك إلى مساعدتنا في تحسين Vite (لتنضم إلى أكثر من [1.2 ألف مساهم في Vite Core](https://github.com/vitejs/vite/graphs/contributors))، أو تحسين الـ dependencies التي يعتمد عليها، أو الـ plugins والمشاريع في المنظومة. وللمزيد، اطّلع على [دليل المساهمة](https://github.com/vitejs/vite/blob/main/CONTRIBUTING.md). وخير طريقة للبدء هي [فرز الـ issues](https://github.com/vitejs/vite/issues)، و[مراجعة الـ PRs](https://github.com/vitejs/vite/pulls)، وإرسال PRs للاختبارات بناءً على الـ issues المفتوحة، ودعم الآخرين في [Discussions](https://github.com/vitejs/vite/discussions) أو في [منتدى المساعدة](https://discord.com/channels/804011606160703521/1019670660856942652) على Vite Land. وإن كانت لديك أسئلة، فانضم إلى [مجتمعنا على Discord](https://chat.vite.dev) وتحدّث معنا في [قناة #contributing](https://discord.com/channels/804011606160703521/804439875226173480).
+ندعوك إلى مساعدتنا في تحسين Vite (لتنضم إلى أكثر من [1.2 ألف مساهم في Vite Core](https://github.com/vitejs/vite/graphs/contributors))، أو تحسين الـ dependencies التي يعتمد عليها، أو الـ plugins والمشاريع في المنظومة. وللمزيد، اطّلع على [دليل المساهمة](https://github.com/vitejs/vite/blob/main/CONTRIBUTING.md). ومن الطرق الجيدة للبدء [فرز الـ issues](https://github.com/vitejs/vite/issues)، و[مراجعة الـ PRs](https://github.com/vitejs/vite/pulls)، وإرسال PRs للاختبارات بناءً على الـ issues المفتوحة، ودعم الآخرين في [Discussions](https://github.com/vitejs/vite/discussions) أو في [منتدى المساعدة](https://discord.com/channels/804011606160703521/1019670660856942652) على Vite Land. وإن كانت لديك أسئلة، فانضم إلى [مجتمعنا على Discord](https://chat.vite.dev) وتحدّث معنا في [قناة #contributing](https://discord.com/channels/804011606160703521/804439875226173480).
 
 وللبقاء على اطلاع والتواصل مع الآخرين الذين يبنون على Vite، تابعنا على [Bluesky](https://bsky.app/profile/vite.dev) أو [X](https://twitter.com/vite_js) أو [Mastodon](https://webtoo.ls/@vite).
 
@@ -52,27 +52,27 @@ _12 مارس 2026_
 
 ### المشكلة {#the-problem}
 
-اعتمد Vite منذ إصداراته الأولى على اثنين من الـ bundlers المنفصلين لتلبية احتياجات مختلفة. تولّى [esbuild](https://esbuild.github.io/) التصريف السريع أثناء التطوير (الـ pre-bundling للـ dependencies وتحويلات TypeScript وJSX)، فبدت تجربة التطوير فورية. وتولّى [Rollup](https://rollupjs.org/) الـ bundling للإنتاج والـ chunking والتحسين، وكان الـ plugin API الغني فيه أساسًا لمنظومة الـ plugins في Vite كلها.
+اعتمد Vite منذ إصداراته الأولى على اثنين من الـ bundlers المنفصلة لتلبية احتياجات مختلفة. تولّى [esbuild](https://esbuild.github.io/) التصريف السريع أثناء التطوير (الـ pre-bundling للـ dependencies وتحويلات TypeScript وJSX)، فبدت تجربة التطوير فورية. وتولّى [Rollup](https://rollupjs.org/) الـ bundling للإنتاج والـ chunking والتحسين، وكان الـ plugin API الغني فيه أساسًا لمنظومة الـ plugins في Vite كلها.
 
-وقد أفاد هذا النهج القائم على استخدام اثنين من الـ bundlers مشروع Vite سنوات طويلة. فقد أتاح لنا التركيز على تجربة المطور والتنسيق بدلًا من إعادة اختراع الـ parsing والـ bundling من الصفر. لكنه جاء مع مقايضات (trade-off). فوجود مسارين منفصلين للتحويل يعني نظامين منفصلين للـ plugins، ويعني كمية متزايدة من شيفرة الربط اللازمة للحفاظ على تزامن المسارين. وتراكمت مع الوقت حالات نادرة (edge case) تتعلق بعدم اتساق التعامل مع الـ modules، وكان كل إصلاح للمواءمة في أحد المسارين يخاطر بإحداث فروق في المسار الآخر.
+وقد أفاد هذا النهج القائم على استخدام اثنين من الـ bundlers مشروع Vite سنوات طويلة. فقد أتاح لنا التركيز على تجربة المطور والتنسيق بدلًا من إعادة اختراع الـ parsing والـ bundling من الصفر. لكنه جاء مع مقايضات (trade-off). فوجود خطَّي تحويل (pipeline) منفصلين يعني نظامين منفصلين للـ plugins، ويعني كمية متزايدة من شيفرة الربط اللازمة للحفاظ على تزامن الخطين. وتراكمت مع الوقت حالات نادرة (edge case) تتعلق بعدم اتساق التعامل مع الـ modules، وكان كل إصلاح للمواءمة في أحد الخطين يخاطر بإحداث فروق في الخط الآخر.
 
 ### الحل {#the-solution}
 
 [Rolldown](https://rolldown.rs/) هو bundler مبني بلغة Rust طوّره فريق [VoidZero](https://voidzero.dev) لمعالجة هذه التحديات مباشرةً. وقد صُمّم لتحقيق ثلاثة أهداف:
 
 - **الأداء:** يعمل Rolldown بسرعة native لأنه مكتوب بلغة Rust. وفي اختبارات الأداء (benchmark) يكون [أسرع من Rollup بما يتراوح بين 10 و30 ضعفًا](https://github.com/rolldown/benchmarks)، ويضاهي esbuild في مستوى الأداء.
-- **التوافق:** يدعم Rolldown الـ plugin API نفسه الذي يدعمه Rollup وVite. وتعمل معظم الـ plugins الحالية في Vite دون إعداد مع Vite 8.
+- **التوافق:** يدعم Rolldown الـ plugin API نفسه الذي يدعمه Rollup وVite. وتعمل معظم الـ plugins الحالية الخاصة بـ Vite دون إعداد مع Vite 8.
 - **ميزات متقدمة:** يتيح الـ bundler الموحّد الواحد إمكانات كان تحقيقها صعبًا أو مستحيلًا مع الاعتماد على اثنين من الـ bundlers، ومنها وضع الـ full bundle، وتقسيم أكثر مرونة للـ chunks، وcache دائم على مستوى الـ module، ودعم Module Federation.
 
 ### الطريق إلى الإصدار المستقر {#the-journey-to-stable}
 
-جاء الـ migration إلى Rolldown مدروسًا ومدفوعًا بالمجتمع. ففي البداية صدر الـ package المنفصل [`rolldown-vite`](https://voidzero.dev/posts/announcing-rolldown-vite) بوصفه نسخة تقنية تجريبية، ليتمكن المتبنّون الأوائل من اختبار تكامل Rolldown دون التأثير في الإصدار المستقر من Vite. وكانت ملاحظات هؤلاء المتبنّين الأوائل ذات قيمة كبيرة، فقد اختبروا التكامل على مشاريع حقيقية بمختلف الأشكال والأحجام، وكشفوا حالات نادرة (edge case) ومشكلات توافق تمكّنا من معالجتها قبل الإصدار الأوسع. وأعددنا أيضًا مجموعة CI مخصصة تتحقق من أهم الـ plugins وأطر العمل (framework) في Vite مقابل الـ bundler الجديد، فاكتشفنا الـ regressions مبكرًا وعزّزنا الثقة في مسار الـ migration.
+جاء الـ migration إلى Rolldown مدروسًا ومدفوعًا بالمجتمع. ففي البداية صدر الـ package المنفصل [`rolldown-vite`](https://voidzero.dev/posts/announcing-rolldown-vite) بوصفه نسخة تقنية تجريبية، ليتمكن المتبنّون الأوائل من اختبار تكامل Rolldown دون التأثير في الإصدار المستقر من Vite. وكانت ملاحظات هؤلاء المتبنّين الأوائل ذات قيمة كبيرة، فقد اختبروا التكامل على مشاريع حقيقية بمختلف الأشكال والأحجام، وكشفوا حالات نادرة (edge case) ومشكلات توافق تمكّنا من معالجتها قبل الإصدار الأوسع. وأعددنا أيضًا مجموعة CI مخصصة تتحقق من أهم الـ plugins وأطر العمل (framework) الخاصة بـ Vite مقابل الـ bundler الجديد، فاكتشفنا الـ regressions مبكرًا وعزّزنا الثقة في مسار الـ migration.
 
-وفي ديسمبر 2025 أصدرنا [النسخة التجريبية beta من Vite 8](/blog/announcing-vite8-beta) مع تكامل كامل مع Rolldown. وخلال فترة الـ beta، انتقل Rolldown نفسه من مرحلة الـ beta إلى release candidate، مع تحسينات متواصلة بفضل اختبارات مجتمع Vite وملاحظاته.
+وفي ديسمبر 2025 أصدرنا [النسخة التجريبية beta من Vite 8](/blog/announcing-vite8-beta) مع تكامل كامل مع Rolldown. وخلال فترة الـ beta، انتقل Rolldown نفسه من مرحلة الـ beta إلى مرحلة الـ release candidate، مع تحسينات متواصلة بفضل اختبارات مجتمع Vite وملاحظاته.
 
 ### الأداء في الواقع {#real-world-performance}
 
-خلال مرحلتي المعاينة والـ beta من `rolldown-vite`، أبلغت عدة شركات عن انخفاض ملموس في أوقات البناء للإنتاج:
+خلال مرحلتي المعاينة والـ beta من `rolldown-vite`، أبلغت عدة شركات عن انخفاض ملموس في أوقات البناء (build time) للإنتاج:
 
 - **Linear:** انخفض وقت البناء للإنتاج من 46 ثانية إلى 6 ثوانٍ
 - **Ramp:** انخفاض بنسبة 57% في وقت البناء
@@ -83,11 +83,11 @@ _12 مارس 2026_
 
 ### الـ toolchain الموحّد {#a-unified-toolchain}
 
-مع Vite 8 يصبح Vite نقطة الدخول إلى toolchain متكامل من البداية إلى النهاية، تتعاون فيه فرق وثيقة التعاون: أداة البناء (Vite)، والـ bundler (Rolldown)، والمصرّف (compiler) ([Oxc](https://oxc.rs/)). ويضمن هذا الانسجام سلوكًا متسقًا في طبقات الـ toolchain كلها، من الـ parsing والـ resolving إلى التحويل والـ minification. ويعني أيضًا أننا نستطيع تبنّي مواصفات اللغة الجديدة بسرعة مع تطور JavaScript. وبفضل التكامل العميق بين الطبقات، يمكننا السعي إلى تحسينات كانت بعيدة المنال سابقًا، مثل الاستفادة من التحليل الدلالي (semantic analysis) في Oxc لتحسين الـ tree-shaking في Rolldown.
+مع Vite 8 يصبح Vite نقطة الدخول إلى toolchain متكامل من البداية إلى النهاية، تتعاون فرقه تعاونًا وثيقًا: أداة البناء (Vite)، والـ bundler (Rolldown)، والمصرّف (compiler) ([Oxc](https://oxc.rs/)). ويضمن هذا الانسجام سلوكًا متسقًا في طبقات الـ toolchain كلها، من الـ parsing والـ resolving إلى التحويل والـ minification. ويعني أيضًا أننا نستطيع تبنّي مواصفات اللغة الجديدة بسرعة مع تطور JavaScript. وبفضل التكامل العميق بين الطبقات، يمكننا السعي إلى تحسينات كانت بعيدة المنال سابقًا، مثل الاستفادة من التحليل الدلالي (semantic analysis) في Oxc لتحسين الـ tree-shaking في Rolldown.
 
 ### شكرًا للمجتمع {#thank-you-to-the-community}
 
-لم يكن أي من هذا ليتحقق لولا المجتمع الأوسع. ونودّ أن نعبّر عن شكرنا العميق لفرق أطر العمل (framework) ([SvelteKit](https://svelte.dev/docs/kit/introduction) و[React Router](https://reactrouter.com/) و[Storybook](https://storybook.js.org/) و[Astro](https://astro.build/) و[Nuxt](https://nuxt.com/) وغيرها كثير) التي اختبرت `rolldown-vite` مبكرًا، وفتحت تقارير أخطاء مفصلة، وعملت معنا على حل مشكلات التوافق. ونحن ممتنون بالقدر نفسه لكل مطور جرّب الـ beta، وشاركنا ما حققه من تحسن في أوقات البناء، وأبلغ عن الجوانب غير المصقولة التي ساعدتنا في إتقان هذا الإصدار. وقد جعلت رغبتكم في اختبار الـ migration على مشاريع حقيقية الانتقال إلى Rolldown أكثر سلاسة وموثوقية.
+لم يكن أي من هذا ليتحقق لولا المجتمع الأوسع. ونودّ أن نعبّر عن شكرنا العميق لفرق أطر العمل (framework) ([SvelteKit](https://svelte.dev/docs/kit/introduction) و[React Router](https://reactrouter.com/) و[Storybook](https://storybook.js.org/) و[Astro](https://astro.build/) و[Nuxt](https://nuxt.com/) وغيرها كثير) التي اختبرت `rolldown-vite` مبكرًا، وفتحت تقارير أخطاء مفصلة، وعملت معنا على حل مشكلات التوافق. ونحن ممتنون بالقدر نفسه لكل مطور جرّب الـ beta، وشاركنا ما حققه من تحسن في أوقات البناء (build time)، وأبلغ عن الجوانب غير المصقولة التي ساعدتنا في إتقان هذا الإصدار. وقد جعلت رغبتكم في اختبار الـ migration على مشاريع حقيقية الانتقال إلى Rolldown أكثر سلاسة وموثوقية.
 
 ## دعم Node.js {#node-js-support}
 
@@ -119,7 +119,7 @@ _12 مارس 2026_
 
 ## نظرة إلى المستقبل {#looking-ahead}
 
-يفتح التكامل مع Rolldown الباب أمام تحسينات كثيرة. وهذا ما نعمل عليه لاحقًا:
+يفتح التكامل مع Rolldown الباب أمام تطويرات وتحسينات. وهذا ما نعمل عليه لاحقًا:
 
 - **وضع الـ full bundle** (تجريبي): يعمل هذا الوضع bundle للـ modules أثناء التطوير، على غرار البناء للإنتاج. وتشير النتائج الأولية إلى بدء تشغيل الـ dev server أسرع بثلاثة أضعاف، وإعادة تحميل الصفحة كاملة أسرع بنسبة 40%، وطلبات (request) شبكة أقل بعشرة أضعاف. ويكون الأثر كبيرًا خصوصًا في المشاريع الكبيرة التي يبلغ فيها أسلوب التطوير دون bundling حدود قدرته على التوسع.
 

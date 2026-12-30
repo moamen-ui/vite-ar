@@ -161,7 +161,7 @@ console.log(msg)
 
 ولهذه الـ hooks أيضًا معامل (parameter) موسّع اسمه `options` يتضمن خصائص (property) إضافية خاصة بـ Vite. ويمكنك قراءة المزيد في [توثيق الـ SSR](/guide/ssr#ssr-specific-plugin-logic).
 
-قد تكون قيمة `importer` في بعض استدعاءات `resolveId` مسارًا مطلقًا (absolute) لملف `index.html` عام في الجذر، لأنه ليس من الممكن دائمًا استنتاج الـ importer الفعلي بسبب نمط الـ dev server الذي يعمل دون bundling في Vite. أما بالنسبة إلى الـ imports التي يعالجها مسار الـ resolve في Vite، فيمكن تتبّع الـ importer أثناء مرحلة تحليل الـ imports، فتُعطى قيمة `importer` الصحيحة.
+قد تكون قيمة `importer` في بعض استدعاءات `resolveId` مسارًا مطلقًا (absolute) لملف `index.html` عام في الجذر، لأنه ليس من الممكن دائمًا استنتاج الـ importer الفعلي بسبب نمط الـ dev server الذي يعمل دون bundling في Vite. أما بالنسبة إلى الـ imports التي يعالجها خط الـ resolve (pipeline) في Vite، فيمكن تتبّع الـ importer أثناء مرحلة تحليل الـ imports، فتُعطى قيمة `importer` الصحيحة.
 
 وتُستدعى الـ hooks التالية عند إغلاق الخادم:
 
