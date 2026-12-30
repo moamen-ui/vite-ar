@@ -12,7 +12,7 @@ Vite (كلمة فرنسية تعني «سريع»، وتُنطق `/viːt/`<butto
 
 - أمر بناء يعمل bundle لشيفرتك باستخدام [Rolldown](https://rolldown.rs)، وهو مضبوط مسبقًا لإنتاج assets ثابتة (static) محسّنة بدرجة عالية للإنتاج.
 
-يتبنى Vite رأيًا محددًا في طريقة العمل ويأتي بقيم افتراضية معقولة دون إعداد. اقرأ عمّا هو ممكن في [دليل الميزات](./features). ويمكن دعم أطر العمل (framework) أو التكامل مع الأدوات الأخرى عبر [الـ plugins](./using-plugins). ويشرح [قسم الإعدادات](../config/) كيف تُكيّف Vite مع مشروعك عند الحاجة.
+يتبنى Vite رأيًا محددًا في طريقة العمل ويأتي بقيم افتراضية معقولة دون إعداد. اقرأ عمّا هو ممكن في [دليل الميزات](./features). ويمكن دعم أطر العمل (framework) أو التكامل مع الأدوات الأخرى عبر [الـ plugins](./using-plugins). ويشرح [قسم الإعدادات](../config/) كيف تكيّف Vite مع مشروعك عند الحاجة.
 
 كما أن Vite قابل للتوسعة بدرجة كبيرة عبر [الـ Plugin API](./api-plugin) و[الـ JavaScript API](./api-javascript) مع دعم كامل للأنواع (type).
 
@@ -24,7 +24,7 @@ Vite (كلمة فرنسية تعني «سريع»، وتُنطق `/viːt/`<butto
 
 أثناء التطوير، يفترض Vite أن المتصفح المستخدم حديث. أي أن المتصفح يدعم معظم أحدث ميزات JavaScript وCSS. ولهذا يضبط Vite القيمة [`esnext` على أنها الـ target للتحويل](https://oxc.rs/docs/guide/usage/transformer/lowering.html#target). وهذا يمنع خفض الصياغة (syntax)، فيقدّم Vite الـ modules أقرب ما يمكن إلى الشيفرة المصدرية الأصلية. ويحقن Vite بعض شيفرة وقت التشغيل (runtime) لتشغيل الـ dev server. وتستخدم هذه الشيفرة ميزات مدرجة في [Baseline](https://web-platform-dx.github.io/baseline/) بحالة Newly Available وقت صدور كل إصدار major (بتاريخ 2026-01-01 لهذا الإصدار).
 
-في عمليات البناء للإنتاج، يستهدف Vite افتراضيًا إصدارات المتصفحات التي تنطبق عليها حالة [Baseline](https://web-platform-dx.github.io/baseline/) Widely Available اعتبارًا من تاريخ يُحدَّد لكل إصدار major. وفي هذا الإصدار يوافق ذلك [إصدارات المتصفحات التي صدرت في منتصف 2023 تقريبًا](https://web-platform-dx.github.io/supported-browsers/?widelyAvailableOnDate=2026-01-01). ويمكن خفض الـ target عبر الإعدادات. وإضافةً إلى ذلك يمكن دعم المتصفحات القديمة عبر الـ plugin الرسمي [@vitejs/plugin-legacy](https://github.com/vitejs/vite/tree/main/packages/plugin-legacy). لمزيد من التفاصيل، انظر قسم [البناء للإنتاج](./build).
+في عمليات البناء للإنتاج، يستهدف Vite افتراضيًا إصدارات المتصفحات التي تنطبق عليها حالة [Baseline](https://web-platform-dx.github.io/baseline/) Widely Available اعتبارًا من تاريخ يُحدَّد لكل إصدار major. وفي هذا الإصدار يوافق ذلك [إصدارات المتصفحات التي صدرت في منتصف 2023 تقريبًا](https://web-platform-dx.github.io/supported-browsers/?widelyAvailableOnDate=2026-01-01). ويمكن خفض الـ target عبر الإعدادات. وإضافةً إلى ذلك يمكن دعم المتصفحات القديمة (legacy) عبر الـ plugin الرسمي [@vitejs/plugin-legacy](https://github.com/vitejs/vite/tree/main/packages/plugin-legacy). لمزيد من التفاصيل، انظر قسم [البناء للإنتاج](./build).
 
 ## تجربة Vite عبر الإنترنت {#trying-vite-online}
 
@@ -69,7 +69,7 @@ $ deno init --npm vite
 
 :::
 
-ثم اتبع التعليمات التي تظهر لك!
+ثم أجب عن الأسئلة التي تظهر لك!
 
 <ScrimbaLink href="https://scrimba.com/intro-to-vite-c03p6pbbdq/~0yhj?via=vite" title="إنشاء أول مشروع Vite">شاهد درسًا تفاعليًا على Scrimba (بالإنجليزية)</ScrimbaLink>
 
@@ -116,7 +116,7 @@ $ deno init --npm vite my-vue-app --template vue
 
 ## قوالب المجتمع {#community-templates}
 
-أداة create-vite تبدأ بها مشروعًا بسرعة من قالب (template) أساسي لأشهر أطر العمل (framework). وتصفّح Awesome Vite لتجد [قوالب يديرها المجتمع](https://github.com/vitejs/awesome-vite#templates) وتتضمن أدوات أخرى أو تستهدف أطر عمل مختلفة.
+أداة create-vite تبدأ بها مشروعًا بسرعة من قالب (template) أساسي لأطر العمل (framework) الشائعة. وتصفّح Awesome Vite لتجد [قوالب يديرها المجتمع](https://github.com/vitejs/awesome-vite#templates) وتتضمن أدوات أخرى أو تستهدف أطر عمل مختلفة.
 
 وإذا كان القالب على العنوان `https://github.com/user/project`، يمكنك تجربته عبر الإنترنت باستخدام `https://github.stackblitz.com/user/project` (بإضافة `.stackblitz` بعد `github` في الـ URL الخاص بالمشروع).
 
@@ -196,15 +196,15 @@ $ deno run -A npm:vite
 
 ربما لاحظت أن `index.html` في مشروع Vite يقع في صدارة المشروع بدلًا من أن يكون مخبّأً داخل `public`. وهذا عن قصد: فـ Vite أثناء التطوير خادم (server)، و`index.html` هو الـ entry point لتطبيقك.
 
-يتعامل Vite مع `index.html` على أنه شيفرة مصدرية وجزء من الـ module graph. فهو يعمل resolve للوسم `<script type="module" src="...">` الذي يشير إلى شيفرة JavaScript المصدرية. وحتى الوسم `<script type="module">` المضمّن (inline) وملفات CSS المشار إليها عبر `<link href>` تستفيد من ميزات Vite الخاصة. وإضافةً إلى ذلك تُعدَّل الـ URLs داخل `index.html` تلقائيًا بحسب المسار الأساسي، فلا حاجة إلى عناصر نائبة (placeholder) خاصة مثل `%PUBLIC_URL%`.
+يتعامل Vite مع `index.html` على أنه شيفرة مصدرية وجزء من الـ module graph. فهو يعمل resolve للوسم `<script type="module" src="...">` الذي يشير إلى شيفرة JavaScript المصدرية. وحتى الوسم `<script type="module">` المضمّن (inline) وملفات CSS المشار إليها عبر `<link href>` تستفيد من ميزات Vite الخاصة. وإضافةً إلى ذلك يعمل Vite rebase للـ URLs داخل `index.html` تلقائيًا، فلا حاجة إلى عناصر نائبة (placeholder) خاصة مثل `%PUBLIC_URL%`.
 
-وعلى غرار الخوادم الثابتة (static) لـ HTTP، يعتمد Vite مفهوم «المجلد الجذر» الذي تُقدَّم منه ملفاتك. وستجده مشارًا إليه بالصيغة `<root>` في بقية التوثيق. ويعمل Vite resolve للـ URLs المطلقة (absolute) في شيفرتك المصدرية بالاعتماد على جذر المشروع، فيمكنك كتابة الشيفرة كأنك تعمل مع خادم ملفات ثابتة عادي (لكنه أقوى بكثير!). كما يستطيع Vite التعامل مع الـ dependencies التي يشير مسارها بعد الـ resolve إلى مواقع خارج الجذر في نظام الملفات، مما يجعله صالحًا للاستخدام حتى في إعداد قائم على monorepo.
+وعلى غرار الخوادم الثابتة (static) لـ HTTP، يعتمد Vite مفهوم «المجلد الجذر» الذي تُقدَّم منه ملفاتك. وستجده مشارًا إليه بالصيغة `<root>` في بقية التوثيق. ويعمل Vite resolve للـ URLs المطلقة (absolute) في شيفرتك المصدرية باتخاذ جذر المشروع أساسًا، فيمكنك كتابة الشيفرة كأنك تعمل مع خادم ملفات ثابتة عادي (لكنه أقوى بكثير!). كما يستطيع Vite التعامل مع الـ dependencies التي يشير مسارها بعد الـ resolve إلى مواقع خارج الجذر في نظام الملفات، مما يجعله صالحًا للاستخدام حتى في إعداد قائم على monorepo.
 
 ويدعم Vite أيضًا [التطبيقات متعددة الصفحات](./build#multi-page-app) التي لها عدة entry points من نوع `.html`.
 
 #### تحديد جذر بديل {#specifying-alternative-root}
 
-يؤدي تشغيل `vite` إلى بدء الـ dev server مع اعتبار مجلد العمل الحالي هو الجذر. ويمكنك تحديد جذر بديل بالأمر `vite serve some/sub/dir`.
+يؤدي تشغيل `vite` إلى بدء الـ dev server باستخدام مجلد العمل الحالي جذرًا. ويمكنك تحديد جذر بديل بالأمر `vite serve some/sub/dir`.
 لاحظ أن Vite سيعمل resolve أيضًا لـ [ملف إعداداته (أي `vite.config.js`)](/config/#configuring-vite) داخل جذر المشروع، فعليك نقله إذا تغيّر الجذر.
 
 ## واجهة سطر الأوامر {#command-line-interface}
@@ -226,7 +226,7 @@ $ deno run -A npm:vite
 
 لمزيد من المعلومات، انظر [سطر الأوامر (CLI)](./cli.md).
 
-## استخدام الـ commits غير المنشورة {#using-unreleased-commits}
+## استخدام الـ commits التي لم تصدر بعد {#using-unreleased-commits}
 
 إذا لم تكن تستطيع انتظار إصدار جديد لتجربة أحدث الميزات، يمكنك تثبيت commit محدد من Vite عبر https://pkg.pr.new:
 

@@ -24,7 +24,9 @@ PATCH = {
     'acknowledgements': [
         ("import { computed } from 'vue'\nimport { data } from './_data/acknowledgements.data'\nimport { useSponsor } from './.vitepress/theme/composables/sponsor'\nimport VPSponsors from '@components/vitepress-default/VPSponsors.vue'\n\nconst sponsors = useSponsor()\n",
          "import data from './_data/acknowledgements.json'\n"),
-        ('<div class="sponsors-container">\n  <VPSponsors :data="sponsors ?? []" />\n</div>', 'تجد قائمة الرعاة الحالية في [صفحة Vite الأصلية](https://vite.dev/acknowledgements#sponsors).')],
+        ('<div class="sponsors-container">\n  <VPSponsors :data="sponsors ?? []" />\n</div>', 'تجد قائمة الرعاة الحالية في [صفحة Vite الأصلية](https://vite.dev/acknowledgements#sponsors).'),
+        ('  margin-left: 0.5rem;', '  margin-inline-start: 0.5rem;'),
+        ('packages.length - 1">, </template>', 'packages.length - 1">، </template>')],
     'guide/troubleshooting': [("location.pathname + location.search", "location.pathname.replace('/vite-ar', '') + location.search")],
     # The guides of those versions have moved: these anchors are dead on vite.dev too.
     'blog/announcing-vite5': [('](/guide/migration#', '](https://v5.vite.dev/guide/migration#')],

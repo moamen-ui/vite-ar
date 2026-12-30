@@ -69,7 +69,7 @@ export type { T }
 
 يجب أن تضبط `"isolatedModules": true` في `tsconfig.json` ضمن `compilerOptions`، لكي ينبّهك TS إلى الميزات التي لا تعمل مع الـ transpilation المعزول.
 
-إذا كانت dependency لا تعمل جيدًا مع `"isolatedModules": true`، فيمكنك استخدام `"skipLibCheck": true` لإخفاء الأخطاء مؤقتًا إلى أن تُعالج في المشروع الأصلي.
+إذا كان أحد الـ dependencies لا يعمل جيدًا مع `"isolatedModules": true`، فيمكنك استخدام `"skipLibCheck": true` لإخفاء الأخطاء مؤقتًا إلى أن تُعالج في المشروع الأصلي.
 
 #### `useDefineForClassFields` {#usedefineforclassfields}
 

@@ -217,15 +217,15 @@
    ```
 
    وتحديدًا، ينبغي أن يضمّن الـ backend الذي يولّد HTML الوسوم (tag) التالية بالاعتماد على ملف
-   الـ manifest ونقطة الـ entry. لاحظ أن اتباع هذا الترتيب موصى به للحصول على أفضل أداء:
-   1. وسم `<link rel="stylesheet">` لكل ملف في قائمة `css` الخاصة بـ chunk نقطة الـ entry (إن وُجدت)
-   2. اتباع كل الـ chunks في قائمة `imports` الخاصة بنقطة الـ entry بصورة تعاودية (recursive)، وتضمين
+   الـ manifest والـ entry point. لاحظ أن اتباع هذا الترتيب موصى به للحصول على أفضل أداء:
+   1. وسم `<link rel="stylesheet">` لكل ملف في قائمة `css` الخاصة بالـ chunk التابع للـ entry point (إن وُجدت)
+   2. اتباع كل الـ chunks في قائمة `imports` الخاصة بالـ entry point بصورة تعاودية (recursive)، وتضمين
       وسم `<link rel="stylesheet">` لكل ملف CSS في قائمة `css` الخاصة بكل chunk مستورد (إن وُجدت).
-   3. وسم للمفتاح `file` الخاص بـ chunk نقطة الـ entry. ويمكن أن يكون `<script type="module">` لـ JavaScript، أو `<link rel="stylesheet">` لـ CSS.
+   3. وسم للمفتاح `file` الخاص بالـ chunk التابع للـ entry point. ويمكن أن يكون `<script type="module">` لـ JavaScript، أو `<link rel="stylesheet">` لـ CSS.
    4. اختياريًا، وسم `<link rel="modulepreload">` للـ `file` الخاص بكل
-      chunk JavaScript مستورد، مع اتباع الـ imports بصورة تعاودية من جديد بدءًا من chunk نقطة الـ entry.
+      chunk JavaScript مستورد، مع اتباع الـ imports بصورة تعاودية من جديد بدءًا من الـ chunk التابع للـ entry point.
 
-   وبحسب الـ manifest المثالي أعلاه، ينبغي تضمين الوسوم التالية في الإنتاج لنقطة الـ entry `views/foo.js`:
+   وبحسب الـ manifest المثالي أعلاه، ينبغي تضمين الوسوم التالية في الإنتاج للـ entry point `views/foo.js`:
 
    ```html
    <link rel="stylesheet" href="assets/foo-5UjPuW-k.css" />
@@ -235,7 +235,7 @@
    <link rel="modulepreload" href="assets/shared-B7PI925R.js" />
    ```
 
-   بينما ينبغي تضمين الوسوم التالية لنقطة الـ entry `views/bar.js`:
+   بينما ينبغي تضمين الوسوم التالية للـ entry point `views/bar.js`:
 
    ```html
    <link rel="stylesheet" href="assets/shared-ChJ_j-JJ.css" />

@@ -111,6 +111,7 @@ Names stay English without «الـ»: Vite, Rolldown, Rollup, Oxc, esbuild, Lig
 | resolve a module, a path, options; resolved | «يعمل Vite resolve لـ…»، «بعد الـ resolve», never «يُحلّ», «المحلول» (a promise and DNS may keep «يُحلّ») |
 | bottleneck, performance bottlenecks | «عنق الزجاجة»، «اختناقات الأداء» (the heading and links to it) |
 | the Release Candidate box of the Environment API pages | the same Arabic on all five pages |
+| stabilize an API; pin a version | «يصبح الـ API مستقرًا»؛ «يحدّد الإصدار بدقة» («تثبيت» is only "install") |
 | people who are thanked | no guess of their gender: «على العمل في …», not «على عمله» |
 
 ## Writing

@@ -271,7 +271,7 @@ const html = await vueServerRenderer.renderToString(app, ctx)
 
 افتراضيًا، يعمل Vite externalize للـ dependencies عند تشغيل الـ SSR، فتبقى خارج نظام تحويل الـ modules الخاص بالـ SSR في Vite. وهذا يسرّع التطوير والبناء معًا.
 
-وإذا احتاجت dependency إلى أن يحوّلها مسار Vite، كأن تستخدم ميزات Vite دون transpile، فيمكن إضافتها إلى [`ssr.noExternal`](../config/ssr-options.md#ssr-noexternal).
+وإذا احتاج dependency إلى المرور عبر خط التحويل (pipeline) في Vite، كأن يستخدم ميزات Vite دون transpile، فيمكن إضافته إلى [`ssr.noExternal`](../config/ssr-options.md#ssr-noexternal).
 
 أما الـ linked dependencies فلا يعمل Vite externalize لها افتراضيًا للاستفادة من الـ HMR. وإذا لم يكن ذلك مرغوبًا، كأن تريد اختبار الـ dependencies كما لو لم تكن linked، فيمكنك إضافتها إلى [`ssr.external`](../config/ssr-options.md#ssr-external).
 
@@ -312,7 +312,7 @@ export function mySSRPlugin() {
 
 ## الـ SSR target {#ssr-target}
 
-الـ target الافتراضي لبناء الـ SSR هو بيئة (environment) Node، لكن يمكنك أيضًا تشغيل الخادم في Web Worker. ويختلف resolve لـ entry الـ packages من منصة إلى أخرى. ويمكنك ضبط الـ target ليكون Web Worker بتعيين `ssr.target` إلى `'webworker'`.
+الـ target الافتراضي لبناء الـ SSR هو بيئة (environment) Node، لكن يمكنك أيضًا تشغيل الخادم في Web Worker. ويختلف الـ resolve لـ entry الـ packages من منصة إلى أخرى. ويمكنك ضبط الـ target ليكون Web Worker بتعيين `ssr.target` إلى `'webworker'`.
 
 ## الـ SSR Bundle {#ssr-bundle}
 

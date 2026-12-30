@@ -217,7 +217,7 @@ init().then((instance) => {
 | Vite 3.0.0  |    3.05MB    |    17.8MB    |
 | التقليص   |     -30%     |     -7%      |
 
-وقد أمكن هذا التقليص جزئيًا بجعل بعض الـ dependencies التي لا يحتاج إليها معظم المستخدمين اختيارية. فأولًا، لم يعد [Terser](https://github.com/terser/terser) يُثبَّت افتراضيًا. فلم تعد هناك حاجة إلى هذه الـ dependency بعدما جعلنا esbuild الـ minifier الافتراضي لكل من JS وCSS في Vite 2. وإذا كنت تستخدم `build.minify: 'terser'`، فعليك تثبيته (`npm add -D terser`). كما نقلنا [node-forge](https://github.com/digitalbazaar/forge) خارج الـ monorepo، ونفّذنا دعم توليد شهادات https تلقائيًا في plugin جديد: [`@vitejs/plugin-basic-ssl`](https://v3.vite.dev/guide/migration.html#automatic-https-certificate-generation). ولأن هذه الميزة لا تنشئ إلا شهادات غير موثوقة ولا تُضاف إلى المخزن المحلي، فإنها لا تبرر الحجم الإضافي.
+وقد أمكن هذا التقليص جزئيًا بجعل بعض الـ dependencies التي لا يحتاج إليها معظم المستخدمين اختيارية. فأولًا، لم يعد [Terser](https://github.com/terser/terser) يُثبَّت افتراضيًا. فلم تعد هناك حاجة إلى هذا الـ dependency بعدما جعلنا esbuild الـ minifier الافتراضي لكل من JS وCSS في Vite 2. وإذا كنت تستخدم `build.minify: 'terser'`، فعليك تثبيته (`npm add -D terser`). كما نقلنا [node-forge](https://github.com/digitalbazaar/forge) خارج الـ monorepo، ونفّذنا دعم توليد شهادات https تلقائيًا في plugin جديد: [`@vitejs/plugin-basic-ssl`](https://v3.vite.dev/guide/migration.html#automatic-https-certificate-generation). ولأن هذه الميزة لا تنشئ إلا شهادات غير موثوقة ولا تُضاف إلى المخزن المحلي، فإنها لا تبرر الحجم الإضافي.
 
 ## إصلاح الأخطاء {#bug-fixing}
 

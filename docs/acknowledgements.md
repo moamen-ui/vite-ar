@@ -67,7 +67,7 @@ function npmUrl(name) {
       </td>
       <td>
         <template v-for="(pkg, index) in author.packages" :key="pkg.name">
-          <span class="pkg-item"><a :href="npmUrl(pkg.name)" target="_blank" rel="noopener"><code>{{ pkg.name }}</code></a><a v-if="pkg.funding" :href="pkg.funding" target="_blank" rel="noopener" class="sponsor-link">رعاية</a></span><template v-if="index < author.packages.length - 1">, </template>
+          <span class="pkg-item"><a :href="npmUrl(pkg.name)" target="_blank" rel="noopener"><code>{{ pkg.name }}</code></a><a v-if="pkg.funding" :href="pkg.funding" target="_blank" rel="noopener" class="sponsor-link">رعاية</a></span><template v-if="index < author.packages.length - 1">، </template>
         </template>
       </td>
     </tr>
@@ -182,7 +182,7 @@ function npmUrl(name) {
 }
 
 .authors-table .sponsor-link {
-  margin-left: 0.5rem;
+  margin-inline-start: 0.5rem;
   font-size: 0.75rem;
   padding: 0.15rem 0.4rem;
   border-radius: 4px;

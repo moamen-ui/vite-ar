@@ -4,7 +4,7 @@
 
 وقد أُنشئ Vite لمعالجتها. فبدلًا من تحسين الأساليب القائمة تدريجيًا، أعاد التفكير في الطريقة التي ينبغي أن تُقدَّم بها الشيفرة أثناء التطوير. ومنذ ذلك الحين تطوّر Vite عبر عدة إصدارات major، متكيفًا في كل مرة مع إمكانات جديدة في المنظومة: من الاستفادة من native ES modules في المتصفح، إلى اعتماد toolchain مبني بالكامل على Rust.
 
-اليوم يشغّل Vite كثيرًا من أطر العمل (framework) والأدوات. وقد صُممت بنيته لتتطور مع منصة الويب بدلًا من الارتباط بأسلوب واحد، فتكون أساسًا يمكنك البناء عليه على المدى البعيد.
+اليوم يشغّل Vite كثيرًا من أطر العمل (framework) والأدوات. وقد صُممت بنيته لتتطور مع منصة الويب بدلًا من الارتباط بأسلوب واحد، مما يجعله أساسًا يمكنك البناء عليه على المدى البعيد.
 
 ## الأصول {#the-origins}
 
@@ -35,17 +35,17 @@ _في الـ dev server المعتمد على ESM، تُقدَّم الـ module
 
 ## النمو مع المنظومة {#growing-with-the-ecosystem}
 
-مع نضج Vite، بدأت أطر العمل (framework) تتبناه طبقةَ بناء لها. فقد جعل [الـ plugin API](./api-plugin.md) فيه، القائم على أعراف Rollup، التكامل طبيعيًا دون أن تضطر أطر العمل إلى الالتفاف حول الأجزاء الداخلية في Vite. واختار [Nuxt](https://nuxt.com/) و[SvelteKit](https://svelte.dev/docs/kit) و[Astro](https://astro.build/) و[React Router](https://reactrouter.com/) و[Analog](https://analogjs.org/) و[SolidStart](https://start.solidjs.com/) وغيرها Vite أساسًا لها. وبنت عليه أدوات مثل [Vitest](https://vitest.dev/) و[Storybook](https://storybook.js.org/) أيضًا، فامتد أثر Vite إلى ما هو أبعد من الـ bundling للتطبيقات. وكذلك دمجت أطر الـ backend مثل [Laravel](https://laravel.com/docs/vite) و[Ruby on Rails](https://vite-ruby.netlify.app/) أداة Vite في مسارات الـ assets الخاصة بالـ frontend لديها.
+مع نضج Vite، بدأت أطر العمل (framework) تتبناه طبقةَ بناء لها. فقد جعل [الـ plugin API](./api-plugin.md) الخاص بـ Vite، القائم على أعراف Rollup، التكامل طبيعيًا دون أن تضطر أطر العمل إلى الالتفاف حول أجزائه الداخلية. واختار [Nuxt](https://nuxt.com/) و[SvelteKit](https://svelte.dev/docs/kit) و[Astro](https://astro.build/) و[React Router](https://reactrouter.com/) و[Analog](https://analogjs.org/) و[SolidStart](https://start.solidjs.com/) وغيرها Vite أساسًا لها. وبنت عليه أدوات مثل [Vitest](https://vitest.dev/) و[Storybook](https://storybook.js.org/) أيضًا، فامتد أثر Vite إلى ما هو أبعد من الـ bundling للتطبيقات. وكذلك دمجت أطر الـ backend مثل [Laravel](https://laravel.com/docs/vite) و[Ruby on Rails](https://vite-ruby.netlify.app/) أداة Vite في خطوط المعالجة (pipeline) الخاصة بالـ assets في الـ frontend لديها.
 
 ولم يكن هذا النمو في اتجاه واحد. فقد شكّلت المنظومة Vite بقدر ما شكّل Vite المنظومة. يدير فريق Vite المشروع [vite-ecosystem-ci](https://github.com/vitejs/vite-ecosystem-ci) الذي يختبر المشاريع الكبرى في المنظومة مقابل كل تغيير في Vite. فسلامة المنظومة ليست أمرًا ثانويًا، بل هي جزء من عملية الإصدار.
 
 ## الـ toolchain الموحّد {#a-unified-toolchain}
 
-اعتمد Vite في الأصل داخليًا على أداتين منفصلتين: [esbuild](https://esbuild.github.io/) للتصريف السريع أثناء التطوير، و[Rollup](https://rollupjs.org/) للتحسين الشامل في البناء للإنتاج. وقد نجح هذا، لكن صيانة مسارين أدخلت تباينات: اختلافًا في سلوك التحويل، وأنظمة منفصلة للـ plugins، وشيفرة ربط متزايدة للحفاظ على اتساقهما.
+اعتمد Vite في الأصل داخليًا على أداتين منفصلتين: [esbuild](https://esbuild.github.io/) للتصريف السريع أثناء التطوير، و[Rollup](https://rollupjs.org/) للتحسين الشامل في البناء للإنتاج. وقد نجح هذا، لكن صيانة خطَّي معالجة (pipeline) أدخلت تباينات: اختلافًا في سلوك التحويل، وأنظمة منفصلة للـ plugins، وشيفرة ربط متزايدة للحفاظ على اتساقهما.
 
 وقد بُني [Rolldown](https://rolldown.rs/) ليوحّد الاثنين في bundler واحد: مكتوب بلغة Rust لسرعة native، ومتوافق مع الـ plugin API نفسه الذي اعتمدت عليه المنظومة. ويستخدم [Oxc](https://oxc.rs/) للـ parsing والتحويل والـ minification. وهذا يمنح Vite toolchain متكاملًا من البداية إلى النهاية، تُصان فيه أداة البناء والـ bundler والمصرّف (compiler) معًا وتتطور كوحدة واحدة.
 
-والنتيجة مسار واحد متسق من التطوير إلى [الإنتاج](./build.md). وأُجري الـ migration بعناية: فقد صدرت أولًا [نسخة تقنية تجريبية](https://voidzero.dev/posts/announcing-rolldown-vite) ليتحقق المتبنّون الأوائل من التغيير، وكشف ecosystem CI مشكلات التوافق مبكرًا، وحافظت طبقة توافق على الإعدادات الحالية.
+والنتيجة خط معالجة واحد متسق من التطوير إلى [الإنتاج](./build.md). وأُجري الـ migration بعناية: فقد صدرت أولًا [نسخة تقنية تجريبية](https://voidzero.dev/posts/announcing-rolldown-vite) ليتحقق المتبنّون الأوائل من التغيير، وكشف ecosystem CI مشكلات التوافق مبكرًا، وحافظت طبقة توافق على الإعدادات الحالية.
 
 ## إلى أين يتجه Vite {#where-vite-is-heading}
 

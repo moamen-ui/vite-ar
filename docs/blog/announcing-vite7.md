@@ -82,7 +82,7 @@ _24 يونيو 2025_
 
 أضفنا في Vite 7 الـ hook الجديد المسمّى `buildApp` ليتيح للـ plugins تنسيق بناء البيئات (environment). اقرأ المزيد في [دليل الـ Environment API لأطر العمل](/guide/api-environment-frameworks.html#environments-during-build).
 
-ونشكر الفرق التي اختبرت الـ APIs الجديدة وساعدتنا في تثبيت الميزات الجديدة. فمثلًا أعلن فريق Cloudflare عن الإصدار 1.0 من الـ plugin الخاص بهم لـ Vite، إلى جانب دعم رسمي لـ React Router v7. ويُظهر هذا الـ plugin ما يمكن أن يحققه الـ Environment API لمزوّدي بيئات التشغيل (runtime). وللاطلاع على نهجهم وخطواتهم القادمة، اقرأ مقال ["Just use Vite”… with the Workers runtime](https://blog.cloudflare.com/introducing-the-cloudflare-vite-plugin/).
+ونشكر الفرق التي اختبرت الـ APIs الجديدة وساعدتنا في الوصول بالميزات الجديدة إلى الاستقرار. فمثلًا أعلن فريق Cloudflare عن الإصدار 1.0 من الـ plugin الخاص بهم لـ Vite، إلى جانب دعم رسمي لـ React Router v7. ويُظهر هذا الـ plugin ما يمكن أن يحققه الـ Environment API لمزوّدي بيئات التشغيل (runtime). وللاطلاع على نهجهم وخطواتهم القادمة، اقرأ مقال ["Just use Vite”… with the Workers runtime](https://blog.cloudflare.com/introducing-the-cloudflare-vite-plugin/).
 
 ## الـ migration إلى Vite 7 {#migrating-to-vite-7}
 
