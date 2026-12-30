@@ -1,0 +1,1 @@
+import{at as e,it as t,n,vt as r}from"./chunks/framework.DlfUyyQE.js";var i=JSON.parse(`{"title":"الـ\xA0plugins","description":"","frontmatter":{},"headers":[],"relativePath":"plugins/index.md","filePath":"plugins/index.md"}`),a=n({name:`plugins/index.md`},[[`render`,function(n,i,a,o,s,c){return r(),t(`div`,null,[...i[0]||=[e("",25)]])}]]);export{i as __pageData,a as default};

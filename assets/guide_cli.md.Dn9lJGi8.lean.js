@@ -1,0 +1,1 @@
+import{at as e,it as t,n,vt as r}from"./chunks/framework.DlfUyyQE.js";var i=JSON.parse(`{"title":"سطر الأوامر (CLI)","description":"","frontmatter":{},"headers":[],"relativePath":"guide/cli.md","filePath":"guide/cli.md"}`),a=n({name:`guide/cli.md`},[[`render`,function(n,i,a,o,s,c){return r(),t(`div`,null,[...i[0]||=[e("",32)]])}]]);export{i as __pageData,a as default};
