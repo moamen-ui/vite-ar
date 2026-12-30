@@ -72,3 +72,13 @@
 .vp-code-group .tabs label::before {
   margin-inline: 0 6px !important;
 }
+
+/* Terminal output written as plain <pre> in the posts. */
+.vp-doc pre {
+  direction: ltr;
+  text-align: left;
+}
+/* Its colours are made for a dark background. */
+.vp-doc pre[style*='--vp-code-block-bg'] {
+  --vp-code-block-bg: #202127;
+}
