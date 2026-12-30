@@ -1,20 +1,20 @@
-# Server-Side Rendering (SSR) {#server-side-rendering-ssr}
+# الـ SSR (Server-Side Rendering) {#server-side-rendering-ssr}
 
-:::tip Note
-SSR specifically refers to front-end frameworks (for example React, Preact, Vue, and Svelte) that support running the same application in Node.js, pre-rendering it to HTML, and finally hydrating it on the client. If you are looking for integration with traditional server-side frameworks, check out the [Backend Integration guide](./backend-integration) instead.
+:::tip ملاحظة
+يشير الـ SSR هنا تحديدًا إلى أطر العمل (framework) الخاصة بالـ frontend (مثل React وPreact وVue وSvelte) التي تدعم تشغيل التطبيق نفسه في Node.js، وعمل prerender له إلى HTML، ثم عمل hydrate له في العميل (client). وإذا كنت تبحث عن التكامل مع أطر عمل الخادم التقليدية، فاطّلع بدلًا من ذلك على [دليل التكامل مع الـ backend](./backend-integration).
 
-The following guide also assumes prior experience working with SSR in your framework of choice, and will only focus on Vite-specific integration details.
+ويفترض هذا الدليل أيضًا أن لديك خبرة سابقة في العمل مع الـ SSR في إطار العمل الذي تختاره، ولذلك يركّز فقط على تفاصيل التكامل الخاصة بـ Vite.
 :::
 
-:::warning Low-level API
-This is a low-level API meant for library and framework authors. If your goal is to create an application, make sure to check out the higher-level SSR plugins and tools at [Awesome Vite SSR section](https://github.com/vitejs/awesome-vite#ssr) first. That said, many applications are successfully built directly on top of Vite's native low-level API.
+:::warning API منخفضة المستوى
+هذه الـ API منخفضة المستوى، وهي موجهة لمؤلفي المكتبات وأطر العمل. وإذا كان هدفك إنشاء تطبيق، فاطّلع أولًا على الـ plugins والأدوات الأعلى مستوى للـ SSR في [قسم Awesome Vite SSR](https://github.com/vitejs/awesome-vite#ssr). ومع ذلك، فقد بُنيت تطبيقات كثيرة بنجاح مباشرةً على الـ API منخفضة المستوى الأصلية في Vite.
 
-Currently, Vite is working on an improved SSR API with the [Environment API](https://github.com/vitejs/vite/discussions/16358). Check out the link for more details.
+ويعمل Vite حاليًا على API محسّنة للـ SSR عبر [الـ Environment API](https://github.com/vitejs/vite/discussions/16358). افتح الرابط لمزيد من التفاصيل.
 :::
 
-## Example Projects {#example-projects}
+## مشاريع تجريبية {#example-projects}
 
-Vite provides built-in support for server-side rendering (SSR). [`create-vite-extra`](https://github.com/bluwy/create-vite-extra) contains example SSR setups you can use as references for this guide:
+يوفّر Vite دعمًا مدمجًا للـ SSR. ويحتوي [`create-vite-extra`](https://github.com/bluwy/create-vite-extra) على أمثلة لإعدادات SSR يمكنك الرجوع إليها أثناء قراءة هذا الدليل:
 
 - [Vanilla](https://github.com/bluwy/create-vite-extra/tree/master/template-ssr-vanilla)
 - [Vue](https://github.com/bluwy/create-vite-extra/tree/master/template-ssr-vue)
@@ -23,11 +23,11 @@ Vite provides built-in support for server-side rendering (SSR). [`create-vite-ex
 - [Svelte](https://github.com/bluwy/create-vite-extra/tree/master/template-ssr-svelte)
 - [Solid](https://github.com/bluwy/create-vite-extra/tree/master/template-ssr-solid)
 
-You can also scaffold these projects locally by [running `create-vite`](./index.md#scaffolding-your-first-vite-project) and choose `Others > create-vite-extra` under the framework option.
+ويمكنك أيضًا إنشاء هذه المشاريع محليًا عبر [تشغيل `create-vite`](./index.md#scaffolding-your-first-vite-project) ثم اختيار `Others > create-vite-extra` ضمن خيار إطار العمل (framework).
 
-## Source Structure {#source-structure}
+## بنية المصدر {#source-structure}
 
-A typical SSR application will have the following source file structure:
+يكون لتطبيق SSR النموذجي بنية ملفات مصدرية كالتالي:
 
 ```
 - index.html
@@ -38,18 +38,18 @@ A typical SSR application will have the following source file structure:
   - entry-server.js  # renders the app using the framework's SSR API
 ```
 
-The `index.html` will need to reference `entry-client.js` and include a placeholder where the server-rendered markup should be injected:
+يجب أن يشير ملف `index.html` إلى `entry-client.js`، وأن يتضمن عنصرًا نائبًا (placeholder) يُحقن فيه الـ markup الذي يولّده الخادم:
 
 ```html [index.html]
 <div id="app"><!--ssr-outlet--></div>
 <script type="module" src="/src/entry-client.js"></script>
 ```
 
-You can use any placeholder you prefer instead of `<!--ssr-outlet-->`, as long as it can be precisely replaced.
+ويمكنك استخدام أي عنصر نائب تفضله بدلًا من `<!--ssr-outlet-->`، ما دام بالإمكان استبداله بدقة.
 
-## Conditional Logic {#conditional-logic}
+## المنطق الشرطي {#conditional-logic}
 
-If you need to perform conditional logic based on SSR vs. client, you can use
+إذا احتجت إلى تنفيذ منطق شرطي بحسب ما إذا كانت الشيفرة تعمل في الـ SSR أو في العميل، فيمكنك استخدام:
 
 ```js twoslash
 import 'vite/client'
@@ -59,11 +59,11 @@ if (import.meta.env.SSR) {
 }
 ```
 
-This is statically replaced during build so it will allow tree-shaking of unused branches.
+وتُستبدل هذه القيمة استبدالًا ثابتًا أثناء البناء، ولذلك تتيح الـ tree-shaking للفروع غير المستخدمة.
 
-## Setting Up the Dev Server {#setting-up-the-dev-server}
+## إعداد الـ dev server {#setting-up-the-dev-server}
 
-When building an SSR app, you likely want to have full control over your main server and decouple Vite from the production environment. It is therefore recommended to use Vite in middleware mode. Here is an example with [express](https://expressjs.com/):
+عند بناء تطبيق SSR، فمن المرجح أنك تريد التحكم الكامل في الخادم الرئيسي وفصل Vite عن بيئة الإنتاج. ولذلك يُوصى باستخدام Vite في الـ middleware mode. وفيما يلي مثال باستخدام [express](https://expressjs.com/):
 
 ```js{12-15} twoslash [server.js]
 import fs from 'node:fs'
@@ -100,10 +100,10 @@ async function createServer() {
 createServer()
 ```
 
-Here `vite` is an instance of [ViteDevServer](./api-javascript#vitedevserver). `vite.middlewares` is a [Connect](https://github.com/senchalabs/connect) instance which can be used as a middleware in any connect-compatible Node.js framework.
+هنا `vite` هو نسخة (instance) من [ViteDevServer](./api-javascript#vitedevserver). و`vite.middlewares` نسخة من [Connect](https://github.com/senchalabs/connect) يمكن استخدامها كـ middleware في أي إطار عمل (framework) لـ Node.js متوافق مع connect.
 
-::: tip SSR-only module updates
-By default, updating a module that is only imported by the SSR environment does not reload the page in the browser. Framework integrations usually handle this for you. For a low-level custom SSR setup, you can add a plugin that reloads the browser when an SSR-only module changes:
+::: tip تحديثات الـ modules الخاصة بالـ SSR فقط
+افتراضيًا، لا يؤدي تحديث module لا يستورده إلا بيئة (environment) الـ SSR إلى إعادة تحميل الصفحة في المتصفح. وتتولى تكاملات أطر العمل هذا الأمر عادةً نيابةً عنك. أما في إعداد SSR مخصص منخفض المستوى، فيمكنك إضافة plugin يعيد تحميل المتصفح عندما يتغير module خاص بالـ SSR فقط:
 
 ```ts twoslash
 import type { EnvironmentModuleNode, Plugin } from 'vite'
@@ -145,10 +145,10 @@ export function ssrReload(): Plugin {
 }
 ```
 
-Add `ssrReload()` to the `plugins` array passed to `createViteServer` in the example above. See the [`hotUpdate` hook](./api-environment-plugins#the-hotupdate-hook) for details.
+أضف `ssrReload()` إلى المصفوفة `plugins` الممرَّرة إلى `createViteServer` في المثال أعلاه. ولمزيد من التفاصيل، انظر [الـ hook المسمّى `hotUpdate`](./api-environment-plugins#the-hotupdate-hook).
 :::
 
-The next step is implementing the `*` handler to serve server-rendered HTML:
+والخطوة التالية هي تنفيذ المعالج `*` لتقديم HTML الذي يولّده الخادم:
 
 ```js twoslash [server.js]
 // @noErrors
@@ -200,7 +200,7 @@ app.use('*all', async (req, res, next) => {
 })
 ```
 
-The `dev` script in `package.json` should also be changed to use the server script instead:
+كما ينبغي تعديل السكربت `dev` في `package.json` ليستخدم سكربت الخادم بدلًا من ذلك:
 
 ```diff [package.json]
   "scripts": {
@@ -209,14 +209,14 @@ The `dev` script in `package.json` should also be changed to use the server scri
   }
 ```
 
-## Building for Production {#building-for-production}
+## البناء للإنتاج {#building-for-production}
 
-To ship an SSR project for production, we need to:
+لإطلاق مشروع SSR في الإنتاج، علينا ما يلي:
 
-1. Produce a client build as normal;
-2. Produce an SSR build, which can be directly loaded via `import()` so that we don't have to go through Vite's `ssrLoadModule`;
+1. إنشاء بناء للعميل كالمعتاد؛
+2. إنشاء بناء للـ SSR، يمكن تحميله مباشرةً عبر `import()` حتى لا نضطر إلى المرور بالدالة `ssrLoadModule` الخاصة بـ Vite؛
 
-Our scripts in `package.json` will look like this:
+ستبدو السكربتات في `package.json` على النحو التالي:
 
 ```json [package.json]
 {
@@ -228,32 +228,32 @@ Our scripts in `package.json` will look like this:
 }
 ```
 
-Note the `--ssr` flag which indicates this is an SSR build. It should also specify the SSR entry.
+لاحظ الخيار `--ssr` الذي يدل على أن هذا بناء للـ SSR، ويجب أن يحدد أيضًا الـ entry الخاص بالـ SSR.
 
-Then, in `server.js` we need to add some production specific logic by checking `process.env.NODE_ENV`:
+بعد ذلك، نحتاج في `server.js` إلى إضافة منطق خاص بالإنتاج عبر فحص `process.env.NODE_ENV`:
 
-- Instead of reading the root `index.html`, use the `dist/client/index.html` as the template, since it contains the correct asset links to the client build.
+- بدلًا من قراءة ملف `index.html` في الجذر، استخدم `dist/client/index.html` قالبًا، لأنه يحتوي على روابط الـ assets الصحيحة الخاصة ببناء العميل.
 
-- Instead of `await vite.ssrLoadModule('/src/entry-server.js')`, use `import('./dist/server/entry-server.js')` (this file is the result of the SSR build).
+- بدلًا من `await vite.ssrLoadModule('/src/entry-server.js')`، استخدم `import('./dist/server/entry-server.js')` (هذا الملف ناتج بناء الـ SSR).
 
-- Move the creation and all usage of the `vite` dev server behind dev-only conditional branches, then add static file serving middlewares to serve files from `dist/client`.
+- انقل إنشاء الـ dev server الخاص بـ `vite` وكل استخداماته إلى فروع شرطية خاصة بالتطوير فقط، ثم أضف middlewares لتقديم الملفات الثابتة من `dist/client`.
 
-Refer to the [example projects](#example-projects) for a working setup.
+ارجع إلى [المشاريع التجريبية](#example-projects) للاطلاع على إعداد يعمل.
 
-## Generating Preload Directives {#generating-preload-directives}
+## توليد توجيهات الـ preload {#generating-preload-directives}
 
-`vite build` supports the `--ssrManifest` flag which will generate `.vite/ssr-manifest.json` in build output directory:
+يدعم الأمر `vite build` الخيار `--ssrManifest` الذي يولّد الملف `.vite/ssr-manifest.json` في مجلد ناتج البناء:
 
 ```diff
 - "build:client": "vite build --outDir dist/client",
 + "build:client": "vite build --outDir dist/client --ssrManifest",
 ```
 
-The above script will now generate `dist/client/.vite/ssr-manifest.json` for the client build (Yes, the SSR manifest is generated from the client build because we want to map module IDs to client files). The manifest contains mappings of module IDs to their associated chunks and asset files.
+سيولّد السكربت أعلاه الملف `dist/client/.vite/ssr-manifest.json` لبناء العميل (نعم، يُولَّد الـ SSR manifest من بناء العميل لأننا نريد ربط معرّفات الـ modules بملفات العميل). ويحتوي الـ manifest على ربط بين معرّفات الـ modules والـ chunks وملفات الـ assets المرتبطة بها.
 
-To leverage the manifest, frameworks need to provide a way to collect the module IDs of the components that were used during a server render call.
+وللاستفادة من الـ manifest، يجب أن توفّر أطر العمل (framework) طريقة لجمع معرّفات الـ modules للـ components التي استُخدمت أثناء استدعاء الـ render على الخادم.
 
-`@vitejs/plugin-vue` supports this out of the box and automatically registers used component module IDs on to the associated Vue SSR context:
+يدعم `@vitejs/plugin-vue` ذلك دون إعداد، ويسجّل تلقائيًا معرّفات الـ modules للـ components المستخدمة في سياق Vue SSR المرتبط:
 
 ```js [src/entry-server.js]
 const ctx = {}
@@ -261,33 +261,33 @@ const html = await vueServerRenderer.renderToString(app, ctx)
 // ctx.modules is now a Set of module IDs that were used during the render
 ```
 
-In the production branch of `server.js` we need to read and pass the manifest to the `render` function exported by `src/entry-server.js`. This would provide us with enough information to render preload directives for files used by async routes! See [demo source](https://github.com/vitejs/vite-plugin-vue/blob/main/playground/ssr-vue/src/entry-server.js) for a full example. You can also use this information for [103 Early Hints](https://developer.mozilla.org/en-US/docs/Web/HTTP/Status/103).
+في فرع الإنتاج من `server.js` علينا قراءة الـ manifest وتمريره إلى الدالة `render` التي يصدّرها `src/entry-server.js`. وهذا يمنحنا معلومات كافية لتوليد توجيهات الـ preload للملفات التي تستخدمها المسارات غير المتزامنة (async)! انظر [الشيفرة المصدرية للعرض التوضيحي](https://github.com/vitejs/vite-plugin-vue/blob/main/playground/ssr-vue/src/entry-server.js) للاطلاع على مثال كامل. ويمكنك أيضًا استخدام هذه المعلومات مع [103 Early Hints](https://developer.mozilla.org/en-US/docs/Web/HTTP/Status/103).
 
-## Pre-Rendering / SSG {#pre-rendering-ssg}
+## الـ prerender والـ SSG {#pre-rendering-ssg}
 
-If the routes and the data needed for certain routes are known ahead of time, we can pre-render these routes into static HTML using the same logic as production SSR. This can also be considered a form of Static-Site Generation (SSG). See [demo pre-render script](https://github.com/vitejs/vite-plugin-vue/blob/main/playground/ssr-vue/prerender.js) for working example.
+إذا كانت المسارات والبيانات التي تحتاجها بعض هذه المسارات معروفة مسبقًا، فيمكننا عمل prerender لها إلى HTML ثابت باستخدام المنطق نفسه المستخدم في الـ SSR في الإنتاج. ويُعد هذا أيضًا شكلًا من أشكال توليد المواقع الثابتة (Static-Site Generation أو SSG). انظر [سكربت الـ prerender التوضيحي](https://github.com/vitejs/vite-plugin-vue/blob/main/playground/ssr-vue/prerender.js) للاطلاع على مثال يعمل.
 
-## SSR Externals {#ssr-externals}
+## الـ dependencies الخارجية في الـ SSR {#ssr-externals}
 
-Dependencies are "externalized" from Vite's SSR transform module system by default when running SSR. This speeds up both dev and build.
+افتراضيًا، يعمل Vite externalize للـ dependencies وإخراجها من نظام الـ modules المحوَّلة الخاص بالـ SSR في Vite عند تشغيل الـ SSR. وهذا يسرّع التطوير والبناء معًا.
 
-If a dependency needs to be transformed by Vite's pipeline, for example, because Vite features are used untranspiled in them, they can be added to [`ssr.noExternal`](../config/ssr-options.md#ssr-noexternal).
+وإذا احتاجت dependency إلى أن يحوّلها مسار Vite، كأن تستخدم ميزات Vite دون تصريف، فيمكن إضافتها إلى [`ssr.noExternal`](../config/ssr-options.md#ssr-noexternal).
 
-For linked dependencies, they are not externalized by default to take advantage of Vite's HMR. If this isn't desired, for example, to test dependencies as if they aren't linked, you can add it to [`ssr.external`](../config/ssr-options.md#ssr-external).
+أما الـ linked dependencies فلا يعمل Vite externalize لها افتراضيًا للاستفادة من الـ HMR. وإذا لم يكن ذلك مرغوبًا، كأن تريد اختبار الـ dependencies كما لو لم تكن مرتبطة (linked)، فيمكنك إضافتها إلى [`ssr.external`](../config/ssr-options.md#ssr-external).
 
-:::warning Working with Aliases
-If you have configured aliases that redirect one package to another, you may want to alias the actual `node_modules` packages instead to make it work for SSR externalized dependencies. Both [Yarn](https://classic.yarnpkg.com/en/docs/cli/add/#toc-yarn-add-alias) and [pnpm](https://pnpm.io/aliases/) support aliasing via the `npm:` prefix.
+:::warning العمل مع الـ aliases
+إذا ضبطت aliases تعيد توجيه package إلى آخر، فقد يلزمك عمل alias للـ packages الفعلية في `node_modules` بدلًا من ذلك، حتى تعمل مع الـ dependencies التي يعمل Vite externalize لها في الـ SSR. ويدعم كل من [Yarn](https://classic.yarnpkg.com/en/docs/cli/add/#toc-yarn-add-alias) و[pnpm](https://pnpm.io/aliases/) عمل alias عبر البادئة (prefix) `npm:`.
 :::
 
-## SSR-specific Plugin Logic {#ssr-specific-plugin-logic}
+## منطق الـ plugins الخاص بالـ SSR {#ssr-specific-plugin-logic}
 
-Some frameworks such as Vue or Svelte compile components into different formats based on client vs. SSR. To support conditional transforms, Vite passes an additional `ssr` property in the `options` object of the following plugin hooks:
+تحوّل بعض أطر العمل (framework)، مثل Vue وSvelte، الـ components إلى صيغ مختلفة بحسب ما إذا كانت للعميل أو للـ SSR. ولدعم التحويلات الشرطية، يمرّر Vite خاصية (property) إضافية هي `ssr` في الكائن (object) `options` الخاص بالـ plugin hooks التالية:
 
 - `resolveId`
 - `load`
 - `transform`
 
-**Example:**
+**مثال:**
 
 ```js twoslash
 /** @type {() => import('vite').Plugin} */
@@ -304,31 +304,31 @@ export function mySSRPlugin() {
 }
 ```
 
-The options object in `load` and `transform` is optional, Rollup is not currently using this object but may extend these hooks with additional metadata in the future.
+والكائن options في `load` و`transform` اختياري. ولا يستخدمه Rollup حاليًا، لكنه قد يوسّع هذه الـ hooks بمعلومات إضافية (metadata) في المستقبل.
 
-:::tip Note
-Before Vite 2.7, this was informed to plugin hooks with a positional `ssr` param instead of using the `options` object. All major frameworks and plugins are updated but you may find outdated posts using the previous API.
+:::tip ملاحظة
+قبل Vite 2.7، كان يُبلَّغ الـ plugin hooks بذلك عبر المعامل (parameter) الموضعي `ssr` بدلًا من الكائن `options`. وقد حُدّثت كل أطر العمل والـ plugins الرئيسية، لكنك قد تجد مقالات قديمة تستخدم الـ API السابقة.
 :::
 
-## SSR Target {#ssr-target}
+## هدف الـ SSR {#ssr-target}
 
-The default target for the SSR build is a node environment, but you can also run the server in a Web Worker. Packages entry resolution is different for each platform. You can configure the target to be Web Worker using the `ssr.target` set to `'webworker'`.
+الهدف الافتراضي لبناء الـ SSR هو بيئة (environment) Node، لكن يمكنك أيضًا تشغيل الخادم في Web Worker. ويختلف resolve لـ entry الـ packages من منصة إلى أخرى. ويمكنك ضبط الهدف ليكون Web Worker بتعيين `ssr.target` إلى `'webworker'`.
 
-## SSR Bundle {#ssr-bundle}
+## الـ SSR Bundle {#ssr-bundle}
 
-In some cases like `webworker` runtimes, you might want to bundle your SSR build into a single JavaScript file. You can enable this behavior by setting `ssr.noExternal` to `true`. This will do two things:
+في بعض الحالات، مثل بيئات تشغيل (runtime) `webworker`، قد ترغب في عمل bundle لبناء الـ SSR في ملف JavaScript واحد. ويمكنك تفعيل ذلك بتعيين `ssr.noExternal` إلى `true`. وسيؤدي هذا إلى أمرين:
 
-- Treat all dependencies as `noExternal`
-- Throw an error if any Node.js built-ins are imported
+- معاملة كل الـ dependencies على أنها `noExternal`
+- رمي خطأ إذا استُورد أي module مدمج في Node.js
 
-## SSR Resolve Conditions {#ssr-resolve-conditions}
+## شروط الـ resolve في الـ SSR {#ssr-resolve-conditions}
 
-By default package entry resolution will use the conditions set in [`resolve.conditions`](../config/shared-options.md#resolve-conditions) for the SSR build. You can use [`ssr.resolve.conditions`](../config/ssr-options.md#ssr-resolve-conditions) and [`ssr.resolve.externalConditions`](../config/ssr-options.md#ssr-resolve-externalconditions) to customize this behavior.
+افتراضيًا، يستخدم الـ resolve لـ entry الـ packages في بناء الـ SSR الشروط المحددة في [`resolve.conditions`](../config/shared-options.md#resolve-conditions). ويمكنك استخدام [`ssr.resolve.conditions`](../config/ssr-options.md#ssr-resolve-conditions) و[`ssr.resolve.externalConditions`](../config/ssr-options.md#ssr-resolve-externalconditions) لتخصيص هذا السلوك.
 
-## Vite CLI {#vite-cli}
+## الـ CLI الخاص بـ Vite {#vite-cli}
 
-The CLI commands `$ vite dev` and `$ vite preview` can also be used for SSR apps. You can add your SSR middlewares to the development server with [`configureServer`](/guide/api-plugin#configureserver) and to the preview server with [`configurePreviewServer`](/guide/api-plugin#configurepreviewserver).
+يمكن أيضًا استخدام أمري الـ CLI `$ vite dev` و`$ vite preview` مع تطبيقات الـ SSR. ويمكنك إضافة الـ middlewares الخاصة بالـ SSR إلى الـ dev server عبر [`configureServer`](/guide/api-plugin#configureserver)، وإلى الـ preview server عبر [`configurePreviewServer`](/guide/api-plugin#configurepreviewserver).
 
-:::tip Note
-Use a post hook so that your SSR middleware runs _after_ Vite's middlewares.
+:::tip ملاحظة
+استخدم post hook حتى يعمل الـ middleware الخاص بالـ SSR _بعد_ الـ middlewares الخاصة بـ Vite.
 :::

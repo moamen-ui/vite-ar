@@ -1,16 +1,16 @@
-# JavaScript API {#javascript-api}
+# الـ JavaScript API {#javascript-api}
 
-Vite's JavaScript APIs are fully typed, and it's recommended to use TypeScript or enable JS type checking in VS Code to leverage the IntelliSense and validation.
+الـ APIs الخاصة بـ JavaScript في Vite مكتوبة بأنواع (type) كاملة، ويُنصح باستخدام TypeScript أو تفعيل فحص الأنواع (type checking) في ملفات JavaScript داخل VS Code للاستفادة من الإكمال التلقائي (IntelliSense) والتحقق من الشيفرة.
 
 ## `createServer` {#createserver}
 
-**Type Signature:**
+**توقيع النوع:**
 
 ```ts
 async function createServer(inlineConfig?: InlineConfig): Promise<ViteDevServer>
 ```
 
-**Example Usage:**
+**مثال على الاستخدام:**
 
 ```ts twoslash
 import { createServer } from 'vite'
@@ -29,15 +29,15 @@ server.printUrls()
 server.bindCLIShortcuts({ print: true })
 ```
 
-::: tip NOTE
-When using `createServer` and `build` in the same Node.js process, both functions rely on `process.env.NODE_ENV` to work properly, which also depends on the `mode` config option. To prevent conflicting behavior, set `process.env.NODE_ENV` or the `mode` of the two APIs to `development`. Otherwise, you can spawn a child process to run the APIs separately.
+::: tip ملاحظة
+عند استخدام الدالتين `createServer` و`build` في عملية Node.js نفسها، تعتمد كلتاهما على `process.env.NODE_ENV` لتعملا بصورة صحيحة، وهو يعتمد بدوره على خيار الإعدادات `mode`. ولتفادي تعارض السلوك، اضبط `process.env.NODE_ENV` أو `mode` في كلتيهما على `development`. وإلا فيمكنك تشغيل كل واحدة منهما على حدة في child process.
 :::
 
-::: tip NOTE
-When using [middleware mode](/config/server-options.html#server-middlewaremode) combined with [proxy config for WebSocket](/config/server-options.html#server-proxy), the parent http server should be provided in `middlewareMode` to bind the proxy correctly.
+::: tip ملاحظة
+عند استخدام [middleware mode](/config/server-options.html#server-middlewaremode) مع [إعدادات الـ proxy للـ WebSocket](/config/server-options.html#server-proxy)، يجب تمرير الخادم (server) الأب (parent) من نوع http في `middlewareMode` حتى يرتبط الـ proxy ارتباطًا صحيحًا.
 
 <details>
-<summary>Example</summary>
+<summary>مثال</summary>
 
 ```ts twoslash
 import http from 'http'
@@ -71,16 +71,16 @@ parentServer.use(vite.middlewares)
 
 ## `InlineConfig` {#inlineconfig}
 
-The `InlineConfig` interface extends `UserConfig` with additional properties:
+تمدّد الواجهة (interface) `InlineConfig` الواجهة `UserConfig` بخصائص (property) إضافية:
 
-- `configFile`: specify config file to use. If not set, Vite will try to automatically resolve one from project root. Set to `false` to disable auto resolving.
+- `configFile`: يحدد ملف الإعدادات المراد استخدامه. إن لم تضبطه، يحاول Vite العثور على ملف تلقائيًا في جذر المشروع. اضبطه على `false` لتعطيل هذا البحث التلقائي.
 
 ## `ResolvedConfig` {#resolvedconfig}
 
-The `ResolvedConfig` interface has all the same properties of a `UserConfig`, except most properties are resolved and non-undefined. It also contains utilities like:
+تحتوي الواجهة (interface) `ResolvedConfig` على كل خصائص `UserConfig` نفسها، إلا أن معظمها يكون بعد الـ resolve وليس `undefined`. وتحتوي أيضًا على أدوات مساعدة مثل:
 
-- `config.assetsInclude`: A function to check if an `id` is considered an asset.
-- `config.logger`: Vite's internal logger object.
+- `config.assetsInclude`: دالة (function) تفحص ما إذا كان `id` يُعدّ asset.
+- `config.logger`: كائن (object) السجل الداخلي في Vite.
 
 ## `ViteDevServer` {#vitedevserver}
 
@@ -190,12 +190,12 @@ interface ViteDevServer {
 ```
 
 :::info
-`waitForRequestsIdle` is meant to be used as an escape hatch to improve DX for features that can't be implemented following the on-demand nature of the Vite dev server. It can be used during startup by tools like Tailwind to delay generating the app CSS classes until the app code has been seen, avoiding flashes of style changes. When this function is used in a load or transform hook, and the default HTTP1 server is used, one of the six http channels will be blocked until the server processes all static imports. Vite's dependency optimizer currently uses this function to avoid full-page reloads on missing dependencies by delaying loading of pre-bundled dependencies until all imported dependencies have been collected from static imported sources. Vite may switch to a different strategy in a future major release, setting `optimizeDeps.holdUntilCrawlEnd: false` by default to avoid the performance hit in large applications during cold start.
+صُممت `waitForRequestsIdle` لتكون مخرجًا (escape hatch) لتحسين تجربة المطور في الميزات التي لا يمكن تنفيذها وفق طبيعة الـ dev server في Vite القائمة على الطلب. ويمكن لأدوات مثل Tailwind استخدامها أثناء بدء التشغيل لتأجيل توليد أصناف (class) CSS الخاصة بالتطبيق إلى أن تُرى شيفرة التطبيق، فتتجنب وميض تغيّر الأنماط. وعند استخدام هذه الدالة (function) داخل hook الـ load أو الـ transform مع الخادم الافتراضي القائم على HTTP1، تُحجز واحدة من قنوات http الست إلى أن يعالج الخادم كل الـ static imports. ويستخدم محسّن الـ dependencies في Vite هذه الدالة حاليًا لتفادي إعادة تحميل الصفحة كاملة عند وجود dependencies ناقصة، إذ يؤجل تحميل الـ dependencies بعد الـ pre-bundling إلى أن تُجمع كل الـ dependencies المستوردة من المصادر ذات الـ static imports. وقد يعتمد Vite استراتيجية مختلفة في إصدار major مستقبلي، فيضبط `optimizeDeps.holdUntilCrawlEnd: false` افتراضيًا لتفادي تراجع الأداء في التطبيقات الكبيرة أثناء الـ cold start.
 :::
 
 ## `build` {#build}
 
-**Type Signature:**
+**توقيع النوع:**
 
 ```ts
 async function build(
@@ -203,7 +203,7 @@ async function build(
 ): Promise<RolldownOutput | RolldownOutput[] | RolldownWatcher>
 ```
 
-**Example Usage:**
+**مثال على الاستخدام:**
 
 ```ts twoslash
 import path from 'node:path'
@@ -222,13 +222,13 @@ await build({
 
 ## `preview` {#preview}
 
-**Type Signature:**
+**توقيع النوع:**
 
 ```ts
 async function preview(inlineConfig?: InlineConfig): Promise<PreviewServer>
 ```
 
-**Example Usage:**
+**مثال على الاستخدام:**
 
 ```ts twoslash
 import { preview } from 'vite'
@@ -284,7 +284,7 @@ interface PreviewServer {
 
 ## `resolveConfig` {#resolveconfig}
 
-**Type Signature:**
+**توقيع النوع:**
 
 ```ts
 async function resolveConfig(
@@ -296,11 +296,11 @@ async function resolveConfig(
 ): Promise<ResolvedConfig>
 ```
 
-The `command` value is `serve` in dev and preview, and `build` in build.
+قيمة `command` هي `serve` في التطوير والمعاينة، و`build` عند البناء.
 
 ## `mergeConfig` {#mergeconfig}
 
-**Type Signature:**
+**توقيع النوع:**
 
 ```ts
 function mergeConfig(
@@ -310,14 +310,14 @@ function mergeConfig(
 ): Record<string, any>
 ```
 
-Deeply merge two Vite configs. `isRoot` represents the level within the Vite config which is being merged. For example, set `false` if you're merging two `build` options.
+تدمج هذه الدالة (function) ملفي إعدادات لـ Vite دمجًا عميقًا. ويمثّل `isRoot` المستوى داخل إعدادات Vite الذي يجري دمجه. فمثلًا، اضبطه على `false` إذا كنت تدمج خيارين من خيارات `build`.
 
-Note that `null` and `undefined` values in `overrides` are skipped and not merged. If you need to explicitly clear a value from `defaults`, modify the result of `mergeConfig` directly.
+لاحظ أن القيم `null` و`undefined` في `overrides` تُتخطى ولا تُدمج. وإذا احتجت إلى مسح قيمة من `defaults` صراحةً، فعدّل ناتج `mergeConfig` مباشرةً.
 
-::: tip NOTE
-`mergeConfig` accepts only config in object form. If you have a config in callback form, you should call it before passing into `mergeConfig`.
+::: tip ملاحظة
+تقبل `mergeConfig` الإعدادات على شكل كائن (object) فقط. وإذا كانت إعداداتك على شكل callback، فاستدعها أولًا قبل تمريرها إلى `mergeConfig`.
 
-You can use the `defineConfig` helper to merge a config in callback form with another config:
+يمكنك استخدام الـ helper المسمّى `defineConfig` لدمج إعدادات على شكل callback مع إعدادات أخرى:
 
 ```ts twoslash
 import {
@@ -339,7 +339,7 @@ export default defineConfig((configEnv) =>
 
 ## `searchForWorkspaceRoot` {#searchforworkspaceroot}
 
-**Type Signature:**
+**توقيع النوع:**
 
 ```ts
 function searchForWorkspaceRoot(
@@ -348,18 +348,18 @@ function searchForWorkspaceRoot(
 ): string
 ```
 
-**Related:** [server.fs.allow](/config/server-options.md#server-fs-allow)
+**ذو صلة:** [server.fs.allow](/config/server-options.md#server-fs-allow)
 
-Search for the root of the potential workspace if it meets the following conditions, otherwise it would fallback to `root`:
+تبحث هذه الدالة (function) عن جذر الـ workspace المحتمل إذا تحققت الشروط التالية، وإلا فإنها ترجع إلى `root` كبديل احتياطي (fallback):
 
-- contains `workspaces` field in `package.json`
-- contains one of the following file
+- أن يحتوي `package.json` على الحقل `workspaces`
+- أن يحتوي المجلد على أحد الملفين التاليين
   - `lerna.json`
   - `pnpm-workspace.yaml`
 
 ## `loadEnv` {#loadenv}
 
-**Type Signature:**
+**توقيع النوع:**
 
 ```ts
 function loadEnv(
@@ -369,25 +369,25 @@ function loadEnv(
 ): Record<string, string>
 ```
 
-**Related:** [`.env` Files](./env-and-mode.md#env-files)
+**ذو صلة:** [ملفات `.env`](./env-and-mode.md#env-files)
 
-Load `.env` files within the `envDir` and merge them with the matching variables already present in `process.env`. By default, only env variables prefixed with `VITE_` are loaded, unless `prefixes` is changed.
+تحمّل ملفات `.env` الموجودة في `envDir` وتدمجها مع المتغيرات (variable) المطابقة الموجودة أصلًا في `process.env`. وافتراضيًا لا تُحمَّل إلا متغيرات البيئة التي تبدأ بالبادئة (prefix) `VITE_`، ما لم تغيّر `prefixes`.
 
 ## `normalizePath` {#normalizepath}
 
-**Type Signature:**
+**توقيع النوع:**
 
 ```ts
 function normalizePath(id: string): string
 ```
 
-**Related:** [Path Normalization](./api-plugin.md#path-normalization)
+**ذو صلة:** [توحيد المسارات](./api-plugin.md#path-normalization)
 
-Normalizes a path to interoperate between Vite plugins.
+توحّد صيغة المسار ليعمل بسلاسة بين الـ plugins الخاصة بـ Vite.
 
 ## `transformWithOxc` {#transformwithoxc}
 
-**Type Signature:**
+**توقيع النوع:**
 
 ```ts
 async function transformWithOxc(
@@ -398,11 +398,11 @@ async function transformWithOxc(
 ): Promise<Omit<OxcTransformResult, 'errors'> & { warnings: string[] }>
 ```
 
-Transform JavaScript or TypeScript with [Oxc Transformer](https://oxc.rs/docs/guide/usage/transformer). Useful for plugins that prefer matching Vite's internal Oxc Transformer transform.
+تحوّل شيفرة JavaScript أو TypeScript باستخدام [Oxc Transformer](https://oxc.rs/docs/guide/usage/transformer). وهي مفيدة للـ plugins التي تفضّل مطابقة تحويل Oxc Transformer الداخلي في Vite.
 
 ## `transformWithEsbuild` {#transformwithesbuild}
 
-**Type Signature:**
+**توقيع النوع:**
 
 ```ts
 async function transformWithEsbuild(
@@ -413,13 +413,13 @@ async function transformWithEsbuild(
 ): Promise<ESBuildTransformResult>
 ```
 
-**Deprecated:** Use `transformWithOxc` instead.
+**مهمل:** استخدم `transformWithOxc` بدلًا منها.
 
-Transform JavaScript or TypeScript with esbuild. Useful for plugins that prefer matching Vite's internal esbuild transform.
+تحوّل شيفرة JavaScript أو TypeScript باستخدام esbuild. وهي مفيدة للـ plugins التي تفضّل مطابقة تحويل esbuild الداخلي في Vite.
 
 ## `loadConfigFromFile` {#loadconfigfromfile}
 
-**Type Signature:**
+**توقيع النوع:**
 
 ```ts
 async function loadConfigFromFile(
@@ -435,13 +435,13 @@ async function loadConfigFromFile(
 } | null>
 ```
 
-Load a Vite config file manually with Rolldown.
+تحمّل ملف إعدادات Vite يدويًا باستخدام Rolldown.
 
 ## `preprocessCSS` {#preprocesscss}
 
-- **Experimental:** [Give Feedback](https://github.com/vitejs/vite/discussions/13815)
+- **تجريبي:** [شاركنا ملاحظاتك](https://github.com/vitejs/vite/discussions/13815)
 
-**Type Signature:**
+**توقيع النوع:**
 
 ```ts
 async function preprocessCSS(
@@ -458,32 +458,32 @@ interface PreprocessCSSResult {
 }
 ```
 
-Pre-processes `.css`, `.scss`, `.sass`, `.less`, `.styl` and `.stylus` files to plain CSS so it can be used in browsers or parsed by other tools. Similar to the [built-in CSS pre-processing support](/guide/features#css-pre-processors), the corresponding pre-processor must be installed if used.
+تعالج مسبقًا ملفات `.css` و`.scss` و`.sass` و`.less` و`.styl` و`.stylus` لتحوّلها إلى CSS عادي يمكن استخدامه في المتصفحات أو تحليله بأدوات أخرى. وكما في [الدعم المدمج لمعالجة CSS مسبقًا](/guide/features#css-pre-processors)، يجب تثبيت المعالج المسبق المقابل إذا استُخدم.
 
-The pre-processor used is inferred from the `filename` extension. If the `filename` ends with `.module.{ext}`, it is inferred as a [CSS module](https://github.com/css-modules/css-modules) and the returned result will include a `modules` object mapping the original class names to the transformed ones.
+يُستنتج المعالج المسبق المستخدم من امتداد `filename`. وإذا انتهى `filename` بـ `.module.{ext}` فيُستنتج أنه [CSS module](https://github.com/css-modules/css-modules)، وتتضمن النتيجة التي تُرجعها الدالة كائنًا (object) باسم `modules` يربط أسماء الأصناف (class) الأصلية بالأسماء بعد التحويل.
 
-Note that pre-processing will not resolve URLs in `url()` or `image-set()`.
+لاحظ أن المعالجة المسبقة لا تعمل resolve للـ URLs داخل `url()` أو `image-set()`.
 
 ## `version` {#version}
 
-**Type:** `string`
+**النوع:** `string`
 
-The current version of Vite as a string (e.g. `"8.0.0"`).
+الإصدار الحالي من Vite على شكل سلسلة نصية (string)، مثل `"8.0.0"`.
 
 ## `rolldownVersion` {#rolldownversion}
 
-**Type:** `string`
+**النوع:** `string`
 
-The version of Rolldown used by Vite as a string (e.g. `"1.0.0"`). A re-export of [`VERSION`](https://rolldown.rs/reference/Variable.VERSION) from `rolldown`.
+إصدار Rolldown الذي يستخدمه Vite على شكل سلسلة نصية (string)، مثل `"1.0.0"`. وهي إعادة تصدير (re-export) لـ [`VERSION`](https://rolldown.rs/reference/Variable.VERSION) من `rolldown`.
 
 ## `esbuildVersion` {#esbuildversion}
 
-**Type:** `string`
+**النوع:** `string`
 
-Only kept for backward compatibility.
+محفوظة للتوافق مع الإصدارات السابقة فقط.
 
 ## `rollupVersion` {#rollupversion}
 
-**Type:** `string`
+**النوع:** `string`
 
-Only kept for backward compatibility.
+محفوظة للتوافق مع الإصدارات السابقة فقط.

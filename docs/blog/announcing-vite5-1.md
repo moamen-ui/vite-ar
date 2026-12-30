@@ -1,7 +1,7 @@
 ---
-title: Vite 5.1 is out!
+title: صدر Vite 5.1!
 author:
-  name: The Vite Team
+  name: فريق Vite
 date: 2024-02-08
 sidebar: false
 head:
@@ -10,7 +10,7 @@ head:
       content: website
   - - meta
     - property: og:title
-      content: Announcing Vite 5.1
+      content: الإعلان عن Vite 5.1
   - - meta
     - property: og:image
       content: https://vite.dev/og-image-announcing-vite5-1.webp
@@ -19,116 +19,116 @@ head:
       content: https://moamen-ui.github.io/vite-ar/blog/announcing-vite5-1
   - - meta
     - property: og:description
-      content: Vite 5.1 Release Announcement
+      content: إعلان إصدار Vite 5.1
   - - meta
     - name: twitter:card
       content: summary_large_image
 ---
 
-# Vite 5.1 is out! {#vite-5-1-is-out}
+# صدر Vite 5.1! {#vite-5-1-is-out}
 
-_February 8, 2024_
+_8 فبراير 2024_
 
-![Vite 5.1 Announcement Cover Image](/og-image-announcing-vite5-1.webp)
+![صورة غلاف الإعلان عن Vite 5.1](/og-image-announcing-vite5-1.webp)
 
-Vite 5 [was released](./announcing-vite5.md) last November, and it represented another big leap for Vite and the ecosystem. A few weeks ago we celebrated 10 million weekly npm downloads and 900 contributors to the Vite repo. Today, we're excited to announce the release of Vite 5.1.
+[صدر](./announcing-vite5.md) Vite 5 في نوفمبر الماضي، وكان قفزة كبيرة أخرى لـ Vite وللمنظومة. وقبل أسابيع قليلة احتفلنا ببلوغ 10 ملايين تنزيل أسبوعي على npm و900 مساهم في مستودع Vite. واليوم يسعدنا أن نعلن عن صدور Vite 5.1.
 
-Quick links: [Docs](/), [Changelog](https://github.com/vitejs/vite/blob/main/packages/vite/CHANGELOG.md#510-2024-02-08)
+روابط سريعة: [التوثيق](/)، [سجل التغييرات](https://github.com/vitejs/vite/blob/main/packages/vite/CHANGELOG.md#510-2024-02-08)
 
-Docs in other languages: [简体中文](https://cn.vite.dev/), [日本語](https://ja.vite.dev/), [Español](https://es.vite.dev/), [Português](https://pt.vite.dev/), [한국어](https://ko.vite.dev/), [Deutsch](https://de.vite.dev/)
+التوثيق بلغات أخرى: [简体中文](https://cn.vite.dev/)، [日本語](https://ja.vite.dev/)، [Español](https://es.vite.dev/)، [Português](https://pt.vite.dev/)، [한국어](https://ko.vite.dev/)، [Deutsch](https://de.vite.dev/)
 
-Try Vite 5.1 online in StackBlitz: [vanilla](https://vite.new/vanilla-ts), [vue](https://vite.new/vue-ts), [react](https://vite.new/react-ts), [preact](https://vite.new/preact-ts), [lit](https://vite.new/lit-ts), [svelte](https://vite.new/svelte-ts), [solid](https://vite.new/solid-ts), [qwik](https://vite.new/qwik-ts).
+جرّب Vite 5.1 على الإنترنت في StackBlitz: [vanilla](https://vite.new/vanilla-ts)، [vue](https://vite.new/vue-ts)، [react](https://vite.new/react-ts)، [preact](https://vite.new/preact-ts)، [lit](https://vite.new/lit-ts)، [svelte](https://vite.new/svelte-ts)، [solid](https://vite.new/solid-ts)، [qwik](https://vite.new/qwik-ts).
 
-If you're new to Vite, we suggest reading first the [Getting Started](/guide/) and [Features](/guide/features) guides.
+إذا كنت جديدًا على Vite، فننصحك بقراءة دليلي [البدء](/guide/) و[الميزات](/guide/features) أولًا.
 
-To stay up to date, follow us on [X](https://x.com/vite_js) or [Mastodon](https://webtoo.ls/@vite).
+ولمتابعة آخر الأخبار، تابعنا على [X](https://x.com/vite_js) أو [Mastodon](https://webtoo.ls/@vite).
 
-## Vite Runtime API {#vite-runtime-api}
+## الـ Vite Runtime API {#vite-runtime-api}
 
-Vite 5.1 adds experimental support for a new Vite Runtime API. It allows running any code by processing it with Vite plugins first. It is different from `server.ssrLoadModule` because the runtime implementation is decoupled from the server. This lets library and framework authors implement their own layer of communication between the server and the runtime. This new API is intended to replace Vite's current SSR primitives once it is stable.
+يضيف Vite 5.1 دعمًا تجريبيًا (experimental) لـ API جديد باسم Vite Runtime API. وهو يتيح تشغيل أي شيفرة بعد معالجتها أولًا عبر الـ plugins في Vite. ويختلف عن `server.ssrLoadModule` لأن تنفيذ بيئة التشغيل (runtime) منفصل عن الخادم (server). وهذا يتيح لكتّاب المكتبات وأطر العمل (framework) تنفيذ طبقة الاتصال الخاصة بهم بين الخادم وبيئة التشغيل. ويُراد لهذا الـ API الجديد أن يحل محل اللبنات الأساسية الحالية للـ SSR في Vite عندما يستقر.
 
-The new API brings many benefits:
+ويقدّم الـ API الجديد فوائد كثيرة:
 
-- Support for HMR during SSR.
-- It is decoupled from the server, so there is no limit on how many clients can use a single server - every client has its own module cache (you can even communicate with it how you want - using message channel/fetch call/direct function call/websocket).
-- It doesn't depend on any node/bun/deno built-in APIs, so it can run in any environment.
-- It's easy to integrate with tools that have their own mechanism to run code (you can provide a runner to use `eval` instead of `new AsyncFunction` for example).
+- دعم الـ HMR أثناء الـ SSR.
+- هو منفصل عن الخادم، فلا حد لعدد العملاء (client) الذين يمكنهم استخدام خادم واحد، إذ يملك كل عميل cache خاصًا به للـ modules (بل يمكنك التواصل معه بالطريقة التي تريدها: عبر message channel أو fetch call أو استدعاء دالة (function) مباشر أو websocket).
+- لا يعتمد على أي APIs مدمجة في node أو bun أو deno، فيمكنه العمل في أي بيئة (environment).
+- يسهل دمجه مع الأدوات التي لها آلية خاصة بها لتشغيل الشيفرة (فيمكنك مثلًا توفير runner يستخدم `eval` بدلًا من `new AsyncFunction`).
 
-The initial idea [was proposed by Pooya Parsa](https://github.com/nuxt/vite/pull/201) and implemented by [Anthony Fu](https://github.com/antfu) as the [vite-node](https://www.npmjs.com/package/vite-node) package to [power Nuxt 3 Dev SSR](https://antfu.me/posts/dev-ssr-on-nuxt) and later also used as the base for [Vitest](https://vitest.dev). So the general idea of vite-node has been battle-tested for quite some time now. This is a new iteration of the API by [Vladimir Sheremet](https://github.com/sheremet-va), who had already re-implemented vite-node in Vitest and took the learnings to make the API even more powerful and flexible when adding it to Vite Core. The PR was one year in the makings, you can see the evolution and discussions with ecosystem maintainers [here](https://github.com/vitejs/vite/issues/12165).
+[اقترح Pooya Parsa](https://github.com/nuxt/vite/pull/201) الفكرة الأولى، ونفّذها [Anthony Fu](https://github.com/antfu) في الـ package المسمّى [vite-node](https://www.npmjs.com/package/vite-node) ليكون [محرك الـ Dev SSR في Nuxt 3](https://antfu.me/posts/dev-ssr-on-nuxt)، ثم استُخدم لاحقًا أساسًا لـ [Vitest](https://vitest.dev) أيضًا. فالفكرة العامة لـ vite-node اختُبرت في الاستخدام الفعلي منذ وقت طويل. وهذا إصدار جديد من الـ API أعدّه [Vladimir Sheremet](https://github.com/sheremet-va)، الذي كان قد أعاد تنفيذ vite-node داخل Vitest، وأخذ ما تعلّمه ليجعل الـ API أقوى وأكثر مرونة عند إضافته إلى Vite Core. وقد استغرق الـ PR عامًا كاملًا، ويمكنك الاطلاع على تطوره والنقاشات مع القائمين على مشاريع المنظومة [هنا](https://github.com/vitejs/vite/issues/12165).
 
 ::: info
-The Vite Runtime API evolved into the Module Runner API, released in Vite 6 as part of the [Environment API](/guide/api-environment).
+تطوّر الـ Vite Runtime API إلى الـ Module Runner API، الذي صدر في Vite 6 ضمن [الـ Environment API](/guide/api-environment).
 :::
 
-## Features {#features}
+## الميزات {#features}
 
-### Improved support for `.css?url` {#improved-support-for-css-url}
+### دعم محسّن لـ `.css?url` {#improved-support-for-css-url}
 
-Import CSS files as URLs now works reliably and correctly. This was the last remaining hurdle in Remix's move to Vite. See ([#15259](https://github.com/vitejs/vite/issues/15259)).
+صار استيراد ملفات CSS بوصفها URLs يعمل الآن بصورة موثوقة وصحيحة. وكانت هذه آخر عقبة متبقية أمام انتقال Remix إلى Vite. انظر ([#15259](https://github.com/vitejs/vite/issues/15259)).
 
-### `build.assetsInlineLimit` now supports a callback {#build-assetsinlinelimit-now-supports-a-callback}
+### يدعم الخيار `build.assetsInlineLimit` الآن callback {#build-assetsinlinelimit-now-supports-a-callback}
 
-Users can now [provide a callback](/config/build-options.html#build-assetsinlinelimit) that returns a boolean to opt-in or opt-out of inlining for specific assets. If `undefined` is returned, the default logic applies. See ([#15366](https://github.com/vitejs/vite/issues/15366)).
+يمكن للمستخدمين الآن [تمرير callback](/config/build-options.html#build-assetsinlinelimit) يُرجع قيمة منطقية (boolean) لتفعيل تضمين assets محددة صراحةً (opt in) أو استثنائها منه (opt out). وإذا أُرجعت `undefined` فيُطبَّق المنطق الافتراضي. انظر ([#15366](https://github.com/vitejs/vite/issues/15366)).
 
-### Improved HMR for circular import {#improved-hmr-for-circular-import}
+### تحسين الـ HMR للـ imports الدائرية {#improved-hmr-for-circular-import}
 
-In Vite 5.0, accepted modules within circular imports always triggered a full page reload even if they can be handled fine in the client. This is now relaxed to allow HMR to apply without a full page reload, but if any error happens during HMR, the page will be reloaded. See ([#15118](https://github.com/vitejs/vite/issues/15118)).
+في Vite 5.0، كانت الـ modules المقبولة (accepted) داخل imports دائرية تُسبب دائمًا إعادة تحميل الصفحة كاملة، حتى لو كان العميل (client) قادرًا على معالجتها دون مشكلة. وقد خُفّف هذا القيد الآن ليُطبَّق الـ HMR دون إعادة تحميل الصفحة كاملة، لكن إذا حدث أي خطأ أثناء الـ HMR فسيُعاد تحميل الصفحة. انظر ([#15118](https://github.com/vitejs/vite/issues/15118)).
 
-### Support `ssr.external: true` to externalize all SSR packages {#support-ssr-external-true-to-externalize-all-ssr-packages}
+### دعم `ssr.external: true` لعمل externalize لجميع packages الـ SSR {#support-ssr-external-true-to-externalize-all-ssr-packages}
 
-Historically, Vite externalizes all packages except for linked packages. This new option can be used to force externalize all packages including linked packages too. This is handy in tests within monorepos where we want to emulate the usual case of all packages externalized, or when using `ssrLoadModule` to load an arbitrary file and we want to always external packages as we don't care about HMR. See ([#10939](https://github.com/vitejs/vite/issues/10939)).
+جرت العادة أن يعمل Vite externalize لجميع الـ packages باستثناء الـ linked packages. ويمكن استخدام هذا الخيار الجديد لإجبار Vite على عمل externalize لجميع الـ packages بما فيها الـ linked packages. وهذا مفيد في الاختبارات داخل الـ monorepos حين نريد محاكاة الحالة المعتادة التي يعمل فيها Vite externalize لكل الـ packages، أو عند استخدام `ssrLoadModule` لتحميل أي ملف ونريد دائمًا عمل externalize للـ packages لأن الـ HMR لا يعنينا. انظر ([#10939](https://github.com/vitejs/vite/issues/10939)).
 
-### Expose `close` method in the preview server {#expose-close-method-in-the-preview-server}
+### إتاحة الدالة `close` في الـ preview server {#expose-close-method-in-the-preview-server}
 
-The preview server now exposes a `close` method, which will properly teardown the server including all opened socket connections. See ([#15630](https://github.com/vitejs/vite/issues/15630)).
+يتيح الـ preview server الآن الدالة `close`، التي تُنهي تشغيل الخادم (server) على الوجه الصحيح بما في ذلك جميع اتصالات الـ socket المفتوحة. انظر ([#15630](https://github.com/vitejs/vite/issues/15630)).
 
-## Performance improvements {#performance-improvements}
+## تحسينات الأداء {#performance-improvements}
 
-Vite keeps getting faster with each release, and Vite 5.1 is packed with performance improvements. We measured the loading time for 10K modules (25 level deep tree) using [vite-dev-server-perf](https://github.com/yyx990803/vite-dev-server-perf) for all minor versions from Vite 4.0. This is a good benchmark to measure the effect of Vite's bundle-less approach. Each module is a small TypeScript file with a counter and imports to other files in the tree, so this mostly measures the time it takes to do the requests as separate modules. In Vite 4.0, loading 10K modules took 8 seconds on a M1 MAX. We had a breakthrough in [Vite 4.3 where we focused on performance](./announcing-vite4-3.md), and we were able to load them in 6.35 seconds. In Vite 5.1, we managed to do another performance leap. Vite is now serving the 10K modules in 5.35 seconds.
+يزداد Vite سرعةً مع كل إصدار، وقد جاء Vite 5.1 حافلًا بتحسينات الأداء. قِسنا وقت تحميل 10K modules (شجرة بعمق 25 مستوى) باستخدام [vite-dev-server-perf](https://github.com/yyx990803/vite-dev-server-perf) لكل الإصدارات الـ minor منذ Vite 4.0. وهذا benchmark جيد لقياس أثر نهج Vite القائم على غياب الـ bundling. كل module هو ملف TypeScript صغير فيه عدّاد وimports لملفات أخرى في الشجرة، فهو يقيس في الأساس الوقت اللازم لإجراء الطلبات (request) بوصفها modules منفصلة. في Vite 4.0 استغرق تحميل 10K modules نحو 8 ثوانٍ على M1 MAX. وحققنا نقلة في [Vite 4.3 الذي ركّزنا فيه على الأداء](./announcing-vite4-3.md)، فصرنا نحمّلها في 6.35 ثانية. وفي Vite 5.1 تمكّنا من تحقيق قفزة أخرى في الأداء، إذ يقدّم Vite الآن الـ 10K modules في 5.35 ثانية.
 
-![Vite 10K Modules Loading time progression](../images/vite5-1-10K-modules-loading-time.webp)
+![تطور وقت تحميل 10K modules في Vite](../images/vite5-1-10K-modules-loading-time.webp)
 
-The results of this benchmark run on Headless Puppeteer and are a good way to compare versions. They don't represent the time as experienced by users though. When running the same 10K modules in an Incognito window in Chrome, we have:
+تعمل نتائج هذا الـ benchmark على Headless Puppeteer، وهي طريقة جيدة لمقارنة الإصدارات، لكنها لا تمثل الوقت الذي يشعر به المستخدمون. وعند تشغيل الـ 10K modules نفسها في نافذة التصفح المتخفي (Incognito) في Chrome نحصل على:
 
-| 10K Modules           | Vite 5.0 | Vite 5.1 |
-| --------------------- | :------: | :------: |
-| Loading time          |  2892ms  |  2765ms  |
-| Loading time (cached) |  2778ms  |  2477ms  |
-| Full reload           |  2003ms  |  1878ms  |
-| Full reload (cached)  |  1682ms  |  1604ms  |
+| 10K modules                              | Vite 5.0 | Vite 5.1 |
+| ---------------------------------------- | :------: | :------: |
+| وقت التحميل                              |  2892ms  |  2765ms  |
+| وقت التحميل (مع الـ cache)               |  2778ms  |  2477ms  |
+| إعادة تحميل الصفحة كاملة                 |  2003ms  |  1878ms  |
+| إعادة تحميل الصفحة كاملة (مع الـ cache)  |  1682ms  |  1604ms  |
 
-### Run CSS preprocessors in threads {#run-css-preprocessors-in-threads}
+### تشغيل الـ CSS preprocessors في threads {#run-css-preprocessors-in-threads}
 
-Vite now has opt-in support for running CSS preprocessors in threads. You can enable it using [`css.preprocessorMaxWorkers: true`](/config/shared-options.html#css-preprocessormaxworkers). For a Vuetify 2 project, dev startup time was reduced by 40% with this feature enabled. There is [performance comparison for others setups in the PR](https://github.com/vitejs/vite/pull/13584#issuecomment-1678827918). See ([#13584](https://github.com/vitejs/vite/issues/13584)). [Give Feedback](https://github.com/vitejs/vite/discussions/15835).
+صار لدى Vite دعم يُفعَّل صراحةً (opt in) لتشغيل الـ CSS preprocessors في threads. ويمكنك تفعيله عبر [`css.preprocessorMaxWorkers: true`](/config/shared-options.html#css-preprocessormaxworkers). وفي مشروع Vuetify 2 انخفض وقت بدء تشغيل الـ dev server بنسبة 40% مع تفعيل هذه الميزة. وتوجد [مقارنة أداء لإعدادات أخرى في الـ PR](https://github.com/vitejs/vite/pull/13584#issuecomment-1678827918). انظر ([#13584](https://github.com/vitejs/vite/issues/13584)). [أرسل ملاحظاتك](https://github.com/vitejs/vite/discussions/15835).
 
-### New options to improve server cold starts {#new-options-to-improve-server-cold-starts}
+### خيارات جديدة لتحسين الـ cold starts للخادم {#new-options-to-improve-server-cold-starts}
 
-You can set `optimizeDeps.holdUntilCrawlEnd: false` to switch to a new strategy for deps optimization that may help in big projects. We're considering switching to this strategy by default in the future. [Give Feedback](https://github.com/vitejs/vite/discussions/15834). ([#15244](https://github.com/vitejs/vite/issues/15244))
+يمكنك ضبط `optimizeDeps.holdUntilCrawlEnd: false` للانتقال إلى آلية جديدة لتحسين الـ dependencies قد تفيد في المشاريع الكبيرة. وننظر في جعل هذه الآلية الافتراضية مستقبلًا. [أرسل ملاحظاتك](https://github.com/vitejs/vite/discussions/15834). ([#15244](https://github.com/vitejs/vite/issues/15244))
 
-### Faster resolving with cached checks {#faster-resolving-with-cached-checks}
+### الـ resolve أسرع بفضل الفحوصات المخزّنة في الـ cache {#faster-resolving-with-cached-checks}
 
-The `fs.cachedChecks` optimization is now enabled by default. In Windows, `tryFsResolve` was ~14x faster with it, and resolving ids overall got a ~5x speed up in the triangle benchmark. ([#15704](https://github.com/vitejs/vite/issues/15704))
+صار التحسين `fs.cachedChecks` مفعّلًا افتراضيًا. وعلى Windows صارت الدالة `tryFsResolve` أسرع بنحو 14 مرة معه، وتسارع عمل الـ resolve للـ ids عمومًا بنحو 5 مرات في الـ benchmark المسمّى triangle. ([#15704](https://github.com/vitejs/vite/issues/15704))
 
-### Internal performance improvements {#internal-performance-improvements}
+### تحسينات داخلية في الأداء {#internal-performance-improvements}
 
-The dev server had several incremental performance gains. A new middleware to short-circuit on 304 ([#15586](https://github.com/vitejs/vite/issues/15586)). We avoided `parseRequest` in hot paths ([#15617](https://github.com/vitejs/vite/issues/15617)). Rollup is now properly lazy loaded ([#15621](https://github.com/vitejs/vite/issues/15621))
+حقق الـ dev server عدة مكاسب تدريجية في الأداء. فأضفنا middleware جديدًا للاختصار عند الاستجابة 304 ([#15586](https://github.com/vitejs/vite/issues/15586)). وتجنّبنا استدعاء `parseRequest` في المسارات كثيرة الاستخدام ([#15617](https://github.com/vitejs/vite/issues/15617)). وصار Rollup يُحمَّل بالـ lazy loading على نحو صحيح ([#15621](https://github.com/vitejs/vite/issues/15621))
 
-## Deprecations {#deprecations}
+## الميزات المهملة {#deprecations}
 
-We continue to reduce Vite's API surface where possible to make the project maintainable long term.
+نواصل تقليص سطح الـ API في Vite كلما أمكن، ليسهل الحفاظ على صيانة المشروع على المدى الطويل.
 
-### Deprecated `as` option in `import.meta.glob` {#deprecated-as-option-in-import-meta-glob}
+### إهمال الخيار `as` في `import.meta.glob` {#deprecated-as-option-in-import-meta-glob}
 
-The standard moved to [Import Attributes](https://github.com/tc39/proposal-import-attributes), but we don't plan to replace `as` with a new option at this point. Instead, it is recommended that the user switches to `query`. See ([#14420](https://github.com/vitejs/vite/issues/14420)).
+انتقل المعيار إلى [Import Attributes](https://github.com/tc39/proposal-import-attributes)، لكننا لا نخطط لاستبدال `as` بخيار جديد في الوقت الحالي. وبدلًا من ذلك ننصح المستخدم بالانتقال إلى `query`. انظر ([#14420](https://github.com/vitejs/vite/issues/14420)).
 
-### Removed experimental build-time pre-bundling {#removed-experimental-build-time-pre-bundling}
+### إزالة الـ pre-bundling التجريبي وقت البناء {#removed-experimental-build-time-pre-bundling}
 
-Build-time pre-bundling, an experimental feature added in Vite 3, is removed. With Rollup 4 switching its parser to native, and Rolldown being worked on, both the performance and the dev-vs-build inconsistency story for this feature are no longer valid. We want to continue improving dev/build consistency, and have concluded that using Rolldown for "prebundling during dev" and "production builds" is the better bet moving forward. Rolldown may also implement caching in a way that is a lot more efficient during build than deps prebundling. See ([#15184](https://github.com/vitejs/vite/issues/15184)).
+أُزيل الـ pre-bundling وقت البناء (build time)، وهو ميزة تجريبية (experimental) أُضيفت في Vite 3. فبعد أن حوّل Rollup 4 الـ parser لديه إلى native، مع العمل على Rolldown، لم تعد مبررات هذه الميزة قائمة، لا من حيث الأداء ولا من حيث التباين بين التطوير والبناء. ونريد مواصلة تحسين الاتساق بين التطوير والبناء، وقد خلصنا إلى أن استخدام Rolldown في «الـ pre-bundling أثناء التطوير» و«البناء للإنتاج» هو الرهان الأفضل مستقبلًا. وقد ينفّذ Rolldown الـ caching أيضًا بطريقة أكثر كفاءة بكثير أثناء البناء من الـ pre-bundling للـ dependencies. انظر ([#15184](https://github.com/vitejs/vite/issues/15184)).
 
-## Get Involved {#get-involved}
+## شارك معنا {#get-involved}
 
-We are grateful to the [900 contributors to Vite Core](https://github.com/vitejs/vite/graphs/contributors), and the maintainers of plugins, integrations, tools, and translations that keeps pushing the ecosystem forward. If you're enjoying Vite, we invite you to participate and help us. Check out our [Contributing Guide](https://github.com/vitejs/vite/blob/main/CONTRIBUTING.md), and jump into [triaging issues](https://github.com/vitejs/vite/issues), [reviewing PRs](https://github.com/vitejs/vite/pulls), answering questions at [GitHub Discussions](https://github.com/vitejs/vite/discussions) and helping others in the community in [Vite Land](https://chat.vite.dev).
+نحن ممتنون لـ[900 مساهم في Vite Core](https://github.com/vitejs/vite/graphs/contributors)، وللقائمين على الـ plugins والتكاملات والأدوات والترجمات الذين يواصلون دفع المنظومة إلى الأمام. وإذا كنت تستمتع بـ Vite، فندعوك إلى المشاركة ومساعدتنا. اطّلع على [دليل المساهمة](https://github.com/vitejs/vite/blob/main/CONTRIBUTING.md)، وانضم إلى [فرز الـ issues](https://github.com/vitejs/vite/issues)، و[مراجعة الـ PRs](https://github.com/vitejs/vite/pulls)، والإجابة عن الأسئلة في [GitHub Discussions](https://github.com/vitejs/vite/discussions)، ومساعدة الآخرين في المجتمع عبر [Vite Land](https://chat.vite.dev).
 
-## Acknowledgments {#acknowledgments}
+## شكر وتقدير {#acknowledgments}
 
-Vite 5.1 is possible thanks to our community of contributors, maintainers in the ecosystem, and the [Vite Team](/team). A shout out to the individuals and companies sponsoring Vite development. [StackBlitz](https://stackblitz.com/), [Nuxt Labs](https://nuxtlabs.com/), and [Astro](https://astro.build) for hiring Vite team members. And also to the sponsors on [Vite's GitHub Sponsors](https://github.com/sponsors/vitejs), [Vite's Open Collective](https://opencollective.com/vite), and [Evan You's GitHub Sponsors](https://github.com/sponsors/yyx990803).
+أصبح Vite 5.1 ممكنًا بفضل مجتمع المساهمين والقائمين على مشاريع المنظومة و[فريق Vite](/team). وتحية إلى الأفراد والشركات الذين يرعون تطوير Vite: [StackBlitz](https://stackblitz.com/) و[Nuxt Labs](https://nuxtlabs.com/) و[Astro](https://astro.build) لتوظيفهم أعضاء في فريق Vite. وتحية كذلك إلى الرعاة على [GitHub Sponsors الخاص بـ Vite](https://github.com/sponsors/vitejs) و[Open Collective الخاص بـ Vite](https://opencollective.com/vite) و[GitHub Sponsors الخاص بـ Evan You](https://github.com/sponsors/yyx990803).

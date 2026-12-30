@@ -1,35 +1,35 @@
-# Environment API for Plugins {#environment-api-for-plugins}
+# الـ Environment API للـ plugins {#environment-api-for-plugins}
 
-:::info Release Candidate
-The Environment API is generally in the release candidate phase. We'll maintain stability in the APIs between major releases to allow the ecosystem to experiment and build upon them. However, note that [some specific APIs](/changes/#considering) are still considered experimental.
+:::info Release candidate
+الـ Environment API في مرحلة الـ release candidate عمومًا. وسنحافظ على استقرار الـ APIs بين إصدارات major لإتاحة المجال للمنظومة كي تجرّب وتبني عليها. غير أن [بعض الـ APIs المحددة](/changes/#considering) لا تزال تجريبية.
 
-We plan to stabilize these new APIs (with potential breaking changes) in a future major release once downstream projects have had time to experiment with the new features and validate them.
+نخطط لتثبيت هذه الـ APIs الجديدة (مع احتمال إجراء تغييرات كاسرة) في إصدار major قادم، بعد أن تتاح للمشاريع downstream فرصة تجربة الميزات الجديدة والتحقق منها.
 
-Resources:
+المراجع:
 
-- [Feedback discussion](https://github.com/vitejs/vite/discussions/16358) where we are gathering feedback about the new APIs.
-- [Environment API PR](https://github.com/vitejs/vite/pull/16471) where the new APIs were implemented and reviewed.
+- [نقاش الملاحظات](https://github.com/vitejs/vite/discussions/16358) الذي نجمع فيه الملاحظات حول الـ APIs الجديدة.
+- [الـ pull request الخاص بالـ Environment API](https://github.com/vitejs/vite/pull/16471) الذي نُفّذت فيه الـ APIs الجديدة وروجعت.
 
-Please share your feedback with us.
+يرجى مشاركتنا ملاحظاتكم.
 :::
 
-## Per-environment Hooks and Global Hooks {#per-environment-hooks-and-global-hooks}
+## الـ hooks لكل بيئة والـ hooks العامة {#per-environment-hooks-and-global-hooks}
 
-Plugins run on a shared pipeline, but their hooks fall into two categories depending on whether they run once for the whole server or once for each environment.
+تعمل الـ plugins ضمن خط معالجة (pipeline) مشترك، لكن الـ hooks فيها تنقسم إلى فئتين بحسب ما إذا كانت تعمل مرة واحدة للخادم (server) كله أو مرة لكل بيئة (environment).
 
-Global hooks are called a single time, independent of the configured environments. They handle app-wide concerns such as resolving the config or setting up the dev and preview servers, so `this.environment` is not relevant to them. Config resolution related hooks and server related hooks are global hooks.
+الـ hooks العامة تُستدعى مرة واحدة بصرف النظر عن البيئات المضبوطة. وهي تتولى شؤون التطبيق ككل، مثل عمل resolve للإعدادات أو تهيئة الـ dev server والـ preview server، ولذلك لا علاقة لها بـ `this.environment`. والـ hooks المتعلقة بـ resolve الإعدادات والـ hooks المتعلقة بالخادم كلها hooks عامة.
 
-Per-environment hooks are called once for each environment, and expose the current environment through `this.environment` in their context. All [Rolldown hooks](/guide/api-plugin#rolldown-hooks) are per-environment, as are other Vite-specific hooks that handle modules. However, note that `buildStart` and `buildEnd` are only called for the client environment without [the `perEnvironmentStartEndDuringDev: true` flag](#per-environment-state-in-plugins).
+أما الـ hooks لكل بيئة فتُستدعى مرة لكل بيئة، وتتيح البيئة الحالية عبر `this.environment` في سياقها. وجميع [الـ hooks الخاصة بـ Rolldown](/guide/api-plugin#rolldown-hooks) هي hooks لكل بيئة، وكذلك بقية الـ hooks الخاصة بـ Vite التي تعالج الـ modules. لكن لاحظ أن `buildStart` و`buildEnd` لا تُستدعيان إلا لبيئة العميل (client) ما لم تستخدم [الخيار `perEnvironmentStartEndDuringDev: true`](#per-environment-state-in-plugins).
 
-## Accessing the Current Environment in Hooks {#accessing-the-current-environment-in-hooks}
+## الوصول إلى البيئة الحالية داخل الـ hooks {#accessing-the-current-environment-in-hooks}
 
-Given that there were only two Environments until Vite 6 (`client` and `ssr`), a `ssr` boolean was enough to identify the current environment in Vite APIs. Plugin Hooks received a `ssr` boolean in the last options parameter, and several APIs expected an optional last `ssr` parameter to properly associate modules to the correct environment (for example `server.moduleGraph.getModuleByUrl(url, { ssr })`).
+كانت هناك بيئتان (environment) فقط حتى Vite 6 (`client` و`ssr`)، ولذلك كانت القيمة المنطقية (boolean) `ssr` كافية لتحديد البيئة الحالية في الـ APIs الخاصة بـ Vite. فكانت الـ plugin hooks تستقبل القيمة `ssr` في آخر معامل (parameter) للخيارات، وكانت عدة APIs تتوقع معاملًا أخيرًا اختياريًا هو `ssr` لربط الـ modules بالبيئة الصحيحة (مثل `server.moduleGraph.getModuleByUrl(url, { ssr })`).
 
-With the advent of configurable environments, we now have a uniform way to access their options and instance in plugins. Plugin hooks now expose `this.environment` in their context, and APIs that previously expected a `ssr` boolean are now scoped to the proper environment (for example `environment.moduleGraph.getModuleByUrl(url)`).
+ومع ظهور البيئات القابلة للضبط، صار لدينا طريقة موحدة للوصول إلى خياراتها ونسختها (instance) داخل الـ plugins. فالـ plugin hooks تتيح الآن `this.environment` في سياقها، وصارت الـ APIs التي كانت تتوقع القيمة المنطقية `ssr` مرتبطة بالبيئة المناسبة (مثل `environment.moduleGraph.getModuleByUrl(url)`).
 
-The Vite server has a shared plugin pipeline, but when a module is processed it is always done in the context of a given environment. The `environment` instance is available in the plugin context.
+لدى خادم Vite خط معالجة مشترك للـ plugins، لكن عند معالجة أي module تتم المعالجة دائمًا في سياق بيئة معيّنة. ونسخة `environment` متاحة في سياق الـ plugin.
 
-A plugin could use the `environment` instance to change how a module is processed depending on the configuration for the environment (which can be accessed using `environment.config`).
+ويمكن للـ plugin استخدام نسخة `environment` لتغيير طريقة معالجة الـ module بحسب إعدادات البيئة، وهي متاحة عبر `environment.config`.
 
 ```ts
   transform(code, id) {
@@ -37,13 +37,13 @@ A plugin could use the `environment` instance to change how a module is processe
   }
 ```
 
-## Registering Safe Modules {#registering-safe-modules}
+## تسجيل الـ modules الآمنة {#registering-safe-modules}
 
-During dev, plugins can call `this.environment.addSafeModule(id)` to allow a resolved module ID to be loaded outside [`server.fs.allow`](/config/server-options#server-fs-allow).
+أثناء التطوير، يمكن للـ plugins استدعاء `this.environment.addSafeModule(id)` للسماح بتحميل معرّف module بعد أن عمل Vite resolve له من خارج [`server.fs.allow`](/config/server-options#server-fs-allow).
 
-For filesystem modules, pass a normalized absolute path, optionally with a query. Use Vite's `normalizePath` utility to normalize filesystem paths. The method registers both the full ID and the path with its query and hash removed. Other query variants must be registered separately.
+وبالنسبة إلى الـ modules التي تأتي من نظام الملفات، مرّر مسارًا مطلقًا بعد تطبيعه، ويمكن أن يحمل query اختياريًا. استخدم الأداة `normalizePath` من Vite لتطبيع مسارات نظام الملفات. وتسجّل هذه الدالة (function) المعرّف الكامل، كما تسجّل المسار بعد إزالة الـ query والـ hash منه. أما صيغ الـ query الأخرى فيجب تسجيلها بشكل منفصل.
 
-When a plugin adds a reference that Vite cannot discover through import analysis, register the referenced ID in the same `transform` hook. This allows the referenced module to pass the access check when it is requested later.
+وعندما يضيف الـ plugin إشارة لا يستطيع Vite اكتشافها عبر تحليل الـ imports، سجّل المعرّف المشار إليه في الـ hook المسمّى `transform` نفسه. فهذا يتيح للـ module المشار إليه اجتياز فحص الوصول عند طلبه لاحقًا.
 
 ```ts
 import type { Plugin } from 'vite'
@@ -66,9 +66,9 @@ function runtimePlugin(runtimeId: string, runtimeUrl: string): Plugin {
 }
 ```
 
-## Registering New Environments Using Hooks {#registering-new-environments-using-hooks}
+## تسجيل بيئات جديدة باستخدام الـ hooks {#registering-new-environments-using-hooks}
 
-Plugins can add new environments in the `config` hook. For example, [RSC support](/plugins/#vitejs-plugin-rsc) uses an additional environment to have a separate module graph with the `react-server` condition:
+يمكن للـ plugins إضافة بيئات (environment) جديدة في الـ hook المسمّى `config`. فمثلًا يستخدم [دعم RSC](/plugins/#vitejs-plugin-rsc) بيئة إضافية ليحصل على module graph منفصل بالشرط `react-server`:
 
 ```ts
   config(config: UserConfig) {
@@ -84,16 +84,16 @@ Plugins can add new environments in the `config` hook. For example, [RSC support
   }
 ```
 
-An empty object is enough to register the environment, using default values from the root level environment config.
+يكفي كائن (object) فارغ لتسجيل البيئة، وستُستخدم القيم الافتراضية من إعدادات البيئات على المستوى الجذري.
 
-## Configuring Environment Using the `configEnvironment` Hook {#configuring-environment-using-the-configenvironment-hook}
+## ضبط البيئة باستخدام الـ hook المسمّى `configEnvironment` {#configuring-environment-using-the-configenvironment-hook}
 
-- **Type:** `(name: string, config: EnvironmentOptions, env: { mode: string, command: 'build' | 'serve', isSsrBuild?: boolean, isPreview?: boolean, isSsrTargetWebworker?: boolean }) => EnvironmentOptions | null | void`
-- **Kind:** `async`, `sequential`
-- **Scope:** [Per-environment](#per-environment-hooks-and-global-hooks)
+- **النوع:** `(name: string, config: EnvironmentOptions, env: { mode: string, command: 'build' | 'serve', isSsrBuild?: boolean, isPreview?: boolean, isSsrTargetWebworker?: boolean }) => EnvironmentOptions | null | void`
+- **الطريقة:** `async`, `sequential`
+- **النطاق:** [لكل بيئة](#per-environment-hooks-and-global-hooks)
 
-While the `config` hook is running, the complete list of environments isn't yet known and the environments can be affected by both the default values from the root level environment config or explicitly through the `config.environments` record.
-Plugins should set default values using the `config` hook. To configure each environment, they can use the new `configEnvironment` hook. This hook is called for each environment with its partially resolved config including resolution of final defaults.
+أثناء تشغيل الـ hook المسمّى `config`، لا تكون القائمة الكاملة للبيئات (environment) معروفة بعد، ويمكن أن تتأثر البيئات بالقيم الافتراضية من إعدادات البيئات على المستوى الجذري، أو بشكل صريح عبر السجل `config.environments`.
+وينبغي للـ plugins ضبط القيم الافتراضية باستخدام الـ hook المسمّى `config`. ولضبط كل بيئة يمكنها استخدام الـ hook الجديد `configEnvironment`. ويُستدعى هذا الـ hook لكل بيئة مع إعداداتها بعد أن عمل Vite resolve لها جزئيًا، بما في ذلك القيم الافتراضية النهائية.
 
 ```ts
   configEnvironment(name: string, options: EnvironmentOptions) {
@@ -108,14 +108,14 @@ Plugins should set default values using the `config` hook. To configure each env
   }
 ```
 
-## The `hotUpdate` Hook {#the-hotupdate-hook}
+## الـ hook المسمّى `hotUpdate` {#the-hotupdate-hook}
 
-- **Type:** `(this: { environment: DevEnvironment }, options: HotUpdateOptions) => Array<EnvironmentModuleNode> | void | Promise<Array<EnvironmentModuleNode> | void>`
-- **Kind:** `async`, `sequential`
-- **Scope:** [Per-environment](#per-environment-hooks-and-global-hooks)
-- **See also:** [HMR API](./api-hmr)
+- **النوع:** `(this: { environment: DevEnvironment }, options: HotUpdateOptions) => Array<EnvironmentModuleNode> | void | Promise<Array<EnvironmentModuleNode> | void>`
+- **الطريقة:** `async`, `sequential`
+- **النطاق:** [لكل بيئة](#per-environment-hooks-and-global-hooks)
+- **انظر أيضًا:** [الـ HMR API](./api-hmr)
 
-The `hotUpdate` hook allows plugins to perform custom HMR update handling for a given environment. When a file changes, the HMR algorithm is run for each environment in series according to the order in `server.environments`, so the `hotUpdate` hook will be called multiple times. The hook receives a context object with the following signature:
+يتيح الـ hook المسمّى `hotUpdate` للـ plugins تنفيذ معالجة مخصصة لتحديثات الـ HMR في بيئة (environment) معيّنة. وعندما يتغير ملف، تُشغَّل خوارزمية الـ HMR لكل بيئة على التوالي بحسب الترتيب في `server.environments`، ولذلك سيُستدعى الـ hook المسمّى `hotUpdate` عدة مرات. ويستقبل الـ hook كائنًا (object) للسياق له التوقيع التالي:
 
 ```ts
 interface HotUpdateOptions {
@@ -128,17 +128,17 @@ interface HotUpdateOptions {
 }
 ```
 
-- `this.environment` is the module execution environment where a file update is currently being processed.
+- `this.environment` هي بيئة تنفيذ الـ modules التي تجري فيها حاليًا معالجة تحديث الملف.
 
-- `modules` is an array of modules in this environment that are affected by the changed file. It's an array because a single file may map to multiple served modules (e.g. Vue SFCs).
+- `modules` مصفوفة (array) بالـ modules في هذه البيئة المتأثرة بالملف الذي تغيّر. وهي مصفوفة لأن ملفًا واحدًا قد يقابل عدة modules مقدَّمة (مثل Vue SFCs).
 
-- `read` is an async read function that returns the content of the file. This is provided because on some systems, the file change callback may fire too fast before the editor finishes updating the file, and direct `fs.readFile` will return empty content. The read function passed in normalizes this behavior.
+- `read` دالة (function) قراءة غير متزامنة (asynchronous) تُرجع محتوى الملف. وهي موجودة لأن callback تغيّر الملف قد يُستدعى في بعض الأنظمة بسرعة كبيرة قبل أن ينتهي المحرر من تحديث الملف، فيُرجع `fs.readFile` المباشر محتوى فارغًا. أما دالة القراءة الممرَّرة فتوحّد هذا السلوك.
 
-The hook can choose to:
+ويمكن للـ hook أن يختار أحد الأمور التالية:
 
-- Filter and narrow down the affected module list so that the HMR is more accurate.
+- تصفية قائمة الـ modules المتأثرة وتضييقها لتصبح الـ HMR أدق.
 
-- Return an empty array and perform a full reload:
+- إرجاع مصفوفة فارغة وتنفيذ إعادة تحميل الصفحة كاملة:
 
   ```js
   hotUpdate({ modules, timestamp }) {
@@ -160,7 +160,7 @@ The hook can choose to:
   }
   ```
 
-- Return an empty array and perform complete custom HMR handling by sending custom events to the client:
+- إرجاع مصفوفة فارغة وتنفيذ معالجة HMR مخصصة بالكامل بإرسال أحداث (event) مخصصة إلى العميل (client):
 
   ```js
   hotUpdate() {
@@ -176,7 +176,7 @@ The hook can choose to:
   }
   ```
 
-  Client code should register the corresponding handler using the [HMR API](./api-hmr) (this could be injected by the same plugin's `transform` hook):
+  ينبغي أن تسجّل شيفرة العميل المعالج (handler) المقابل باستخدام [الـ HMR API](./api-hmr) (ويمكن أن يحقنه الـ hook المسمّى `transform` في الـ plugin نفسه):
 
   ```js
   if (import.meta.hot) {
@@ -186,9 +186,9 @@ The hook can choose to:
   }
   ```
 
-## Per-environment State in Plugins {#per-environment-state-in-plugins}
+## الحالة لكل بيئة في الـ plugins {#per-environment-state-in-plugins}
 
-Given that the same plugin instance is used for different environments, the plugin state needs to be keyed with `this.environment`. This is the same pattern the ecosystem has already been using to keep state about modules using the `ssr` boolean as key to avoid mixing client and ssr modules state. A `Map<Environment, State>` can be used to keep the state for each environment separately. Note that for backward compatibility, `buildStart` and `buildEnd` are only called for the client environment without the `perEnvironmentStartEndDuringDev: true` flag. Same for `watchChange` and the `perEnvironmentWatchChangeDuringDev: true` flag.
+بما أن نسخة (instance) الـ plugin نفسها تُستخدم لبيئات (environment) مختلفة، فلا بد من ربط حالة (state) الـ plugin بـ `this.environment`. وهذا هو النمط نفسه الذي تتبعه المنظومة أصلًا للاحتفاظ بحالة الـ modules باستخدام القيمة المنطقية `ssr` مفتاحًا (key)، لتجنب خلط حالة modules العميل بحالة modules الـ ssr. ويمكن استخدام `Map<Environment, State>` للاحتفاظ بحالة كل بيئة على حدة. ولاحظ أنه حفاظًا على التوافق مع الإصدارات السابقة، لا يُستدعى `buildStart` و`buildEnd` إلا لبيئة العميل ما لم يُستخدم الخيار `perEnvironmentStartEndDuringDev: true`. والأمر نفسه ينطبق على `watchChange` والخيار `perEnvironmentWatchChangeDuringDev: true`.
 
 ```js
 function PerEnvironmentCountTransformedModulesPlugin() {
@@ -209,13 +209,13 @@ function PerEnvironmentCountTransformedModulesPlugin() {
 }
 ```
 
-## Per-environment Plugins Using the `applyToEnvironment` Hook {#per-environment-plugins-using-the-applytoenvironment-hook}
+## الـ plugins لكل بيئة باستخدام الـ hook المسمّى `applyToEnvironment` {#per-environment-plugins-using-the-applytoenvironment-hook}
 
-- **Type:** `(environment: PartialEnvironment) => boolean | PluginOption | Promise<boolean>`
-- **Kind:** `async`, `sequential`
-- **Scope:** [Per-environment](#per-environment-hooks-and-global-hooks)
+- **النوع:** `(environment: PartialEnvironment) => boolean | PluginOption | Promise<boolean>`
+- **الطريقة:** `async`, `sequential`
+- **النطاق:** [لكل بيئة](#per-environment-hooks-and-global-hooks)
 
-A plugin can define what are the environments it should apply to with the `applyToEnvironment` function.
+يمكن للـ plugin أن يحدد البيئات (environment) التي ينبغي أن يُطبَّق عليها بواسطة الدالة `applyToEnvironment`.
 
 ```js
 const UnoCssPlugin = () => {
@@ -240,7 +240,7 @@ const UnoCssPlugin = () => {
 }
 ```
 
-If a plugin isn't environment aware and has state that isn't keyed on the current environment, the `applyToEnvironment` hook allows to easily make it per-environment.
+وإذا كان الـ plugin لا يدرك البيئات وله حالة غير مرتبطة بالبيئة الحالية، فإن الـ hook المسمّى `applyToEnvironment` يتيح جعله لكل بيئة بسهولة.
 
 ```js
 import { nonShareablePlugin } from 'non-shareable-plugin'
@@ -257,7 +257,7 @@ export default defineConfig({
 })
 ```
 
-Vite exports a `perEnvironmentPlugin` helper to simplify these cases where no other hooks are required:
+ويصدّر Vite الـ helper المسمّى `perEnvironmentPlugin` لتبسيط هذه الحالات التي لا تتطلب hooks أخرى:
 
 ```js
 import { nonShareablePlugin } from 'non-shareable-plugin'
@@ -271,31 +271,31 @@ export default defineConfig({
 })
 ```
 
-Note that the plugin returned from `applyToEnvironment` or `perEnvironmentPlugin` should not use Vite-specific hooks.
+لاحظ أن الـ plugin المُرجَع من `applyToEnvironment` أو `perEnvironmentPlugin` ينبغي ألا يستخدم hooks خاصة بـ Vite.
 
-The `applyToEnvironment` hook is called at config time, currently after `configResolved` due to projects in the ecosystem modifying the plugins in it. Environment plugins resolution may be moved before `configResolved` in the future.
+يُستدعى الـ hook المسمّى `applyToEnvironment` وقت الإعدادات، وهو حاليًا بعد `configResolved` لأن مشاريع في المنظومة تعدّل الـ plugins داخله. وقد ينتقل resolve الـ plugins الخاصة بالبيئات إلى ما قبل `configResolved` مستقبلًا.
 
-## Application-Plugin Communication {#application-plugin-communication}
+## التواصل بين التطبيق والـ plugin {#application-plugin-communication}
 
-`environment.hot` allows plugins to communicate with the code on the application side for a given environment. This is the equivalent of [the Client-server Communication feature](/guide/api-plugin#client-server-communication), but supports environments other than the client environment.
+يتيح `environment.hot` للـ plugins التواصل مع الشيفرة في جانب التطبيق لبيئة (environment) معيّنة. وهو مكافئ [ميزة التواصل بين العميل والخادم](/guide/api-plugin#client-server-communication)، لكنه يدعم بيئات غير بيئة العميل.
 
-:::warning Note
+:::warning ملاحظة
 
-Note that this feature is only available for environments that support HMR.
+لاحظ أن هذه الميزة متاحة فقط للبيئات التي تدعم الـ HMR.
 
 :::
 
-### Managing the Application Instances {#managing-the-application-instances}
+### إدارة نسخ التطبيق {#managing-the-application-instances}
 
-Be aware that there might be multiple application instances running in the same environment. For example, if you have multiple tabs open in the browser, each tab is a separate application instance and has a separate connection to the server.
+انتبه إلى أنه قد تعمل عدة نسخ (instance) من التطبيق في البيئة (environment) نفسها. فمثلًا إذا فتحت عدة تبويبات في المتصفح، فكل تبويب نسخة تطبيق منفصلة لها اتصال منفصل بالخادم.
 
-When a new connection is established, a `vite:client:connect` event is emitted on the environment's `hot` instance. When the connection is closed, a `vite:client:disconnect` event is emitted.
+وعند إنشاء اتصال جديد يُصدر الحدث `vite:client:connect` على نسخة `hot` الخاصة بالبيئة. وعند إغلاق الاتصال يُصدر الحدث `vite:client:disconnect`.
 
-Each event handler receives the `NormalizedHotChannelClient` as the second argument. The client is an object with a `send` method that can be used to send messages to that specific application instance. The client reference is always the same for the same connection, so you can keep it to track the connection.
+ويستقبل كل معالج (handler) للحدث (event) الكائن (object) `NormalizedHotChannelClient` وسيطًا (argument) ثانيًا. والعميل كائن فيه الدالة `send` التي يمكن استخدامها لإرسال الرسائل إلى نسخة التطبيق تلك تحديدًا. والإشارة إلى العميل هي نفسها دائمًا للاتصال نفسه، لذا يمكنك الاحتفاظ بها لتتبع الاتصال.
 
-### Example Usage {#example-usage}
+### مثال على الاستخدام {#example-usage}
 
-The plugin side:
+جانب الـ plugin:
 
 ```js
 configureServer(server) {
@@ -310,31 +310,31 @@ configureServer(server) {
 }
 ```
 
-The application side is same with the Client-server Communication feature. You can use the `import.meta.hot` object to send messages to the plugin.
+أما جانب التطبيق فهو كما في ميزة التواصل بين العميل والخادم. يمكنك استخدام الكائن `import.meta.hot` لإرسال الرسائل إلى الـ plugin.
 
-## Environment in Build Hooks {#environment-in-build-hooks}
+## البيئة في الـ hooks الخاصة بالبناء {#environment-in-build-hooks}
 
-In the same way as during dev, plugin hooks also receive the environment instance during build, replacing the `ssr` boolean.
-This also works for `renderChunk`, `generateBundle`, and other build only hooks.
+كما في التطوير، تستقبل الـ plugin hooks نسخة البيئة (environment) أثناء البناء أيضًا، بدلًا من القيمة المنطقية `ssr`.
+وينطبق هذا كذلك على `renderChunk` و`generateBundle` وغيرهما من الـ hooks الخاصة بالبناء وحده.
 
-## Shared Plugins During Build {#shared-plugins-during-build}
+## مشاركة الـ plugins أثناء البناء {#shared-plugins-during-build}
 
-Before Vite 6, the plugins pipelines worked in a different way during dev and build:
+قبل Vite 6 كان خط معالجة الـ plugins يعمل بطريقة مختلفة في التطوير وفي البناء:
 
-- **During dev:** plugins are shared
-- **During Build:** plugins are isolated for each environment (in different processes: `vite build` then `vite build --ssr`).
+- **أثناء التطوير:** الـ plugins مشتركة
+- **أثناء البناء:** الـ plugins معزولة لكل بيئة (environment) (في عمليات مختلفة: `vite build` ثم `vite build --ssr`).
 
-This forced frameworks to share state between the `client` build and the `ssr` build through manifest files written to the file system. In Vite 6, we are now building all environments in a single process so the way the plugins pipeline and inter-environment communication can be aligned with dev.
+وكان هذا يجبر أطر العمل (framework) على مشاركة الحالة (state) بين بناء `client` وبناء `ssr` عبر ملفات manifest تُكتب في نظام الملفات. أما في Vite 6 فنبني الآن كل البيئات في عملية واحدة، فيمكن مواءمة خط معالجة الـ plugins والتواصل بين البيئات مع ما هو عليه في التطوير.
 
-In a future major, we could have complete alignment:
+وفي إصدار major قادم قد نصل إلى مواءمة كاملة:
 
-- **During both dev and build:** plugins are shared, with [per-environment filtering](#per-environment-plugins-using-the-applytoenvironment-hook)
+- **أثناء التطوير والبناء معًا:** الـ plugins مشتركة، مع [تصفية لكل بيئة](#per-environment-plugins-using-the-applytoenvironment-hook)
 
-There will also be a single `ResolvedConfig` instance shared during build, allowing for caching at entire app build process level in the same way as we have been doing with `WeakMap<ResolvedConfig, CachedData>` during dev.
+وستكون هناك أيضًا نسخة `ResolvedConfig` واحدة مشتركة أثناء البناء، مما يتيح الـ caching على مستوى عملية بناء التطبيق كله، بالطريقة نفسها التي نعتمدها أثناء التطوير مع `WeakMap<ResolvedConfig, CachedData>`.
 
-For Vite 6, we need to do a smaller step to keep backward compatibility. Ecosystem plugins are currently using `config.build` instead of `environment.config.build` to access configuration, so we need to create a new `ResolvedConfig` per-environment by default. A project can opt-in into sharing the full config and plugins pipeline setting `builder.sharedConfigBuild` to `true`.
+وفي Vite 6 نحتاج إلى خطوة أصغر حفاظًا على التوافق مع الإصدارات السابقة. فالـ plugins في المنظومة تستخدم حاليًا `config.build` بدلًا من `environment.config.build` للوصول إلى الإعدادات، ولذلك نحتاج إلى إنشاء نسخة جديدة من `ResolvedConfig` لكل بيئة افتراضيًا. ويمكن للمشروع أن يفعّل صراحةً (opt in) مشاركة الإعدادات الكاملة وخط معالجة الـ plugins بضبط `builder.sharedConfigBuild` على `true`.
 
-This option would only work of a small subset of projects at first, so plugin authors can opt-in for a particular plugin to be shared by setting the `sharedDuringBuild` flag to `true`. This allows for easily sharing state both for regular plugins:
+لن يعمل هذا الخيار في البداية إلا مع مجموعة صغيرة من المشاريع، ولذلك يمكن لمطوري الـ plugins أن يفعّلوا صراحةً مشاركة plugin معيّن بضبط الخيار `sharedDuringBuild` على `true`. وهذا يتيح مشاركة الحالة بسهولة، سواء في الـ plugins العادية:
 
 ```js
 function myPlugin() {

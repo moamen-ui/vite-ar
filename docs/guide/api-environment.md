@@ -1,40 +1,40 @@
-# Environment API {#environment-api}
+# الـ Environment API {#environment-api}
 
-:::info Release Candidate
-The Environment API is generally in the release candidate phase. We'll maintain stability in the APIs between major releases to allow the ecosystem to experiment and build upon them. However, note that [some specific APIs](/changes/#considering) are still considered experimental.
+:::info Release candidate
+الـ Environment API في مرحلة الـ release candidate عمومًا. سنحافظ على استقرار الـ APIs بين إصدارات major لإتاحة الفرصة للمنظومة كي تجرّب عليها وتبني فوقها. لكن لاحظ أن [بعض الـ APIs المحددة](/changes/#considering) لا تزال تُعدّ تجريبية.
 
-We plan to stabilize these new APIs (with potential breaking changes) in a future major release once downstream projects have had time to experiment with the new features and validate them.
+نخطط لتثبيت هذه الـ APIs الجديدة (مع احتمال حدوث تغييرات كاسرة (breaking change)) في إصدار major مستقبلي، بعد أن يتاح للمشاريع downstream وقت لتجربة الميزات الجديدة والتحقق منها.
 
-Resources:
+الموارد:
 
-- [Feedback discussion](https://github.com/vitejs/vite/discussions/16358) where we are gathering feedback about the new APIs.
-- [Environment API PR](https://github.com/vitejs/vite/pull/16471) where the new APIs were implemented and reviewed.
+- [نقاش الملاحظات](https://github.com/vitejs/vite/discussions/16358) الذي نجمع فيه الملاحظات حول الـ APIs الجديدة.
+- [الـ PR الخاص بالـ Environment API](https://github.com/vitejs/vite/pull/16471) حيث نُفّذت الـ APIs الجديدة وروجعت.
 
-Please share your feedback with us.
+نرجو أن تشاركنا ملاحظاتك.
 :::
 
-## Formalizing Environments {#formalizing-environments}
+## ترسيخ مفهوم البيئات {#formalizing-environments}
 
-Vite 6 formalizes the concept of Environments. Until Vite 5, there were two implicit Environments (`client`, and optionally `ssr`). The new Environment API allows users and framework authors to create as many environments as needed to map the way their apps work in production. This new capability required a big internal refactoring, but a lot of effort has been placed on backward compatibility. The initial goal of Vite 6 is to move the ecosystem to the new major as smoothly as possible, delaying the adoption of the APIs until enough users have migrated and frameworks and plugin authors have validated the new design.
+رسّخ Vite 6 مفهوم البيئات (environment). فحتى Vite 5 كانت هناك بيئتان ضمنيتان (`client`، واختياريًا `ssr`). ويتيح الـ Environment API الجديد للمستخدمين ولمؤلفي أطر العمل (framework) إنشاء ما يلزمهم من البيئات لتعكس طريقة عمل تطبيقاتهم في الإنتاج. وقد تطلبت هذه الإمكانية عمل refactoring داخلي كبير، لكن بُذل جهد كبير للحفاظ على التوافق مع الإصدارات السابقة. والهدف الأولي في Vite 6 هو نقل المنظومة إلى الإصدار major الجديد بأكبر قدر من السلاسة، مع تأجيل تبنّي الـ APIs إلى أن ينتقل عدد كافٍ من المستخدمين ويتحقق مؤلفو أطر العمل والـ plugins من سلامة التصميم الجديد.
 
-## Closing the Gap Between Build and Dev {#closing-the-gap-between-build-and-dev}
+## سدّ الفجوة بين البناء والتطوير {#closing-the-gap-between-build-and-dev}
 
-For a simple SPA/MPA, no new APIs around environments are exposed to the config. Internally, Vite will apply the options to a `client` environment, but it's not necessary to know of this concept when configuring Vite. The config and behavior from Vite 5 should work seamlessly here.
+في تطبيق SPA/MPA بسيط، لا تُعرض في الإعدادات أي APIs جديدة متعلقة بالبيئات (environment). فداخليًا يطبّق Vite الخيارات على بيئة `client`، لكن لا حاجة إلى معرفة هذا المفهوم عند ضبط Vite. ويُفترض أن تعمل هنا الإعدادات والسلوك المعروفان من Vite 5 بسلاسة.
 
-When we move to a typical server-side rendered (SSR) app, we'll have two environments:
+وعند الانتقال إلى تطبيق نموذجي يعتمد على الـ server-side rendering (SSR)، سيكون لدينا بيئتان:
 
-- `client`: runs the app in the browser.
-- `ssr`: runs the app in node (or other server runtimes) which renders pages before sending them to the browser.
+- `client`: يشغّل التطبيق في المتصفح.
+- `ssr`: يشغّل التطبيق في node (أو في بيئات تشغيل (runtime) أخرى للخادم)، ويعمل render للصفحات قبل إرسالها إلى المتصفح.
 
-In dev, Vite executes the server code in the same Node process as the Vite dev server, giving a close approximation to the production environment. However, it is also possible for servers to run in other JS runtimes, like [Cloudflare's workerd](https://github.com/cloudflare/workerd) which have different constraints. Modern apps may also run in more than two environments, e.g. a browser, a node server, and an edge server. Vite 5 didn't allow these environments to be properly represented.
+أثناء التطوير ينفّذ Vite شيفرة الخادم في عملية Node نفسها التي يعمل فيها الـ dev server، مما يقرّب كثيرًا من بيئة الإنتاج. لكن يمكن أيضًا أن تعمل الخوادم في بيئات تشغيل أخرى لـ JavaScript، مثل [workerd من Cloudflare](https://github.com/cloudflare/workerd) التي لها قيود مختلفة. وقد تعمل التطبيقات الحديثة كذلك في أكثر من بيئتين، مثل متصفح وخادم node وخادم edge. ولم يكن Vite 5 يسمح بتمثيل هذه البيئات تمثيلًا سليمًا.
 
-Vite 6 allows users to configure their app during build and dev to map all of its environments. During dev, a single Vite dev server can now be used to run code in multiple different environments concurrently. The app source code is still transformed by Vite dev server. On top of the shared HTTP server, middlewares, resolved config, and plugins pipeline, the Vite dev server now has a set of independent dev environments. Each of them is configured to match the production environment as closely as possible, and is connected to a dev runtime where the code is executed (for workerd, the server code can now run in miniflare locally). In the client, the browser imports and executes the code. In other environments, a module runner fetches and evaluates the transformed code.
+يتيح Vite 6 للمستخدمين ضبط تطبيقاتهم أثناء البناء والتطوير بحيث تعكس كل بيئاتها. ففي التطوير يمكن الآن استخدام dev server واحد من Vite لتشغيل الشيفرة في عدة بيئات مختلفة في الوقت نفسه (concurrent). ولا يزال الـ dev server هو الذي يحوّل الشيفرة المصدرية للتطبيق. وفوق خادم HTTP المشترك والـ middlewares والإعدادات بعد الـ resolve والـ plugin pipeline، أصبح لدى الـ dev server الآن مجموعة من بيئات التطوير المستقلة. وكل منها مضبوطة لتطابق بيئة الإنتاج بأكبر قدر ممكن، ومتصلة ببيئة تشغيل للتطوير تُنفَّذ فيها الشيفرة (ففي حالة workerd يمكن الآن تشغيل شيفرة الخادم محليًا في miniflare). وفي جهة العميل (client) يستورد المتصفح الشيفرة وينفّذها. أما في البيئات الأخرى فيجلب module runner الشيفرة المحوّلة وينفّذها.
 
-![Vite Environments](../images/vite-environments.svg)
+![بيئات Vite](../images/vite-environments.svg)
 
-## Environments Configuration {#environments-configuration}
+## إعدادات البيئات {#environments-configuration}
 
-For an SPA/MPA, the configuration will look similar to Vite 5. Internally these options are used to configure the `client` environment.
+في تطبيق SPA/MPA ستبدو الإعدادات مشابهة لما كانت عليه في Vite 5. وتُستخدم هذه الخيارات داخليًا لضبط بيئة `client`.
 
 ```js
 export default defineConfig({
@@ -47,9 +47,9 @@ export default defineConfig({
 })
 ```
 
-This is important because we'd like to keep Vite approachable and avoid exposing new concepts until they are needed.
+وهذا مهم لأننا نريد أن يبقى Vite سهل المنال، وأن نتجنب عرض مفاهيم جديدة قبل الحاجة إليها.
 
-If the app is composed of several environments, then these environments can be configured explicitly with the `environments` config option.
+وإذا كان التطبيق مكوّنًا من عدة بيئات (environment)، فيمكن ضبط هذه البيئات صراحةً بخيار الإعدادات `environments`.
 
 ```js
 export default {
@@ -70,9 +70,9 @@ export default {
 }
 ```
 
-When not explicitly documented, environment inherits the configured top-level config options (for example, the new `server` and `edge` environments will inherit the `build.sourcemap: false` option). A small number of top-level options, like `optimizeDeps`, only apply to the `client` environment, as they don't work well when applied as a default to server environments. Those options have <NonInheritBadge /> badge in [the reference](/config/). The `client` environment can also be configured explicitly through `environments.client`, but we recommend to do it with the top-level options so the client config remains unchanged when adding new environments.
+ما لم يُذكر خلاف ذلك في التوثيق، ترث البيئة خيارات الإعدادات المضبوطة في المستوى الأعلى (فمثلًا سترث البيئتان الجديدتان `server` و`edge` الخيار `build.sourcemap: false`). وعدد قليل من خيارات المستوى الأعلى، مثل `optimizeDeps`، ينطبق على بيئة `client` فقط، لأنها لا تعمل جيدًا عند تطبيقها افتراضيًا على بيئات الخادم. وتحمل هذه الخيارات شارة <NonInheritBadge /> في [المرجع](/config/). ويمكن أيضًا ضبط بيئة `client` صراحةً عبر `environments.client`، لكننا نوصي بفعل ذلك بخيارات المستوى الأعلى حتى تبقى إعدادات بيئة `client` كما هي عند إضافة بيئات جديدة.
 
-The `EnvironmentOptions` interface exposes all the per-environment options. There are environment options that apply to both `build` and `dev`, like `resolve`. And there are `DevEnvironmentOptions` and `BuildEnvironmentOptions` for dev and build specific options (like `dev.warmup` or `build.outDir`). Some options like `optimizeDeps` only applies to dev, but is kept as top level instead of nested in `dev` for backward compatibility.
+تعرض الواجهة (interface) `EnvironmentOptions` كل الخيارات الخاصة بكل بيئة. فهناك خيارات للبيئة تنطبق على البناء والتطوير معًا، مثل `resolve`. وهناك `DevEnvironmentOptions` و`BuildEnvironmentOptions` للخيارات الخاصة بالتطوير أو بالبناء (مثل `dev.warmup` أو `build.outDir`). وبعض الخيارات مثل `optimizeDeps` تنطبق على التطوير فقط، لكنها بقيت في المستوى الأعلى بدل أن تكون متداخلة (nested) في `dev` للتوافق مع الإصدارات السابقة.
 
 ```ts
 interface EnvironmentOptions {
@@ -85,7 +85,7 @@ interface EnvironmentOptions {
 }
 ```
 
-The `UserConfig` interface extends from the `EnvironmentOptions` interface, allowing to configure the client and defaults for other environments, configured through the `environments` option. The `client` and a server environment named `ssr` are always present during dev. This allows backward compatibility with `server.ssrLoadModule(url)` and `server.moduleGraph`. During build, the `client` environment is always present, and the `ssr` environment is only present if it is explicitly configured (using `environments.ssr` or for backward compatibility `build.ssr`). An app doesn't need to use the `ssr` name for its SSR environment, it could name it `server` for example.
+تمتد الواجهة `UserConfig` من الواجهة `EnvironmentOptions`، مما يتيح ضبط بيئة `client` والقيم الافتراضية للبيئات الأخرى التي تُضبط عبر الخيار `environments`. وتوجد بيئة `client` وبيئة خادم باسم `ssr` دائمًا أثناء التطوير، وهذا يحافظ على التوافق مع `server.ssrLoadModule(url)` و`server.moduleGraph`. أما أثناء البناء فبيئة `client` موجودة دائمًا، بينما لا توجد بيئة `ssr` إلا إذا ضُبطت صراحةً (باستخدام `environments.ssr` أو `build.ssr` للتوافق مع الإصدارات السابقة). ولا يحتاج التطبيق إلى استخدام الاسم `ssr` لبيئة الـ SSR الخاصة به، فيمكنه تسميتها `server` مثلًا.
 
 ```ts
 interface UserConfig extends EnvironmentOptions {
@@ -94,13 +94,13 @@ interface UserConfig extends EnvironmentOptions {
 }
 ```
 
-Note that the `ssr` top-level property is going to be deprecated once the Environment API is stable. This option has the same role as `environments`, but for the default `ssr` environment and only allowed configuring of a small set of options.
+لاحظ أن الخاصية `ssr` في المستوى الأعلى ستصبح مهملة (deprecated) عندما يستقر الـ Environment API. ويؤدي هذا الخيار الدور نفسه الذي يؤديه `environments`، لكن لبيئة `ssr` الافتراضية، ولا يسمح إلا بضبط مجموعة صغيرة من الخيارات.
 
-## Custom Environment Instances {#custom-environment-instances}
+## نسخ البيئات المخصصة {#custom-environment-instances}
 
-Low level configuration APIs are available so runtime providers can provide environments with proper defaults for their runtimes. These environments can also spawn other processes or threads to run the modules during dev in a closer runtime to the production environment.
+تتوفر APIs منخفضة المستوى للإعدادات حتى يتمكن مقدمو بيئات التشغيل (runtime) من توفير بيئات (environment) بقيم افتراضية مناسبة لبيئات التشغيل الخاصة بهم. ويمكن لهذه البيئات أيضًا أن تنشئ عمليات أو threads أخرى لتشغيل الـ modules أثناء التطوير في بيئة تشغيل أقرب إلى بيئة الإنتاج.
 
-For example, the [Cloudflare Vite plugin](https://developers.cloudflare.com/workers/vite-plugin/) uses the Environment API to run code in the Cloudflare Workers runtime (`workerd`) during development.
+فمثلًا يستخدم [Cloudflare Vite plugin](https://developers.cloudflare.com/workers/vite-plugin/) الـ Environment API لتشغيل الشيفرة في بيئة تشغيل Cloudflare Workers (`workerd`) أثناء التطوير.
 
 ```js
 import { customEnvironment } from 'vite-environment-provider'
@@ -119,26 +119,26 @@ export default {
 }
 ```
 
-## Backward Compatibility {#backward-compatibility}
+## التوافق مع الإصدارات السابقة {#backward-compatibility}
 
-The current Vite server API is not yet deprecated and is backward compatible with Vite 5.
+لم يُهمَل الـ API الحالي لخادم Vite بعد، وهو متوافق مع Vite 5.
 
-The `server.moduleGraph` returns a mixed view of the client and ssr module graphs. Backward compatible mixed module nodes will be returned from all its methods. The same scheme is used for the module nodes passed to `handleHotUpdate`.
+يُرجع `server.moduleGraph` عرضًا مختلطًا لـ module graphs الخاصة ببيئة (environment) `client` وبيئة `ssr`. وستُرجع كل الدوال (function) فيه عقد (node) module مختلطة متوافقة مع الإصدارات السابقة. ويُستخدم الأسلوب نفسه مع عقد الـ module الممرَّرة إلى `handleHotUpdate`.
 
-We don't recommend switching to Environment API yet. We are aiming for a good portion of the user base to adopt Vite 6 before so plugins don't need to maintain two versions. Checkout the future breaking changes section for information on future deprecations and upgrade path:
+لا نوصي بالتحول إلى الـ Environment API بعد. فنحن نستهدف أن تتبنى شريحة جيدة من المستخدمين Vite 6 أولًا حتى لا تضطر الـ plugins إلى صيانة إصدارين. اطّلع على قسم التغييرات الكاسرة المستقبلية لمعرفة ما سيُهمل مستقبلًا ومسار الترقية:
 
-- [`this.environment` in Hooks](/changes/this-environment-in-hooks)
-- [HMR `hotUpdate` Plugin Hook](/changes/hotupdate-hook)
-- [Move to Per-environment APIs](/changes/per-environment-apis)
-- [SSR Using `ModuleRunner` API](/changes/ssr-using-modulerunner)
-- [Shared Plugins During Build](/changes/shared-plugins-during-build)
+- [استخدام `this.environment` في الـ hooks](/changes/this-environment-in-hooks)
+- [الـ plugin hook المسمّى `hotUpdate` للـ HMR](/changes/hotupdate-hook)
+- [الانتقال إلى APIs لكل بيئة](/changes/per-environment-apis)
+- [الـ SSR باستخدام `ModuleRunner` API](/changes/ssr-using-modulerunner)
+- [مشاركة الـ plugins أثناء البناء](/changes/shared-plugins-during-build)
 
-## Target Users {#target-users}
+## المستخدمون المستهدفون {#target-users}
 
-This guide provides the basic concepts about environments for end users.
+يقدّم هذا الدليل المفاهيم الأساسية حول البيئات (environment) للمستخدمين النهائيين.
 
-Plugin authors have a more consistent API available to interact with the current environment configuration. If you're building on top of Vite, the [Environment API Plugins Guide](./api-environment-plugins.md) guide describes the way extended plugin APIs available to support multiple custom environments.
+يتوفر API أكثر اتساقًا لمؤلفي الـ plugins للتعامل مع إعدادات البيئة الحالية. وإذا كنت تبني فوق Vite، فإن صفحة [الـ Environment API للـ plugins](./api-environment-plugins.md) تصف الـ APIs الموسّعة للـ plugins المتاحة لدعم عدة بيئات مخصصة.
 
-Frameworks could decide to expose environments at different levels. If you're a framework author, continue reading the [Environment API Frameworks Guide](./api-environment-frameworks) to learn about the Environment API programmatic side.
+وقد تقرر أطر العمل (framework) عرض البيئات على مستويات مختلفة. وإذا كنت مؤلف إطار عمل، فتابع قراءة [الـ Environment API لأطر العمل](./api-environment-frameworks) للتعرف على الجانب البرمجي من الـ Environment API.
 
-For Runtime providers, the [Environment API Runtimes Guide](./api-environment-runtimes.md) explains how to offer custom environments to be consumed by frameworks and users.
+أما لمقدمي بيئات التشغيل (runtime)، فتشرح [الـ Environment API لبيئات التشغيل](./api-environment-runtimes.md) كيفية تقديم بيئات مخصصة تستهلكها أطر العمل والمستخدمون.

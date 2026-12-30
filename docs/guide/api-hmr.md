@@ -1,12 +1,12 @@
-# HMR API {#hmr-api}
+# الـ HMR API {#hmr-api}
 
-:::tip Note
-This is the client HMR API. For handling HMR update in plugins, see [handleHotUpdate](./api-plugin#handlehotupdate).
+:::tip ملاحظة
+هذا هو الـ HMR API في جهة العميل (client). أما لمعالجة تحديثات الـ HMR داخل الـ plugins، فانظر [handleHotUpdate](./api-plugin#handlehotupdate).
 
-The manual HMR API is primarily intended for framework and tooling authors. As an end user, HMR is likely already handled for you in the framework specific starter templates.
+الـ HMR API اليدوي موجّه أساسًا إلى مطوري أطر العمل (framework) والأدوات. أما إذا كنت مستخدمًا نهائيًا، فمن المرجح أن الـ HMR مُعالَج لك أصلًا في القوالب (template) الجاهزة الخاصة بكل إطار عمل.
 :::
 
-Vite exposes its manual HMR API via the special `import.meta.hot` object:
+يوفّر Vite الـ HMR API اليدوي عبر الكائن (object) الخاص `import.meta.hot`:
 
 ```ts twoslash
 import type {
@@ -50,9 +50,9 @@ interface ViteHotContext {
 }
 ```
 
-## Required Conditional Guard {#required-conditional-guard}
+## حارس شرطي مطلوب {#required-conditional-guard}
 
-First of all, make sure to guard all HMR API usage with a conditional block so that the code can be tree-shaken in production:
+احرص أولًا على حماية كل استخدام للـ HMR API بكتلة شرطية، حتى تتمكن أداة الـ tree-shaking من حذف هذه الشيفرة في الإنتاج:
 
 ```js
 if (import.meta.hot) {
@@ -60,9 +60,9 @@ if (import.meta.hot) {
 }
 ```
 
-## IntelliSense for TypeScript {#intellisense-for-typescript}
+## الإكمال التلقائي (IntelliSense) لـ TypeScript {#intellisense-for-typescript}
 
-Vite provides type definitions for `import.meta.hot` in [`vite/client.d.ts`](https://github.com/vitejs/vite/blob/main/packages/vite/client.d.ts). You can add "vite/client" in the `tsconfig.json` so TypeScript picks up the type definitions:
+يوفّر Vite تعريفات الأنواع (type definitions) لـ `import.meta.hot` في الملف [`vite/client.d.ts`](https://github.com/vitejs/vite/blob/main/packages/vite/client.d.ts). ويمكنك إضافة "vite/client" إلى ملف `tsconfig.json` ليلتقط TypeScript هذه التعريفات:
 
 ```json [tsconfig.json]
 {
@@ -74,7 +74,7 @@ Vite provides type definitions for `import.meta.hot` in [`vite/client.d.ts`](htt
 
 ## `hot.accept(cb)` {#hot-accept-cb}
 
-For a module to self-accept, use `import.meta.hot.accept` with a callback which receives the updated module:
+لكي يقبل الـ module التحديث بنفسه (self-accept)، استخدم `import.meta.hot.accept` مع callback يستقبل الـ module المحدَّث:
 
 ```js twoslash
 import 'vite/client'
@@ -91,7 +91,7 @@ if (import.meta.hot) {
 }
 ```
 
-A module that "accepts" hot updates is considered an **HMR boundary**.
+يُعدّ الـ module الذي «يقبل» الـ hot updates **HMR boundary**.
 
 ```dot
 digraph hmr_boundary {
@@ -112,13 +112,13 @@ digraph hmr_boundary {
 }
 ```
 
-Vite's HMR does not actually swap the originally imported module: if an HMR boundary module re-exports imports from a dep, then it is responsible for updating those re-exports (and these exports must be using `let`). In addition, importers up the chain from the boundary module will not be notified of the change. This simplified HMR implementation is sufficient for most dev use cases, while allowing us to skip the expensive work of generating proxy modules.
+لا يستبدل الـ HMR في Vite فعليًا الـ module الذي استُورد في الأصل. فإذا كان الـ module الذي يمثّل HMR boundary يعمل re-export لـ imports من dependency، فهو المسؤول عن تحديث هذه الـ re-exports (ويجب أن تستخدم هذه الـ exports الكلمة `let`). وبالإضافة إلى ذلك، لا يُبلَّغ الـ importers الأعلى في السلسلة من الـ module الذي يمثّل الـ boundary بهذا التغيير. وهذا التنفيذ المبسّط للـ HMR كافٍ لمعظم حالات التطوير، ويتيح لنا في الوقت نفسه تجنّب العمل المكلف المتمثل في توليد proxy modules.
 
-Vite requires that the call to this function appears as `import.meta.hot.accept(` (whitespace-sensitive) in the source code in order for the module to accept update. This is a requirement of the static analysis that Vite does to enable HMR support for a module.
+يشترط Vite أن يظهر استدعاء هذه الدالة (function) في الشيفرة المصدرية على الصورة `import.meta.hot.accept(` (مع الحساسية للمسافات) حتى يقبل الـ module التحديث. وهذا شرط ناتج عن التحليل الثابت (static analysis) الذي يجريه Vite لتفعيل دعم الـ HMR لـ module ما.
 
 ## `hot.accept(deps, cb)` {#hot-accept-deps-cb}
 
-A module can also accept updates from direct dependencies without reloading itself:
+يمكن للـ module أيضًا أن يقبل التحديثات القادمة من الـ dependencies المباشرة دون أن يعيد تحميل نفسه:
 
 ```js twoslash
 // @filename: /foo.d.ts
@@ -151,7 +151,7 @@ if (import.meta.hot) {
 
 ## `hot.dispose(cb)` {#hot-dispose-cb}
 
-A self-accepting module or a module that expects to be accepted by others can use `hot.dispose` to clean-up any persistent side effects created by its updated copy:
+يمكن للـ module الذي يقبل التحديث بنفسه، أو الذي يتوقع أن تقبله modules أخرى، أن يستخدم `hot.dispose` لتنظيف أي side effects دائمة أنشأتها نسخته المحدَّثة:
 
 ```js twoslash
 import 'vite/client'
@@ -169,7 +169,7 @@ if (import.meta.hot) {
 
 ## `hot.prune(cb)` {#hot-prune-cb}
 
-Register a callback that will be called when the module is no longer imported on the page. Compared to `hot.dispose`, this can be used if the source code cleans up side-effects by itself on updates and you only need to clean-up when it's removed from the page. Vite currently uses this for `.css` imports.
+سجّل callback يُستدعى عندما لا يعود الـ module مستوردًا في الصفحة. وبالمقارنة مع `hot.dispose`، يناسب هذا الاستخدام الحالة التي تنظّف فيها الشيفرة المصدرية الـ side effects بنفسها عند كل تحديث، ولا تحتاج إلى التنظيف إلا عند إزالة الـ module من الصفحة. ويستخدم Vite هذا حاليًا مع imports الملفات `.css`.
 
 ```js twoslash
 import 'vite/client'
@@ -187,11 +187,11 @@ if (import.meta.hot) {
 
 ## `hot.data` {#hot-data}
 
-Vite creates one `import.meta.hot.data` object for each module path. The object is persisted across successive instances of the same module during HMR. Mutations made during module execution or through the `data` argument passed to `hot.dispose` are visible to the next instance of the module.
+ينشئ Vite كائنًا (object) واحدًا اسمه `import.meta.hot.data` لكل مسار module. ويبقى هذا الكائن محفوظًا عبر النسخ المتتالية (instance) من الـ module نفسه أثناء الـ HMR. وتكون التعديلات التي تُجرى أثناء تنفيذ الـ module، أو عبر الوسيط (argument) `data` الممرَّر إلى `hot.dispose`، مرئية للنسخة التالية من الـ module.
 
-When a module is pruned, its `hot.dispose` and `hot.prune` callbacks receive the current data object. Vite clears the data after those callbacks complete. If the module is imported again later, it receives a new empty data object.
+وعندما يُحذف الـ module عبر الـ prune، يستقبل الـ callbacks الخاصة بـ `hot.dispose` و`hot.prune` كائن البيانات الحالي. ثم يمسح Vite هذه البيانات بعد اكتمال تلك الـ callbacks. وإذا استُورد الـ module مرة أخرى لاحقًا، فإنه يستقبل كائن بيانات جديدًا فارغًا.
 
-Note that re-assignment of `data` itself is not supported. Instead, you should mutate properties of the `data` object so information added from other handlers are preserved.
+لاحظ أن إعادة إسناد `data` نفسه غير مدعومة. بدلًا من ذلك، عدّل خصائص (property) الكائن `data` حتى تُحفظ المعلومات التي أضافتها معالجات (handler) أخرى:
 
 ```js twoslash
 import 'vite/client'
@@ -205,13 +205,13 @@ import.meta.hot.data = { someValue: 'hello' }
 
 ## `hot.decline()` {#hot-decline}
 
-This is currently a noop and is there for backward compatibility. This could change in the future if there is a new usage for it. To indicate that the module is not hot-updatable, use `hot.invalidate()`.
+هذه الدالة (function) لا تفعل شيئًا حاليًا (noop)، وهي موجودة للتوافق مع الإصدارات السابقة. وقد يتغير ذلك مستقبلًا إذا ظهر استخدام جديد لها. ولتوضيح أن الـ module لا يمكن تحديثه ساخنًا (hot-updatable)، استخدم `hot.invalidate()`.
 
 ## `hot.invalidate(message?: string)` {#hot-invalidate-message-string}
 
-A self-accepting module may realize during runtime that it can't handle a HMR update, and so the update needs to be forcefully propagated to importers. By calling `import.meta.hot.invalidate()`, the HMR server will invalidate the importers of the caller, as if the caller wasn't self-accepting. This will log a message both in the browser console and in the terminal. You can pass a message to give some context on why the invalidation happened.
+قد يكتشف الـ module الذي يقبل التحديث بنفسه أثناء التشغيل أنه لا يستطيع معالجة تحديث HMR، وأن التحديث يجب أن يُمرَّر قسرًا إلى الـ importers. وعند استدعاء `import.meta.hot.invalidate()`، يُبطل خادم الـ HMR صلاحية الـ importers الخاصة بالمستدعي، كما لو أنه لا يقبل التحديث بنفسه. وتُسجَّل رسالة في كل من console المتصفح والطرفية. ويمكنك تمرير رسالة لتوضيح سبب الإبطال.
 
-Note that you should always call `import.meta.hot.accept` even if you plan to call `invalidate` immediately afterwards, or else the HMR client won't listen for future changes to the self-accepting module. To communicate your intent clearly, we recommend calling `invalidate` within the `accept` callback like so:
+لاحظ أنه ينبغي دائمًا استدعاء `import.meta.hot.accept` حتى لو كنت تنوي استدعاء `invalidate` مباشرةً بعده، وإلا فلن يستمع عميل الـ HMR إلى التغييرات المستقبلية في الـ module الذي يقبل التحديث بنفسه. ولإيضاح قصدك، نوصي باستدعاء `invalidate` داخل الـ callback الخاص بـ `accept` على النحو التالي:
 
 ```js twoslash
 import 'vite/client'
@@ -226,35 +226,35 @@ import.meta.hot.accept((module) => {
 
 ## `hot.on(event, cb)` {#hot-on-event-cb}
 
-Listen to an HMR event.
+استمع إلى حدث (event) من أحداث الـ HMR.
 
-The following HMR events are dispatched by Vite automatically:
+يُطلق Vite أحداث الـ HMR التالية تلقائيًا:
 
-- `'vite:beforeUpdate'` when an update is about to be applied (e.g. a module will be replaced)
-- `'vite:afterUpdate'` when an update has just been applied (e.g. a module has been replaced)
-- `'vite:beforeFullReload'` when a full reload is about to occur
-- `'vite:beforePrune'` when modules that are no longer needed are about to be pruned
-- `'vite:invalidate'` when a module is invalidated with `import.meta.hot.invalidate()`
-- `'vite:error'` when an error occurs (e.g. syntax error)
-- `'vite:ws:disconnect'` when the WebSocket connection is lost
-- `'vite:ws:connect'` when the WebSocket connection is (re-)established
+- `'vite:beforeUpdate'` عندما يوشك تطبيق تحديث (مثلًا: سيُستبدل module)
+- `'vite:afterUpdate'` عندما طُبّق تحديث للتو (مثلًا: استُبدل module)
+- `'vite:beforeFullReload'` عندما توشك إعادة تحميل الصفحة كاملة على الحدوث
+- `'vite:beforePrune'` عندما توشك modules لم تعد مطلوبة على أن تُحذف عبر الـ prune
+- `'vite:invalidate'` عندما يُبطَل module عبر `import.meta.hot.invalidate()`
+- `'vite:error'` عند حدوث خطأ (مثلًا: خطأ في الصياغة)
+- `'vite:ws:disconnect'` عند انقطاع اتصال الـ WebSocket
+- `'vite:ws:connect'` عند إنشاء اتصال الـ WebSocket (أو إعادة إنشائه)
 
-Custom HMR events can also be sent from plugins. See [handleHotUpdate](./api-plugin#handlehotupdate) for more details.
+ويمكن أيضًا إرسال أحداث HMR مخصصة من الـ plugins. لمزيد من التفاصيل، انظر [handleHotUpdate](./api-plugin#handlehotupdate).
 
 ## `hot.off(event, cb)` {#hot-off-event-cb}
 
-Remove callback from the event listeners.
+أزل الـ callback من مستمعي (listener) الحدث (event).
 
 ## `hot.send(event, data)` {#hot-send-event-data}
 
-Send custom events back to Vite's dev server.
+أرسل أحداثًا مخصصة إلى الـ dev server الخاص بـ Vite.
 
-If called before connected, the data will be buffered and sent once the connection is established.
+إذا استُدعيت هذه الدالة (function) قبل اكتمال الاتصال، فستُخزَّن البيانات مؤقتًا وتُرسل بمجرد إنشاء الاتصال.
 
-See [Client-server Communication](/guide/api-plugin.html#client-server-communication) for more details, including a section on [Typing Custom Events](/guide/api-plugin.html#typescript-for-custom-events).
+لمزيد من التفاصيل، انظر [التواصل بين العميل والخادم](/guide/api-plugin.html#client-server-communication)، بما في ذلك قسم [تحديد أنواع الأحداث المخصصة](/guide/api-plugin.html#typescript-for-custom-events).
 
-## Further Reading {#further-reading}
+## قراءات إضافية {#further-reading}
 
-If you'd like to learn more about how to use the HMR API and how it works under-the-hood. Check out these resources:
+إذا أردت معرفة المزيد عن كيفية استخدام الـ HMR API وطريقة عمله داخليًا، فاطّلع على هذه المصادر:
 
 - [Hot Module Replacement is Easy](https://bjornlu.com/blog/hot-module-replacement-is-easy)

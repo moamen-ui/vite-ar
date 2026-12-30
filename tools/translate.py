@@ -134,7 +134,8 @@ def problems(p):
     if re.search(r'\{#', ba): w.append('heading id (the kit adds them)')
     paragraphs = lambda t: len([x for x in re.split(r'\n\s*\n', t) if x.strip()])
     if paragraphs(be) != paragraphs(ba): w.append(f'paragraphs {paragraphs(be)}->{paragraphs(ba)}')
-    left = [l.strip()[:60] for l in bare(ba).split('\n') if len(re.findall(r'[A-Za-z][A-Za-z-]+', l)) >= 6 and not re.search(f'[{A}]', l)]
+    left = [l.strip()[:60] for l in bare(ba).split('\n') if len(re.findall(r'[A-Za-z][A-Za-z-]+', l)) >= 6 and not re.search(f'[{A}]', l)
+            and not (p == 'guide/troubleshooting' and l.startswith('>') and l in bare(be))]  # messages the tools print stay English
     if left: w.append(f'English lines {left[:3]}')
     return w + terms(a)
 

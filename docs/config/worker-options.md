@@ -1,30 +1,30 @@
-# Worker Options {#worker-options}
+# خيارات الـ worker {#worker-options}
 
-Unless noted, the options in this section are applied to all dev, build, and preview.
+ما لم يُذكر خلاف ذلك، تُطبَّق الخيارات في هذا القسم على التطوير والبناء والمعاينة جميعًا.
 
 ## worker.format {#worker-format}
 
-- **Type:** `'es' | 'iife'`
-- **Default:** `'iife'`
+- **النوع:** `'es' | 'iife'`
+- **الافتراضي:** `'iife'`
 
-Output format for worker bundle.
+صيغة ناتج الـ worker bundle.
 
 ## worker.plugins {#worker-plugins}
 
-- **Type:** [`() => (Plugin | Plugin[])[]`](./shared-options#plugins)
+- **النوع:** [`() => (Plugin | Plugin[])[]`](./shared-options#plugins)
 
-Vite plugins that apply to the worker bundles. Note that [config.plugins](./shared-options#plugins) only applies to workers in dev, it should be configured here instead for build.
-The function should return new plugin instances as they are used in parallel rolldown worker builds. As such, modifying `config.worker` options in the `config` hook will be ignored.
+الـ plugins التي تُطبَّق على الـ worker bundles. لاحظ أن [config.plugins](./shared-options#plugins) تنطبق على الـ workers أثناء التطوير فقط، أما في البناء فيجب ضبطها هنا.
+يجب أن تُرجع الدالة (function) نسخًا (instances) جديدة من الـ plugins لأنها تُستخدم بالتوازي (parallel) في عمليات بناء الـ worker التي يجريها Rolldown. ولذلك يُتجاهل أي تعديل على خيارات `config.worker` داخل الـ hook المسمّى `config`.
 
 ## worker.rolldownOptions {#worker-rolldownoptions}
 
-- **Type:** [`RolldownOptions`](https://rolldown.rs/reference/)
+- **النوع:** [`RolldownOptions`](https://rolldown.rs/reference/)
 
-Rolldown options to build worker bundle.
+خيارات Rolldown لبناء الـ worker bundle.
 
 ## worker.rollupOptions {#worker-rollupoptions}
 
-- **Type:** `RolldownOptions`
-- **Deprecated**
+- **النوع:** `RolldownOptions`
+- **مهمل (deprecated)**
 
-This option is an alias of `worker.rolldownOptions` option. Use `worker.rolldownOptions` option instead.
+هذا الخيار اسم بديل للخيار `worker.rolldownOptions`. استخدم `worker.rolldownOptions` بدلًا منه.

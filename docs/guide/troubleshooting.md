@@ -1,47 +1,47 @@
-# Troubleshooting {#troubleshooting}
+# استكشاف الأخطاء وإصلاحها {#troubleshooting}
 
-See [Rollup's troubleshooting guide](https://rollupjs.org/troubleshooting/) for more information too.
+انظر أيضًا [دليل استكشاف الأخطاء في Rollup](https://rollupjs.org/troubleshooting/) لمزيد من المعلومات.
 
-If the suggestions here don't work, please try posting questions on [GitHub Discussions](https://github.com/vitejs/vite/discussions) or in the `#help` channel of [Vite Land Discord](https://chat.vite.dev).
+وإذا لم تنفع الاقتراحات الواردة هنا، فجرّب طرح أسئلتك في [GitHub Discussions](https://github.com/vitejs/vite/discussions) أو في القناة `#help` على [Vite Land Discord](https://chat.vite.dev).
 
-## CLI {#cli}
+## سطر الأوامر (CLI) {#cli}
 
 ### `Error: Cannot find module 'C:\foo\bar&baz\vite\bin\vite.js'` {#error-cannot-find-module-c-foo-bar-baz-vite-bin-vite-js}
 
-The path to your project folder may include `&`, which doesn't work with `npm` on Windows ([npm/cmd-shim#45](https://github.com/npm/cmd-shim/issues/45)).
+قد يحتوي مسار مجلد مشروعك على الرمز `&`، وهو لا يعمل مع `npm` على Windows ([npm/cmd-shim#45](https://github.com/npm/cmd-shim/issues/45)).
 
-You will need to either:
+وعليك أحد أمرين:
 
-- Switch to another package manager (e.g. `pnpm`, `yarn`)
-- Remove `&` from the path to your project
+- التحويل إلى package manager آخر (مثل `pnpm` أو `yarn`)
+- حذف الرمز `&` من مسار مشروعك
 
-## Config {#config}
+## الإعدادات {#config}
 
-### This package is ESM only {#this-package-is-esm-only}
+### هذا الـ package يدعم ESM فقط {#this-package-is-esm-only}
 
-When importing an ESM only package by `require`, the following error happens.
+عند استيراد package يدعم ESM فقط باستخدام `require`، يظهر الخطأ التالي.
 
 > Failed to resolve "foo". This package is ESM only but it was tried to load by `require`.
 
 > Error [ERR_REQUIRE_ESM]: require() of ES Module /path/to/dependency.js from /path/to/vite.config.js not supported.
 > Instead change the require of index.js in /path/to/vite.config.js to a dynamic import() which is available in all CommonJS modules.
 
-In Node.js <=22, ESM files cannot be loaded by [`require`](https://nodejs.org/docs/latest-v22.x/api/esm.html#require) by default.
+في Node.js الإصدار 22 وما قبله، لا يمكن افتراضيًا تحميل ملفات ESM باستخدام [`require`](https://nodejs.org/docs/latest-v22.x/api/esm.html#require).
 
-While it may work using [`--experimental-require-module`](https://nodejs.org/docs/latest-v22.x/api/modules.html#loading-ecmascript-modules-using-require), or Node.js >22, or in other runtimes, we still recommend converting your config to ESM by either:
+وقد يعمل ذلك باستخدام [`--experimental-require-module`](https://nodejs.org/docs/latest-v22.x/api/modules.html#loading-ecmascript-modules-using-require)، أو مع Node.js بعد الإصدار 22، أو في بيئات تشغيل (runtime) أخرى. ومع ذلك، ما زلنا نوصي بتحويل ملف الإعدادات إلى ESM بإحدى الطريقتين التاليتين:
 
-- adding `"type": "module"` to the nearest `package.json`
-- renaming `vite.config.js`/`vite.config.ts` to `vite.config.mjs`/`vite.config.mts`
+- إضافة `"type": "module"` إلى أقرب ملف `package.json`
+- إعادة تسمية `vite.config.js`/`vite.config.ts` إلى `vite.config.mjs`/`vite.config.mts`
 
-## Dev Server {#dev-server}
+## الـ dev server {#dev-server}
 
-### Requests are stalled forever {#requests-are-stalled-forever}
+### الطلبات تتعلق إلى الأبد {#requests-are-stalled-forever}
 
-If you are using Linux, file descriptor limits and inotify limits may be causing the issue. As Vite does not bundle most of the files, browsers may request many files which require many file descriptors, going over the limit.
+إذا كنت تستخدم Linux، فقد يكون سبب المشكلة حدود الـ file descriptors وحدود inotify. ولأن Vite لا يعمل bundle لمعظم الملفات، فقد يطلب المتصفح ملفات كثيرة تحتاج إلى عدد كبير من الـ file descriptors، فيتجاوز الحد.
 
-To solve this:
+ولحل ذلك:
 
-- Increase file descriptor limit by `ulimit`
+- ارفع حد الـ file descriptors باستخدام `ulimit`
 
   ```shell
   # Check current limit
@@ -51,7 +51,7 @@ To solve this:
   # Restart your browser
   ```
 
-- Increase the following inotify related limits by `sysctl`
+- ارفع الحدود التالية المتعلقة بـ inotify باستخدام `sysctl`
 
   ```shell
   # Check current limits
@@ -62,29 +62,29 @@ To solve this:
   $ sudo sysctl fs.inotify.max_user_watches=524288
   ```
 
-If the above steps don't work, you can try adding `DefaultLimitNOFILE=65536` as an un-commented config to the following files:
+وإذا لم تنفع الخطوات أعلاه، فجرّب إضافة `DefaultLimitNOFILE=65536` سطرًا غير معلَّق (un-commented) في الملفين التاليين:
 
 - /etc/systemd/system.conf
 - /etc/systemd/user.conf
 
-For Ubuntu Linux, you may need to add the line `* - nofile 65536` to the file `/etc/security/limits.conf` instead of updating systemd config files.
+وفي Ubuntu Linux، قد تحتاج إلى إضافة السطر `* - nofile 65536` إلى الملف `/etc/security/limits.conf` بدلًا من تعديل ملفات إعدادات systemd.
 
-Note that these settings persist but a **restart is required**.
+لاحظ أن هذه الإعدادات تبقى بعد حفظها، لكن **إعادة التشغيل مطلوبة**.
 
-Alternatively, if the server is running inside a VS Code devcontainer, the request may appear to be stalled. To fix this issue, see
-[Dev Containers / VS Code Port Forwarding](#dev-containers-vs-code-port-forwarding).
+وبدلًا من ذلك، إذا كان الخادم (server) يعمل داخل devcontainer في VS Code، فقد تبدو الطلبات (request) متعلّقة. ولإصلاح ذلك، انظر
+[الـ Dev Containers وتمرير المنافذ في VS Code](#dev-containers-vs-code-port-forwarding).
 
-### Vite crashes with ENOSPC error {#vite-crashes-with-enospc-error}
+### ينهار Vite مع الخطأ ENOSPC {#vite-crashes-with-enospc-error}
 
-If you see an error like this on Linux:
+إذا ظهر لك خطأ كهذا على Linux:
 
 > Error: ENOSPC: System limit for number of file watchers reached
 
-This happens when you have too many files in your project directory (e.g., many images or assets) and exceed the system's file watcher limit. Linux has a default limit of around 8,192-10,000 file watchers.
+فهذا يحدث عندما يحتوي مجلد مشروعك على عدد كبير جدًا من الملفات (مثل صور أو assets كثيرة) فتتجاوز حد الـ file watchers في النظام. ويبلغ الحد الافتراضي في Linux نحو 8,192-10,000 من الـ file watchers.
 
-To solve this, you can:
+ولحل ذلك، يمكنك:
 
-- Increase the system file watcher limit:
+- رفع حد الـ file watchers في النظام:
 
   ```shell
   # Check current limit
@@ -96,149 +96,149 @@ To solve this, you can:
   $ sudo sysctl -p
   ```
 
-- Exclude directories with many files from file watching using [`server.watch.ignored`](/config/server-options#server-watch)
-- Use polling instead of file system events with [`server.watch.usePolling`](/config/server-options#server-watch). Note that polling uses more CPU resources
+- استبعاد المجلدات التي تحتوي على ملفات كثيرة من المراقبة باستخدام [`server.watch.ignored`](/config/server-options#server-watch)
+- استخدام الـ polling بدلًا من أحداث (event) نظام الملفات عبر [`server.watch.usePolling`](/config/server-options#server-watch). لاحظ أن الـ polling يستهلك موارد أكثر من المعالج (CPU)
 
-### Network requests stop loading {#network-requests-stop-loading}
+### توقف تحميل طلبات الشبكة {#network-requests-stop-loading}
 
-When using a self-signed SSL certificate, Chrome ignores all caching directives and reloads the content. Vite relies on these caching directives.
+عند استخدام شهادة SSL موقَّعة ذاتيًا، يتجاهل Chrome كل توجيهات الـ caching ويعيد تحميل المحتوى. ويعتمد Vite على هذه التوجيهات.
 
-To resolve the problem use a trusted SSL cert.
+ولحل المشكلة استخدم شهادة SSL موثوقة.
 
-See: [Chrome issue](https://bugs.chromium.org/p/chromium/issues/detail?id=110649#c8)
+انظر: [مشكلة Chrome](https://bugs.chromium.org/p/chromium/issues/detail?id=110649#c8)
 
 #### macOS {#macos}
 
-You can install a trusted cert via the CLI with this command:
+يمكنك تثبيت شهادة موثوقة عبر سطر الأوامر باستخدام هذا الأمر:
 
 ```
 security add-trusted-cert -d -r trustRoot -k ~/Library/Keychains/login.keychain-db your-cert.cer
 ```
 
-Or, by importing it into the Keychain Access app and updating the trust of your cert to "Always Trust."
+أو باستيرادها إلى تطبيق Keychain Access وتغيير الثقة بشهادتك إلى "Always Trust".
 
-### 431 Request Header Fields Too Large {#_431-request-header-fields-too-large}
+### الخطأ 431 Request Header Fields Too Large {#_431-request-header-fields-too-large}
 
-When the server / WebSocket server receives a large HTTP header, the request will be dropped and the following warning will be shown.
+عندما يستقبل الخادم أو خادم الـ WebSocket header كبيرًا في HTTP، يُسقَط الطلب ويظهر التحذير التالي.
 
 > Server responded with status code 431. See https://vite.dev/guide/troubleshooting.html#_431-request-header-fields-too-large.
 
-This is because Node.js limits request header size to mitigate [CVE-2018-12121](https://www.cve.org/CVERecord?id=CVE-2018-12121).
+والسبب أن Node.js يحدّ من حجم الـ header في الطلب للتخفيف من [CVE-2018-12121](https://www.cve.org/CVERecord?id=CVE-2018-12121).
 
-To avoid this, try to reduce your request header size. For example, if the cookie is long, delete it. Or you can use [`--max-http-header-size`](https://nodejs.org/api/cli.html#--max-http-header-sizesize) to change max header size.
+ولتجنب ذلك، حاول تقليل حجم الـ header في طلبك. فمثلًا، إذا كان الـ cookie طويلًا فاحذفه. أو يمكنك استخدام [`--max-http-header-size`](https://nodejs.org/api/cli.html#--max-http-header-sizesize) لتغيير الحد الأقصى لحجم الـ header.
 
-### Dev Containers / VS Code Port Forwarding {#dev-containers-vs-code-port-forwarding}
+### الـ Dev Containers وتمرير المنافذ في VS Code {#dev-containers-vs-code-port-forwarding}
 
-If you are using a Dev Container or port forwarding feature in VS Code, you may need to set the [`server.host`](/config/server-options.md#server-host) option to `127.0.0.1` in the config to make it work.
+إذا كنت تستخدم Dev Container أو ميزة تمرير المنافذ (port forwarding) في VS Code، فقد تحتاج إلى تعيين الخيار [`server.host`](/config/server-options.md#server-host) إلى `127.0.0.1` في ملف الإعدادات حتى تعمل.
 
-This is because [the port forwarding feature in VS Code does not support IPv6](https://github.com/microsoft/vscode-remote-release/issues/7029).
+والسبب أن [ميزة تمرير المنافذ في VS Code لا تدعم IPv6](https://github.com/microsoft/vscode-remote-release/issues/7029).
 
-See [#16522](https://github.com/vitejs/vite/issues/16522) for more details.
+انظر [#16522](https://github.com/vitejs/vite/issues/16522) لمزيد من التفاصيل.
 
-### Illegal operation error when watching files {#illegal-operation-error-when-watching-files}
+### خطأ العملية غير المسموح بها عند مراقبة الملفات {#illegal-operation-error-when-watching-files}
 
-If the file or directory is located on a file system that does not support file system events, Vite may be unable to watch it.
+إذا كان الملف أو المجلد موجودًا على نظام ملفات لا يدعم أحداث (event) نظام الملفات، فقد يتعذر على Vite مراقبته.
 
-An example error you may encounter is:
+ومن الأخطاء التي قد تواجهها:
 
 ```
 Error: EISDIR: illegal operation on a directory, watch 'C:/Users/me/project/vite.config.js'
 ```
 
-For example, this can happen with a VirtualBox shared folder.
+ويمكن أن يحدث هذا مثلًا مع المجلد المشترك في VirtualBox.
 
-To solve this, you can enable [`server.watch.usePolling`](/config/server-options#server-watch). Note that [`usePolling` leads to high CPU utilization](https://github.com/paulmillr/chokidar/tree/3.6.0#performance).
+ولحل ذلك، يمكنك تفعيل [`server.watch.usePolling`](/config/server-options#server-watch). لاحظ أن [`usePolling` يؤدي إلى استهلاك مرتفع للمعالج (CPU)](https://github.com/paulmillr/chokidar/tree/3.6.0#performance).
 
-## HMR {#hmr}
+## الـ HMR {#hmr}
 
-### Vite detects a file change but the HMR is not working {#vite-detects-a-file-change-but-the-hmr-is-not-working}
+### يكتشف Vite تغيّر ملف لكن الـ HMR لا يعمل {#vite-detects-a-file-change-but-the-hmr-is-not-working}
 
-You may be importing a file with a different case. For example, `src/foo.js` exists and `src/bar.js` contains:
+ربما تستورد ملفًا بحالة أحرف مختلفة. فمثلًا، إذا كان الملف `src/foo.js` موجودًا ويحتوي `src/bar.js` على:
 
 ```js
 import './Foo.js' // should be './foo.js'
 ```
 
-Related issue: [#964](https://github.com/vitejs/vite/issues/964)
+مشكلة ذات صلة: [#964](https://github.com/vitejs/vite/issues/964)
 
-### Vite does not detect a file change {#vite-does-not-detect-a-file-change}
+### لا يكتشف Vite تغيّر الملف {#vite-does-not-detect-a-file-change}
 
-If you are running Vite with WSL2, Vite cannot watch file changes in some conditions. See [`server.watch` option](/config/server-options.md#server-watch).
+إذا كنت تشغّل Vite مع WSL2، فلا يستطيع Vite مراقبة تغيّرات الملفات في بعض الحالات. انظر [الخيار `server.watch`](/config/server-options.md#server-watch).
 
-### A full reload happens instead of HMR {#a-full-reload-happens-instead-of-hmr}
+### تحدث إعادة تحميل كاملة بدلًا من الـ HMR {#a-full-reload-happens-instead-of-hmr}
 
-If HMR is not handled by Vite or a plugin, a full reload will happen as it's the only way to refresh the state.
+إذا لم يعالج Vite أو أحد الـ plugins الـ HMR، فستحدث إعادة تحميل الصفحة كاملة، لأنها الطريقة الوحيدة لتحديث الحالة (state).
 
-If HMR is handled but it is within a circular dependency, a full reload will also happen to recover the execution order. To solve this, try breaking the loop. You can run `vite --debug hmr` to log the circular dependency path if a file change triggered it.
+وإذا عولج الـ HMR لكن ضمن circular dependency، فستحدث أيضًا إعادة تحميل الصفحة كاملة لاستعادة ترتيب التنفيذ. ولحل ذلك، حاول كسر هذه الحلقة. ويمكنك تشغيل `vite --debug hmr` لتسجيل مسار الـ circular dependency إذا كان تغيّر ملف هو ما تسبب فيها.
 
-## Build {#build}
+## البناء {#build}
 
-### Built file does not work because of CORS error {#built-file-does-not-work-because-of-cors-error}
+### الملف الناتج عن البناء لا يعمل بسبب خطأ CORS {#built-file-does-not-work-because-of-cors-error}
 
-If the HTML file output was opened with `file` protocol, the scripts won't run with the following error.
+إذا فُتح ملف HTML الناتج عبر بروتوكول `file`، فلن تعمل السكربتات وسيظهر الخطأ التالي.
 
 > Access to script at 'file:///foo/bar.js' from origin 'null' has been blocked by CORS policy: Cross origin requests are only supported for protocol schemes: http, data, isolated-app, chrome-extension, chrome, https, chrome-untrusted.
 
 > Cross-Origin Request Blocked: The Same Origin Policy disallows reading the remote resource at file:///foo/bar.js. (Reason: CORS request not http).
 
-See [Reason: CORS request not HTTP - HTTP | MDN](https://developer.mozilla.org/en-US/docs/Web/HTTP/CORS/Errors/CORSRequestNotHttp) for more information about why this happens.
+انظر [Reason: CORS request not HTTP - HTTP | MDN](https://developer.mozilla.org/en-US/docs/Web/HTTP/CORS/Errors/CORSRequestNotHttp) لمعرفة المزيد عن سبب حدوث ذلك.
 
-You will need to access the file with `http` protocol. The easiest way to achieve this is to run `npx vite preview`.
+وعليك الوصول إلى الملف عبر بروتوكول `http`. وأسهل طريقة لذلك هي تشغيل `npx vite preview`.
 
-### No such file or directory error due to case sensitivity {#no-such-file-or-directory-error-due-to-case-sensitivity}
+### خطأ عدم وجود الملف أو المجلد بسبب حساسية حالة الأحرف {#no-such-file-or-directory-error-due-to-case-sensitivity}
 
-If you encounter errors like `ENOENT: no such file or directory` or `Module not found`, this often occurs when your project was developed on a case-insensitive filesystem (Windows / macOS) but built on a case-sensitive one (Linux). Please make sure that the imports have the correct casing.
+إذا واجهت أخطاء مثل `ENOENT: no such file or directory` أو `Module not found`، فغالبًا يعني ذلك أن مشروعك طُوّر على نظام ملفات لا يراعي حالة الأحرف (Windows / macOS) لكنه بُني على نظام يراعيها (Linux). تأكد من أن حالة الأحرف في الـ imports صحيحة.
 
-### `Failed to fetch dynamically imported module` error {#failed-to-fetch-dynamically-imported-module-error}
+### الخطأ `Failed to fetch dynamically imported module` {#failed-to-fetch-dynamically-imported-module-error}
 
 > TypeError: Failed to fetch dynamically imported module
 
-This error occurs in several cases:
+يحدث هذا الخطأ في عدة حالات:
 
-- Version skew
-- Poor network conditions
-- Browser extensions blocking requests
+- عدم تطابق الإصدارات (version skew)
+- سوء حالة الشبكة
+- الـ extensions في المتصفح التي تحجب الطلبات
 
-#### Version skew {#version-skew}
+#### عدم تطابق الإصدارات (version skew) {#version-skew}
 
-When you deploy a new version of your application, the HTML file and the JS files still reference old chunk names that were deleted in the new deployment. This happens when:
+عندما تنشر إصدارًا جديدًا من تطبيقك، يظل ملف HTML وملفات JS تشير إلى أسماء chunks قديمة حُذفت في النشر الجديد. ويحدث هذا عندما:
 
-1. Users have an old version of your app cached in their browser
-2. You deploy a new version with different chunk names (due to code changes)
-3. The cached HTML tries to load chunks that no longer exist
+1. يحتفظ المستخدمون بنسخة قديمة من تطبيقك في الـ cache داخل متصفحاتهم
+2. تنشر إصدارًا جديدًا بأسماء chunks مختلفة (بسبب تغيّر الشيفرة)
+3. يحاول ملف HTML المخزَّن في الـ cache تحميل chunks لم تعد موجودة
 
-If you are using a framework, refer to their documentation first as it may have a built-in solution for this problem.
+وإذا كنت تستخدم إطار عمل (framework)، فارجع أولًا إلى توثيقه، فقد يوفّر حلًا مدمجًا لهذه المشكلة.
 
-To resolve this, you can:
+ولحل ذلك، يمكنك:
 
-- **Keep old chunks temporarily**: Consider keeping the previous deployment's chunks for a period to allow cached users to transition smoothly.
-- **Use a service worker**: Implement a service worker that will prefetch all the assets and cache them.
-- **Prefetch the dynamic chunks**: Note that this does not help if your HTML file is cached by the browser due to `Cache-Control` headers.
-- **Implement a graceful fallback**: Implement error handling for dynamic imports to reload the page when chunks are missing. See [Load Error Handling](./build.md#load-error-handling) for more details.
+- **الإبقاء على الـ chunks القديمة مؤقتًا**: فكّر في الاحتفاظ بـ chunks النشر السابق مدة من الزمن ليتمكن المستخدمون الذين لديهم نسخة في الـ cache من الانتقال بسلاسة.
+- **استخدام service worker**: نفّذ service worker يجلب كل الـ assets مسبقًا (prefetch) ويحفظها في الـ cache.
+- **عمل prefetch للـ chunks الديناميكية**: لاحظ أن هذا لا يفيد إذا كان المتصفح يحفظ ملف HTML في الـ cache بسبب ترويسات `Cache-Control`.
+- **تنفيذ بديل احتياطي (fallback) سلس**: نفّذ معالجة للأخطاء في الـ dynamic imports تعيد تحميل الصفحة عند فقدان الـ chunks. انظر [معالجة أخطاء التحميل](./build.md#load-error-handling) لمزيد من التفاصيل.
 
-#### Poor network conditions {#poor-network-conditions}
+#### سوء حالة الشبكة {#poor-network-conditions}
 
-This error may occur in unstable network environments. For example, when the request fails due to network errors or server downtime.
+قد يحدث هذا الخطأ في ظروف الشبكة غير المستقرة، مثلًا عندما يفشل الطلب بسبب أخطاء في الشبكة أو توقف الخادم.
 
-Browsers that support [retriable module loading](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Operators/import#browser_compatibility) do not cache network and HTTP errors in the module map. In these browsers, your application or framework can retry the original dynamic import. Older browsers cache the failure, so reloading the page remains the fallback.
+لا تحفظ المتصفحات التي تدعم [إعادة محاولة تحميل الـ modules](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Operators/import#browser_compatibility) أخطاء الشبكة وأخطاء HTTP في خريطة الـ modules. وفي هذه المتصفحات يمكن لتطبيقك أو لإطار العمل (framework) إعادة محاولة الـ dynamic import الأصلي. أما المتصفحات الأقدم فتحفظ الفشل في الـ cache، ولذلك تبقى إعادة تحميل الصفحة هي الحل البديل.
 
-Retrying also does not fix [version skew](#version-skew) when a chunk has been permanently removed by a deployment.
+كما أن إعادة المحاولة لا تعالج [عدم تطابق الإصدارات](#version-skew) عندما يُحذف chunk نهائيًا بسبب عملية نشر.
 
-#### Browser extensions blocking requests {#browser-extensions-blocking-requests}
+#### الـ extensions في المتصفح التي تحجب الطلبات {#browser-extensions-blocking-requests}
 
-The error may also occur if the browser extensions (like ad-blockers) are blocking that request.
+قد يحدث الخطأ أيضًا إذا كانت extensions المتصفح (مثل مانعات الإعلانات) تحجب ذلك الطلب.
 
-It might be possible to work around by selecting a different chunk name by [`build.rolldownOptions.output.chunkFileNames`](../config/build-options.md#build-rolldownoptions), as these extensions often block requests based on file names (e.g. names containing `ad`, `track`).
+وقد يمكن تجاوز ذلك باختيار اسم مختلف للـ chunk عبر [`build.rolldownOptions.output.chunkFileNames`](../config/build-options.md#build-rolldownoptions)، لأن هذه الـ extensions تحجب الطلبات غالبًا بحسب أسماء الملفات (مثل الأسماء التي تحتوي على `ad` أو `track`).
 
-## Optimized Dependencies {#optimized-dependencies}
+## الـ dependencies المحسَّنة {#optimized-dependencies}
 
-### Outdated pre-bundled deps when linking to a local package {#outdated-pre-bundled-deps-when-linking-to-a-local-package}
+### الـ dependencies المعمول لها pre-bundle قديمة عند الربط بـ package محلي {#outdated-pre-bundled-deps-when-linking-to-a-local-package}
 
-The hash key used to invalidate optimized dependencies depends on the package lock contents, the patches applied to dependencies, and the options in the Vite config file that affects the bundling of node modules. This means that Vite will detect when a dependency is overridden using a feature as [npm overrides](https://docs.npmjs.com/cli/v9/configuring-npm/package-json#overrides), and re-bundle your dependencies on the next server start. Vite won't invalidate the dependencies when you use a feature like [npm link](https://docs.npmjs.com/cli/v9/commands/npm-link). In case you link or unlink a dependency, you'll need to force re-optimization on the next server start by using `vite --force`. We recommend using overrides instead, which are supported now by every package manager (see also [pnpm overrides](https://pnpm.io/settings#overrides) and [yarn resolutions](https://yarnpkg.com/configuration/manifest/#resolutions)).
+يعتمد مفتاح الـ hash المستخدم لإبطال الـ dependencies المحسَّنة على محتوى ملف الـ lock الخاص بالـ package، وعلى الـ patches المطبّقة على الـ dependencies، وعلى الخيارات في ملف إعدادات Vite التي تؤثر في عمل bundle لـ modules Node.js. وهذا يعني أن Vite يكتشف متى تُستبدل dependency باستخدام ميزة مثل [npm overrides](https://docs.npmjs.com/cli/v9/configuring-npm/package-json#overrides)، ويعيد عمل bundle للـ dependencies عند تشغيل الخادم في المرة التالية. أما عند استخدام ميزة مثل [npm link](https://docs.npmjs.com/cli/v9/commands/npm-link) فلا يبطل Vite الـ dependencies. وفي حال ربطت dependency أو ألغيت ربطها، فعليك فرض إعادة التحسين عند تشغيل الخادم في المرة التالية باستخدام `vite --force`. ونوصي باستخدام الـ overrides بدلًا من ذلك، فهي مدعومة الآن في كل package manager (انظر أيضًا [pnpm overrides](https://pnpm.io/settings#overrides) و[yarn resolutions](https://yarnpkg.com/configuration/manifest/#resolutions)).
 
-## Performance Bottlenecks {#performance-bottlenecks}
+## اختناقات الأداء {#performance-bottlenecks}
 
-If you suffer any application performance bottlenecks resulting in slow load times, you can start the built-in Node.js inspector with your Vite dev server or when building your application to create the CPU profile:
+إذا واجهت اختناقات (bottleneck) في أداء التطبيق تؤدي إلى بطء التحميل، فيمكنك تشغيل Node.js inspector المدمج مع الـ dev server أو عند بناء التطبيق لإنشاء CPU profile:
 
 ::: code-group
 
@@ -252,68 +252,68 @@ vite build --profile
 
 :::
 
-::: tip Vite Dev Server
-Once your application is opened in the browser, just await finish loading it and then go back to the terminal and press `p` key (will stop the Node.js inspector) then press `q` key to stop the dev server.
+::: tip الـ dev server في Vite
+بعد فتح التطبيق في المتصفح، انتظر حتى يكتمل تحميله ثم ارجع إلى الطرفية واضغط المفتاح `p` (لإيقاف Node.js inspector) ثم اضغط المفتاح `q` لإيقاف الـ dev server.
 :::
 
-Node.js inspector will generate `vite-profile.cpuprofile` in the root folder. You can pass `--profile <name>` (or `--profile=<name>`) to write `<name>.cpuprofile` instead. Go to https://www.speedscope.app/, and upload the CPU profile using the `BROWSE` button to inspect the result.
+يولّد Node.js inspector الملف `vite-profile.cpuprofile` في المجلد الجذر. ويمكنك تمرير `--profile <name>` (أو `--profile=<name>`) ليُكتب `<name>.cpuprofile` بدلًا منه. افتح https://www.speedscope.app/ وارفع الـ CPU profile باستخدام الزر `BROWSE` لفحص النتيجة.
 
-You can install [vite-plugin-inspect](https://github.com/antfu/vite-plugin-inspect), which lets you inspect the intermediate state of Vite plugins and can also help you to identify which plugins or middlewares are the bottleneck in your applications. The plugin can be used in both dev and build modes. Check the readme file for more details.
+ويمكنك تثبيت [vite-plugin-inspect](https://github.com/antfu/vite-plugin-inspect)، وهو يتيح لك فحص الحالة الوسيطة للـ plugins في Vite، ويساعدك كذلك في تحديد الـ plugins أو الـ middlewares التي تشكّل عنق الزجاجة في تطبيقاتك. ويعمل هذا الـ plugin في وضعي التطوير والبناء. راجع ملف readme لمزيد من التفاصيل.
 
-## Others {#others}
+## أخرى {#others}
 
-### Module externalized for browser compatibility {#module-externalized-for-browser-compatibility}
+### تحذير externalize للـ module من أجل التوافق مع المتصفح {#module-externalized-for-browser-compatibility}
 
-When you use a Node.js module in the browser, Vite will output the following warning.
+عندما تستخدم module من Node.js في المتصفح، يُصدر Vite التحذير التالي.
 
 > Module "fs" has been externalized for browser compatibility. Cannot access "fs.readFile" in client code.
 
-This is because Vite does not automatically polyfill Node.js modules.
+والسبب أن Vite لا يعمل polyfill للـ modules الخاصة بـ Node.js تلقائيًا.
 
-We recommend avoiding Node.js modules for browser code to reduce the bundle size, although you can add polyfills manually. If the module is imported from a third-party library (that's meant to be used in the browser), it's advised to report the issue to the respective library.
+ونوصي بتجنب modules الـ Node.js في شيفرة المتصفح لتقليل حجم الـ bundle، مع أنه يمكنك إضافة الـ polyfills يدويًا. وإذا كان الـ module مستوردًا من مكتبة تابعة لجهة خارجية (ومخصصة للاستخدام في المتصفح)، فيُنصح بالإبلاغ عن المشكلة لدى تلك المكتبة.
 
-### Syntax Error / Type Error happens {#syntax-error-type-error-happens}
+### حدوث Syntax Error أو Type Error {#syntax-error-type-error-happens}
 
-Vite cannot handle and does not support code that only runs on non-strict mode (sloppy mode). This is because Vite uses ESM and it is always [strict mode](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Strict_mode) inside ESM.
+لا يستطيع Vite معالجة الشيفرة التي لا تعمل إلا في الوضع غير الصارم (sloppy mode)، ولا يدعمها. والسبب أن Vite يستخدم ESM، وهو دائمًا [وضع صارم (strict mode)](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Strict_mode) داخل ESM.
 
-For example, you might see these errors.
+فمثلًا، قد تظهر لك هذه الأخطاء.
 
 > [ERROR] With statements cannot be used with the "esm" output format due to strict mode
 
 > TypeError: Cannot create property 'foo' on boolean 'false'
 
-If these codes are used inside dependencies, you could use [`patch-package`](https://github.com/ds300/patch-package) (or [`yarn patch`](https://yarnpkg.com/cli/patch) or [`pnpm patch`](https://pnpm.io/cli/patch)) for an escape hatch.
+وإذا كانت هذه الشيفرة مستخدمة داخل الـ dependencies، فيمكنك استخدام [`patch-package`](https://github.com/ds300/patch-package) (أو [`yarn patch`](https://yarnpkg.com/cli/patch) أو [`pnpm patch`](https://pnpm.io/cli/patch)) مخرجًا (escape hatch).
 
-### Browser extensions {#browser-extensions}
+### الـ extensions في المتصفح {#browser-extensions}
 
-Some browser extensions (like ad-blockers) may prevent the Vite client from sending requests to the Vite dev server. You may see a white screen without logged errors in this case. You may also see the following error:
+قد تمنع بعض extensions المتصفح (مثل مانعات الإعلانات) عميل Vite من إرسال الطلبات إلى الـ dev server. وقد ترى في هذه الحالة شاشة بيضاء دون أي أخطاء مسجَّلة. وقد يظهر لك أيضًا الخطأ التالي:
 
 > TypeError: Failed to fetch dynamically imported module
 
-Try disabling extensions if you have this issue.
+جرّب تعطيل الـ extensions إذا واجهت هذه المشكلة.
 
-### Cross drive links on Windows {#cross-drive-links-on-windows}
+### الروابط بين الأقراص على Windows {#cross-drive-links-on-windows}
 
-If there's a cross drive links in your project on Windows, Vite may not work.
+إذا وُجدت روابط بين أقراص مختلفة في مشروعك على Windows، فقد لا يعمل Vite.
 
-An example of cross drive links are:
+ومن أمثلة الروابط بين الأقراص:
 
-- a virtual drive linked to a folder by `subst` command
-- a symlink/junction to a different drive by `mklink` command (e.g. Yarn global cache)
+- قرص افتراضي مرتبط بمجلد عبر الأمر `subst`
+- رابط رمزي (symlink) أو junction إلى قرص مختلف عبر الأمر `mklink` (مثل الـ cache العام لـ Yarn)
 
-Related issue: [#10802](https://github.com/vitejs/vite/issues/10802)
+مشكلة ذات صلة: [#10802](https://github.com/vitejs/vite/issues/10802)
 
-### Default import unexpectedly returns an object {#default-import-unexpectedly-returns-an-object}
+### الـ default import يُرجع كائنًا على غير المتوقع {#default-import-unexpectedly-returns-an-object}
 
-The default import returns the `module.exports` object for CJS modules, while you may expect it to return the `module.exports.default` value.
+يُرجع الـ default import الكائن `module.exports` لـ modules الـ CJS، بينما قد تتوقع أن يُرجع القيمة `module.exports.default`.
 
-This may cause errors like:
+وقد يسبب هذا أخطاء مثل:
 
 > Element type is invalid: expected a string (for built-in components) or a class/function (for composite components) but got: object.
 
 > foo is not a function
 
-See Rolldown's docs about this problem for more details: [Ambiguous `default` import from CJS modules - Bundling CJS | Rolldown](https://rolldown.rs/in-depth/bundling-cjs#ambiguous-default-import-from-cjs-modules).
+انظر توثيق Rolldown عن هذه المشكلة لمزيد من التفاصيل: [Ambiguous `default` import from CJS modules - Bundling CJS | Rolldown](https://rolldown.rs/in-depth/bundling-cjs#ambiguous-default-import-from-cjs-modules).
 
 <script setup lang="ts">
 // redirect old links with hash to old version docs

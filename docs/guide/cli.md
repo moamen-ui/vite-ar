@@ -1,142 +1,142 @@
-# Command Line Interface {#command-line-interface}
+# سطر الأوامر (CLI) {#command-line-interface}
 
-## Process locks {#process-locks}
+## أقفال العمليات {#process-locks}
 
-The `vite`, `vite build`, and `vite preview` commands create lock files in the `lock` subdirectory of [`cacheDir`](/config/shared-options#cachedir). If a lock belongs to another running process with the same command, project root, config file, and mode, Vite exits. To run another instance, pass `--bypass-lock`.
+تنشئ الأوامر `vite` و`vite build` و`vite preview` ملفات قفل (lock) في المجلد الفرعي `lock` داخل [`cacheDir`](/config/shared-options#cachedir). وإذا كان القفل يخص عملية أخرى قيد التشغيل بالأمر نفسه، وجذر المشروع نفسه، وملف الإعدادات نفسه، والوضع نفسه، يتوقف Vite. ولتشغيل نسخة (instance) أخرى، مرّر `--bypass-lock`.
 
-## Dev server {#dev-server}
+## الـ dev server {#dev-server}
 
 ### `vite` {#vite}
 
-Start Vite dev server in the current directory. `vite dev` and `vite serve` are aliases for `vite`.
+يشغّل الـ dev server الخاص بـ Vite في المجلد الحالي. والأمران `vite dev` و`vite serve` هما alias للأمر `vite`.
 
-#### Usage {#usage}
+#### الاستخدام {#usage}
 
 ```bash
 vite [root]
 ```
 
-#### Options {#options}
+#### الخيارات {#options}
 
-| Options                   |                                                                                                                                                                                       |
-| ------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `--host [host]`           | Specify hostname (`string`)                                                                                                                                                           |
-| `--port <port>`           | Specify port (`number`)                                                                                                                                                               |
-| `--open [path]`           | Open browser on startup (`boolean \| string`)                                                                                                                                         |
-| `--cors`                  | Enable CORS (`boolean`)                                                                                                                                                               |
-| `--strictPort`            | Exit if specified port is already in use (`boolean`)                                                                                                                                  |
-| `--force`                 | Force the optimizer to ignore the cache and re-bundle (`boolean`)                                                                                                                     |
-| `--experimentalBundle`    | Use experimental full bundle mode (this is highly experimental) (`boolean`)                                                                                                           |
-| `--bypass-lock`           | Allow running alongside another Vite process for this project (`boolean`)                                                                                                             |
-| `-c, --config <file>`     | Use specified config file (`string`)                                                                                                                                                  |
-| `--base <path>`           | Public base path (default: `/`) (`string`)                                                                                                                                            |
-| `-l, --logLevel <level>`  | info \| warn \| error \| silent (`string`)                                                                                                                                            |
-| `--clearScreen`           | Allow/disable clear screen when logging (`boolean`)                                                                                                                                   |
-| `--configLoader <loader>` | Use `bundle` to bundle the config with Rolldown, or `native` to load using the native runtime (default: `bundle`)                                                                     |
-| `--profile [name]`        | Start built-in Node.js inspector and write the profile to `<name>.cpuprofile` (check [Performance bottlenecks](/guide/troubleshooting#performance-bottlenecks)) (`boolean \| string`) |
-| `-d, --debug [feat]`      | Show debug logs (`string \| boolean`)                                                                                                                                                 |
-| `-f, --filter <filter>`   | Filter debug logs (`string`)                                                                                                                                                          |
-| `-m, --mode <mode>`       | Set env mode (`string`)                                                                                                                                                               |
-| `-h, --help`              | Display available CLI options                                                                                                                                                         |
-| `-v, --version`           | Display version number                                                                                                                                                                |
+| الخيارات | |
+| --- | --- |
+| `--host [host]` | حدّد اسم المضيف (`string`) |
+| `--port <port>` | حدّد المنفذ (`number`) |
+| `--open [path]` | افتح المتصفح عند التشغيل (`boolean \| string`) |
+| `--cors` | فعّل CORS (`boolean`) |
+| `--strictPort` | أنهِ التشغيل إذا كان المنفذ المحدد مستخدمًا بالفعل (`boolean`) |
+| `--force` | أجبر الـ optimizer على تجاهل الـ cache وإعادة عمل bundle (`boolean`) |
+| `--experimentalBundle` | استخدم وضع الـ full bundle التجريبي (experimental) (وهو تجريبي إلى حد بعيد) (`boolean`) |
+| `--bypass-lock` | اسمح بالتشغيل إلى جانب عملية Vite أخرى لهذا المشروع (`boolean`) |
+| `-c, --config <file>` | استخدم ملف الإعدادات المحدد (`string`) |
+| `--base <path>` | المسار الأساسي العام (الافتراضي: `/`) (`string`) |
+| `-l, --logLevel <level>` | info \| warn \| error \| silent (`string`) |
+| `--clearScreen` | اسمح بمسح الشاشة عند تسجيل الرسائل أو عطّله (`boolean`) |
+| `--configLoader <loader>` | استخدم `bundle` لعمل bundle لملف الإعدادات باستخدام Rolldown، أو `native` لتحميله باستخدام بيئة التشغيل (runtime) native (الافتراضي: `bundle`) |
+| `--profile [name]` | شغّل الـ inspector المدمج في Node.js واكتب ملف التحليل في `<name>.cpuprofile` (راجع [عنق الزجاجة في الأداء](/guide/troubleshooting#performance-bottlenecks)) (`boolean \| string`) |
+| `-d, --debug [feat]` | اعرض سجلات تصحيح الأخطاء (`string \| boolean`) |
+| `-f, --filter <filter>` | صفِّ سجلات تصحيح الأخطاء (`string`) |
+| `-m, --mode <mode>` | حدّد وضع البيئة (`string`) |
+| `-h, --help` | اعرض خيارات الـ CLI المتاحة |
+| `-v, --version` | اعرض رقم الإصدار |
 
-## Build {#build}
+## البناء {#build}
 
 ### `vite build` {#vite-build}
 
-Build for production.
+يبني المشروع للإنتاج.
 
-#### Usage {#usage-1}
+#### الاستخدام {#usage-1}
 
 ```bash
 vite build [root]
 ```
 
-#### Options {#options-1}
+#### الخيارات {#options-1}
 
-| Options                        |                                                                                                                                                                                       |
-| ------------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `--target <target>`            | Transpile target (default: `"baseline-widely-available"`) (`string`)                                                                                                                  |
-| `--outDir <dir>`               | Output directory (default: `dist`) (`string`)                                                                                                                                         |
-| `--assetsDir <dir>`            | Directory under outDir to place assets in (default: `"assets"`) (`string`)                                                                                                            |
-| `--assetsInlineLimit <number>` | Static asset base64 inline threshold in bytes (default: `4096`) (`number`)                                                                                                            |
-| `--ssr [entry]`                | Build specified entry for server-side rendering (`string`)                                                                                                                            |
-| `--sourcemap [output]`         | Output source maps for build (default: `false`) (`boolean \| "inline" \| "hidden"`)                                                                                                   |
-| `--minify [minifier]`          | Enable/disable minification, or specify minifier to use (default: `"oxc"`) (`boolean \| "oxc" \| "terser" \| "esbuild"`)                                                              |
-| `--manifest [name]`            | Emit build manifest json (`boolean \| string`)                                                                                                                                        |
-| `--ssrManifest [name]`         | Emit ssr manifest json (`boolean \| string`)                                                                                                                                          |
-| `--emptyOutDir`                | Force empty outDir when it's outside of root (`boolean`)                                                                                                                              |
-| `-w, --watch`                  | Rebuilds when modules have changed on disk (`boolean`)                                                                                                                                |
-| `--bypass-lock`                | Allow running alongside another Vite process for this project (`boolean`)                                                                                                             |
-| `-c, --config <file>`          | Use specified config file (`string`)                                                                                                                                                  |
-| `--base <path>`                | Public base path (default: `/`) (`string`)                                                                                                                                            |
-| `-l, --logLevel <level>`       | info \| warn \| error \| silent (`string`)                                                                                                                                            |
-| `--clearScreen`                | Allow/disable clear screen when logging (`boolean`)                                                                                                                                   |
-| `--configLoader <loader>`      | Use `bundle` to bundle the config with Rolldown, or `native` to load using the native runtime (default: `bundle`)                                                                     |
-| `--profile [name]`             | Start built-in Node.js inspector and write the profile to `<name>.cpuprofile` (check [Performance bottlenecks](/guide/troubleshooting#performance-bottlenecks)) (`boolean \| string`) |
-| `-d, --debug [feat]`           | Show debug logs (`string \| boolean`)                                                                                                                                                 |
-| `-f, --filter <filter>`        | Filter debug logs (`string`)                                                                                                                                                          |
-| `-m, --mode <mode>`            | Set env mode (`string`)                                                                                                                                                               |
-| `-h, --help`                   | Display available CLI options                                                                                                                                                         |
-| `--app`                        | Build all environments, same as `builder: {}` (`boolean`, experimental)                                                                                                               |
+| الخيارات | |
+| --- | --- |
+| `--target <target>` | الـ target للـ transpilation (الافتراضي: `"baseline-widely-available"`) (`string`) |
+| `--outDir <dir>` | مجلد الإخراج (الافتراضي: `dist`) (`string`) |
+| `--assetsDir <dir>` | المجلد داخل outDir الذي توضع فيه الـ assets (الافتراضي: `"assets"`) (`string`) |
+| `--assetsInlineLimit <number>` | الحد الأقصى بالبايت لتضمين الـ assets الثابتة (static) بصيغة base64 (الافتراضي: `4096`) (`number`) |
+| `--ssr [entry]` | ابنِ الـ entry المحدد للـ SSR (`string`) |
+| `--sourcemap [output]` | أصدِر الـ source maps للبناء (الافتراضي: `false`) (`boolean \| "inline" \| "hidden"`) |
+| `--minify [minifier]` | فعّل الـ minification أو عطّلها، أو حدّد الـ minifier المستخدم (الافتراضي: `"oxc"`) (`boolean \| "oxc" \| "terser" \| "esbuild"`) |
+| `--manifest [name]` | أصدِر ملف manifest للبناء بصيغة JSON (`boolean \| string`) |
+| `--ssrManifest [name]` | أصدِر ملف manifest للـ SSR بصيغة JSON (`boolean \| string`) |
+| `--emptyOutDir` | أفرغ outDir إجباريًا عندما يكون خارج الجذر (`boolean`) |
+| `-w, --watch` | أعد البناء عند تغيّر الـ modules على القرص (`boolean`) |
+| `--bypass-lock` | اسمح بالتشغيل إلى جانب عملية Vite أخرى لهذا المشروع (`boolean`) |
+| `-c, --config <file>` | استخدم ملف الإعدادات المحدد (`string`) |
+| `--base <path>` | المسار الأساسي العام (الافتراضي: `/`) (`string`) |
+| `-l, --logLevel <level>` | info \| warn \| error \| silent (`string`) |
+| `--clearScreen` | اسمح بمسح الشاشة عند تسجيل الرسائل أو عطّله (`boolean`) |
+| `--configLoader <loader>` | استخدم `bundle` لعمل bundle لملف الإعدادات باستخدام Rolldown، أو `native` لتحميله باستخدام بيئة التشغيل (runtime) native (الافتراضي: `bundle`) |
+| `--profile [name]` | شغّل الـ inspector المدمج في Node.js واكتب ملف التحليل في `<name>.cpuprofile` (راجع [عنق الزجاجة في الأداء](/guide/troubleshooting#performance-bottlenecks)) (`boolean \| string`) |
+| `-d, --debug [feat]` | اعرض سجلات تصحيح الأخطاء (`string \| boolean`) |
+| `-f, --filter <filter>` | صفِّ سجلات تصحيح الأخطاء (`string`) |
+| `-m, --mode <mode>` | حدّد وضع البيئة (`string`) |
+| `-h, --help` | اعرض خيارات الـ CLI المتاحة |
+| `--app` | ابنِ جميع البيئات، مثل `builder: {}` (`boolean`، تجريبي (experimental)) |
 
-## Others {#others}
+## أخرى {#others}
 
 ### `vite optimize` {#vite-optimize}
 
-Pre-bundle dependencies.
+يعمل pre-bundle للـ dependencies.
 
-**Deprecated**: the pre-bundle process runs automatically and does not need to be called.
+**مهمل (deprecated)**: تجري عملية الـ pre-bundling تلقائيًا ولا حاجة إلى استدعاء هذا الأمر.
 
-#### Usage {#usage-2}
+#### الاستخدام {#usage-2}
 
 ```bash
 vite optimize [root]
 ```
 
-#### Options {#options-2}
+#### الخيارات {#options-2}
 
-| Options                   |                                                                                                                   |
-| ------------------------- | ----------------------------------------------------------------------------------------------------------------- |
-| `--force`                 | Force the optimizer to ignore the cache and re-bundle (`boolean`)                                                 |
-| `-c, --config <file>`     | Use specified config file (`string`)                                                                              |
-| `--base <path>`           | Public base path (default: `/`) (`string`)                                                                        |
-| `-l, --logLevel <level>`  | info \| warn \| error \| silent (`string`)                                                                        |
-| `--clearScreen`           | Allow/disable clear screen when logging (`boolean`)                                                               |
-| `--configLoader <loader>` | Use `bundle` to bundle the config with Rolldown, or `native` to load using the native runtime (default: `bundle`) |
-| `-d, --debug [feat]`      | Show debug logs (`string \| boolean`)                                                                             |
-| `-f, --filter <filter>`   | Filter debug logs (`string`)                                                                                      |
-| `-m, --mode <mode>`       | Set env mode (`string`)                                                                                           |
-| `-h, --help`              | Display available CLI options                                                                                     |
+| الخيارات | |
+| --- | --- |
+| `--force` | أجبر الـ optimizer على تجاهل الـ cache وإعادة عمل bundle (`boolean`) |
+| `-c, --config <file>` | استخدم ملف الإعدادات المحدد (`string`) |
+| `--base <path>` | المسار الأساسي العام (الافتراضي: `/`) (`string`) |
+| `-l, --logLevel <level>` | info \| warn \| error \| silent (`string`) |
+| `--clearScreen` | اسمح بمسح الشاشة عند تسجيل الرسائل أو عطّله (`boolean`) |
+| `--configLoader <loader>` | استخدم `bundle` لعمل bundle لملف الإعدادات باستخدام Rolldown، أو `native` لتحميله باستخدام بيئة التشغيل (runtime) native (الافتراضي: `bundle`) |
+| `-d, --debug [feat]` | اعرض سجلات تصحيح الأخطاء (`string \| boolean`) |
+| `-f, --filter <filter>` | صفِّ سجلات تصحيح الأخطاء (`string`) |
+| `-m, --mode <mode>` | حدّد وضع البيئة (`string`) |
+| `-h, --help` | اعرض خيارات الـ CLI المتاحة |
 
 ### `vite preview` {#vite-preview}
 
-Locally preview the production build. Do not use this as a production server as it's not designed for it.
+يعاين بناء الإنتاج محليًا. لا تستخدمه كخادم إنتاج (server)، فهو غير مصمم لذلك.
 
-This command starts a server in the build directory (by default `dist`). Run `vite build` beforehand to ensure that the build directory is up-to-date. Depending on the project's configured [`appType`](/config/shared-options#apptype), it makes use of certain middleware.
+يشغّل هذا الأمر خادمًا في مجلد البناء (`dist` افتراضيًا). شغّل `vite build` قبله للتأكد من أن مجلد البناء محدّث. وبحسب [`appType`](/config/shared-options#apptype) المضبوط في المشروع، يستخدم الأمر بعض الـ middleware.
 
-#### Usage {#usage-3}
+#### الاستخدام {#usage-3}
 
 ```bash
 vite preview [root]
 ```
 
-#### Options {#options-3}
+#### الخيارات {#options-3}
 
-| Options                   |                                                                                                                   |
-| ------------------------- | ----------------------------------------------------------------------------------------------------------------- |
-| `--host [host]`           | Specify hostname (`string`)                                                                                       |
-| `--port <port>`           | Specify port (`number`)                                                                                           |
-| `--strictPort`            | Exit if specified port is already in use (`boolean`)                                                              |
-| `--open [path]`           | Open browser on startup (`boolean \| string`)                                                                     |
-| `--outDir <dir>`          | Output directory (default: `dist`) (`string`)                                                                     |
-| `--bypass-lock`           | Allow running alongside another Vite process for this project (`boolean`)                                         |
-| `-c, --config <file>`     | Use specified config file (`string`)                                                                              |
-| `--base <path>`           | Public base path (default: `/`) (`string`)                                                                        |
-| `-l, --logLevel <level>`  | info \| warn \| error \| silent (`string`)                                                                        |
-| `--clearScreen`           | Allow/disable clear screen when logging (`boolean`)                                                               |
-| `--configLoader <loader>` | Use `bundle` to bundle the config with Rolldown, or `native` to load using the native runtime (default: `bundle`) |
-| `-d, --debug [feat]`      | Show debug logs (`string \| boolean`)                                                                             |
-| `-f, --filter <filter>`   | Filter debug logs (`string`)                                                                                      |
-| `-m, --mode <mode>`       | Set env mode (`string`)                                                                                           |
-| `-h, --help`              | Display available CLI options                                                                                     |
+| الخيارات | |
+| --- | --- |
+| `--host [host]` | حدّد اسم المضيف (`string`) |
+| `--port <port>` | حدّد المنفذ (`number`) |
+| `--strictPort` | أنهِ التشغيل إذا كان المنفذ المحدد مستخدمًا بالفعل (`boolean`) |
+| `--open [path]` | افتح المتصفح عند التشغيل (`boolean \| string`) |
+| `--outDir <dir>` | مجلد الإخراج (الافتراضي: `dist`) (`string`) |
+| `--bypass-lock` | اسمح بالتشغيل إلى جانب عملية Vite أخرى لهذا المشروع (`boolean`) |
+| `-c, --config <file>` | استخدم ملف الإعدادات المحدد (`string`) |
+| `--base <path>` | المسار الأساسي العام (الافتراضي: `/`) (`string`) |
+| `-l, --logLevel <level>` | info \| warn \| error \| silent (`string`) |
+| `--clearScreen` | اسمح بمسح الشاشة عند تسجيل الرسائل أو عطّله (`boolean`) |
+| `--configLoader <loader>` | استخدم `bundle` لعمل bundle لملف الإعدادات باستخدام Rolldown، أو `native` لتحميله باستخدام بيئة التشغيل (runtime) native (الافتراضي: `bundle`) |
+| `-d, --debug [feat]` | اعرض سجلات تصحيح الأخطاء (`string \| boolean`) |
+| `-f, --filter <filter>` | صفِّ سجلات تصحيح الأخطاء (`string`) |
+| `-m, --mode <mode>` | حدّد وضع البيئة (`string`) |
+| `-h, --help` | اعرض خيارات الـ CLI المتاحة |

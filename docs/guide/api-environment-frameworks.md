@@ -1,30 +1,30 @@
-# Environment API for Frameworks {#environment-api-for-frameworks}
+# الـ Environment API لأطر العمل {#environment-api-for-frameworks}
 
-:::info Release Candidate
-The Environment API is generally in the release candidate phase. We'll maintain stability in the APIs between major releases to allow the ecosystem to experiment and build upon them. However, note that [some specific APIs](/changes/#considering) are still considered experimental.
+:::info Release candidate
+الـ Environment API في مرحلة الـ release candidate عمومًا. وسنحافظ على استقرار الـ APIs بين إصدارات major لإتاحة المجال للمنظومة كي تجرّب وتبني عليها. غير أن [بعض الـ APIs المحددة](/changes/#considering) لا تزال تجريبية.
 
-We plan to stabilize these new APIs (with potential breaking changes) in a future major release once downstream projects have had time to experiment with the new features and validate them.
+نخطط لتثبيت هذه الـ APIs الجديدة (مع احتمال إجراء تغييرات كاسرة) في إصدار major قادم، بعد أن تتاح للمشاريع downstream فرصة تجربة الميزات الجديدة والتحقق منها.
 
-Resources:
+المراجع:
 
-- [Feedback discussion](https://github.com/vitejs/vite/discussions/16358) where we are gathering feedback about the new APIs.
-- [Environment API PR](https://github.com/vitejs/vite/pull/16471) where the new APIs were implemented and reviewed.
+- [نقاش الملاحظات](https://github.com/vitejs/vite/discussions/16358) الذي نجمع فيه الملاحظات حول الـ APIs الجديدة.
+- [الـ pull request الخاص بالـ Environment API](https://github.com/vitejs/vite/pull/16471) الذي نُفّذت فيه الـ APIs الجديدة وروجعت.
 
-Please share your feedback with us.
+يرجى مشاركتنا ملاحظاتكم.
 :::
 
-## DevEnvironment Communication Levels {#devenvironment-communication-levels}
+## مستويات التواصل مع `DevEnvironment` {#devenvironment-communication-levels}
 
-Since environments may run in different runtimes, communication against the environment may have constraints depending on the runtime. To allow frameworks to write runtime agnostic code easily, the Environment API provides three kinds of communication levels.
+بما أن البيئات (environment) قد تعمل في بيئات تشغيل (runtime) مختلفة، فقد تفرض بيئة التشغيل قيودًا على التواصل مع البيئة. ولتمكين أطر العمل (framework) من كتابة شيفرة لا تعتمد على بيئة تشغيل بعينها بسهولة، يوفّر الـ Environment API ثلاثة مستويات للتواصل.
 
 ### `RunnableDevEnvironment` {#runnabledevenvironment}
 
-`RunnableDevEnvironment` is an environment that can communicate arbitrary JavaScript values with your application code. Importing a module returns its real, live exports (functions, class instances, and any other values), so frameworks can run their server entries directly. The implicit `ssr` environment and other non-client environments use a `RunnableDevEnvironment` by default during dev. You can guard access to the runner with the `isRunnableDevEnvironment` function.
+`RunnableDevEnvironment` بيئة (environment) تستطيع تمرير أي قيم JavaScript مع شيفرة تطبيقك. فاستيراد الـ module يُرجع الـ exports الفعلية الحية له (دوال (function) ونسخ (instance) من أصناف (class) وأي قيم أخرى)، وبذلك تستطيع أطر العمل (framework) تشغيل الـ entries الخاصة بالخادم مباشرةً. وتستخدم البيئة الضمنية `ssr` وسائر البيئات غير بيئة العميل `RunnableDevEnvironment` افتراضيًا أثناء التطوير. ويمكنك حماية الوصول إلى الـ runner باستخدام الدالة `isRunnableDevEnvironment`.
 
-Its `runner` is a `ModuleRunner`. You import modules through it with `runner.import(url)`, which fetches, transforms, and evaluates a module from the Vite module graph (the `url` accepts a file path, server path, or id relative to the root) and returns the instantiated module with full HMR support. It is the modern replacement for `server.ssrLoadModule`, so frameworks can migrate to it to enable HMR for their SSR dev story.
+والـ `runner` فيها هو `ModuleRunner`. وتستورد الـ modules عبره باستخدام `runner.import(url)`، الذي يجلب module من الـ module graph في Vite ويحوّله وينفّذه (ويقبل `url` مسار ملف أو مسار خادم أو معرّفًا نسبيًا إلى الجذر)، ثم يُرجع الـ module بعد إنشائه مع دعم كامل للـ HMR. وهو البديل الحديث لـ `server.ssrLoadModule`، ولذلك يمكن لأطر العمل الانتقال إليه لتفعيل الـ HMR في تجربة التطوير للـ SSR لديها.
 
-:::info Why it can communicate arbitrary values
-A `RunnableDevEnvironment` evaluates modules in the same runtime as the Vite server, so values cross the boundary in-process instead of being serialized. This is what distinguishes it from [`FetchableDevEnvironment`](#fetchabledevenvironment), which can only communicate through serialized `Request`/`Response` objects over the Fetch API. As a result, using a `RunnableDevEnvironment` requires the runner's runtime to be the same as the one the Vite server is running in.
+:::info لماذا يستطيع تمرير أي قيم
+تنفّذ `RunnableDevEnvironment` الـ modules في بيئة التشغيل (runtime) نفسها التي يعمل فيها خادم Vite، فتعبر القيم الحدّ بين الطرفين داخل العملية نفسها دون تحويلها إلى صيغة تسلسلية. وهذا ما يميّزها عن [`FetchableDevEnvironment`](#fetchabledevenvironment) التي لا تتواصل إلا عبر كائنات (object) `Request` و`Response` المحوَّلة إلى صيغة تسلسلية عبر Fetch API. ولذلك يتطلب استخدام `RunnableDevEnvironment` أن تكون بيئة تشغيل الـ runner هي نفسها التي يعمل فيها خادم Vite.
 :::
 
 ```ts
@@ -50,10 +50,10 @@ if (isRunnableDevEnvironment(server.environments.ssr)) {
 ```
 
 :::warning
-The `runner` is evaluated lazily only when it's accessed for the first time. Beware that Vite enables source map support when the `runner` is created by calling `process.setSourceMapsEnabled` or by overriding `Error.prepareStackTrace` if it's not available.
+يُنشأ `runner` بأسلوب lazy، أي عند الوصول إليه أول مرة فقط. وانتبه إلى أن Vite يفعّل دعم الـ source map عند إنشاء `runner` باستدعاء `process.setSourceMapsEnabled`، أو بتجاوز `Error.prepareStackTrace` إن لم يكن متاحًا.
 :::
 
-Given a Vite server configured in middleware mode as described by the [SSR setup guide](/guide/ssr#setting-up-the-dev-server), let's implement the SSR middleware using the environment API. Remember that it doesn't have to be called `ssr`, so we'll name it `server` in this example. Error handling is omitted.
+بافتراض أن خادم Vite مضبوط في middleware mode كما يصفه [دليل إعداد الـ SSR](/guide/ssr#setting-up-the-dev-server)، لننفّذ الـ middleware الخاص بالـ SSR باستخدام الـ Environment API. تذكّر أنه لا يشترط أن تُسمّى البيئة `ssr`، ولذلك سنسمّيها `server` في هذا المثال. وقد حذفنا معالجة الأخطاء.
 
 ```js
 import fs from 'node:fs'
@@ -106,7 +106,7 @@ app.use('*', async (req, res, next) => {
 })
 ```
 
-When using environments that support HMR (such as `RunnableDevEnvironment`), you should add `import.meta.hot.accept()` in your server entry file for optimal behavior. Without this, server file changes will invalidate the entire server module graph:
+وعند استخدام بيئات تدعم الـ HMR (مثل `RunnableDevEnvironment`)، ينبغي أن تضيف `import.meta.hot.accept()` في ملف الـ entry الخاص بالخادم للحصول على أفضل سلوك. ودون ذلك ستُبطل تغييرات ملفات الخادم الـ module graph الخاص بالخادم كله:
 
 ```js
 // src/entry-server.js
@@ -121,15 +121,15 @@ if (import.meta.hot) {
 
 :::info
 
-We are looking for feedback on [the `FetchableDevEnvironment` proposal](https://github.com/vitejs/vite/discussions/18191).
+نتطلع إلى ملاحظاتكم حول [مقترح `FetchableDevEnvironment`](https://github.com/vitejs/vite/discussions/18191).
 
 :::
 
-`FetchableDevEnvironment` is an environment that can communicate with its runtime via the [Fetch API](https://developer.mozilla.org/en-US/docs/Web/API/Window/fetch) interface. Since the `RunnableDevEnvironment` is only possible to implement in a limited set of runtimes, we recommend to use the `FetchableDevEnvironment` instead of the `RunnableDevEnvironment`.
+`FetchableDevEnvironment` بيئة (environment) تستطيع التواصل مع بيئة التشغيل (runtime) الخاصة بها عبر واجهة (interface) [Fetch API](https://developer.mozilla.org/en-US/docs/Web/API/Window/fetch). ولأن `RunnableDevEnvironment` لا يمكن تنفيذها إلا في مجموعة محدودة من بيئات التشغيل، نوصي باستخدام `FetchableDevEnvironment` بدلًا منها.
 
-A common reason to reach for it is a framework that wants to support a runtime that can't run Vite directly (e.g. Cloudflare Workers). A `RunnableDevEnvironment` can't be used there, since it requires the runner to share the Vite server's runtime so values can cross the boundary in-process. Standardizing on the Fetch API lets the framework keep a single request-handling path across all of its target runtimes: its dev middleware forwards each incoming browser request as a `Request` and sends the returned `Response` back to the browser, mirroring how the app handles requests in production.
+ومن الأسباب الشائعة للجوء إليها أن يريد إطار عمل (framework) دعم بيئة تشغيل لا تستطيع تشغيل Vite مباشرةً (مثل Cloudflare Workers). فلا يمكن استخدام `RunnableDevEnvironment` هناك، لأنها تتطلب أن يشترك الـ runner مع خادم Vite في بيئة التشغيل نفسها كي تعبر القيم الحدّ بينهما داخل العملية. أما اعتماد Fetch API معيارًا فيتيح لإطار العمل أن يحتفظ بمسار واحد لمعالجة الطلبات (request) في كل بيئات التشغيل التي يستهدفها: إذ يمرّر الـ middleware الخاص به في التطوير كل طلب يصل من المتصفح على هيئة `Request`، ثم يعيد `Response` المُرجَعة إلى المتصفح، بما يحاكي طريقة معالجة التطبيق للطلبات في الإنتاج.
 
-This environment provides a standardized way of handling requests via the `handleRequest` method:
+توفّر هذه البيئة طريقة موحدة لمعالجة الطلبات عبر الدالة `handleRequest`:
 
 ```ts
 import {
@@ -165,16 +165,16 @@ if (isFetchableDevEnvironment(server.environments.custom)) {
 ```
 
 :::warning
-Vite validates the input and output of the `dispatchFetch` method: the request must be an instance of the global `Request` class and the response must be the instance of the global `Response` class. Vite will throw a `TypeError` if this is not the case.
+يتحقق Vite من مدخلات الدالة `dispatchFetch` ومخرجاتها: يجب أن يكون الطلب نسخة (instance) من الصنف العام `Request`، وأن تكون الاستجابة (response) نسخة من الصنف العام `Response`. وسيرمي Vite الخطأ `TypeError` إن لم يكن الأمر كذلك.
 
-Note that although the `FetchableDevEnvironment` is implemented as a class, it is considered an implementation detail by the Vite team and might change at any moment.
+لاحظ أنه رغم أن `FetchableDevEnvironment` منفّذة على هيئة صنف (class)، فإن فريق Vite يعدّ ذلك تفصيلًا داخليًا في التنفيذ، وقد يتغير في أي وقت.
 :::
 
-### raw `DevEnvironment` {#raw-devenvironment}
+### الـ `DevEnvironment` الخام {#raw-devenvironment}
 
-If the environment does not implement the `RunnableDevEnvironment` or `FetchableDevEnvironment` interfaces, you need to set up the communication manually.
+إذا لم تنفّذ البيئة (environment) الواجهتين `RunnableDevEnvironment` و`FetchableDevEnvironment`، فعليك إعداد التواصل يدويًا.
 
-If your code can run in the same runtime as the user modules (i.e., it does not rely on Node.js-specific APIs), you can use a virtual module. This approach eliminates the need to access the value from the code using Vite's APIs.
+وإذا كان بإمكان شيفرتك العمل في بيئة التشغيل (runtime) نفسها التي تعمل فيها modules المستخدم (أي أنها لا تعتمد على APIs خاصة بـ Node.js)، فيمكنك استخدام virtual module. ويغنيك هذا النهج عن الوصول إلى القيمة من الشيفرة التي تستخدم APIs الخاصة بـ Vite.
 
 ```ts
 // code using the Vite's APIs
@@ -215,7 +215,7 @@ export function createHandler(input) {
 }
 ```
 
-For example, to call `transformIndexHtml` on the user module, the following plugin can be used:
+فمثلًا لاستدعاء `transformIndexHtml` على module المستخدم، يمكن استخدام الـ plugin التالي:
 
 ```ts {13-21}
 function vitePluginVirtualIndexHtml(): Plugin {
@@ -246,7 +246,7 @@ function vitePluginVirtualIndexHtml(): Plugin {
 }
 ```
 
-If your code requires Node.js APIs, you can use `hot.send` to communicate with the code that uses Vite's APIs from the user modules. However, be aware that this approach may not work the same way after the build process.
+وإذا كانت شيفرتك تتطلب APIs خاصة بـ Node.js، فيمكنك استخدام `hot.send` للتواصل مع الشيفرة التي تستخدم APIs الخاصة بـ Vite من modules المستخدم. لكن انتبه إلى أن هذا النهج قد لا يعمل بالطريقة نفسها بعد عملية البناء.
 
 ```ts
 // code using the Vite's APIs
@@ -307,15 +307,15 @@ export function createHandler(input) {
 }
 ```
 
-## Environments During Build {#environments-during-build}
+## البيئات أثناء البناء {#environments-during-build}
 
-In the CLI, calling `vite build` and `vite build --ssr` will still build the client only and ssr only environments for backward compatibility.
+في الـ CLI، سيظل استدعاء `vite build` و`vite build --ssr` يبني بيئة (environment) العميل وحدها وبيئة الـ ssr وحدها، حفاظًا على التوافق مع الإصدارات السابقة.
 
-When the `builder` option is set (even to an empty object `{}`, which is what `vite build --app` does), `vite build` opts in to building the entire app instead. This will become the default in a future major. In this mode, Vite creates a `ViteBuilder` instance (the build-time equivalent of a `ViteDevServer`) and uses it to build all configured environments for production. By default, environments are built in series, following the order of the `environments` record.
+وعند ضبط الخيار `builder` (حتى لو كان كائنًا (object) فارغًا `{}`، وهو ما يفعله `vite build --app`)، يفعّل `vite build` صراحةً (opt in) بناء التطبيق كله بدلًا من ذلك. وسيصبح هذا هو الافتراضي في إصدار major قادم. وفي هذا الوضع ينشئ Vite نسخة `ViteBuilder` (المكافئ وقت البناء لـ `ViteDevServer`) ويستخدمها لبناء كل البيئات المضبوطة للإنتاج. وتُبنى البيئات افتراضيًا على التوالي بحسب ترتيبها في السجل `environments`.
 
-### Configuring the app build with `builder.buildApp` {#configuring-the-app-build-with-builder-buildapp}
+### ضبط بناء التطبيق باستخدام `builder.buildApp` {#configuring-the-app-build-with-builder-buildapp}
 
-A framework or user can control how the environments are built through the `builder.buildApp` option. It receives the `ViteBuilder` instance (named `builder` in the example below) and is responsible for building each environment; for instance, to build some of them in parallel:
+يمكن لإطار العمل (framework) أو للمستخدم التحكم في طريقة بناء البيئات (environment) عبر الخيار `builder.buildApp`. ويستقبل هذا الخيار نسخة `ViteBuilder` (واسمها `builder` في المثال أدناه)، وهو المسؤول عن بناء كل بيئة؛ فمثلًا لبناء بعضها بالتوازي (parallel):
 
 ```js [vite.config.js]
 import { defineConfig } from 'vite'
@@ -332,19 +332,19 @@ export default defineConfig({
 })
 ```
 
-### The `buildApp` plugin hook {#the-buildapp-plugin-hook}
+### الـ plugin hook المسمّى `buildApp` {#the-buildapp-plugin-hook}
 
-- **Type:** `(this: MinimalPluginContextWithoutEnvironment, builder: ViteBuilder) => Promise<void>`
-- **Kind:** `async`, `sequential`
-- **Scope:** [Global](/guide/api-environment-plugins#per-environment-hooks-and-global-hooks)
+- **النوع:** `(this: MinimalPluginContextWithoutEnvironment, builder: ViteBuilder) => Promise<void>`
+- **الطريقة:** `async`, `sequential`
+- **النطاق:** [عام](/guide/api-environment-plugins#per-environment-hooks-and-global-hooks)
 
-Besides the `builder.buildApp` config option, plugins can define a `buildApp` hook to participate in the app build. The config option and the plugin hooks run in a defined order: hooks with order `'pre'` or `null` run first, then the configured `builder.buildApp`, then hooks with order `'post'`. Within a hook, `environment.isBuilt` tells you whether an environment has already been built, which lets a plugin avoid building it twice.
+إضافةً إلى خيار الإعدادات `builder.buildApp`، يمكن للـ plugins تعريف الـ hook المسمّى `buildApp` للمشاركة في بناء التطبيق. ويعمل خيار الإعدادات والـ plugin hooks بترتيب محدد: تعمل أولًا الـ hooks التي ترتيبها `'pre'` أو `null`، ثم `builder.buildApp` المضبوط، ثم الـ hooks التي ترتيبها `'post'`. وداخل الـ hook تخبرك `environment.isBuilt` بما إذا كانت البيئة (environment) قد بُنيت من قبل، مما يتيح للـ plugin تجنب بنائها مرتين.
 
-### Accessing the build manifest with `environment.manifest` {#accessing-the-build-manifest-with-environment-manifest}
+### الوصول إلى الـ build manifest عبر `environment.manifest` {#accessing-the-build-manifest-with-environment-manifest}
 
-Once an environment has been built, its [build manifest](/config/build-options#build-manifest) is available on `environment.manifest`. This lets a plugin read the manifest of an already built environment directly in the `buildApp` hook, without having to write to and read from the file system. It is a common pattern, for example, to use the manifest to move assets emitted in a server environment to the client bundle.
+بعد بناء البيئة (environment)، يكون [الـ build manifest](/config/build-options#build-manifest) الخاص بها متاحًا في `environment.manifest`. وهذا يتيح للـ plugin قراءة الـ manifest الخاص ببيئة بُنيت بالفعل مباشرةً داخل الـ hook المسمّى `buildApp`، دون الحاجة إلى الكتابة في نظام الملفات والقراءة منه. ومن الأنماط الشائعة مثلًا استخدام الـ manifest لنقل الـ assets الصادرة في بيئة الخادم إلى الـ bundle الخاص بالعميل.
 
-The manifest is populated regardless of the [`build.manifest`](/config/build-options#build-manifest) option, which only controls whether the manifest file is written to disk. Each environment has its own manifest.
+ويُملأ الـ manifest بصرف النظر عن الخيار [`build.manifest`](/config/build-options#build-manifest)، الذي لا يتحكم إلا في كتابة ملف الـ manifest على القرص من عدمها. ولكل بيئة الـ manifest الخاص بها.
 
 ```js [vite.config.js]
 import { defineConfig } from 'vite'
@@ -365,9 +365,9 @@ export default defineConfig({
 })
 ```
 
-### Building programmatically with `createBuilder` {#building-programmatically-with-createbuilder}
+### البناء برمجيًا باستخدام `createBuilder` {#building-programmatically-with-createbuilder}
 
-To trigger an app build from your own code, use `createBuilder` instead of the standalone `build` function. `createBuilder` is the build-time equivalent of `createServer`: it resolves the config and returns a `ViteBuilder`, whose `buildApp` method builds every configured environment. You can also build a single environment with `builder.build(environment)`.
+لتشغيل بناء التطبيق من شيفرتك، استخدم `createBuilder` بدلًا من الدالة (function) المستقلة `build`. فـ `createBuilder` هي المكافئ وقت البناء لـ `createServer`: إذ تعمل resolve للإعدادات وتُرجع `ViteBuilder`، وتبني دالته `buildApp` كل البيئات (environment) المضبوطة. ويمكنك أيضًا بناء بيئة واحدة بـ `builder.build(environment)`.
 
 ```js [build.js]
 import { createBuilder } from 'vite'
@@ -376,8 +376,8 @@ const builder = await createBuilder()
 await builder.buildApp()
 ```
 
-`createBuilder` supersedes the standalone `build` function for environment-aware builds. `build` still works as the simple entry point for the legacy client-only and ssr-only builds described above, but it cannot build arbitrary environments. Running `builder.buildApp()` is the programmatic equivalent of `vite build --app`.
+وتحل `createBuilder` محل الدالة المستقلة `build` في عمليات البناء المدركة للبيئات. ولا تزال `build` تعمل كـ entry point بسيط لعمليات البناء القديمة (legacy) الخاصة بالعميل وحده أو الـ ssr وحدها المذكورة أعلاه، لكنها لا تستطيع بناء بيئات اعتباطية. وتشغيل `builder.buildApp()` هو المكافئ البرمجي لـ `vite build --app`.
 
-## Environment Agnostic Code {#environment-agnostic-code}
+## شيفرة لا تعتمد على بيئة بعينها {#environment-agnostic-code}
 
-Most of the time, the current `environment` instance will be available as part of the context of the code being run so the need to access them through `server.environments` should be rare. For example, inside plugin hooks the environment is exposed as part of the `PluginContext`, so it can be accessed using `this.environment`. See [Environment API for Plugins](./api-environment-plugins.md) to learn about how to build environment aware plugins.
+في معظم الأحيان تكون نسخة `environment` الحالية متاحة ضمن سياق الشيفرة التي تعمل، ولذلك يندر أن تحتاج إلى الوصول إلى البيئات (environment) عبر `server.environments`. فمثلًا داخل الـ plugin hooks تُتاح البيئة ضمن `PluginContext`، ويمكن الوصول إليها عبر `this.environment`. انظر [الـ Environment API للـ plugins](./api-environment-plugins.md) لتتعلم كيف تبني plugins مدركة للبيئات.

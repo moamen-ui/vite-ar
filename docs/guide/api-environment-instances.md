@@ -1,21 +1,21 @@
-# Using `Environment` Instances {#using-environment-instances}
+# استخدام نسخ البيئات {#using-environment-instances}
 
-:::info Release Candidate
-The Environment API is generally in the release candidate phase. We'll maintain stability in the APIs between major releases to allow the ecosystem to experiment and build upon them. However, note that [some specific APIs](/changes/#considering) are still considered experimental.
+:::info Release candidate
+الـ Environment API في مرحلة الـ release candidate عمومًا. سنحافظ على استقرار الـ APIs بين إصدارات major لإتاحة الفرصة للمنظومة كي تجرّب عليها وتبني فوقها. لكن لاحظ أن [بعض الـ APIs المحددة](/changes/#considering) لا تزال تُعدّ تجريبية.
 
-We plan to stabilize these new APIs (with potential breaking changes) in a future major release once downstream projects have had time to experiment with the new features and validate them.
+نخطط لتثبيت هذه الـ APIs الجديدة (مع احتمال حدوث تغييرات كاسرة (breaking change)) في إصدار major مستقبلي، بعد أن يتاح للمشاريع downstream وقت لتجربة الميزات الجديدة والتحقق منها.
 
-Resources:
+الموارد:
 
-- [Feedback discussion](https://github.com/vitejs/vite/discussions/16358) where we are gathering feedback about the new APIs.
-- [Environment API PR](https://github.com/vitejs/vite/pull/16471) where the new APIs were implemented and reviewed.
+- [نقاش الملاحظات](https://github.com/vitejs/vite/discussions/16358) الذي نجمع فيه الملاحظات حول الـ APIs الجديدة.
+- [الـ PR الخاص بالـ Environment API](https://github.com/vitejs/vite/pull/16471) حيث نُفّذت الـ APIs الجديدة وروجعت.
 
-Please share your feedback with us.
+نرجو أن تشاركنا ملاحظاتك.
 :::
 
-## Accessing the Environments {#accessing-the-environments}
+## الوصول إلى البيئات {#accessing-the-environments}
 
-During dev, the available environments in a dev server can be accessed using `server.environments`:
+أثناء التطوير يمكن الوصول إلى البيئات (environment) المتاحة في الـ dev server عبر `server.environments`:
 
 ```js
 // create the server, or get it from the configureServer hook
@@ -26,11 +26,11 @@ clientEnvironment.transformRequest(url)
 console.log(server.environments.ssr.moduleGraph)
 ```
 
-You can also access the current environment from plugins. See the [Environment API for Plugins](./api-environment-plugins.md#accessing-the-current-environment-in-hooks) for more details.
+ويمكنك أيضًا الوصول إلى البيئة الحالية من داخل الـ plugins. لمزيد من التفاصيل، انظر [الـ Environment API للـ plugins](./api-environment-plugins.md#accessing-the-current-environment-in-hooks).
 
-## `DevEnvironment` class {#devenvironment-class}
+## الصنف `DevEnvironment` {#devenvironment-class}
 
-During dev, each environment is an instance of the `DevEnvironment` class:
+أثناء التطوير، كل بيئة (environment) هي نسخة (instance) من الصنف (class) `DevEnvironment`:
 
 ```ts
 class DevEnvironment {
@@ -107,7 +107,7 @@ class DevEnvironment {
 }
 ```
 
-With `DevEnvironmentContext` being:
+حيث `DevEnvironmentContext` هو:
 
 ```ts
 interface DevEnvironmentContext {
@@ -121,7 +121,7 @@ interface DevEnvironmentContext {
 }
 ```
 
-and with `TransformResult` being:
+و`TransformResult` هو:
 
 ```ts
 interface TransformResult {
@@ -133,21 +133,21 @@ interface TransformResult {
 }
 ```
 
-An environment instance in the Vite server lets you process a URL using the `environment.transformRequest(url)` method. This function will use the plugin pipeline to resolve the `url` to a module `id`, load it (reading the file from the file system or through a plugin that implements a virtual module), and then transform the code. While transforming the module, imports and other metadata will be recorded in the environment module graph by creating or updating the corresponding module node. When processing is done, the transform result is also stored in the module.
+تتيح لك نسخة البيئة في خادم (server) Vite معالجة URL باستخدام `environment.transformRequest(url)`. وتستخدم هذه الدالة (function) الـ plugin pipeline لعمل resolve للـ `url` إلى `id` الخاص بالـ module، ثم تحمّله (بقراءة الملف من نظام الملفات أو عبر plugin ينفّذ virtual module)، ثم تحوّل الشيفرة. وأثناء تحويل الـ module تُسجَّل الـ imports وبقية البيانات الوصفية (metadata) في الـ module graph الخاص بالبيئة، بإنشاء عقدة (node) الـ module المقابلة أو تحديثها. وعند انتهاء المعالجة يُخزَّن ناتج التحويل في الـ module أيضًا.
 
-:::info transformRequest naming
-We are using `transformRequest(url)` and `warmupRequest(url)` in the current version of this proposal so it is easier to discuss and understand for users used to Vite's current API. Before releasing, we can take the opportunity to review these names too. For example, it could be named `environment.processModule(url)` or `environment.loadModule(url)` taking a page from Rollup's `context.load(id)` in plugin hooks. For the moment, we think keeping the current names and delaying this discussion is better.
+:::info تسمية transformRequest
+نستخدم `transformRequest(url)` و`warmupRequest(url)` في الإصدار الحالي من هذا المقترح ليسهل نقاشها وفهمها على المستخدمين المعتادين على الـ API الحالي في Vite. وقبل الإصدار يمكننا اغتنام الفرصة لمراجعة هذين الاسمين أيضًا. فمثلًا قد تُسمّى `environment.processModule(url)` أو `environment.loadModule(url)` اقتداءً بـ `context.load(id)` في Rollup ضمن الـ hooks الخاصة بالـ plugins. ونرى في الوقت الحالي أن الأفضل إبقاء الأسماء الحالية وتأجيل هذا النقاش.
 :::
 
-## Separate Module Graphs {#separate-module-graphs}
+## فصل الـ module graphs {#separate-module-graphs}
 
-Each environment has an isolated module graph. All module graphs have the same signature, so generic algorithms can be implemented to crawl or query the graph without depending on the environment. `hotUpdate` is a good example. When a file is modified, the module graph of each environment will be used to discover the affected modules and perform HMR for each environment independently.
+لكل بيئة (environment) module graph معزول. وكل الـ module graphs لها التوقيع نفسه، ولذلك يمكن تنفيذ خوارزميات عامة تجوب الـ graph أو تستعلم عنه دون الاعتماد على البيئة. و`hotUpdate` مثال جيد على ذلك. فعندما يُعدَّل ملف، يُستخدم الـ module graph الخاص بكل بيئة لاكتشاف الـ modules المتأثرة وتنفيذ الـ HMR لكل بيئة على حدة.
 
 ::: info
-Vite v5 had a mixed Client and SSR module graph. Given an unprocessed or invalidated node, it isn't possible to know if it corresponds to the Client, SSR, or both environments. Module nodes have some properties prefixed, like `clientImportedModules` and `ssrImportedModules` (and `importedModules` that returns the union of both). `importers` contains all importers from both the Client and SSR environment for each module node. A module node also has `transformResult` and `ssrTransformResult`. A backward compatibility layer allows the ecosystem to migrate from the deprecated `server.moduleGraph`.
+كان في Vite v5 module graph مختلط للـ client والـ SSR. وعند أخذ عقدة (node) لم تُعالج بعد أو أُلغيت صلاحيتها، يتعذر معرفة هل تقابل بيئة الـ client أم الـ SSR أم كلتيهما. ولبعض خصائص (property) عقد الـ module بادئات (prefix)، مثل `clientImportedModules` و`ssrImportedModules` (و`importedModules` التي تُرجع الـ union بينهما). وتحتوي `importers` على كل الـ importers من بيئتي الـ client والـ SSR لكل عقدة module. ولعقدة الـ module أيضًا `transformResult` و`ssrTransformResult`. وتتيح طبقة توافق مع الإصدارات السابقة للمنظومة الانتقال من `server.moduleGraph` المهمل (deprecated).
 :::
 
-Each module is represented by a `EnvironmentModuleNode` instance. Modules may be registered in the graph without yet being processed (`transformResult` would be `null` in that case). `importers` and `importedModules` are also updated after the module is processed.
+يُمثَّل كل module بنسخة من `EnvironmentModuleNode`. ويمكن تسجيل الـ modules في الـ graph قبل معالجتها (وتكون `transformResult` عندئذٍ `null`). كما تُحدَّث `importers` و`importedModules` بعد معالجة الـ module.
 
 ```ts
 class EnvironmentModuleNode {
@@ -175,7 +175,7 @@ class EnvironmentModuleNode {
 }
 ```
 
-`environment.moduleGraph` is an instance of `EnvironmentModuleGraph`:
+الخاصية `environment.moduleGraph` هي نسخة من `EnvironmentModuleGraph`:
 
 ```ts
 export class EnvironmentModuleGraph {
@@ -232,9 +232,9 @@ export class EnvironmentModuleGraph {
 
 ## `FetchResult` {#fetchresult}
 
-The `environment.fetchModule` method returns a `FetchResult` that is meant to be consumed by the module runner. `FetchResult` is a union of `CachedFetchResult`, `ExternalFetchResult`, and `ViteFetchResult`.
+تُرجع الدالة `environment.fetchModule` نتيجة من النوع `FetchResult`، وهي مخصصة لأن يستهلكها الـ module runner. والنوع `FetchResult` هو union من `CachedFetchResult` و`ExternalFetchResult` و`ViteFetchResult`.
 
-`CachedFetchResult` is analogous to the `304` (Not Modified) HTTP status code.
+يشبه `CachedFetchResult` رمز حالة HTTP `304` (Not Modified).
 
 ```ts
 export interface CachedFetchResult {
@@ -246,7 +246,7 @@ export interface CachedFetchResult {
 }
 ```
 
-`ExternalFetchResult` instructs the module runner to import the module using the `runExternalModule` method on the [`ModuleEvaluator`](/guide/api-environment-runtimes#moduleevaluator). In this case, the default module evaluator will use the runtime's native `import` instead of processing the file through Vite.
+يوجّه `ExternalFetchResult` الـ module runner إلى استيراد الـ module باستخدام الدالة `runExternalModule` في [`ModuleEvaluator`](/guide/api-environment-runtimes#moduleevaluator). وفي هذه الحالة سيستخدم module evaluator الافتراضي `import` الأصلي (native) في بيئة التشغيل (runtime) بدل معالجة الملف عبر Vite.
 
 ```ts
 export interface ExternalFetchResult {
@@ -264,9 +264,9 @@ export interface ExternalFetchResult {
 }
 ```
 
-`ViteFetchResult` returns information about the current module, including the `code` to execute and the module's `id`, `file`, and `url`.
+يُرجع `ViteFetchResult` معلومات عن الـ module الحالي، بما فيها `code` المراد تنفيذه و`id` و`file` و`url` الخاصة بالـ module.
 
-The `invalidate` field instructs the module runner to invalidate the module before executing it again rather than serving it from cache. This is usually `true` when an HMR update was triggered.
+يوجّه الحقل `invalidate` الـ module runner إلى إلغاء صلاحية الـ module قبل تنفيذه مرة أخرى بدل تقديمه من الـ cache. وتكون قيمته عادةً `true` عندما يُشغَّل تحديث HMR.
 
 ```ts
 export interface ViteFetchResult {

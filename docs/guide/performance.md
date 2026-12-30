@@ -1,63 +1,63 @@
-# Performance {#performance}
+# الأداء {#performance}
 
-While Vite is fast by default, performance issues can creep in as the project's requirements grow. This guide aims to help you identify and fix common performance issues, such as:
+يتميز Vite بسرعته افتراضيًا، لكن قد تظهر مشكلات في الأداء مع نمو متطلبات المشروع. يهدف هذا الدليل إلى مساعدتك على تحديد المشكلات الشائعة وإصلاحها، مثل:
 
-- Slow server starts
-- Slow page loads
-- Slow builds
+- بطء تشغيل الخادم (server)
+- بطء تحميل الصفحات
+- بطء البناء
 
-## Review Your Browser Setup {#review-your-browser-setup}
+## راجع إعدادات المتصفح {#review-your-browser-setup}
 
-Some browser extensions may interfere with requests and slow down startup and reload times for large apps, especially when using browser dev tools. We recommend creating a dev-only profile without extensions, or switch to incognito mode, while using Vite's dev server in these cases. Incognito mode should also be faster than a regular profile without extensions.
+قد تتدخل بعض امتدادات المتصفح في الطلبات (request) وتبطّئ التشغيل وإعادة التحميل في التطبيقات الكبيرة، خصوصًا عند استخدام الـ devtools في المتصفح. ننصح في هذه الحالات بإنشاء profile للتطوير فقط دون امتدادات، أو بالتحويل إلى وضع التصفح المتخفي أثناء استخدام الـ dev server في Vite. ويُفترض أن يكون وضع التصفح المتخفي أسرع أيضًا من profile عادي دون امتدادات.
 
-The Vite dev server does hard caching of pre-bundled dependencies and implements fast 304 responses for source code. Disabling the cache while the Browser Dev Tools are open can have a big impact on startup and full-page reload times. Please check that "Disable Cache" isn't enabled while you work with the Vite server.
+يحفظ الـ dev server في Vite الـ dependencies التي مرّت بالـ pre-bundling في الـ cache حفظًا صارمًا، ويرد بسرعة بالاستجابة 304 على طلبات الشيفرة المصدرية. وقد يؤثر تعطيل الـ cache أثناء فتح الـ devtools تأثيرًا كبيرًا في زمن التشغيل وزمن إعادة تحميل الصفحة كاملة. تأكد من أن خيار "Disable Cache" غير مفعّل أثناء عملك مع خادم Vite.
 
-## Audit Configured Vite Plugins {#audit-configured-vite-plugins}
+## افحص الـ plugins المضبوطة في Vite {#audit-configured-vite-plugins}
 
-Vite's internal and official plugins are optimized to do the least amount of work possible while providing compatibility with the broader ecosystem. For example, code transformations use regex in dev, but do a complete parse in build to ensure correctness.
+الـ plugins الداخلية والرسمية في Vite محسّنة لتؤدي أقل قدر ممكن من العمل مع الحفاظ على التوافق مع المنظومة الأوسع. فمثلًا تعتمد تحويلات الشيفرة على regex في التطوير، لكنها تجري parse كاملًا في البناء لضمان الدقة.
 
-However, the performance of community plugins is out of Vite's control, which may affect the developer experience. Here are a few things you can look out for when using additional Vite plugins:
+غير أن أداء الـ plugins المجتمعية خارج عن سيطرة Vite، وقد يؤثر ذلك في تجربة المطور. وفيما يلي بعض النقاط التي ينبغي الانتباه إليها عند استخدام plugins إضافية لـ Vite:
 
-1. Large dependencies that are only used in certain cases should be dynamically imported to reduce the Node.js startup time. Example refactors: [vite-plugin-react#212](https://github.com/vitejs/vite-plugin-react/pull/212) and [vite-plugin-pwa#244](https://github.com/vite-pwa/vite-plugin-pwa/pull/244).
+1. الـ dependencies الكبيرة التي تُستخدم في حالات معينة فقط ينبغي استيرادها باستخدام dynamic import لتقليل زمن تشغيل Node.js. ومن أمثلة هذه التعديلات: [vite-plugin-react#212](https://github.com/vitejs/vite-plugin-react/pull/212) و[vite-plugin-pwa#244](https://github.com/vite-pwa/vite-plugin-pwa/pull/244).
 
-2. The `buildStart`, `config`, and `configResolved` hooks should not run long and extensive operations. These hooks are awaited during dev server startup, which delays when you can access the site in the browser.
+2. ينبغي ألا تنفّذ الـ hooks المسمّاة `buildStart` و`config` و`configResolved` عمليات طويلة وثقيلة. فالـ dev server ينتظر هذه الـ hooks عند تشغيله، مما يؤخر وقت وصولك إلى الموقع في المتصفح.
 
-3. The `resolveId`, `load`, and `transform` hooks may cause some files to load slower than others. While sometimes unavoidable, it's still worth checking for possible areas to optimize. For example, checking if the `code` contains a specific keyword, or the `id` matches a specific extension, before doing the full transformation.
+3. قد تتسبب الـ hooks المسمّاة `resolveId` و`load` و`transform` في تحميل بعض الملفات أبطأ من غيرها. وإن كان ذلك لا يمكن تجنبه أحيانًا، فمن المفيد دائمًا البحث عن مواضع يمكن تحسينها. فمثلًا، يمكنك التحقق مما إذا كانت `code` تحتوي على كلمة مفتاحية معينة، أو ما إذا كان `id` يطابق امتدادًا معينًا، قبل إجراء التحويل الكامل.
 
-   The longer it takes to transform a file, the more significant the request waterfall will be when loading the site in the browser.
+   وكلما طال الوقت الذي يستغرقه تحويل ملف، زاد تأثير الـ waterfall في الطلبات عند تحميل الموقع في المتصفح.
 
-   You can inspect the duration it takes to transform a file using `vite --debug plugin-transform` or [vite-plugin-inspect](https://github.com/antfu/vite-plugin-inspect). Note that as asynchronous operations tend to provide inaccurate timings, you should treat the numbers as a rough estimate, but it should still reveal the more expensive operations.
+   يمكنك معرفة المدة التي يستغرقها تحويل ملف باستخدام `vite --debug plugin-transform` أو [vite-plugin-inspect](https://github.com/antfu/vite-plugin-inspect). لاحظ أن العمليات غير المتزامنة (asynchronous) تعطي في الغالب توقيتات غير دقيقة، لذا تعامل مع الأرقام على أنها تقدير تقريبي، وستكشف مع ذلك العمليات الأكثر كلفة.
 
-::: tip Profiling
-You can run `vite --profile`, visit the site, and press `p + enter` in your terminal to record a `.cpuprofile`. A tool like [speedscope](https://www.speedscope.app) can then be used to inspect the profile and identify the bottlenecks. You can also [share the profiles](https://chat.vite.dev) with the Vite team to help us identify performance issues.
+::: tip التحليل (Profiling)
+يمكنك تشغيل `vite --profile`، ثم زيارة الموقع، ثم الضغط على `p + enter` في الطرفية لتسجيل ملف `.cpuprofile`. بعد ذلك يمكن استخدام أداة مثل [speedscope](https://www.speedscope.app) لفحص ملف التحليل وتحديد عنق الزجاجة (bottleneck). ويمكنك أيضًا [مشاركة ملفات التحليل](https://chat.vite.dev) مع فريق Vite لمساعدتنا على تحديد مشكلات الأداء.
 :::
 
-## Reduce Resolve Operations {#reduce-resolve-operations}
+## قلّل عمليات الـ resolve {#reduce-resolve-operations}
 
-Resolving import paths can be an expensive operation when hitting its worst case often. For example, Vite supports "guessing" import paths with the [`resolve.extensions`](/config/shared-options.md#resolve-extensions) option, which defaults to `['.mjs', '.js', '.mts', '.ts', '.jsx', '.tsx', '.json']`.
+قد يكون الـ resolve لمسارات الـ import عملية مكلفة عندما تتكرر أسوأ حالاته. فمثلًا يدعم Vite «تخمين» مسارات الـ import عبر الخيار [`resolve.extensions`](/config/shared-options.md#resolve-extensions)، وقيمته الافتراضية `['.mjs', '.js', '.mts', '.ts', '.jsx', '.tsx', '.json']`.
 
-When you try to import `./Component.jsx` with `import './Component'`, Vite will run these steps to resolve it:
+عندما تحاول استيراد `./Component.jsx` بالعبارة `import './Component'`، ينفّذ Vite الخطوات التالية لعمل resolve له:
 
-1. Check if `./Component` exists, no.
-2. Check if `./Component.mjs` exists, no.
-3. Check if `./Component.js` exists, no.
-4. Check if `./Component.mts` exists, no.
-5. Check if `./Component.ts` exists, no.
-6. Check if `./Component.jsx` exists, yes!
+1. التحقق من وجود `./Component`: غير موجود.
+2. التحقق من وجود `./Component.mjs`: غير موجود.
+3. التحقق من وجود `./Component.js`: غير موجود.
+4. التحقق من وجود `./Component.mts`: غير موجود.
+5. التحقق من وجود `./Component.ts`: غير موجود.
+6. التحقق من وجود `./Component.jsx`: موجود!
 
-As shown, a total of 6 filesystem checks is required to resolve an import path. The more implicit imports you have, the more time it adds up to resolve the paths.
+وكما نرى، يلزم ما مجموعه 6 فحوصات على نظام الملفات لعمل resolve لمسار import واحد. وكلما زاد عدد الـ imports الضمنية لديك، زاد الوقت المستغرق في عمل resolve للمسارات.
 
-Hence, it's usually better to be explicit with your import paths, e.g. `import './Component.jsx'`. You can also narrow down the list for `resolve.extensions` to reduce the general filesystem checks, but you have to make sure it works for files in `node_modules` too.
+لذلك يكون من الأفضل عادةً أن تكتب مسارات الـ import صراحةً، مثل `import './Component.jsx'`. ويمكنك أيضًا تضييق قائمة `resolve.extensions` لتقليل الفحوصات العامة على نظام الملفات، لكن عليك التأكد من أنها تعمل مع الملفات داخل `node_modules` أيضًا.
 
-If you're a plugin author, make sure to only call [`this.resolve`](https://rollupjs.org/plugin-development/#this-resolve) when needed to reduce the number of checks above.
+وإذا كنت تكتب plugin، فاحرص على استدعاء [`this.resolve`](https://rollupjs.org/plugin-development/#this-resolve) عند الحاجة فقط لتقليل عدد الفحوصات المذكورة أعلاه.
 
 ::: tip TypeScript
-If you are using TypeScript, enable `"moduleResolution": "bundler"` and `"allowImportingTsExtensions": true` in your `tsconfig.json`'s `compilerOptions` to use `.ts` and `.tsx` extensions directly in your code.
+إذا كنت تستخدم TypeScript، ففعّل `"moduleResolution": "bundler"` و`"allowImportingTsExtensions": true` ضمن `compilerOptions` في ملف `tsconfig.json` لاستخدام الامتدادين `.ts` و`.tsx` مباشرةً في شيفرتك.
 :::
 
-## Avoid Barrel Files {#avoid-barrel-files}
+## تجنّب الـ barrel files {#avoid-barrel-files}
 
-Barrel files are files that re-export the APIs of other files in the same directory. For example:
+الـ barrel files هي ملفات تعيد تصدير (re-export) الـ APIs الخاصة بملفات أخرى في المجلد نفسه. مثال:
 
 ```js [src/utils/index.js]
 export * from './color.js'
@@ -65,25 +65,25 @@ export * from './dom.js'
 export * from './slash.js'
 ```
 
-When you only import an individual API, e.g. `import { slash } from './utils'`, all the files in that barrel file need to be fetched and transformed as they may contain the `slash` API and may also contain side-effects that run on initialization. This means you're loading more files than required on the initial page load, resulting in a slower page load.
+عندما تستورد API واحدًا فقط، مثل `import { slash } from './utils'`، يلزم جلب جميع الملفات في الـ barrel file وتحويلها، لأنها قد تحتوي على الـ API المسمّى `slash`، وقد تحتوي أيضًا على side effects تعمل عند التهيئة. وهذا يعني أنك تحمّل ملفات أكثر مما يلزم عند التحميل الأول للصفحة، فيصبح تحميلها أبطأ.
 
-If possible, you should avoid barrel files and import the individual APIs directly, e.g. `import { slash } from './utils/slash.js'`. You can read [issue #8237](https://github.com/vitejs/vite/issues/8237) for more information.
+وإن أمكن، فتجنّب الـ barrel files واستورد كل API مباشرةً من ملفها، مثل `import { slash } from './utils/slash.js'`. ويمكنك قراءة [issue #8237](https://github.com/vitejs/vite/issues/8237) لمزيد من المعلومات.
 
-## Warm Up Frequently Used Files {#warm-up-frequently-used-files}
+## جهّز الملفات كثيرة الاستخدام مسبقًا {#warm-up-frequently-used-files}
 
-The Vite dev server only transforms files as requested by the browser, which allows it to start up quickly and only apply transformations for used files. It can also pre-transform files if it anticipates certain files will be requested shortly. However, request waterfalls may still happen if some files take longer to transform than others. For example:
+لا يحوّل الـ dev server في Vite إلا الملفات التي يطلبها المتصفح، وهذا ما يتيح له التشغيل السريع وتطبيق التحويلات على الملفات المستخدمة فقط. ويمكنه أيضًا تحويل الملفات مسبقًا إذا توقع أنها ستُطلب قريبًا. ومع ذلك قد تحدث waterfalls في الطلبات إذا استغرق تحويل بعض الملفات وقتًا أطول من غيرها. مثال:
 
-Given an import graph where the left file imports the right file:
+لنفترض رسمًا للـ imports يستورد فيه الملف الأيسر الملف الأيمن:
 
 ```
 main.js -> BigComponent.vue -> big-utils.js -> large-data.json
 ```
 
-The import relationship can only be known after the file is transformed. If `BigComponent.vue` takes some time to transform, `big-utils.js` has to wait for its turn, and so on. This causes an internal waterfall even with pre-transformation built-in.
+لا يمكن معرفة علاقة الـ import إلا بعد تحويل الملف. فإذا استغرق تحويل `BigComponent.vue` بعض الوقت، فعلى `big-utils.js` أن ينتظر دوره، وهكذا. وهذا يسبب waterfall داخليًا حتى مع وجود التحويل المسبق المدمج.
 
-Vite allows you to warm up files that you know are frequently used, e.g. `big-utils.js`, using the [`server.warmup`](/config/server-options.md#server-warmup) option. This way `big-utils.js` will be ready and cached to be served immediately when requested.
+يتيح لك Vite تجهيز الملفات التي تعرف أنها كثيرة الاستخدام، مثل `big-utils.js`، عبر الخيار [`server.warmup`](/config/server-options.md#server-warmup). وبهذا يكون `big-utils.js` جاهزًا ومحفوظًا في الـ cache ليُقدَّم فورًا عند طلبه.
 
-You can find files that are frequently used by running `vite --debug transform` and inspect the logs:
+يمكنك معرفة الملفات كثيرة الاستخدام بتشغيل `vite --debug transform` وفحص السجلات:
 
 ```bash
 vite:transform 28.72ms /@vite/client +1ms
@@ -104,21 +104,21 @@ export default defineConfig({
 })
 ```
 
-Note that you should only warm up files that are frequently used to not overload the Vite dev server on startup. Check the [`server.warmup`](/config/server-options.md#server-warmup) option for more information.
+لاحظ أن عليك تجهيز الملفات كثيرة الاستخدام فقط حتى لا تُثقل على الـ dev server عند تشغيله. راجع الخيار [`server.warmup`](/config/server-options.md#server-warmup) لمزيد من المعلومات.
 
-Using [`--open` or `server.open`](/config/server-options.html#server-open) also provides a performance boost, as Vite will automatically warm up the entry point of your app or the provided URL to open.
+كما أن استخدام [`--open` أو `server.open`](/config/server-options.html#server-open) يحسّن الأداء أيضًا، إذ يجهّز Vite تلقائيًا الـ entry point لتطبيقك أو الـ URL المحدد للفتح.
 
-## Use Lesser or Native Tooling {#use-lesser-or-native-tooling}
+## استخدم أدوات أقل أو أدوات native {#use-lesser-or-native-tooling}
 
-Keeping Vite fast with a growing codebase is about reducing the amount of work for the source files (JS/TS/CSS).
+يعتمد الحفاظ على سرعة Vite مع نمو قاعدة الشيفرة على تقليل العمل المطلوب على الملفات المصدرية (JS/TS/CSS).
 
-Examples of doing less work:
+أمثلة على تقليل العمل:
 
-- Use CSS instead of Sass/Less/Stylus when possible (nesting can be handled by PostCSS / Lightning CSS)
-- Don't transform SVGs into UI framework components (React, Vue, etc.). Import them as strings or URLs instead.
+- استخدم CSS بدلًا من Sass/Less/Stylus متى أمكن (يمكن لـ PostCSS / Lightning CSS التعامل مع التداخل (nesting)).
+- لا تحوّل ملفات SVG إلى components خاصة بأطر العمل (framework) الموجّهة للواجهات (React وVue وغيرهما). استوردها بدلًا من ذلك على هيئة سلاسل نصية (string) أو URLs.
 
-Examples of using native tooling:
+أمثلة على استخدام أدوات native:
 
-While Vite core is based on native tooling, some features still use non-native tooling by default to provide better compatibility and feature set. But it may be worth the cost for larger applications.
+مع أن نواة Vite مبنية على أدوات native، فإن بعض الميزات ما زالت تستخدم أدوات غير native افتراضيًا لتوفير توافق أفضل ومجموعة ميزات أوسع. لكن قد يستحق ذلك الكلفة في التطبيقات الأكبر.
 
-- Try out the experimental support for [LightningCSS](https://github.com/vitejs/vite/discussions/13835)
+- جرّب الدعم التجريبي (experimental) لـ [LightningCSS](https://github.com/vitejs/vite/discussions/13835)

@@ -1,46 +1,46 @@
-# Plugin API {#plugin-api}
+# الـ Plugin API {#plugin-api}
 
-Vite plugins extends Rolldown's plugin interface with a few extra Vite-specific options. As a result, you can write a Vite plugin once and have it work for both dev and build.
+توسّع الـ plugins الخاصة بـ Vite واجهة (interface) الـ plugins في Rolldown ببعض الخيارات الإضافية الخاصة بـ Vite. وبذلك يمكنك كتابة plugin لـ Vite مرة واحدة ليعمل في التطوير وفي البناء معًا.
 
-**It is recommended to go through [Rolldown's plugin documentation](https://rolldown.rs/apis/plugin-api) first before reading the sections below.**
+**يوصى بقراءة [توثيق الـ plugins في Rolldown](https://rolldown.rs/apis/plugin-api) أولًا قبل قراءة الأقسام التالية.**
 
-## Authoring a Plugin {#authoring-a-plugin}
+## كتابة plugin {#authoring-a-plugin}
 
-Vite strives to offer established patterns out of the box, so before creating a new plugin make sure that you check the [Features guide](/guide/features) to see if your need is covered. Also review available community plugins, both in the form of a [compatible Rollup plugin](https://github.com/rollup/awesome) and [Vite Specific plugins](https://github.com/vitejs/awesome-vite#plugins).
+يحرص Vite على توفير الأنماط الراسخة دون إعداد، لذا تحقق من [دليل الميزات](/guide/features) قبل إنشاء plugin جديد لتعرف هل حاجتك مغطاة أصلًا. وراجع أيضًا الـ plugins المتاحة من المجتمع، سواء على شكل [plugin لـ Rollup متوافق](https://github.com/rollup/awesome) أو [plugins خاصة بـ Vite](https://github.com/vitejs/awesome-vite#plugins).
 
-When creating a plugin, you can inline it in your `vite.config.js`. There is no need to create a new package for it. Once you see that a plugin was useful in your projects, consider sharing it to help others [in the ecosystem](https://chat.vite.dev).
+عند إنشاء plugin، يمكنك تضمينه مباشرةً في ملف `vite.config.js`، ولا حاجة إلى إنشاء package جديد له. وإذا وجدت أن الـ plugin مفيد في مشاريعك، ففكّر في مشاركته لمساعدة الآخرين [في المنظومة](https://chat.vite.dev).
 
 ::: tip
-When learning, debugging, or authoring plugins, we suggest including [vite-plugin-inspect](https://github.com/antfu/vite-plugin-inspect) in your project. It allows you to inspect the intermediate state of Vite plugins. After installing, you can visit `localhost:5173/__inspect/` to inspect the modules and transformation stack of your project. Check out install instructions in the [vite-plugin-inspect docs](https://github.com/antfu/vite-plugin-inspect).
+عند التعلّم أو تصحيح الأخطاء أو كتابة الـ plugins، نقترح أن تضيف [vite-plugin-inspect](https://github.com/antfu/vite-plugin-inspect) إلى مشروعك. فهو يتيح لك فحص الحالة (state) الوسيطة للـ plugins الخاصة بـ Vite. وبعد تثبيته، يمكنك زيارة `localhost:5173/__inspect/` لفحص الـ modules وسلسلة التحويلات (transformation stack) في مشروعك. اطّلع على تعليمات التثبيت في [توثيق vite-plugin-inspect](https://github.com/antfu/vite-plugin-inspect).
 ![vite-plugin-inspect](../images/vite-plugin-inspect.webp)
 :::
 
-## Conventions {#conventions}
+## الأعراف {#conventions}
 
-If the plugin doesn't use Vite specific hooks and can be implemented as a [Compatible Rolldown Plugin](#rolldown-plugin-compatibility), then it is recommended to use the [Rolldown Plugin naming conventions](https://rolldown.rs/apis/plugin-api#conventions).
+إذا كان الـ plugin لا يستخدم hooks خاصة بـ Vite، وأمكن تنفيذه على شكل [plugin متوافق مع Rolldown](#rolldown-plugin-compatibility)، فيوصى باتباع [أعراف التسمية الخاصة بـ plugins في Rolldown](https://rolldown.rs/apis/plugin-api#conventions).
 
-- Rolldown Plugins should have a clear name with `rolldown-plugin-` prefix.
-- Include `rolldown-plugin` and `vite-plugin` keywords in package.json `keywords` field.
+- ينبغي أن يكون للـ plugins الخاصة بـ Rolldown اسم واضح يبدأ بالبادئة (prefix) `rolldown-plugin-`.
+- أضف الكلمتين المفتاحيتين `rolldown-plugin` و`vite-plugin` إلى الحقل `keywords` في ملف package.json.
 
-This exposes the plugin to be also used in pure Rolldown or Rollup based projects.
+وهذا يتيح استخدام الـ plugin أيضًا في المشاريع القائمة على Rolldown أو Rollup الخالصين.
 
-For Vite only plugins
+أما بالنسبة إلى الـ plugins الخاصة بـ Vite فقط:
 
-- Vite Plugins should have a clear name with `vite-plugin-` prefix.
-- Include `vite-plugin` keyword in package.json `keywords` field.
-- Include a section in the plugin docs detailing why it is a Vite only plugin (for example, it uses Vite specific plugin hooks).
+- ينبغي أن يكون للـ plugins الخاصة بـ Vite اسم واضح يبدأ بالبادئة `vite-plugin-`.
+- أضف الكلمة المفتاحية `vite-plugin` إلى الحقل `keywords` في ملف package.json.
+- أضف في توثيق الـ plugin قسمًا يشرح سبب كونه خاصًا بـ Vite فقط (مثلًا لأنه يستخدم hooks خاصة بـ Vite).
 
-If your plugin is only going to work for a particular framework, its name should be included as part of the prefix.
+وإذا كان الـ plugin سيعمل مع إطار عمل (framework) معيّن فقط، فينبغي أن يكون اسم هذا الإطار جزءًا من البادئة.
 
-- `vite-plugin-vue-` prefix for Vue Plugins
-- `vite-plugin-react-` prefix for React Plugins
-- `vite-plugin-svelte-` prefix for Svelte Plugins
+- البادئة `vite-plugin-vue-` للـ plugins الخاصة بـ Vue
+- البادئة `vite-plugin-react-` للـ plugins الخاصة بـ React
+- البادئة `vite-plugin-svelte-` للـ plugins الخاصة بـ Svelte
 
-See also [Virtual Modules Convention](https://rolldown.rs/apis/plugin-api#virtual-modules).
+انظر أيضًا [عرف الـ Virtual Modules](https://rolldown.rs/apis/plugin-api#virtual-modules).
 
-## Plugins Config {#plugins-config}
+## إعدادات الـ plugins {#plugins-config}
 
-Users will add plugins to the project `devDependencies` and configure them using the `plugins` array option.
+يضيف المستخدمون الـ plugins إلى `devDependencies` في مشروعهم، ويضبطونها عبر الخيار `plugins` الذي يأخذ مصفوفة (array).
 
 ```js [vite.config.js]
 import rollupPlugin from 'rollup-plugin-feature'
@@ -51,9 +51,9 @@ export default defineConfig({
 })
 ```
 
-Falsy plugins will be ignored, which can be used to easily activate or deactivate plugins.
+تُتجاهل الـ plugins ذات القيم falsy، ويمكن الاستفادة من ذلك لتفعيل الـ plugins أو تعطيلها بسهولة.
 
-`plugins` also accepts presets including several plugins as a single element. This is useful for complex features (like framework integration) that are implemented using several plugins. The array will be flattened internally.
+ويقبل الخيار `plugins` أيضًا الـ presets التي تضم عدة plugins في عنصر واحد. وهذا مفيد للميزات المعقدة (مثل التكامل مع أطر العمل (framework)) التي تُنفَّذ باستخدام عدة plugins. وتُسوّى المصفوفة داخليًا إلى مصفوفة مسطحة.
 
 ```js
 import frameworkDevTools from 'vite-plugin-framework-devtools'
@@ -73,13 +73,13 @@ export default defineConfig({
 })
 ```
 
-## Simple Examples {#simple-examples}
+## أمثلة بسيطة {#simple-examples}
 
 :::tip
-It is common convention to author a Vite/Rolldown/Rollup plugin as a factory function that returns the actual plugin object. The function can accept options which allows users to customize the behavior of the plugin.
+من العرف الشائع كتابة plugin لـ Vite أو Rolldown أو Rollup على شكل دالة مصنعية (factory function) تُرجع كائن (object) الـ plugin الفعلي. ويمكن لهذه الدالة أن تقبل خيارات تتيح للمستخدمين تخصيص سلوك الـ plugin.
 :::
 
-### Transforming Custom File Types {#transforming-custom-file-types}
+### تحويل أنواع ملفات مخصصة {#transforming-custom-file-types}
 
 ```js
 const fileRegex = /\.(my-file-ext)$/
@@ -103,9 +103,9 @@ export default function myPlugin() {
 }
 ```
 
-### Importing a Virtual File {#importing-a-virtual-file}
+### استيراد ملف افتراضي {#importing-a-virtual-file}
 
-Virtual modules allow you to pass build time information to the source files using normal ESM import syntax. See [Virtual Modules Convention](https://rolldown.rs/apis/plugin-api#virtual-modules) for the full convention.
+تتيح الـ virtual modules تمرير معلومات وقت البناء (build time) إلى الملفات المصدرية باستخدام صياغة (syntax) ESM import المعتادة. انظر [عرف الـ Virtual Modules](https://rolldown.rs/apis/plugin-api#virtual-modules) للاطلاع على العرف كاملًا.
 
 ```js
 import { exactRegex } from '@rolldown/pluginutils'
@@ -132,7 +132,7 @@ export default function myPlugin() {
 }
 ```
 
-Which allows importing the module in JavaScript:
+وهذا يتيح استيراد الـ module في JavaScript:
 
 ```js
 import { msg } from 'virtual:my-module'
@@ -140,51 +140,51 @@ import { msg } from 'virtual:my-module'
 console.log(msg)
 ```
 
-In Vite, since `\0` is not a permitted char in import URLs, a `\0{id}` virtual id ends up encoded as `/@id/__x00__{id}` during dev in the browser. The id is decoded back before entering the plugins pipeline, so this is not seen by plugin hooks code.
+بما أن المحرف `\0` غير مسموح به في الـ URLs الخاصة بالـ imports في Vite، فإن المعرّف الافتراضي (virtual id) على الصورة `\0{id}` يُرمَّز أثناء التطوير في المتصفح إلى `/@id/__x00__{id}`. ويُفكّ ترميز المعرّف قبل دخوله إلى مسار معالجة الـ plugins، فلا تراه شيفرة الـ hooks في الـ plugins.
 
-## Rolldown Hooks {#rolldown-hooks}
+## الـ hooks الخاصة بـ Rolldown {#rolldown-hooks}
 
-During dev, the Vite dev server creates a plugin container that invokes [Rolldown Build Hooks](https://rolldown.rs/apis/plugin-api#build-hooks) the same way Rolldown does it.
+أثناء التطوير، ينشئ الـ dev server في Vite حاوية plugins (plugin container) تستدعي [الـ hooks الخاصة بمرحلة البناء في Rolldown](https://rolldown.rs/apis/plugin-api#build-hooks) بالطريقة نفسها التي يستدعيها بها Rolldown.
 
-All rolldown hooks are [per-environment hooks](/guide/api-environment-plugins#per-environment-hooks-and-global-hooks).
+جميع الـ hooks الخاصة بـ Rolldown هي [hooks لكل بيئة (environment)](/guide/api-environment-plugins#per-environment-hooks-and-global-hooks).
 
-The following hooks are called once on server start:
+تُستدعى الـ hooks التالية مرة واحدة عند بدء الخادم (server):
 
 - [`options`](https://rolldown.rs/reference/Interface.Plugin#options)
 - [`buildStart`](https://rolldown.rs/reference/Interface.Plugin#buildstart)
 
-The following hooks are called on each incoming module request:
+وتُستدعى الـ hooks التالية عند كل طلب (request) وارد على module:
 
 - [`resolveId`](https://rolldown.rs/reference/Interface.Plugin#resolveid)
 - [`load`](https://rolldown.rs/reference/Interface.Plugin#load)
 - [`transform`](https://rolldown.rs/reference/Interface.Plugin#transform)
 
-These hooks also have an extended `options` parameter with additional Vite-specific properties. You can read more in the [SSR documentation](/guide/ssr#ssr-specific-plugin-logic).
+ولهذه الـ hooks أيضًا معامل (parameter) موسّع اسمه `options` يتضمن خصائص (property) إضافية خاصة بـ Vite. ويمكنك قراءة المزيد في [توثيق الـ SSR](/guide/ssr#ssr-specific-plugin-logic).
 
-Some `resolveId` calls' `importer` value may be an absolute path for a generic `index.html` at root as it's not always possible to derive the actual importer due to Vite's unbundled dev server pattern. For imports handled within Vite's resolve pipeline, the importer can be tracked during the import analysis phase, providing the correct `importer` value.
+قد تكون قيمة `importer` في بعض استدعاءات `resolveId` مسارًا مطلقًا (absolute) لملف `index.html` عام في الجذر، لأنه ليس من الممكن دائمًا استنتاج الـ importer الفعلي بسبب نمط الـ dev server الذي يعمل دون bundling في Vite. أما بالنسبة إلى الـ imports التي يعالجها مسار الـ resolve في Vite، فيمكن تتبّع الـ importer أثناء مرحلة تحليل الـ imports، فتُعطى قيمة `importer` الصحيحة.
 
-The following hooks are called when the server is closed:
+وتُستدعى الـ hooks التالية عند إغلاق الخادم:
 
 - [`buildEnd`](https://rolldown.rs/reference/Interface.Plugin#buildend)
 - [`closeBundle`](https://rolldown.rs/reference/Interface.Plugin#closebundle)
 
-Note that the [`moduleParsed`](https://rolldown.rs/reference/Interface.Plugin#moduleparsed) hook is **not** called during dev, because Vite avoids full AST parses for better performance.
+لاحظ أن الـ hook المسمّى [`moduleParsed`](https://rolldown.rs/reference/Interface.Plugin#moduleparsed) **لا** يُستدعى أثناء التطوير، لأن Vite يتجنب تحليل الـ AST الكامل لتحسين الأداء.
 
-[Output Generation Hooks](https://rolldown.rs/apis/plugin-api#output-generation-hooks) (except `closeBundle`) are **not** called during dev.
+كذلك **لا** تُستدعى [الـ hooks الخاصة بتوليد الناتج](https://rolldown.rs/apis/plugin-api#output-generation-hooks) (باستثناء `closeBundle`) أثناء التطوير.
 
-## Vite Specific Hooks {#vite-specific-hooks}
+## الـ hooks الخاصة بـ Vite {#vite-specific-hooks}
 
-Vite plugins can also provide hooks that serve Vite-specific purposes. These hooks are ignored by Rollup.
+يمكن للـ plugins الخاصة بـ Vite أن توفّر أيضًا hooks تخدم أغراضًا خاصة بـ Vite. ويتجاهل Rollup هذه الـ hooks.
 
 ### `config` {#config}
 
-- **Type:** `(config: UserConfig, env: { mode: 'build' | 'serve', command: string, isSsrBuild?: boolean, isPreview?: boolean }) => UserConfig | null | void`
-- **Kind:** `async`, `sequential`
-- **Scope:** [Global](/guide/api-environment-plugins#per-environment-hooks-and-global-hooks)
+- **النوع:** `(config: UserConfig, env: { mode: 'build' | 'serve', command: string, isSsrBuild?: boolean, isPreview?: boolean }) => UserConfig | null | void`
+- **الطريقة:** `async`، `sequential`
+- **النطاق:** [عام](/guide/api-environment-plugins#per-environment-hooks-and-global-hooks)
 
-  Modify Vite config before it's resolved. The hook receives the raw user config (CLI options merged with config file) and the current config env which exposes the `mode` and `command` being used. It can return a partial config object that will be deeply merged into existing config, or directly mutate the config (if the default merging cannot achieve the desired result).
+  يعدّل إعدادات Vite قبل أن يعمل resolve لها. يستقبل الـ hook إعدادات المستخدم الخام (خيارات CLI مدمجة مع ملف الإعدادات) وبيئة الإعدادات الحالية (config env) التي تكشف عن `mode` و`command` المستخدمين. ويمكنه أن يُرجع كائن (object) إعدادات جزئيًا يُدمج دمجًا عميقًا في الإعدادات الحالية، أو أن يعدّل الإعدادات مباشرةً (إذا تعذّر الوصول إلى النتيجة المطلوبة بالدمج الافتراضي).
 
-  **Example:**
+  **مثال:**
 
   ```js
   // return partial config (recommended)
@@ -210,19 +210,19 @@ Vite plugins can also provide hooks that serve Vite-specific purposes. These hoo
   })
   ```
 
-  ::: warning Note
-  User plugins are resolved before running this hook so injecting other plugins inside the `config` hook will have no effect.
+  ::: warning ملاحظة
+  يعمل Vite resolve للـ plugins التي أضافها المستخدم قبل تشغيل هذا الـ hook، لذا فإن حقن plugins أخرى داخل الـ hook المسمّى `config` لن يكون له أي أثر.
   :::
 
 ### `configResolved` {#configresolved}
 
-- **Type:** `(config: ResolvedConfig) => void | Promise<void>`
-- **Kind:** `async`, `parallel`
-- **Scope:** [Global](/guide/api-environment-plugins#per-environment-hooks-and-global-hooks)
+- **النوع:** `(config: ResolvedConfig) => void | Promise<void>`
+- **الطريقة:** `async`، `parallel`
+- **النطاق:** [عام](/guide/api-environment-plugins#per-environment-hooks-and-global-hooks)
 
-  Called after the Vite config is resolved. Use this hook to read and store the final resolved config. It is also useful when the plugin needs to do something different based on the command being run.
+  يُستدعى بعد أن يعمل Vite resolve لإعداداته. استخدم هذا الـ hook لقراءة الإعدادات النهائية بعد الـ resolve وتخزينها. وهو مفيد أيضًا عندما يحتاج الـ plugin إلى سلوك مختلف بحسب الأمر المنفَّذ.
 
-  **Example:**
+  **مثال:**
 
   ```js
   const examplePlugin = () => {
@@ -248,16 +248,16 @@ Vite plugins can also provide hooks that serve Vite-specific purposes. These hoo
   }
   ```
 
-  Note that the `command` value is `serve` in dev (in the cli `vite`, `vite dev`, and `vite serve` are aliases).
+  لاحظ أن قيمة `command` هي `serve` أثناء التطوير (في الـ CLI، الأوامر `vite` و`vite dev` و`vite serve` أسماء بديلة للأمر نفسه).
 
 ### `configureServer` {#configureserver}
 
-- **Type:** `(server: ViteDevServer) => (() => void) | void | Promise<(() => void) | void>`
-- **Kind:** `async`, `sequential`
-- **See also:** [ViteDevServer](./api-javascript#vitedevserver)
-- **Scope:** [Global](/guide/api-environment-plugins#per-environment-hooks-and-global-hooks)
+- **النوع:** `(server: ViteDevServer) => (() => void) | void | Promise<(() => void) | void>`
+- **الطريقة:** `async`، `sequential`
+- **انظر أيضًا:** [ViteDevServer](./api-javascript#vitedevserver)
+- **النطاق:** [عام](/guide/api-environment-plugins#per-environment-hooks-and-global-hooks)
 
-  Hook for configuring the dev server. The most common use case is adding custom middlewares to the internal [connect](https://github.com/senchalabs/connect) app:
+  يُستخدم هذا الـ hook لضبط الـ dev server. وأكثر استخداماته شيوعًا إضافة middlewares مخصصة إلى تطبيق [connect](https://github.com/senchalabs/connect) الداخلي:
 
   ```js
   const myPlugin = () => ({
@@ -270,9 +270,9 @@ Vite plugins can also provide hooks that serve Vite-specific purposes. These hoo
   })
   ```
 
-  **Injecting Post Middleware**
+  **حقن middleware لاحق**
 
-  The `configureServer` hook is called before internal middlewares are installed, so the custom middlewares will run before internal middlewares by default. If you want to inject a middleware **after** internal middlewares, you can return a function from `configureServer`, which will be called after internal middlewares are installed:
+  يُستدعى الـ hook المسمّى `configureServer` قبل تثبيت الـ middlewares الداخلية، لذا تعمل الـ middlewares المخصصة افتراضيًا قبل الداخلية. وإذا أردت حقن middleware **بعد** الـ middlewares الداخلية، فيمكنك أن تُرجع دالة (function) من `configureServer`، وستُستدعى هذه الدالة بعد تثبيت الـ middlewares الداخلية:
 
   ```js
   const myPlugin = () => ({
@@ -289,9 +289,9 @@ Vite plugins can also provide hooks that serve Vite-specific purposes. These hoo
   })
   ```
 
-  **Storing Server Access**
+  **تخزين مرجع إلى الخادم**
 
-  In some cases, other plugin hooks may need access to the dev server instance (e.g. accessing the WebSocket server, the file system watcher, or the module graph). This hook can also be used to store the server instance for access in other hooks:
+  في بعض الحالات، قد تحتاج hooks أخرى في الـ plugin إلى الوصول إلى نسخة (instance) الـ dev server (مثل الوصول إلى خادم الـ WebSocket أو الـ watcher الخاص بنظام الملفات أو الـ module graph). ويمكن استخدام هذا الـ hook أيضًا لتخزين نسخة الخادم للوصول إليها في hooks أخرى:
 
   ```js
   const myPlugin = () => {
@@ -310,16 +310,16 @@ Vite plugins can also provide hooks that serve Vite-specific purposes. These hoo
   }
   ```
 
-  Note `configureServer` is not called when running the production build so your other hooks need to guard against its absence.
+  لاحظ أن `configureServer` لا يُستدعى عند تشغيل البناء للإنتاج، لذا يجب أن تتحقق hooks الأخرى من غيابه.
 
 ### `configurePreviewServer` {#configurepreviewserver}
 
-- **Type:** `(server: PreviewServer) => (() => void) | void | Promise<(() => void) | void>`
-- **Kind:** `async`, `sequential`
-- **See also:** [PreviewServer](./api-javascript#previewserver)
-- **Scope:** [Global](/guide/api-environment-plugins#per-environment-hooks-and-global-hooks)
+- **النوع:** `(server: PreviewServer) => (() => void) | void | Promise<(() => void) | void>`
+- **الطريقة:** `async`، `sequential`
+- **انظر أيضًا:** [PreviewServer](./api-javascript#previewserver)
+- **النطاق:** [عام](/guide/api-environment-plugins#per-environment-hooks-and-global-hooks)
 
-  Same as [`configureServer`](/guide/api-plugin.html#configureserver) but for the preview server. Similarly to `configureServer`, the `configurePreviewServer` hook is called before other middlewares are installed. If you want to inject a middleware **after** other middlewares, you can return a function from `configurePreviewServer`, which will be called after internal middlewares are installed:
+  مثل [`configureServer`](/guide/api-plugin.html#configureserver) لكن للـ preview server. وكما في `configureServer`، يُستدعى الـ hook المسمّى `configurePreviewServer` قبل تثبيت الـ middlewares الأخرى. وإذا أردت حقن middleware **بعد** الـ middlewares الأخرى، فيمكنك أن تُرجع دالة (function) من `configurePreviewServer`، وستُستدعى هذه الدالة بعد تثبيت الـ middlewares الداخلية:
 
   ```js
   const myPlugin = () => ({
@@ -338,15 +338,15 @@ Vite plugins can also provide hooks that serve Vite-specific purposes. These hoo
 
 ### `closeServer` {#closeserver}
 
-- **Type:** `(context: { reason: 'restart' | 'close' }) => void | Promise<void>`
-- **Kind:** `async`, `parallel`
-- **Scope:** [Global](/guide/api-environment-plugins#per-environment-hooks-and-global-hooks)
+- **النوع:** `(context: { reason: 'restart' | 'close' }) => void | Promise<void>`
+- **الطريقة:** `async`، `parallel`
+- **النطاق:** [عام](/guide/api-environment-plugins#per-environment-hooks-and-global-hooks)
 
-  Called when the dev server is restarted or closed, after the server has been torn down. Typically used to dispose resources created in [`configureServer`](/guide/api-plugin.html#configureserver).
+  يُستدعى عند إعادة تشغيل الـ dev server أو إغلاقه، بعد تفكيك الخادم. ويُستخدم عادةً للتخلص من الموارد التي أُنشئت في [`configureServer`](/guide/api-plugin.html#configureserver).
 
-  The `context.reason` distinguishes the two cases:
-  - `'restart'`: the server is restarting (e.g. a config file change or a call to `server.restart()`).
-  - `'close'`: the server is shutting down (e.g. the `q` shortcut, or a call to `server.close()`).
+  ويميّز `context.reason` بين الحالتين:
+  - `'restart'`: يُعاد تشغيل الخادم (مثلًا عند تغيّر ملف الإعدادات أو عند استدعاء `server.restart()`).
+  - `'close'`: يُغلق الخادم (مثلًا عند استخدام الاختصار `q` أو عند استدعاء `server.close()`).
 
   ```js
   const myPlugin = () => {
@@ -367,11 +367,11 @@ Vite plugins can also provide hooks that serve Vite-specific purposes. These hoo
 
 ### `closePreviewServer` {#closepreviewserver}
 
-- **Type:** `() => void | Promise<void>`
-- **Kind:** `async`, `parallel`
-- **Scope:** [Global](/guide/api-environment-plugins#per-environment-hooks-and-global-hooks)
+- **النوع:** `() => void | Promise<void>`
+- **الطريقة:** `async`، `parallel`
+- **النطاق:** [عام](/guide/api-environment-plugins#per-environment-hooks-and-global-hooks)
 
-  Same as [`closeServer`](/guide/api-plugin.html#closeserver) but for the preview server. The preview server never restarts, so there is no `reason`.
+  مثل [`closeServer`](/guide/api-plugin.html#closeserver) لكن للـ preview server. لا يعيد الـ preview server تشغيل نفسه أبدًا، فلا يوجد `reason`.
 
   ```js
   const myPlugin = () => {
@@ -390,20 +390,20 @@ Vite plugins can also provide hooks that serve Vite-specific purposes. These hoo
 
 ### `transformIndexHtml` {#transformindexhtml}
 
-- **Type:** `IndexHtmlTransformHook | { order?: 'pre' | 'post', handler: IndexHtmlTransformHook }`
-- **Kind:** `async`, `sequential`
-- **Scope:** [Per-environment](/guide/api-environment-plugins#per-environment-hooks-and-global-hooks)
+- **النوع:** `IndexHtmlTransformHook | { order?: 'pre' | 'post', handler: IndexHtmlTransformHook }`
+- **الطريقة:** `async`، `sequential`
+- **النطاق:** [لكل بيئة](/guide/api-environment-plugins#per-environment-hooks-and-global-hooks)
 
-  Dedicated hook for transforming HTML entry point files such as `index.html`. The hook receives the current HTML string and a transform context. The context exposes the [`ViteDevServer`](./api-javascript#vitedevserver) instance during dev, and exposes the Rollup output bundle during build.
+  يُستخدم هذا الـ hook المخصص لتحويل ملفات HTML التي تمثّل نقاط الدخول (entry point) مثل `index.html`. يستقبل الـ hook سلسلة نصية (string) تمثّل الـ HTML الحالي وسياق تحويل (transform context). ويكشف السياق عن نسخة [`ViteDevServer`](./api-javascript#vitedevserver) أثناء التطوير، وعن الـ output bundle الخاص بـ Rollup أثناء البناء.
 
-  The hook can be async and can return one of the following:
-  - Transformed HTML string
-  - An array of tag descriptor objects (`{ tag, attrs, children }`) to inject to the existing HTML. Each tag can also specify where it should be injected to (default is prepending to `<head>`)
-  - An object containing both as `{ html, tags }`
+  يمكن أن يكون الـ hook غير متزامن (async)، ويمكنه أن يُرجع أحد ما يلي:
+  - سلسلة HTML محوَّلة
+  - مصفوفة (array) من كائنات (object) وصف الوسوم (tag descriptor) على الصورة (`{ tag, attrs, children }`) لحقنها في الـ HTML الحالي. ويمكن لكل وسم أن يحدد أيضًا موضع حقنه (والافتراضي إضافته في بداية `<head>`)
+  - كائنًا يضم الاثنين معًا على الصورة `{ html, tags }`
 
-  By default `order` is `undefined`, with this hook applied after the HTML has been transformed. In order to inject a script that should go through the Vite plugins pipeline, `order: 'pre'` will apply the hook before processing the HTML. `order: 'post'` applies the hook after all hooks with `order` undefined are applied.
+  افتراضيًا تكون قيمة `order` هي `undefined`، فيُطبَّق هذا الـ hook بعد تحويل الـ HTML. ولحقن script ينبغي أن يمرّ عبر مسار معالجة الـ plugins في Vite، يطبّق `order: 'pre'` الـ hook قبل معالجة الـ HTML. أما `order: 'post'` فيطبّق الـ hook بعد تطبيق جميع الـ hooks التي قيمة `order` فيها `undefined`.
 
-  **Basic Example:**
+  **مثال أساسي:**
 
   ```js
   const htmlPlugin = () => {
@@ -419,7 +419,7 @@ Vite plugins can also provide hooks that serve Vite-specific purposes. These hoo
   }
   ```
 
-  **Full Hook Signature:**
+  **التوقيع الكامل للـ hook:**
 
   ```ts
   type IndexHtmlTransformHook = (
@@ -459,18 +459,18 @@ Vite plugins can also provide hooks that serve Vite-specific purposes. These hoo
   }
   ```
 
-  ::: warning Note
-  This hook won't be called if you are using a framework that has custom handling of entry files (for example [SvelteKit](https://github.com/sveltejs/kit/discussions/8269#discussioncomment-4509145)).
+  ::: warning ملاحظة
+  لن يُستدعى هذا الـ hook إذا كنت تستخدم إطار عمل (framework) له معالجة مخصصة لملفات الـ entry (مثل [SvelteKit](https://github.com/sveltejs/kit/discussions/8269#discussioncomment-4509145)).
   :::
 
 ### `handleHotUpdate` {#handlehotupdate}
 
-- **Type:** `(ctx: HmrContext) => Array<ModuleNode> | void | Promise<Array<ModuleNode> | void>`
-- **Kind:** `async`, `sequential`
-- **See also:** [HMR API](./api-hmr)
-- **Scope:** [Per-environment](/guide/api-environment-plugins#per-environment-hooks-and-global-hooks)
+- **النوع:** `(ctx: HmrContext) => Array<ModuleNode> | void | Promise<Array<ModuleNode> | void>`
+- **الطريقة:** `async`، `sequential`
+- **انظر أيضًا:** [الـ HMR API](./api-hmr)
+- **النطاق:** [لكل بيئة](/guide/api-environment-plugins#per-environment-hooks-and-global-hooks)
 
-  Perform custom HMR update handling. The hook receives a context object with the following signature:
+  يتولّى معالجة مخصصة لتحديث الـ HMR. يستقبل الـ hook كائن (object) سياق (context) له التوقيع التالي:
 
   ```ts
   interface HmrContext {
@@ -482,14 +482,14 @@ Vite plugins can also provide hooks that serve Vite-specific purposes. These hoo
   }
   ```
 
-  - `modules` is an array of modules that are affected by the changed file. It's an array because a single file may map to multiple served modules (e.g. Vue SFCs).
+  - `modules` مصفوفة (array) من الـ modules المتأثرة بالملف الذي تغيّر. وهي مصفوفة لأن الملف الواحد قد يقابل عدة modules يقدّمها الخادم (مثل Vue SFCs).
 
-  - `read` is an async read function that returns the content of the file. This is provided because on some systems, the file change callback may fire too fast before the editor finishes updating the file and direct `fs.readFile` will return empty content. The read function passed in normalizes this behavior.
+  - `read` دالة (function) قراءة غير متزامنة تُرجع محتوى الملف. وهي موفَّرة لأن الـ callback الخاص بتغيّر الملف قد يُطلَق في بعض الأنظمة بسرعة كبيرة قبل أن ينتهي المحرر من تحديث الملف، فيُرجع `fs.readFile` المباشر محتوى فارغًا. وتوحّد دالة `read` الممرَّرة هذا السلوك.
 
-  The hook can choose to:
-  - Filter and narrow down the affected module list so that the HMR is more accurate.
+  ويمكن للـ hook أن يختار أحد ما يلي:
+  - تصفية قائمة الـ modules المتأثرة وتضييقها ليكون الـ HMR أدق.
 
-  - Return an empty array and perform a full reload:
+  - إرجاع مصفوفة فارغة وإجراء إعادة تحميل الصفحة كاملة:
 
     ```js
     handleHotUpdate({ server, modules, timestamp }) {
@@ -508,7 +508,7 @@ Vite plugins can also provide hooks that serve Vite-specific purposes. These hoo
     }
     ```
 
-  - Return an empty array and perform complete custom HMR handling by sending custom events to the client:
+  - إرجاع مصفوفة فارغة وتنفيذ معالجة HMR مخصصة بالكامل عبر إرسال أحداث (event) مخصصة إلى العميل (client):
 
     ```js
     handleHotUpdate({ server }) {
@@ -521,7 +521,7 @@ Vite plugins can also provide hooks that serve Vite-specific purposes. These hoo
     }
     ```
 
-    Client code should register corresponding handler using the [HMR API](./api-hmr) (this could be injected by the same plugin's `transform` hook):
+    وينبغي أن تسجّل شيفرة العميل معالجًا (handler) مقابلًا باستخدام [الـ HMR API](./api-hmr) (ويمكن حقنه عبر الـ hook المسمّى `transform` في الـ plugin نفسه):
 
     ```js
     if (import.meta.hot) {
@@ -531,15 +531,15 @@ Vite plugins can also provide hooks that serve Vite-specific purposes. These hoo
     }
     ```
 
-## Plugin Context Meta {#plugin-context-meta}
+## بيانات Plugin Context الوصفية {#plugin-context-meta}
 
-For plugin hooks that have access to the plugin context, Vite exposes additional properties on `this.meta`:
+بالنسبة إلى الـ hooks التي يمكنها الوصول إلى سياق الـ plugin، يكشف Vite عن خصائص (property) إضافية في `this.meta`:
 
-- `this.meta.viteVersion`: The current Vite version string (e.g. `"8.0.0"`).
+- `this.meta.viteVersion`: سلسلة نصية (string) بإصدار Vite الحالي (مثل `"8.0.0"`).
 
-::: tip Detecting Rolldown powered Vite
+::: tip اكتشاف Vite المعتمد على Rolldown
 
-[`this.meta.rolldownVersion`](https://rolldown.rs/reference/Interface.PluginContextMeta#rolldownversion) is only available for Rolldown powered Vite (i.e. Vite 8+). You can use it to detect whether the current Vite instance is powered by Rolldown:
+الخاصية [`this.meta.rolldownVersion`](https://rolldown.rs/reference/Interface.PluginContextMeta#rolldownversion) متاحة فقط في Vite المعتمد على Rolldown (أي Vite 8 وما بعده). ويمكنك استخدامها لمعرفة هل نسخة Vite الحالية تعتمد على Rolldown:
 
 ```ts
 function versionCheckPlugin(): Plugin {
@@ -558,23 +558,23 @@ function versionCheckPlugin(): Plugin {
 
 :::
 
-## Output Bundle Metadata {#output-bundle-metadata}
+## البيانات الوصفية للـ output bundle {#output-bundle-metadata}
 
-During build, Vite augments Rolldown's build output objects with a Vite-specific `viteMetadata` field.
+أثناء البناء، يضيف Vite إلى كائنات (object) ناتج البناء في Rolldown حقلًا خاصًا بـ Vite اسمه `viteMetadata`.
 
-This is available through:
+وهو متاح عبر:
 
-- `RenderedChunk` (for example in `renderChunk` and `augmentChunkHash`)
-- `OutputChunk` and `OutputAsset` (for example in `generateBundle` and `writeBundle`)
+- `RenderedChunk` (مثلًا في `renderChunk` و`augmentChunkHash`)
+- `OutputChunk` و`OutputAsset` (مثلًا في `generateBundle` و`writeBundle`)
 
-`viteMetadata` provides:
+ويوفّر `viteMetadata` ما يلي:
 
 - `viteMetadata.importedCss: Set<string>`
 - `viteMetadata.importedAssets: Set<string>`
 
-This is useful when writing plugins that need to inspect emitted CSS and static assets without relying on [`build.manifest`](/config/build-options#build-manifest).
+وهذا مفيد عند كتابة plugins تحتاج إلى فحص ملفات CSS والـ assets الثابتة (static) المُصدَرة دون الاعتماد على [`build.manifest`](/config/build-options#build-manifest).
 
-Example:
+مثال:
 
 ```ts [vite.config.ts]
 function outputMetadataPlugin(): Plugin {
@@ -597,13 +597,13 @@ function outputMetadataPlugin(): Plugin {
 }
 ```
 
-## Referencing Emitted Assets {#referencing-emitted-assets}
+## الإشارة إلى الـ assets المُصدَرة {#referencing-emitted-assets}
 
-To emit an asset from a plugin, call [`this.emitFile({ type: 'asset', ... })`](https://rolldown.rs/reference/Interface.PluginContext#in-depth-type-asset). It returns a `referenceId` that you can use to generate the asset's URL, since its final file name isn't known until the bundle is generated.
+لإصدار asset من plugin، استدعِ [`this.emitFile({ type: 'asset', ... })`](https://rolldown.rs/reference/Interface.PluginContext#in-depth-type-asset). وهو يُرجع `referenceId` يمكنك استخدامه لتوليد الـ URL الخاص بالـ asset، لأن اسم ملفه النهائي لا يُعرف إلا بعد توليد الـ bundle.
 
-### In JavaScript {#in-javascript}
+### في JavaScript {#in-javascript}
 
-Use `import.meta.ROLLDOWN_FILE_URL_<referenceId>`:
+استخدم `import.meta.ROLLDOWN_FILE_URL_<referenceId>`:
 
 ```js
 const referenceId = this.emitFile({
@@ -616,31 +616,31 @@ const referenceId = this.emitFile({
 return `export default import.meta.ROLLDOWN_FILE_URL_${referenceId} + '#frag'`
 ```
 
-### In CSS or HTML {#in-css-or-html}
+### في CSS أو HTML {#in-css-or-html}
 
-`import.meta.ROLLDOWN_FILE_URL_<referenceId>` only works in JavaScript expression position. In CSS or HTML, use the `__VITE_ASSET__<referenceId>__` token instead, appending any query or hash right after it:
+لا يعمل `import.meta.ROLLDOWN_FILE_URL_<referenceId>` إلا في موضع التعبير (expression) داخل JavaScript. أما في CSS أو HTML، فاستخدم الرمز `__VITE_ASSET__<referenceId>__`، مع إلحاق أي query أو hash مباشرةً بعده:
 
 ```css
 background: url(__VITE_ASSET__<referenceId>__#frag);
 ```
 
-## Plugin Ordering {#plugin-ordering}
+## ترتيب الـ plugins {#plugin-ordering}
 
-A Vite plugin can additionally specify an `enforce` property (similar to webpack loaders) to adjust its application order. The value of `enforce` can be either `"pre"` or `"post"`. The resolved plugins will be in the following order:
+يمكن للـ plugin الخاص بـ Vite أن يحدد خاصية (property) إضافية اسمها `enforce` (على غرار الـ loaders في webpack) لضبط ترتيب تطبيقه. وقيمة `enforce` إما `"pre"` أو `"post"`. وبعد الـ resolve، تكون الـ plugins بالترتيب التالي:
 
-- Alias
-- User plugins with `enforce: 'pre'`
-- Vite core plugins
-- User plugins without enforce value
-- Vite build plugins
-- User plugins with `enforce: 'post'`
-- Vite post build plugins (minify, manifest, reporting)
+- الـ plugin الخاص بالـ alias
+- الـ plugins التي أضافها المستخدم وفيها `enforce: 'pre'`
+- الـ plugins الأساسية (core) في Vite
+- الـ plugins التي أضافها المستخدم وليس فيها قيمة `enforce`
+- الـ plugins الخاصة بالبناء في Vite
+- الـ plugins التي أضافها المستخدم وفيها `enforce: 'post'`
+- الـ plugins الخاصة بما بعد البناء في Vite (minify وmanifest والتقارير)
 
-Note that this is separate from hooks ordering, those are still separately subject to their [`order` attribute](https://rolldown.rs/reference/TypeAlias.ObjectHook#order) as usual for Rolldown hooks.
+لاحظ أن هذا منفصل عن ترتيب الـ hooks، فهذه ما زالت تخضع بصورة مستقلة إلى [السمة `order`](https://rolldown.rs/reference/TypeAlias.ObjectHook#order) كالمعتاد في الـ hooks الخاصة بـ Rolldown.
 
-## Conditional Application {#conditional-application}
+## التطبيق المشروط {#conditional-application}
 
-By default plugins are invoked for both serve and build. In cases where a plugin needs to be conditionally applied only during serve or build, use the `apply` property to only invoke them during `'build'` or `'serve'`:
+تُستدعى الـ plugins افتراضيًا في كل من التطوير (serve) والبناء (build). وإذا احتاج plugin إلى أن يُطبَّق بشرط في أحدهما فقط، فاستخدم الخاصية `apply` لاستدعائه أثناء `'build'` أو `'serve'` فقط:
 
 ```js
 function myPlugin() {
@@ -651,7 +651,7 @@ function myPlugin() {
 }
 ```
 
-A function can also be used for more precise control:
+ويمكن أيضًا استخدام دالة (function) للتحكم بدقة أكبر:
 
 ```js
 apply(config, { command }) {
@@ -660,19 +660,19 @@ apply(config, { command }) {
 }
 ```
 
-## Rolldown Plugin Compatibility {#rolldown-plugin-compatibility}
+## التوافق مع الـ plugins الخاصة بـ Rolldown {#rolldown-plugin-compatibility}
 
-A fair number of Rolldown / Rollup plugins will work directly as a Vite plugin (e.g. `@rollup/plugin-alias` or `@rollup/plugin-json`), but not all of them, since some plugin hooks do not make sense in an unbundled dev server context.
+يعمل عدد غير قليل من الـ plugins الخاصة بـ Rolldown / Rollup مباشرةً بوصفها plugins لـ Vite (مثل `@rollup/plugin-alias` أو `@rollup/plugin-json`)، لكن ليست كلها كذلك، لأن بعض الـ hooks لا معنى لها في سياق الـ dev server الذي يعمل دون bundling.
 
-In general, as long as a Rolldown / Rollup plugin fits the following criteria then it should just work as a Vite plugin:
+وبصورة عامة، يعمل plugin الخاص بـ Rolldown / Rollup كما هو بوصفه plugin لـ Vite ما دام يستوفي المعايير التالية:
 
-- It doesn't use the [`moduleParsed`](https://rolldown.rs/reference/Interface.Plugin#moduleparsed) hook.
-- It doesn't rely on the Rolldown specific options like [`transform.inject`](https://rolldown.rs/reference/InputOptions.transform#inject)
-- It doesn't have strong coupling between bundle-phase hooks and output-phase hooks.
+- لا يستخدم الـ hook المسمّى [`moduleParsed`](https://rolldown.rs/reference/Interface.Plugin#moduleparsed).
+- لا يعتمد على خيارات خاصة بـ Rolldown مثل [`transform.inject`](https://rolldown.rs/reference/InputOptions.transform#inject).
+- لا يوجد ترابط قوي بين hooks مرحلة الـ bundle وhooks مرحلة الإخراج (output).
 
-If a Rolldown / Rollup plugin only makes sense for the build phase, then it can be specified under `build.rolldownOptions.plugins` instead. It will work the same as a Vite plugin with `enforce: 'post'` and `apply: 'build'`.
+وإذا كان plugin الخاص بـ Rolldown / Rollup منطقيًا في مرحلة البناء فقط، فيمكن تحديده بدلًا من ذلك ضمن `build.rolldownOptions.plugins`. وسيعمل بالطريقة نفسها التي يعمل بها plugin لـ Vite فيه `enforce: 'post'` و`apply: 'build'`.
 
-You can also augment an existing Rolldown / Rollup plugin with Vite-only properties:
+ويمكنك أيضًا إضافة خصائص (property) خاصة بـ Vite إلى plugin قائم لـ Rolldown / Rollup:
 
 ```js [vite.config.js]
 import example from 'rolldown-plugin-example'
@@ -689,11 +689,11 @@ export default defineConfig({
 })
 ```
 
-## Path Normalization {#path-normalization}
+## توحيد صيغة المسارات {#path-normalization}
 
-Vite normalizes paths while resolving ids to use POSIX separators ( / ) while preserving the volume in Windows. On the other hand, Rollup keeps resolved paths untouched by default, so resolved ids have win32 separators ( \\ ) in Windows. However, Rollup plugins use a [`normalizePath` utility function](https://github.com/rollup/plugins/tree/master/packages/pluginutils#normalizepath) from `@rollup/pluginutils` internally, which converts separators to POSIX before performing comparisons. This means that when these plugins are used in Vite, the `include` and `exclude` config pattern and other similar paths against resolved ids comparisons work correctly.
+يوحّد Vite صيغة المسارات أثناء الـ resolve للمعرّفات (id) لتستخدم الفواصل POSIX ( / ) مع الإبقاء على اسم القرص (volume) في Windows. في المقابل، يترك Rollup المسارات بعد الـ resolve كما هي افتراضيًا، فتحمل المعرّفات بعد الـ resolve فواصل win32 ( \\ ) في Windows. غير أن الـ plugins الخاصة بـ Rollup تستخدم داخليًا [دالة `normalizePath` المساعدة](https://github.com/rollup/plugins/tree/master/packages/pluginutils#normalizepath) من `@rollup/pluginutils`، وهي تحوّل الفواصل إلى POSIX قبل إجراء المقارنات. ويعني هذا أنه عند استخدام هذه الـ plugins في Vite، تعمل بصورة صحيحة أنماط `include` و`exclude` في الإعدادات وغيرها من مقارنات المسارات بالمعرّفات بعد الـ resolve.
 
-So, for Vite plugins, when comparing paths against resolved ids it is important to first normalize the paths to use POSIX separators. An equivalent `normalizePath` utility function is exported from the `vite` module.
+لذلك، عند مقارنة المسارات بالمعرّفات بعد الـ resolve في الـ plugins الخاصة بـ Vite، من المهم أن توحّد صيغة المسارات أولًا لتستخدم فواصل POSIX. وتُصدَّر دالة (function) `normalizePath` المكافئة من الـ module المسمّى `vite`.
 
 ```js
 import { normalizePath } from 'vite'
@@ -702,15 +702,15 @@ normalizePath('foo\\bar') // 'foo/bar'
 normalizePath('foo/bar') // 'foo/bar'
 ```
 
-## Filtering, include/exclude pattern {#filtering-include-exclude-pattern}
+## التصفية ونمط include/exclude {#filtering-include-exclude-pattern}
 
-Vite exposes [`@rollup/pluginutils`'s `createFilter`](https://github.com/rollup/plugins/tree/master/packages/pluginutils#createfilter) function to encourage Vite specific plugins and integrations to use the standard include/exclude filtering pattern, which is also used in Vite core itself.
+يكشف Vite الدالة (function) [`createFilter` من `@rollup/pluginutils`](https://github.com/rollup/plugins/tree/master/packages/pluginutils#createfilter) لتشجيع الـ plugins وعمليات التكامل الخاصة بـ Vite على استخدام نمط (pattern) التصفية القياسي include/exclude، وهو النمط المستخدم أيضًا في الشيفرة الأساسية لـ Vite نفسه.
 
-### Hook Filters {#hook-filters}
+### فلاتر الـ hooks {#hook-filters}
 
-Rolldown introduced a [hook filter feature](https://rolldown.rs/apis/plugin-api/hook-filters) to reduce the communication overhead between the Rust and JavaScript runtimes. This feature allows plugins to specify patterns that determine when hooks should be called, improving performance by avoiding unnecessary hook invocations.
+قدّم Rolldown [ميزة فلاتر الـ hooks](https://rolldown.rs/apis/plugin-api/hook-filters) لتقليل العبء الإضافي (overhead) في التواصل بين بيئتي التشغيل (runtime) Rust وJavaScript. وتتيح هذه الميزة للـ plugins تحديد أنماط (pattern) تقرر متى تُستدعى الـ hooks، فيتحسن الأداء بتجنّب الاستدعاءات غير الضرورية.
 
-This is also supported by Rollup 4.38.0+ and Vite 6.3.0+. To make your plugin backward compatible with older versions, make sure to also run the filter inside the hook handlers.
+وهذه الميزة مدعومة أيضًا في Rollup 4.38.0 وما بعده وفي Vite 6.3.0 وما بعده. ولجعل الـ plugin متوافقًا مع الإصدارات الأقدم، احرص على تشغيل الفلتر أيضًا داخل معالجات (handler) الـ hooks.
 
 ```js
 export default function myPlugin() {
@@ -738,20 +738,20 @@ export default function myPlugin() {
 ```
 
 ::: tip
-[`@rolldown/pluginutils`](https://www.npmjs.com/package/@rolldown/pluginutils) exports some utilities for hook filters like `exactRegex` and `prefixRegex`. These are also re-exported from `rolldown/filter` for convenience.
+تصدّر الـ package [`@rolldown/pluginutils`](https://www.npmjs.com/package/@rolldown/pluginutils) بعض الأدوات المساعدة الخاصة بفلاتر الـ hooks مثل `exactRegex` و`prefixRegex`. ويُعاد تصديرها أيضًا من `rolldown/filter` للتسهيل.
 :::
 
-## Chunk Import Map Information {#chunk-import-map-information}
+## معلومات الـ import map للـ chunks {#chunk-import-map-information}
 
-:::info Experimental
+:::info تجريبي
 
-This feature is experimental and may change in the future.
+هذه الميزة تجريبية وقد تتغير مستقبلًا.
 
 :::
 
-When [`build.chunkImportMap`](/config/build-options#build-chunkimportmap) option is enabled, the import statements in the generated chunks will use a unique ID for each chunk instead of the file path.
+عند تفعيل الخيار [`build.chunkImportMap`](/config/build-options#build-chunkimportmap)، تستخدم عبارات الـ import في الـ chunks المولَّدة معرّفًا فريدًا لكل chunk بدلًا من مسار الملف.
 
-To get the mapping from the chunk ID to the file path, you can access the import map emitted to the bundle in the `generateBundle` hook or the `writeBundle` hook. The import map has the name specified by [`build.rolldownOptions.experimental.chunkImportMap.fileName`](https://rolldown.rs/reference/InputOptions.experimental#chunkimportmap) (defaults to `importmap.json`).
+وللحصول على التعيين من معرّف الـ chunk إلى مسار الملف، يمكنك الوصول إلى الـ import map المُصدَر ضمن الـ bundle في الـ hook المسمّى `generateBundle` أو `writeBundle`. ويحمل الـ import map الاسم المحدد في [`build.rolldownOptions.experimental.chunkImportMap.fileName`](https://rolldown.rs/reference/InputOptions.experimental#chunkimportmap) (والافتراضي `importmap.json`).
 
 ```ts
 function accessImportMap() {
@@ -779,13 +779,13 @@ function accessImportMap() {
 }
 ```
 
-## Client-server Communication {#client-server-communication}
+## التواصل بين العميل والخادم {#client-server-communication}
 
-Since Vite 2.9, we provide some utilities for plugins to help handle the communication with clients.
+منذ Vite 2.9، نوفّر بعض الأدوات المساعدة للـ plugins لتسهيل التواصل مع العملاء (client).
 
-### Server to Client {#server-to-client}
+### من الخادم إلى العميل {#server-to-client}
 
-On the plugin side, we could use `server.ws.send` to broadcast events to the client:
+في جهة الـ plugin، يمكننا استخدام `server.ws.send` لبث أحداث (event) إلى العميل:
 
 ```js [vite.config.js]
 export default defineConfig({
@@ -802,11 +802,11 @@ export default defineConfig({
 })
 ```
 
-::: tip NOTE
-We recommend **always prefixing** your event names to avoid collisions with other plugins.
+::: tip ملاحظة
+نوصي بأن **تبدأ دائمًا** أسماء أحداثك ببادئة (prefix) لتجنّب التعارض مع الـ plugins الأخرى.
 :::
 
-On the client side, use [`hot.on`](/guide/api-hmr.html#hot-on-event-cb) to listen to the events:
+وفي جهة العميل، استخدم [`hot.on`](/guide/api-hmr.html#hot-on-event-cb) للاستماع إلى الأحداث:
 
 ```ts twoslash
 import 'vite/client'
@@ -819,9 +819,9 @@ if (import.meta.hot) {
 }
 ```
 
-### Client to Server {#client-to-server}
+### من العميل إلى الخادم {#client-to-server}
 
-To send events from the client to the server, we can use [`hot.send`](/guide/api-hmr.html#hot-send-event-data):
+لإرسال أحداث (event) من العميل إلى الخادم، يمكننا استخدام [`hot.send`](/guide/api-hmr.html#hot-send-event-data):
 
 ```ts
 // client side
@@ -830,7 +830,7 @@ if (import.meta.hot) {
 }
 ```
 
-Then use `server.ws.on` and listen to the events on the server side:
+ثم استخدم `server.ws.on` للاستماع إلى الأحداث في جهة الخادم:
 
 ```js [vite.config.js]
 export default defineConfig({
@@ -849,12 +849,12 @@ export default defineConfig({
 })
 ```
 
-### TypeScript for Custom Events {#typescript-for-custom-events}
+### تحديد أنواع الأحداث المخصصة {#typescript-for-custom-events}
 
-Internally, vite infers the type of a payload from the `CustomEventMap` interface, it is possible to type custom events by extending the interface:
+يستنتج Vite داخليًا نوع الحمولة (payload) من الواجهة (interface) `CustomEventMap`، ويمكن تحديد أنواع الأحداث (event) المخصصة بتوسيع هذه الواجهة:
 
-:::tip Note
-Make sure to include the `.d.ts` extension when specifying TypeScript declaration files. Otherwise, TypeScript may not know which file the module is trying to extend.
+:::tip ملاحظة
+احرص على تضمين اللاحقة (suffix) `.d.ts` عند تحديد ملفات تعريفات TypeScript. وإلا فقد لا يعرف TypeScript أي ملف يحاول الـ module توسيعه.
 :::
 
 ```ts [events.d.ts]
@@ -868,7 +868,7 @@ declare module 'vite/types/customEvent.d.ts' {
 }
 ```
 
-This interface extension is utilized by `InferCustomEventPayload<T>` to infer the payload type for event `T`. For more information on how this interface is utilized, refer to the [HMR API Documentation](./api-hmr#hmr-api).
+تستخدم `InferCustomEventPayload<T>` هذا التوسيع للواجهة لاستنتاج نوع الحمولة للحدث `T`. ولمزيد من المعلومات عن كيفية استخدام هذه الواجهة، راجع [توثيق الـ HMR API](./api-hmr#hmr-api).
 
 ```ts twoslash
 import 'vite/client'
@@ -887,3 +887,4 @@ import.meta.hot?.on('unknown:event', (payload) => {
   // The type of payload will be any
 })
 ```
+

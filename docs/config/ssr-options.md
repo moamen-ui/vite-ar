@@ -1,62 +1,62 @@
-# SSR Options {#ssr-options}
+# خيارات الـ SSR {#ssr-options}
 
-Unless noted, the options in this section are applied to both dev and build.
+ما لم يُذكر خلاف ذلك، تُطبَّق الخيارات في هذا القسم على التطوير والبناء معًا.
 
 ## ssr.external {#ssr-external}
 
-- **Type:** `string[] | true`
-- **Related:** [SSR Externals](/guide/ssr#ssr-externals)
+- **النوع:** `string[] | true`
+- **ذو صلة:** [الـ externals في الـ SSR](/guide/ssr#ssr-externals)
 
-Externalize the given dependencies and their transitive dependencies for SSR. By default, all dependencies are externalized except for linked dependencies (for HMR). If you prefer to externalize the linked dependency, you can pass its name to this option.
+يعمل externalize للـ dependencies المحدَّدة وللـ dependencies المتفرعة عنها في الـ SSR. وافتراضيًا تُعامَل جميع الـ dependencies بهذه الطريقة باستثناء الـ linked dependencies (من أجل الـ HMR). وإذا أردت أن يعمل Vite externalize للـ linked dependency، فمرّر اسمها إلى هذا الخيار.
 
-If `true`, all dependencies including linked dependencies are externalized.
+وإذا كانت القيمة `true`، فسيعمل Vite externalize لجميع الـ dependencies، بما فيها الـ linked dependencies.
 
-Note that the explicitly listed dependencies (using `string[]` type) will always take priority if they're also listed in `ssr.noExternal` (using any type).
+لاحظ أن الـ dependencies المذكورة صراحةً (باستخدام النوع (type) `string[]`) لها الأولوية دائمًا إذا كانت مذكورة أيضًا في `ssr.noExternal` (بأي نوع).
 
 ## ssr.noExternal {#ssr-noexternal}
 
-- **Type:** `string | RegExp | (string | RegExp)[] | true`
-- **Related:** [SSR Externals](/guide/ssr#ssr-externals)
+- **النوع:** `string | RegExp | (string | RegExp)[] | true`
+- **ذو صلة:** [الـ externals في الـ SSR](/guide/ssr#ssr-externals)
 
-Prevent listed dependencies from being externalized for SSR, which they will get bundled in build. By default, only linked dependencies are not externalized (for HMR). If you prefer to externalize the linked dependency, you can pass its name to the `ssr.external` option.
+يمنع Vite من عمل externalize للـ dependencies المذكورة في الـ SSR، فيعمل لها bundle أثناء البناء. وافتراضيًا لا يعمل Vite externalize للـ linked dependencies وحدها (من أجل الـ HMR). وإذا أردت أن يعمل externalize للـ linked dependency، فمرّر اسمها إلى الخيار `ssr.external`.
 
-If `true`, no dependencies are externalized. However, dependencies explicitly listed in `ssr.external` (using `string[]` type) can take priority and still be externalized. If `ssr.target: 'node'` is set, Node.js built-ins will also be externalized by default.
+وإذا كانت القيمة `true`، فلن يعمل Vite externalize لأي dependency. لكن الـ dependencies المذكورة صراحةً في `ssr.external` (باستخدام النوع `string[]`) قد تكون لها الأولوية فيعمل لها externalize رغم ذلك. وإذا ضُبط `ssr.target: 'node'` فسيعمل Vite externalize أيضًا للـ modules المدمجة في Node.js افتراضيًا.
 
-Note that if both `ssr.noExternal: true` and `ssr.external: true` are configured, `ssr.noExternal` takes priority and no dependencies are externalized.
+لاحظ أنه إذا ضُبط `ssr.noExternal: true` و`ssr.external: true` معًا، فالأولوية لـ `ssr.noExternal`، ولن يعمل Vite externalize لأي dependency.
 
 ## ssr.target {#ssr-target}
 
-- **Type:** `'node' | 'webworker'`
-- **Default:** `node`
+- **النوع:** `'node' | 'webworker'`
+- **الافتراضي:** `node`
 
-Build target for the SSR server.
+الـ target الذي يُبنى له خادم (server) الـ SSR.
 
 ## ssr.resolve.conditions {#ssr-resolve-conditions}
 
-- **Type:** `string[]`
-- **Default:** `['module', 'node', 'development|production']` (`defaultServerConditions`) (`['module', 'browser', 'development|production']` (`defaultClientConditions`) for `ssr.target === 'webworker'`)
-- **Related:** [Resolve Conditions](./shared-options.md#resolve-conditions)
+- **النوع:** `string[]`
+- **الافتراضي:** `['module', 'node', 'development|production']` (`defaultServerConditions`) (و`['module', 'browser', 'development|production']` (`defaultClientConditions`) عندما `ssr.target === 'webworker'`)
+- **ذو صلة:** [شروط الـ resolve](./shared-options.md#resolve-conditions)
 
-These conditions are used in the plugin pipeline, and only affect non-externalized dependencies during the SSR build. Use `ssr.resolve.externalConditions` to affect externalized imports.
+تُستخدم هذه الشروط (conditions) في مسار الـ plugins، ولا تؤثر إلا في الـ dependencies التي لا يعمل لها Vite externalize أثناء بناء الـ SSR. أما للتأثير في الـ imports التي يعمل لها Vite externalize فاستخدم `ssr.resolve.externalConditions`.
 
 ## ssr.resolve.externalConditions {#ssr-resolve-externalconditions}
 
-- **Type:** `string[]`
-- **Default:** `['node', 'module-sync']`
+- **النوع:** `string[]`
+- **الافتراضي:** `['node', 'module-sync']`
 
-Conditions that are used during ssr import (including `ssrLoadModule`) of externalized direct dependencies (external dependencies imported by Vite).
+الشروط (conditions) المستخدمة أثناء import في الـ SSR (بما في ذلك `ssrLoadModule`) للـ dependencies المباشرة التي يعمل لها Vite externalize (أي الـ external dependencies التي يستوردها Vite).
 
 :::tip
 
-When using this option, make sure to run Node with [`--conditions` flag](https://nodejs.org/docs/latest/api/cli.html#-c-condition---conditionscondition) with the same values in both dev and build to get a consistent behavior.
+عند استخدام هذا الخيار، تأكد من تشغيل Node مع [الخيار `--conditions`](https://nodejs.org/docs/latest/api/cli.html#-c-condition---conditionscondition) بالقيم نفسها في التطوير والبناء، حتى يكون السلوك متسقًا.
 
-For example, when setting `['node', 'custom']`, you should run `NODE_OPTIONS='--conditions custom' vite` in dev and `NODE_OPTIONS="--conditions custom" node ./dist/server.js` after build.
+فمثلًا، عند ضبط `['node', 'custom']` يجب أن تشغّل `NODE_OPTIONS='--conditions custom' vite` في التطوير، وأن تشغّل `NODE_OPTIONS="--conditions custom" node ./dist/server.js` بعد البناء.
 
 :::
 
 ## ssr.resolve.mainFields {#ssr-resolve-mainfields}
 
-- **Type:** `string[]`
-- **Default:** `['module', 'jsnext:main', 'jsnext']`
+- **النوع:** `string[]`
+- **الافتراضي:** `['module', 'jsnext:main', 'jsnext']`
 
-List of fields in `package.json` to try when resolving a package's entry point. Note this takes lower precedence than conditional exports resolved from the `exports` field: if an entry point is successfully resolved from `exports`, the main field will be ignored. This setting only affects non-externalized dependencies.
+قائمة بالحقول في `package.json` التي تُجرَّب عند عمل resolve لـ entry point الخاص بالـ package. لاحظ أن أولويتها أدنى من الـ conditional exports في الحقل `exports`: فإذا نجح Vite في عمل resolve لـ entry point من `exports`، فسيُتجاهل الحقل الرئيسي (main). ولا يؤثر هذا الإعداد إلا في الـ dependencies التي لا يعمل لها Vite externalize.

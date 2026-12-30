@@ -1,46 +1,46 @@
-# Shared Options {#shared-options}
+# الخيارات المشتركة {#shared-options}
 
-Unless noted, the options in this section are applied to all dev, build, and preview.
+ما لم يُذكر خلاف ذلك، تُطبَّق الخيارات في هذا القسم على التطوير والبناء والمعاينة جميعًا.
 
 ## root {#root}
 
-- **Type:** `string`
-- **Default:** `process.cwd()`
+- **النوع:** `string`
+- **الافتراضي:** `process.cwd()`
 
-Project root directory (where `index.html` is located). Can be an absolute path, or a path relative to the current working directory.
+مجلد جذر المشروع (حيث يوجد `index.html`). يمكن أن يكون مسارًا مطلقًا (absolute)، أو مسارًا نسبيًا (relative) إلى مجلد العمل الحالي.
 
-See [Project Root](/guide/#index-html-and-project-root) for more details.
+لمزيد من التفاصيل، انظر [جذر المشروع](/guide/#index-html-and-project-root).
 
 ## base {#base}
 
-- **Type:** `string`
-- **Default:** `/`
-- **Related:** [`server.origin`](/config/server-options.md#server-origin)
+- **النوع:** `string`
+- **الافتراضي:** `/`
+- **ذو صلة:** [`server.origin`](/config/server-options.md#server-origin)
 
-Base public path when served in development or production. Valid values include:
+المسار الأساسي العام عند التقديم في التطوير أو الإنتاج. من القيم الصالحة:
 
-- Absolute URL pathname, e.g. `/foo/`
-- Full URL, e.g. `https://bar.com/foo/` (The origin part won't be used in development so the value is the same as `/foo/`)
-- Empty string or `./` (for embedded deployment)
+- مسار URL مطلق، مثل `/foo/`
+- URL كامل، مثل `https://bar.com/foo/` (لا يُستخدم جزء الـ origin في التطوير، فتكون القيمة مماثلة لـ `/foo/`)
+- سلسلة نصية (string) فارغة أو `./` (للنشر المضمّن)
 
-See [Public Base Path](/guide/build#public-base-path) for more details.
+لمزيد من التفاصيل، انظر [المسار الأساسي العام](/guide/build#public-base-path).
 
 ## mode {#mode}
 
-- **Type:** `string`
-- **Default:** `'development'` for serve, `'production'` for build
+- **النوع:** `string`
+- **الافتراضي:** `'development'` للـ serve، و`'production'` للـ build
 
-Specifying this in config will override the default mode for **both serve and build**. This value can also be overridden via the command line `--mode` option.
+تحديد هذا الخيار في الإعدادات يتجاوز الوضع الافتراضي لكلٍّ من **serve وbuild**. ويمكن أيضًا تجاوز هذه القيمة بالخيار `--mode` في سطر الأوامر.
 
-See [Env Variables and Modes](/guide/env-and-mode) for more details.
+لمزيد من التفاصيل، انظر [متغيرات البيئة والأوضاع](/guide/env-and-mode).
 
 ## input <NonInheritBadge /> {#input}
 
-- **Type:** `string | string[] | { [entryAlias: string]: string }`
+- **النوع:** `string | string[] | { [entryAlias: string]: string }`
 
-Entry points of your application, resolved relative to the project root. This works as the default value for [`build.rolldownOptions.input`](/config/build-options#build-rolldownoptions), [`build.lib.entry`](/config/build-options#build-lib), [`build.ssr`](/config/build-options#build-ssr) (if `true`), and [`optimizeDeps.entries`](/config/dep-optimization-options#optimizedeps-entries) when those are not set explicitly.
+الـ entry points الخاصة بتطبيقك، ويعمل Vite resolve لها نسبةً إلى جذر المشروع. وتعمل قيمةً افتراضية للخيارات [`build.rolldownOptions.input`](/config/build-options#build-rolldownoptions) و[`build.lib.entry`](/config/build-options#build-lib) و[`build.ssr`](/config/build-options#build-ssr) (إذا كانت `true`) و[`optimizeDeps.entries`](/config/dep-optimization-options#optimizedeps-entries) عندما لا تُحدَّد صراحةً.
 
-This is useful when your application does not use an `index.html` entry, so you only need to declare the entry once instead of repeating it across the options above.
+وهذا مفيد حين لا يستخدم تطبيقك entry من نوع `index.html`، فيكفيك تعريف الـ entry مرة واحدة بدلًا من تكراره في الخيارات المذكورة أعلاه.
 
 ```js twoslash [vite.config.js]
 import { defineConfig } from 'vite'
@@ -52,13 +52,13 @@ export default defineConfig({
 
 ## define {#define}
 
-- **Type:** `Record<string, any>`
+- **النوع:** `Record<string, any>`
 
-Define global constant replacements. Entries will be defined as globals during dev and statically replaced during build.
+يعرّف بدائل لثوابت (constant) عامة. تُعرَّف المدخلات كمتغيرات (variable) عامة أثناء التطوير، وتُستبدل بقيمها استبدالًا ثابتًا أثناء البناء.
 
-Vite uses [Oxc's define feature](https://oxc.rs/docs/guide/usage/transformer/global-variable-replacement#define) to perform replacements, so value expressions must be a string that contains a JSON-serializable value (null, boolean, number, string, array, or object) or a single identifier. For non-string values, Vite will automatically convert it to a string with `JSON.stringify`.
+يستخدم Vite [ميزة define في Oxc](https://oxc.rs/docs/guide/usage/transformer/global-variable-replacement#define) لإجراء الاستبدال، ولذلك يجب أن تكون عبارات القيم سلسلة نصية (string) تحتوي على قيمة قابلة للتسلسل إلى JSON (null أو boolean أو number أو string أو array أو object)، أو معرّفًا (identifier) واحدًا. أما القيم غير النصية فيحوّلها Vite تلقائيًا إلى سلسلة نصية بالدالة `JSON.stringify`.
 
-**Example:**
+**مثال:**
 
 ```js
 export default defineConfig({
@@ -69,10 +69,10 @@ export default defineConfig({
 })
 ```
 
-::: tip NOTE
-For TypeScript users, make sure to add the type declarations in the `vite-env.d.ts` file to get type checks and Intellisense.
+::: tip ملاحظة
+إذا كنت تستخدم TypeScript، فتأكد من إضافة تعريفات الأنواع (type declarations) في الملف `vite-env.d.ts` للحصول على فحص الأنواع والإكمال التلقائي (IntelliSense).
 
-Example:
+مثال:
 
 ```ts
 // vite-env.d.ts
@@ -83,48 +83,48 @@ declare const __APP_VERSION__: string
 
 ## plugins {#plugins}
 
-- **Type:** `(Plugin | Plugin[] | Promise<Plugin | Plugin[]>)[]`
+- **النوع:** `(Plugin | Plugin[] | Promise<Plugin | Plugin[]>)[]`
 
-Array of plugins to use. Falsy plugins are ignored and arrays of plugins are flattened. If a promise is returned, it would be resolved before running. See [Plugin API](/guide/api-plugin) for more details on Vite plugins.
+مصفوفة (array) الـ plugins المستخدمة. تُتجاهل الـ plugins ذات القيمة الخاطئة (falsy)، وتُسطَّح مصفوفات الـ plugins. وإذا أُرجع promise فسيُحلّ قبل التشغيل. لمزيد من التفاصيل عن الـ plugins الخاصة بـ Vite، انظر [الـ Plugin API](/guide/api-plugin).
 
 ## publicDir {#publicdir}
 
-- **Type:** `string | false`
-- **Default:** `"public"`
+- **النوع:** `string | false`
+- **الافتراضي:** `"public"`
 
-Directory to serve as plain static assets. Files in this directory are served at `/` during dev and copied to the root of `outDir` during build, and are always served or copied as-is without transform. The value can be either an absolute file system path or a path relative to project root.
+المجلد الذي تُقدَّم منه الـ assets الثابتة (static) العادية. تُقدَّم الملفات الموجودة فيه عند `/` أثناء التطوير، وتُنسخ إلى جذر `outDir` أثناء البناء، وتُقدَّم أو تُنسخ دائمًا كما هي دون تحويل. يمكن أن تكون القيمة مسارًا مطلقًا في نظام الملفات أو مسارًا نسبيًا إلى جذر المشروع.
 
-Defining `publicDir` as `false` disables this feature.
+وضبط `publicDir` على `false` يعطّل هذه الميزة.
 
-See [The `public` Directory](/guide/assets#the-public-directory) for more details.
+لمزيد من التفاصيل، انظر [المجلد `public`](/guide/assets#the-public-directory).
 
 ## cacheDir {#cachedir}
 
-- **Type:** `string`
-- **Default:** `"node_modules/.vite"`
+- **النوع:** `string`
+- **الافتراضي:** `"node_modules/.vite"`
 
-Directory to save cache files. Files in this directory are pre-bundled deps or some other cache files generated by vite, which can improve the performance. You can use `--force` flag or manually delete the directory to regenerate the cache files. The value can be either an absolute file system path or a path relative to project root. Default to `.vite` when no `package.json` is detected.
+المجلد الذي تُحفظ فيه ملفات الـ cache. تتكون الملفات فيه من الـ dependencies بعد الـ pre-bundling وبعض ملفات الـ cache الأخرى التي يولّدها Vite، وهي تحسّن الأداء. يمكنك استخدام الخيار `--force` أو حذف المجلد يدويًا لإعادة توليد ملفات الـ cache. يمكن أن تكون القيمة مسارًا مطلقًا في نظام الملفات أو مسارًا نسبيًا إلى جذر المشروع. وتكون القيمة الافتراضية `.vite` عند عدم العثور على ملف `package.json`.
 
 ## resolve.alias {#resolve-alias}
 
-- **Type:**
+- **النوع:**
   `Record<string, string> | Array<{ find: string | RegExp, replacement: string }>`
 
-Defines aliases used to replace values in `import` or `require` statements. This works similar to [`@rollup/plugin-alias`](https://github.com/rollup/plugins/tree/master/packages/alias).
+يعرّف الـ aliases المستخدمة لاستبدال القيم في عبارات `import` أو `require`. ويعمل بطريقة مشابهة لـ [`@rollup/plugin-alias`](https://github.com/rollup/plugins/tree/master/packages/alias).
 
-The order of the entries is important, in that the first defined rules are applied first.
+ترتيب المدخلات مهم، إذ تُطبَّق القواعد المعرّفة أولًا قبل غيرها.
 
-When aliasing to file system paths, always use absolute paths. Relative alias values will be used as-is and will not be resolved into file system paths.
+عند عمل alias إلى مسارات في نظام الملفات، استخدم دائمًا مسارات مطلقة. فقيم الـ alias النسبية تُستخدم كما هي ولا يعمل Vite resolve لها إلى مسارات في نظام الملفات.
 
-More advanced custom resolution can be achieved through [plugins](/guide/api-plugin).
+ويمكن تحقيق الـ resolution المخصص الأكثر تقدمًا عبر [الـ plugins](/guide/api-plugin).
 
-::: warning Using with SSR
-If you have configured aliases for [SSR externalized dependencies](/guide/ssr.md#ssr-externals), you may want to alias the actual `node_modules` packages. Both [Yarn](https://classic.yarnpkg.com/en/docs/cli/add/#toc-yarn-add-alias) and [pnpm](https://pnpm.io/aliases/) support aliasing via the `npm:` prefix.
+::: warning الاستخدام مع الـ SSR
+إذا ضبطت الـ aliases لـ [الـ dependencies التي يعمل الـ SSR externalize لها](/guide/ssr.md#ssr-externals)، فقد ترغب في عمل alias إلى الـ packages الفعلية في `node_modules`. يدعم كلٌّ من [Yarn](https://classic.yarnpkg.com/en/docs/cli/add/#toc-yarn-add-alias) و[pnpm](https://pnpm.io/aliases/) عمل الـ alias عبر البادئة (prefix) `npm:`.
 :::
 
-### Object Format (`Record<string, string>`) {#object-format-record-string-string}
+### صيغة الكائن (`Record<string, string>`) {#object-format-record-string-string}
 
-The Object format allows specifying aliases as a key, and the corresponding value as the actual import value. For example:
+تتيح صيغة الكائن (object) تحديد الـ alias على أنه مفتاح (key)، وقيمته المقابلة هي قيمة الـ import الفعلية. مثال:
 
 ```js
 resolve: {
@@ -135,9 +135,9 @@ resolve: {
 }
 ```
 
-### Array Format (`Array<{ find: string | RegExp, replacement: string }>`) {#array-format-array-find-string-regexp-replacement-string}
+### صيغة المصفوفة (`Array<{ find: string | RegExp, replacement: string }>`) {#array-format-array-find-string-regexp-replacement-string}
 
-The Array format allows specifying aliases as objects, which can be useful for complex key/value pairs.
+تتيح صيغة المصفوفة (array) تحديد الـ aliases في صورة كائنات (object)، وهذا مفيد للأزواج المعقدة من المفاتيح والقيم.
 
 ```js
 resolve: {
@@ -148,7 +148,7 @@ resolve: {
 }
 ```
 
-When `find` is a regular expression, the `replacement` can use [replacement patterns](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/String/replace#specifying_a_string_as_the_replacement), such as `$1`. For example, to remove extensions with another, a pattern like the following might be used:
+عندما تكون `find` تعبيرًا نمطيًا (regular expression)، يمكن أن تستخدم `replacement` [أنماط الاستبدال](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/String/replace#specifying_a_string_as_the_replacement) مثل `$1`. فمثلًا، لاستبدال امتداد بآخر يمكن استخدام نمط كالتالي:
 
 ```js
 { find:/^(.*)\.js$/, replacement: '$1.alias' }
@@ -156,22 +156,22 @@ When `find` is a regular expression, the `replacement` can use [replacement patt
 
 ## resolve.dedupe {#resolve-dedupe}
 
-- **Type:** `string[]`
+- **النوع:** `string[]`
 
-If you have duplicated copies of the same dependency in your app (likely due to hoisting or linked packages in monorepos), use this option to force Vite to always resolve listed dependencies to the same copy (from project root).
+إذا كان تطبيقك يحتوي على نسخ مكررة من الـ dependency نفسها (غالبًا بسبب الـ hoisting أو الـ linked packages في الـ monorepos)، فاستخدم هذا الخيار لإجبار Vite على عمل resolve دائمًا للـ dependencies المدرجة إلى النسخة نفسها (من جذر المشروع).
 
 :::warning SSR + ESM
-For SSR builds, deduplication does not work for ESM build outputs configured from `build.rolldownOptions.output`. A workaround is to use CJS build outputs until ESM has better plugin support for module loading.
+في عمليات بناء الـ SSR، لا يعمل إلغاء التكرار (deduplication) مع ناتج بناء ESM المضبوط عبر `build.rolldownOptions.output`. والحل البديل هو استخدام ناتج بناء CJS إلى أن يتحسن دعم الـ plugins لتحميل الـ modules في ESM.
 :::
 
 ## resolve.conditions <NonInheritBadge /> {#resolve-conditions}
 
-- **Type:** `string[]`
-- **Default:** `['module', 'browser', 'development|production']` (`defaultClientConditions`)
+- **النوع:** `string[]`
+- **الافتراضي:** `['module', 'browser', 'development|production']` (`defaultClientConditions`)
 
-Additional allowed conditions when resolving [Conditional Exports](https://nodejs.org/api/packages.html#packages_conditional_exports) from a package.
+شروط (conditions) إضافية مسموح بها عند عمل resolve لـ [Conditional Exports](https://nodejs.org/api/packages.html#packages_conditional_exports) من الـ package.
 
-A package with conditional exports may have the following `exports` field in its `package.json`:
+قد تحتوي الـ package ذات الـ conditional exports على الحقل `exports` التالي في ملف `package.json`:
 
 ```json
 {
@@ -184,46 +184,46 @@ A package with conditional exports may have the following `exports` field in its
 }
 ```
 
-Here, `import` and `require` are "conditions". Conditions can be nested and should be specified from most specific to least specific.
+هنا يمثّل `import` و`require` «شروطًا». ويمكن تداخل الشروط (nested)، ويجب تحديدها من الأكثر تخصيصًا إلى الأقل.
 
-`development|production` is a special value that is replaced with `production` or `development` depending on the value of `process.env.NODE_ENV`. It is replaced with `production` when `process.env.NODE_ENV === 'production'` and `development` otherwise.
+والقيمة `development|production` قيمة خاصة تُستبدل بـ `production` أو `development` بحسب قيمة `process.env.NODE_ENV`. فتُستبدل بـ `production` عندما يكون `process.env.NODE_ENV === 'production'`، وبـ `development` فيما عدا ذلك.
 
-Note that `import`, `require`, `default` conditions are always applied if the requirements are met.
+لاحظ أن الشروط `import` و`require` و`default` تُطبَّق دائمًا إذا تحققت متطلباتها.
 
-In addition, the `style` condition is applied when resolving style imports, e.g. `@import 'my-library'`. For some CSS pre-processors, their corresponding conditions are also applied, i.e. `sass` for Sass and `less` for Less.
+وبالإضافة إلى ذلك، يُطبَّق الشرط `style` عند عمل resolve لعبارات import الخاصة بالأنماط، مثل `@import 'my-library'`. وفي بعض معالجات CSS المسبقة تُطبَّق أيضًا الشروط المقابلة لها، أي `sass` لـ Sass و`less` لـ Less.
 
 ## resolve.mainFields <NonInheritBadge /> {#resolve-mainfields}
 
-- **Type:** `string[]`
-- **Default:** `['browser', 'module', 'jsnext:main', 'jsnext']` (`defaultClientMainFields`)
+- **النوع:** `string[]`
+- **الافتراضي:** `['browser', 'module', 'jsnext:main', 'jsnext']` (`defaultClientMainFields`)
 
-List of fields in `package.json` to try when resolving a package's entry point. Note this takes lower precedence than conditional exports resolved from the `exports` field: if an entry point is successfully resolved from `exports`, the main field will be ignored.
+قائمة الحقول في `package.json` التي تُجرَّب عند عمل resolve للـ entry point الخاص بالـ package. لاحظ أن أولويتها أقل من الـ conditional exports التي عمل Vite resolve لها من الحقل `exports`: فإذا نجح resolve للـ entry point من `exports`، فسيُتجاهل الحقل الرئيسي.
 
 ## resolve.extensions {#resolve-extensions}
 
-- **Type:** `string[]`
-- **Default:** `['.mjs', '.js', '.mts', '.ts', '.jsx', '.tsx', '.json']`
+- **النوع:** `string[]`
+- **الافتراضي:** `['.mjs', '.js', '.mts', '.ts', '.jsx', '.tsx', '.json']`
 
-List of file extensions to try for imports that omit extensions. Note it is **NOT** recommended to omit extensions for custom import types (e.g. `.vue`) since it can interfere with IDE and type support.
+قائمة امتدادات الملفات التي تُجرَّب في عبارات import التي تحذف الامتداد. لاحظ أنه **لا يُنصح** بحذف الامتدادات في أنواع الـ import المخصصة (مثل `.vue`) لأن ذلك قد يتعارض مع دعم الـ IDE والأنواع.
 
 ## resolve.preserveSymlinks {#resolve-preservesymlinks}
 
-- **Type:** `boolean`
-- **Default:** `false`
+- **النوع:** `boolean`
+- **الافتراضي:** `false`
 
-Enabling this setting causes vite to determine file identity by the original file path (i.e. the path without following symlinks) instead of the real file path (i.e. the path after following symlinks).
+يجعل تفعيل هذا الإعداد Vite يحدّد هوية الملف بمساره الأصلي (أي المسار دون اتباع الروابط الرمزية (symlink)) بدلًا من مساره الحقيقي (أي المسار بعد اتباع الروابط الرمزية).
 
-- **Related:** [esbuild#preserve-symlinks](https://esbuild.github.io/api/#preserve-symlinks), [webpack#resolve.symlinks
+- **ذو صلة:** [esbuild#preserve-symlinks](https://esbuild.github.io/api/#preserve-symlinks)، [webpack#resolve.symlinks
   ](https://webpack.js.org/configuration/resolve/#resolvesymlinks)
 
 ## resolve.tsconfigPaths {#resolve-tsconfigpaths}
 
-- **Type:** `boolean`
-- **Default:** `false`
+- **النوع:** `boolean`
+- **الافتراضي:** `false`
 
-Enables the tsconfig paths resolution feature. `paths` option in `tsconfig.json` will be used to resolve imports. See [Features](/guide/features.md#paths) for more details.
+يفعّل ميزة الـ resolution للمسارات المعرّفة في tsconfig. فيُستخدم الخيار `paths` في `tsconfig.json` لعمل resolve لعبارات الـ import. لمزيد من التفاصيل، انظر [الميزات](/guide/features.md#paths).
 
-`paths` only applies to a file matched by a `tsconfig.json` through its `files` or `include`. Non-JS extension files should be explicitly listed in them, since a bare `"src"` or `"**/*"` `include` only matches TS/JS extensions, aligning with TypeScript's behavior. For example, to use a `paths` alias inside a CSS file (such as `@import '@/foo.css'`), list those files in `files`, or add an explicit extension to `include`:
+ينطبق `paths` فقط على الملف الذي يطابقه `tsconfig.json` عبر `files` أو `include`. وينبغي إدراج الملفات ذات الامتدادات غير JS فيهما صراحةً، لأن `include` المكتوب بصيغة `"src"` أو `"**/*"` وحدها يطابق امتدادات TS/JS فقط، تماشيًا مع سلوك TypeScript. فمثلًا، لاستخدام alias من `paths` داخل ملف CSS (مثل `@import '@/foo.css'`)، أدرج تلك الملفات في `files`، أو أضف امتدادًا صريحًا إلى `include`:
 
 ```json [tsconfig.json]
 {
@@ -231,20 +231,20 @@ Enables the tsconfig paths resolution feature. `paths` option in `tsconfig.json`
 }
 ```
 
-::: warning Less is not supported
-`resolve.tsconfigPaths` does not apply inside `.less` files. Less only gives Vite the importing file's directory, not the file itself, so Vite cannot find the `tsconfig.json` that matches it. Use a relative path or [`resolve.alias`](#resolve-alias) for `@import` in Less.
+::: warning Less غير مدعوم
+لا ينطبق `resolve.tsconfigPaths` داخل ملفات `.less`. فـ Less يعطي Vite مجلد الملف المستورِد فقط وليس الملف نفسه، ولذلك لا يستطيع Vite العثور على `tsconfig.json` المطابق له. استخدم مسارًا نسبيًا أو [`resolve.alias`](#resolve-alias) مع `@import` في Less.
 :::
 
 ## html.cspNonce {#html-cspnonce}
 
-- **Type:** `string`
-- **Related:** [Content Security Policy (CSP)](/guide/features#content-security-policy-csp)
+- **النوع:** `string`
+- **ذو صلة:** [Content Security Policy (CSP)](/guide/features#content-security-policy-csp)
 
-A nonce value placeholder that will be used when generating script / style tags. Setting this value will also generate a meta tag with nonce value.
+عنصر نائب (placeholder) لقيمة nonce يُستخدم عند توليد وسوم (tag) الـ script والـ style. كما يؤدي ضبط هذه القيمة إلى توليد وسم meta يحمل قيمة الـ nonce.
 
 ## html.additionalAssetSources {#html-additionalassetsources}
 
-- **Type:** `Record<string, HtmlAssetSource>`
+- **النوع:** `Record<string, HtmlAssetSource>`
 
 ```ts
 interface HtmlAssetSource {
@@ -258,11 +258,11 @@ interface HtmlAssetSource {
 }
 ```
 
-Define additional HTML elements and attributes to be treated as asset sources. This extends the built-in list that includes standard elements like `<img src>`, `<video src>`, `<link href>`, etc.
+يعرّف عناصر (element) وسمات (attribute) HTML إضافية تُعامَل على أنها مصادر assets. ويوسّع هذا القائمة المدمجة التي تشمل العناصر القياسية مثل `<img src>` و`<video src>` و`<link href>` وغيرها.
 
-This is useful when using custom web components or non-standard attributes (like `data-*`) that reference assets.
+وهذا مفيد عند استخدام web components مخصصة أو سمات غير قياسية (مثل `data-*`) تشير إلى assets.
 
-**Example:**
+**مثال:**
 
 ```js
 export default defineConfig({
@@ -286,7 +286,7 @@ export default defineConfig({
 
 ## css.modules {#css-modules}
 
-- **Type:**
+- **النوع:**
   ```ts
   interface CSSModulesOptions {
     getJSON?: (
@@ -317,35 +317,35 @@ export default defineConfig({
   }
   ```
 
-Configure CSS modules behavior. The options are passed on to [postcss-modules](https://github.com/css-modules/postcss-modules).
+يضبط سلوك الـ CSS modules. وتُمرَّر الخيارات إلى [postcss-modules](https://github.com/css-modules/postcss-modules).
 
-This option doesn't have any effect when using [Lightning CSS](../guide/features.md#lightning-css). If enabled, [`css.lightningcss.cssModules`](https://lightningcss.dev/css-modules.html) should be used instead.
+لا يؤثر هذا الخيار عند استخدام [Lightning CSS](../guide/features.md#lightning-css). وإذا كان مفعّلًا، فينبغي استخدام [`css.lightningcss.cssModules`](https://lightningcss.dev/css-modules.html) بدلًا منه.
 
 ## css.postcss {#css-postcss}
 
-- **Type:** `string | (postcss.ProcessOptions & { plugins?: postcss.AcceptedPlugin[] })`
+- **النوع:** `string | (postcss.ProcessOptions & { plugins?: postcss.AcceptedPlugin[] })`
 
-Inline PostCSS config or a custom directory to search PostCSS config from (default is project root).
+إعدادات PostCSS مضمّنة (inline)، أو مجلد مخصص يُبحث فيه عن إعدادات PostCSS (الافتراضي هو جذر المشروع).
 
-For inline PostCSS config, it expects the same format as `postcss.config.js`. But for `plugins` property, only [array format](https://github.com/postcss/postcss-load-config/blob/main/README.md#array) can be used.
+بالنسبة لإعدادات PostCSS المضمّنة، يُتوقع أن تكون بالصيغة نفسها المستخدمة في `postcss.config.js`. لكن في الخاصية (property) `plugins` لا يمكن استخدام سوى [صيغة المصفوفة (array)](https://github.com/postcss/postcss-load-config/blob/main/README.md#array).
 
-The search is done using [postcss-load-config](https://github.com/postcss/postcss-load-config) and only the supported config file names are loaded. Config files outside the workspace root (or the [project root](/guide/#index-html-and-project-root) if no workspace is found) are not searched by default. You can specify a custom path outside of the root to load the specific config file instead if needed.
+يُجرى البحث باستخدام [postcss-load-config](https://github.com/postcss/postcss-load-config)، ولا تُحمَّل إلا أسماء ملفات الإعدادات المدعومة. ولا يُبحث افتراضيًا في ملفات الإعدادات الواقعة خارج جذر الـ workspace (أو [جذر المشروع](/guide/#index-html-and-project-root) إذا لم يُعثر على workspace). ويمكنك عند الحاجة تحديد مسار مخصص خارج الجذر لتحميل ملف إعدادات بعينه.
 
-Note if an inline config is provided, Vite will not search for other PostCSS config sources.
+لاحظ أنه إذا وُفّرت إعدادات مضمّنة فلن يبحث Vite عن أي مصادر أخرى لإعدادات PostCSS.
 
 ## css.preprocessorOptions {#css-preprocessoroptions}
 
-- **Type:** `Record<string, object>`
+- **النوع:** `Record<string, object>`
 
-Specify options to pass to CSS pre-processors. The file extensions are used as keys for the options. The supported options for each preprocessor can be found in their respective documentation:
+يحدّد الخيارات التي تُمرَّر إلى معالجات CSS المسبقة (pre-processors). وتُستخدم امتدادات الملفات مفاتيح (key) لهذه الخيارات. ويمكن الاطلاع على الخيارات المدعومة لكل معالج في توثيقه الخاص:
 
 - `sass`/`scss`:
-  - Uses `sass-embedded` if installed, otherwise uses `sass`. For the best performance, it's recommended to install the `sass-embedded` package.
-  - [Options](https://sass-lang.com/documentation/js-api/interfaces/stringoptions/)
-- `less`: [Options](https://lesscss.org/usage/#less-options).
-- `styl`/`stylus`: Only [`define`](https://stylus-lang.com/docs/js.html#define-name-node) is supported, which can be passed as an object.
+  - يستخدم `sass-embedded` إذا كان مثبّتًا، وإلا فيستخدم `sass`. وللحصول على أفضل أداء يُنصح بتثبيت الـ package المسمّى `sass-embedded`.
+  - [الخيارات](https://sass-lang.com/documentation/js-api/interfaces/stringoptions/)
+- `less`: [الخيارات](https://lesscss.org/usage/#less-options).
+- `styl`/`stylus`: يُدعم فقط الخيار [`define`](https://stylus-lang.com/docs/js.html#define-name-node)، ويمكن تمريره ككائن (object).
 
-**Example:**
+**مثال:**
 
 ```js
 export default defineConfig({
@@ -371,11 +371,11 @@ export default defineConfig({
 
 ### css.preprocessorOptions[extension].additionalData {#css-preprocessoroptions-extension-additionaldata}
 
-- **Type:** `string | ((source: string, filename: string) => (string | { content: string; map?: SourceMap }))`
+- **النوع:** `string | ((source: string, filename: string) => (string | { content: string; map?: SourceMap }))`
 
-This option can be used to inject extra code for each style content. Note that if you include actual styles and not just variables, those styles will be duplicated in the final bundle.
+يمكن استخدام هذا الخيار لحقن شيفرة إضافية في محتوى كل ملف أنماط. لاحظ أنه إذا أضفت أنماطًا فعلية وليس مجرد متغيرات، فستتكرر تلك الأنماط في الـ bundle النهائي.
 
-**Example:**
+**مثال:**
 
 ```js
 export default defineConfig({
@@ -389,45 +389,45 @@ export default defineConfig({
 })
 ```
 
-::: tip Importing files
-Since the same code is prepended to files in different directories, relative paths won't resolve correctly. Use absolute paths or [aliases](#resolve-alias) instead.
+::: tip استيراد الملفات
+بما أن الشيفرة نفسها تُضاف في مقدمة ملفات موجودة في مجلدات مختلفة، فلن يعمل Vite resolve للمسارات النسبية بشكل صحيح. استخدم بدلًا منها مسارات مطلقة أو [الـ aliases](#resolve-alias).
 :::
 
 ## css.preprocessorMaxWorkers {#css-preprocessormaxworkers}
 
-- **Type:** `number | true`
-- **Default:** `true`
+- **النوع:** `number | true`
+- **الافتراضي:** `true`
 
-Specifies the maximum number of threads CSS preprocessors can use. `true` means up to the number of CPUs minus 1. When set to `0`, Vite will not create any workers and will run the preprocessors in the main thread.
+يحدّد أقصى عدد من الخيوط (threads) التي يمكن لمعالجات CSS المسبقة استخدامها. وتعني `true` عدد أنوية المعالج (CPU) ناقص واحد كحد أقصى. وعند ضبطه على `0` لا ينشئ Vite أي workers ويشغّل المعالجات المسبقة في الخيط الرئيسي.
 
-Depending on the preprocessor options, Vite may run the preprocessors on the main thread even if this option is not set to `0`.
+وبحسب خيارات المعالج المسبق، قد يشغّل Vite المعالجات المسبقة في الخيط الرئيسي حتى لو لم يُضبط هذا الخيار على `0`.
 
 ## dev.sourcemap {#dev-sourcemap}
 
-- **Experimental:** [Give Feedback for `dev.sourcemap.css`](https://github.com/vitejs/vite/discussions/13845)
-- **Type:** `boolean | { js?: boolean; css?: boolean }`
-- **Default:** `{ js: true, css: false }`
+- **تجريبي:** [شاركنا ملاحظاتك عن `dev.sourcemap.css`](https://github.com/vitejs/vite/discussions/13845)
+- **النوع:** `boolean | { js?: boolean; css?: boolean }`
+- **الافتراضي:** `{ js: true, css: false }`
 
-Whether to enable sourcemaps during dev.
+يحدّد ما إذا كانت الـ source maps مفعّلة أثناء التطوير.
 
-Setting `dev.sourcemap` to `boolean` sets to both JS and CSS.
+وضبط `dev.sourcemap` على قيمة منطقية (boolean) يطبّقها على JS وCSS معًا.
 
 ## css.transformer {#css-transformer}
 
-- **Experimental:** [Give Feedback](https://github.com/vitejs/vite/discussions/13835)
-- **Type:** `'postcss' | 'lightningcss'`
-- **Default:** `'postcss'`
+- **تجريبي:** [شاركنا ملاحظاتك](https://github.com/vitejs/vite/discussions/13835)
+- **النوع:** `'postcss' | 'lightningcss'`
+- **الافتراضي:** `'postcss'`
 
-Selects the engine used for CSS processing. Check out [Lightning CSS](../guide/features.md#lightning-css) for more information.
+يحدّد المحرّك المستخدم في معالجة CSS. اطّلع على [Lightning CSS](../guide/features.md#lightning-css) لمزيد من المعلومات.
 
-::: info Duplicate `@import`s
-Note that postcss (postcss-import) has a different behavior with duplicated `@import` from browsers. See [postcss/postcss-import#462](https://github.com/postcss/postcss-import/issues/462).
+::: info عبارات `@import` المكررة
+لاحظ أن postcss (وتحديدًا postcss-import) يتعامل مع عبارات `@import` المكررة بطريقة تختلف عن المتصفحات. انظر [postcss/postcss-import#462](https://github.com/postcss/postcss-import/issues/462).
 :::
 
 ## css.lightningcss {#css-lightningcss}
 
-- **Experimental:** [Give Feedback](https://github.com/vitejs/vite/discussions/13835)
-- **Type:**
+- **تجريبي:** [شاركنا ملاحظاتك](https://github.com/vitejs/vite/discussions/13835)
+- **النوع:**
 
 ```js
 import type {
@@ -454,29 +454,29 @@ import type {
 }
 ```
 
-Configures Lightning CSS. Full transform options can be found in [the Lightning CSS repo](https://github.com/parcel-bundler/lightningcss/blob/master/node/index.d.ts).
+يضبط Lightning CSS. ويمكن الاطلاع على خيارات التحويل الكاملة في [مستودع Lightning CSS](https://github.com/parcel-bundler/lightningcss/blob/master/node/index.d.ts).
 
 ## json.namedExports {#json-namedexports}
 
-- **Type:** `boolean`
-- **Default:** `true`
+- **النوع:** `boolean`
+- **الافتراضي:** `true`
 
-Whether to support named imports from `.json` files.
+يحدّد ما إذا كان استيراد named imports من ملفات `.json` مدعومًا.
 
 ## json.stringify {#json-stringify}
 
-- **Type:** `boolean | 'auto'`
-- **Default:** `'auto'`
+- **النوع:** `boolean | 'auto'`
+- **الافتراضي:** `'auto'`
 
-If set to `true`, imported JSON will be transformed into `export default JSON.parse("...")` which is significantly more performant than Object literals, especially when the JSON file is large.
+إذا ضُبط على `true` فسيُحوَّل ملف JSON المستورد إلى `export default JSON.parse("...")`، وهو أسرع بكثير من الكائنات الحرفية (literal)، خاصة عندما يكون ملف JSON كبيرًا.
 
-If set to `'auto'`, the data will be stringified only if [the data is bigger than 10kB](https://v8.dev/blog/cost-of-javascript-2019#json:~:text=A%20good%20rule%20of%20thumb%20is%20to%20apply%20this%20technique%20for%20objects%20of%2010%20kB%20or%20larger).
+وإذا ضُبط على `'auto'` فلن تُحوَّل البيانات إلى سلسلة نصية (string) إلا إذا كان [حجمها أكبر من 10 كيلوبايت](https://v8.dev/blog/cost-of-javascript-2019#json:~:text=A%20good%20rule%20of%20thumb%20is%20to%20apply%20this%20technique%20for%20objects%20of%2010%20kB%20or%20larger).
 
 ## oxc {#oxc}
 
-- **Type:** `OxcOptions | false`
+- **النوع:** `OxcOptions | false`
 
-`OxcOptions` extends [Oxc Transformer's options](https://oxc.rs/docs/guide/usage/transformer). The most common use case is customizing JSX:
+يوسّع `OxcOptions` [خيارات Oxc Transformer](https://oxc.rs/docs/guide/usage/transformer). وأشيع حالات الاستخدام هي تخصيص JSX:
 
 ```js
 export default defineConfig({
@@ -490,9 +490,9 @@ export default defineConfig({
 })
 ```
 
-By default, transformation by Oxc is applied to `ts`, `jsx` and `tsx` files. You can customize this with `oxc.include` and `oxc.exclude`, which can be a regex, a [picomatch](https://github.com/micromatch/picomatch#globbing-features) pattern, or an array of either.
+افتراضيًا يُطبَّق التحويل بواسطة Oxc على ملفات `ts` و`jsx` و`tsx`. ويمكنك تخصيص ذلك بالخيارين `oxc.include` و`oxc.exclude`، ويمكن أن يكون كلٌّ منهما تعبيرًا نمطيًا (regex)، أو نمط [picomatch](https://github.com/micromatch/picomatch#globbing-features)، أو مصفوفة (array) من أيٍّ منهما.
 
-In addition, you can also use `oxc.jsxInject` to automatically inject JSX helper imports for every file transformed by Oxc:
+وبالإضافة إلى ذلك، يمكنك استخدام `oxc.jsxInject` لحقن import للـ JSX helpers تلقائيًا في كل ملف يحوّله Oxc:
 
 ```js
 export default defineConfig({
@@ -502,29 +502,29 @@ export default defineConfig({
 })
 ```
 
-Set to `false` to disable transformation by Oxc.
+اضبطه على `false` لتعطيل التحويل بواسطة Oxc.
 
 ## esbuild {#esbuild}
 
-- **Type:** `ESBuildOptions | false`
-- **Deprecated**
+- **النوع:** `ESBuildOptions | false`
+- **مهمل (deprecated)**
 
-This option is converted to `oxc` option internally. Use `oxc` option instead.
+يُحوَّل هذا الخيار داخليًا إلى الخيار `oxc`. استخدم الخيار `oxc` بدلًا منه.
 
 ## assetsInclude {#assetsinclude}
 
-- **Type:** `string | RegExp | (string | RegExp)[]`
-- **Related:** [Static Asset Handling](/guide/assets)
+- **النوع:** `string | RegExp | (string | RegExp)[]`
+- **ذو صلة:** [التعامل مع الـ assets الثابتة](/guide/assets)
 
-Specify additional [picomatch patterns](https://github.com/micromatch/picomatch#globbing-features) to be treated as static assets so that:
+يحدّد [أنماط picomatch](https://github.com/micromatch/picomatch#globbing-features) إضافية تُعامَل على أنها من الـ assets الثابتة (static)، بحيث:
 
-- They will be excluded from the plugin transform pipeline when referenced from HTML or directly requested over `fetch` or XHR.
+- تُستثنى من سلسلة تحويل الـ plugins عند الإشارة إليها من HTML أو طلبها مباشرةً عبر `fetch` أو XHR.
 
-- Importing them from JS will return their resolved URL string (this can be overwritten if you have a `enforce: 'pre'` plugin to handle the asset type differently).
+- يُرجع استيرادها من JS سلسلة نصية (string) تمثّل الـ URL الذي عمل Vite resolve له (يمكن تجاوز هذا السلوك إذا كان لديك plugin يستخدم `enforce: 'pre'` ليعالج نوع الـ asset بطريقة مختلفة).
 
-The built-in asset type list can be found [here](https://github.com/vitejs/vite/blob/main/packages/vite/src/node/constants.ts).
+ويمكن الاطلاع على قائمة أنواع الـ assets المدمجة [هنا](https://github.com/vitejs/vite/blob/main/packages/vite/src/node/constants.ts).
 
-**Example:**
+**مثال:**
 
 ```js
 export default defineConfig({
@@ -534,13 +534,13 @@ export default defineConfig({
 
 ## logLevel {#loglevel}
 
-- **Type:** `'info' | 'warn' | 'error' | 'silent'`
+- **النوع:** `'info' | 'warn' | 'error' | 'silent'`
 
-Adjust console output verbosity. Default is `'info'`.
+يضبط مدى تفصيل المخرجات في الطرفية. والقيمة الافتراضية هي `'info'`.
 
 ## customLogger {#customlogger}
 
-- **Type:**
+- **النوع:**
   ```ts
   interface Logger {
     info(msg: string, options?: LogOptions): void
@@ -553,7 +553,7 @@ Adjust console output verbosity. Default is `'info'`.
   }
   ```
 
-Use a custom logger to log messages. You can use Vite's `createLogger` API to get the default logger and customize it to, for example, change the message or filter out certain warnings.
+يستخدم logger مخصصًا لتسجيل الرسائل. ويمكنك استخدام الـ API المسمّى `createLogger` في Vite للحصول على الـ logger الافتراضي وتخصيصه، مثلًا لتغيير الرسالة أو لتصفية بعض التحذيرات.
 
 ```ts twoslash
 import { createLogger, defineConfig } from 'vite'
@@ -574,31 +574,31 @@ export default defineConfig({
 
 ## clearScreen {#clearscreen}
 
-- **Type:** `boolean`
-- **Default:** `true`
+- **النوع:** `boolean`
+- **الافتراضي:** `true`
 
-Set to `false` to prevent Vite from clearing the terminal screen when logging certain messages. Via command line, use `--clearScreen false`.
+اضبطه على `false` لمنع Vite من مسح شاشة الطرفية عند تسجيل بعض الرسائل. وفي سطر الأوامر استخدم `--clearScreen false`.
 
 ## envDir {#envdir}
 
-- **Type:** `string | false`
-- **Default:** `root`
+- **النوع:** `string | false`
+- **الافتراضي:** `root`
 
-The directory from which `.env` files are loaded. Can be an absolute path, or a path relative to the project root. `false` will disable the `.env` file loading.
+المجلد الذي تُحمَّل منه ملفات `.env`. يمكن أن يكون مسارًا مطلقًا أو مسارًا نسبيًا إلى جذر المشروع. وضبطه على `false` يعطّل تحميل ملفات `.env`.
 
-See [here](/guide/env-and-mode#env-files) for more about environment files.
+لمزيد من المعلومات عن ملفات البيئة، انظر [هنا](/guide/env-and-mode#env-files).
 
 ## envPrefix {#envprefix}
 
-- **Type:** `string | string[]`
-- **Default:** `VITE_`
+- **النوع:** `string | string[]`
+- **الافتراضي:** `VITE_`
 
-Env variables starting with `envPrefix` will be exposed to your client source code via `import.meta.env`.
+تُتاح متغيرات البيئة (environment variable) التي تبدأ بـ `envPrefix` للشيفرة المصدرية في جهة العميل عبر `import.meta.env`.
 
-:::warning SECURITY NOTES
-`envPrefix` should not be set as `''`, which will expose all your env variables and cause unexpected leaking of sensitive information. Vite will throw an error when detecting `''`.
+:::warning ملاحظات أمنية
+يجب ألا تُضبط `envPrefix` على `''`، لأن ذلك يكشف جميع متغيرات البيئة لديك ويتسبب في تسرّب غير متوقع لمعلومات حساسة. وسيرمي Vite خطأ عند اكتشاف `''`.
 
-If you would like to expose an unprefixed variable, you can use [define](#define) to expose it:
+وإذا أردت إتاحة متغير (variable) لا يبدأ بالبادئة، فيمكنك استخدام [define](#define) لإتاحته:
 
 ```js
 define: {
@@ -610,29 +610,29 @@ define: {
 
 ## appType {#apptype}
 
-- **Type:** `'spa' | 'mpa' | 'custom'`
-- **Default:** `'spa'`
+- **النوع:** `'spa' | 'mpa' | 'custom'`
+- **الافتراضي:** `'spa'`
 
-Whether your application is a Single Page Application (SPA), a [Multi Page Application (MPA)](../guide/build#multi-page-app), or Custom Application (SSR and frameworks with custom HTML handling):
+يحدّد ما إذا كان تطبيقك تطبيق صفحة واحدة (Single Page Application أو SPA)، أو [تطبيقًا متعدد الصفحات (Multi Page Application أو MPA)](../guide/build#multi-page-app)، أو تطبيقًا مخصصًا (Custom Application، ويشمل الـ SSR وأطر العمل (framework) التي تعالج HTML بطريقة مخصصة):
 
-- `'spa'`: include HTML middlewares and use SPA fallback. Configure [sirv](https://github.com/lukeed/sirv) with `single: true` in preview
-- `'mpa'`: include HTML middlewares
-- `'custom'`: don't include HTML middlewares
+- `'spa'`: تضمين الـ middlewares الخاصة بـ HTML واستخدام SPA fallback. ويُضبط [sirv](https://github.com/lukeed/sirv) بالخيار `single: true` في المعاينة
+- `'mpa'`: تضمين الـ middlewares الخاصة بـ HTML
+- `'custom'`: عدم تضمين الـ middlewares الخاصة بـ HTML
 
-Learn more in Vite's [SSR guide](/guide/ssr#vite-cli). Related: [`server.middlewareMode`](./server-options#server-middlewaremode).
+لمزيد من المعلومات، انظر [دليل الـ SSR](/guide/ssr#vite-cli) في Vite. ذو صلة: [`server.middlewareMode`](./server-options#server-middlewaremode).
 
 ## devtools {#devtools}
 
-- **Experimental:** [Give Feedback](https://github.com/vitejs/devtools/discussions)
-- **Type:** `boolean` | `DevToolsConfig`
-- **Default:** `false`
+- **تجريبي:** [شاركنا ملاحظاتك](https://github.com/vitejs/devtools/discussions)
+- **النوع:** `boolean` | `DevToolsConfig`
+- **الافتراضي:** `false`
 
-Enable devtools integration for inspecting the dev server and analyzing builds.
-Ensure that `@vitejs/devtools` is installed as a dependency. Install `@vitejs/devtools-vite` to inspect the Vite dev server and `@vitejs/devtools-rolldown` to enable build analysis. DevTools runs for both `serve` and `build` by default; use `apply` to limit it to either command.
+يفعّل تكامل devtools لفحص الـ dev server وتحليل عمليات البناء.
+تأكد من تثبيت `@vitejs/devtools` على أنه dependency. ثبّت `@vitejs/devtools-vite` لفحص الـ dev server الخاص بـ Vite، و`@vitejs/devtools-rolldown` لتفعيل تحليل البناء. ويعمل DevTools افتراضيًا مع كلٍّ من `serve` و`build`؛ استخدم `apply` لقصره على أحدهما.
 
-Plugin `config` hooks cannot change the `devtools` option. Set it in the user config instead.
+لا يمكن للـ hooks المسمّاة `config` في الـ plugins تغيير الخيار `devtools`. اضبطه في إعدادات المستخدم بدلًا من ذلك.
 
-When installed, `@vitejs/devtools` provides the type definitions for this option:
+عند تثبيته، يوفّر `@vitejs/devtools` تعريفات الأنواع الخاصة بهذا الخيار:
 
 ```ts
 import { defineConfig } from 'vite'
@@ -644,27 +644,27 @@ export default defineConfig({
 })
 ```
 
-See [Vite DevTools](https://github.com/vitejs/devtools) for more details.
+لمزيد من التفاصيل، انظر [Vite DevTools](https://github.com/vitejs/devtools).
 
 ## tsconfig {#tsconfig}
 
-- **Type:** `string`
+- **النوع:** `string`
 
-Path to the TypeScript configuration file used by Vite. Relative paths are resolved from the project [`root`](#root).
+مسار ملف إعدادات TypeScript الذي يستخدمه Vite. يعمل Vite resolve للمسارات النسبية انطلاقًا من [جذر المشروع (`root`)](#root).
 
-When this option is not set, Vite discovers the closest matching `tsconfig.json` for each file. See [TypeScript Compiler Options](/guide/features#typescript-compiler-options) for more details.
+عندما لا يُضبط هذا الخيار، يكتشف Vite أقرب `tsconfig.json` مطابق لكل ملف. لمزيد من التفاصيل، انظر [خيارات مصرّف TypeScript](/guide/features#typescript-compiler-options).
 
-::: warning Prefer automatic discovery
-Setting this option is discouraged because it overrides Vite's per-file tsconfig discovery which is aligned with TypeScript language server. Prefer placing a `tsconfig.json` near the files it configures and using TypeScript [`references`](https://www.typescriptlang.org/tsconfig/#references) for multi-project setups.
+::: warning يُفضَّل الاكتشاف التلقائي
+لا يُنصح بضبط هذا الخيار لأنه يتجاوز اكتشاف Vite لملف tsconfig الخاص بكل ملف، وهو اكتشاف متوافق مع خادم لغة TypeScript. والأفضل وضع `tsconfig.json` بالقرب من الملفات التي يضبطها واستخدام [`references`](https://www.typescriptlang.org/tsconfig/#references) في TypeScript للمشاريع المتعددة.
 
-If the goal is to remap imports, prefer [`resolve.alias`](#resolve-alias) or the `imports` and `exports` fields in `package.json` instead of selecting a tsconfig solely for [`compilerOptions.paths`](https://www.typescriptlang.org/tsconfig/#paths). Use this option only when automatic discovery cannot identify the intended configuration.
+وإذا كان الهدف إعادة توجيه عبارات الـ import، ففضّل استخدام [`resolve.alias`](#resolve-alias) أو الحقلين `imports` و`exports` في `package.json` بدلًا من اختيار tsconfig لمجرد الاستفادة من [`compilerOptions.paths`](https://www.typescriptlang.org/tsconfig/#paths). ولا تستخدم هذا الخيار إلا إذا تعذّر على الاكتشاف التلقائي تحديد الإعدادات المقصودة.
 :::
 
 ## future {#future}
 
-- **Type:** `Record<string, 'warn' | undefined>`
-- **Related:** [Breaking Changes](/changes/)
+- **النوع:** `Record<string, 'warn' | undefined>`
+- **ذو صلة:** [التغييرات الكاسرة](/changes/)
 
-Enable future breaking changes to prepare for a smooth migration to the next major version of Vite. The list may be updated, added, or removed at any time as new features are developed.
+يفعّل تغييرات كاسرة (breaking change) مستقبلية للتحضير لـ migration سلسة إلى الإصدار major التالي من Vite. وقد تُحدَّث القائمة أو تُضاف إليها عناصر أو تُحذف منها في أي وقت مع تطوير ميزات جديدة.
 
-See the [Breaking Changes](/changes/) page for details of the possible options.
+انظر صفحة [التغييرات الكاسرة](/changes/) لتفاصيل الخيارات الممكنة.

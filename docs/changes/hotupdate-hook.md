@@ -1,20 +1,20 @@
-# HMR `hotUpdate` Plugin Hook {#hmr-hotupdate-plugin-hook}
+# الـ plugin hook المسمّى `hotUpdate` للـ HMR {#hmr-hotupdate-plugin-hook}
 
-::: tip Feedback
-Give us feedback at [Environment API feedback discussion](https://github.com/vitejs/vite/discussions/16358)
+::: tip ملاحظاتكم
+شاركنا ملاحظاتك في [نقاش ملاحظات الـ Environment API](https://github.com/vitejs/vite/discussions/16358)
 :::
 
-We're planning to deprecate the `handleHotUpdate` plugin hook in favor of [`hotUpdate` hook](/guide/api-environment-plugins#the-hotupdate-hook) to be [Environment API](/guide/api-environment.md) aware, and handle additional watch events with `create` and `delete`.
+نخطط لإهمال الـ plugin hook المسمّى `handleHotUpdate` لصالح [الـ hook المسمّى `hotUpdate`](/guide/api-environment-plugins#the-hotupdate-hook)، ليكون مدركًا للـ [Environment API](/guide/api-environment.md) ويعالج أحداث (event) المراقبة الإضافية `create` و`delete`.
 
-Affected scope: `Vite Plugin Authors`
+**نطاق التأثير:** `Vite Plugin Authors`
 
-::: warning Future Deprecation
-`hotUpdate` was first introduced in `v6.0`. The deprecation of `handleHotUpdate` is planned for a future major. We don't recommend moving away from `handleHotUpdate` yet. If you want to experiment and give us feedback, you can use the `future.removePluginHookHandleHotUpdate` to `"warn"` in your vite config.
+::: warning إهمال مستقبلي
+أُضيف `hotUpdate` أول مرة في `v6.0`. ويُخطَّط لإهمال `handleHotUpdate` في إصدار major قادم. لا ننصح بالتخلي عن `handleHotUpdate` الآن. وإذا أردت التجربة ومشاركتنا ملاحظاتك، فاضبط `future.removePluginHookHandleHotUpdate` على `"warn"` في إعدادات Vite.
 :::
 
-## Motivation {#motivation}
+## الدافع {#motivation}
 
-The [`handleHotUpdate` hook](/guide/api-plugin.md#handlehotupdate) allows to perform custom HMR update handling. A list of modules to be updated is passed in the `HmrContext`.
+يتيح [الـ hook المسمّى `handleHotUpdate`](/guide/api-plugin.md#handlehotupdate) تنفيذ معالجة مخصصة لتحديثات الـ HMR، وتُمرَّر إليه قائمة بالـ modules المراد تحديثها داخل `HmrContext`.
 
 ```ts
 interface HmrContext {
@@ -26,9 +26,9 @@ interface HmrContext {
 }
 ```
 
-This hook is called once for all environments, and the passed modules have mixed information from the Client and SSR environments only. Once frameworks move to custom environments, a new hook that is called for each of them is needed.
+يُستدعى هذا الـ hook مرة واحدة لكل البيئات (environment)، وتحمل الـ modules الممرّرة إليه معلومات مختلطة من بيئتَي client وSSR فقط. وعندما تنتقل أطر العمل (framework) إلى بيئات مخصصة، تظهر الحاجة إلى hook جديد يُستدعى لكل بيئة على حدة.
 
-The new `hotUpdate` hook works in the same way as `handleHotUpdate` but it is called for each environment and receives a new `HotUpdateOptions` instance:
+يعمل الـ hook الجديد `hotUpdate` بالطريقة نفسها التي يعمل بها `handleHotUpdate`، لكنه يُستدعى لكل بيئة ويستقبل نسخة (instance) جديدة من `HotUpdateOptions`:
 
 ```ts
 interface HotUpdateOptions {
@@ -41,13 +41,13 @@ interface HotUpdateOptions {
 }
 ```
 
-The current dev environment can be accessed like in other Plugin hooks with `this.environment`. The `modules` list will now be module nodes from the current environment only. Each environment update can define different update strategies.
+ويمكن الوصول إلى بيئة التطوير الحالية عبر `this.environment` كما في بقية الـ plugin hooks. وستكون قائمة `modules` الآن مكوّنة من عقد (node) الـ modules في البيئة الحالية فقط. ويمكن لكل بيئة أن تحدد استراتيجية تحديث مختلفة.
 
-This hook is also now called for additional watch events and not only for `'update'`. Use `type` to differentiate between them.
+كما يُستدعى هذا الـ hook الآن مع أحداث (event) المراقبة الإضافية، لا مع `'update'` وحدها. استخدم `type` للتمييز بينها.
 
-## Migration Guide {#migration-guide}
+## دليل الـ migration {#migration-guide}
 
-Filter and narrow down the affected module list so that the HMR is more accurate.
+صفِّ قائمة الـ modules المتأثرة وضيّقها لتصبح الـ HMR أدق.
 
 ```js
 handleHotUpdate({ modules }) {
@@ -61,7 +61,7 @@ hotUpdate({ modules }) {
 }
 ```
 
-Return an empty array and perform a full reload:
+أرجِع مصفوفة (array) فارغة ونفّذ إعادة تحميل الصفحة كاملة:
 
 ```js
 handleHotUpdate({ server, modules, timestamp }) {
@@ -97,7 +97,7 @@ hotUpdate({ modules, timestamp }) {
 }
 ```
 
-Return an empty array and perform complete custom HMR handling by sending custom events to the client:
+أرجِع مصفوفة فارغة ونفّذ معالجة HMR مخصصة بالكامل بإرسال أحداث (event) مخصصة إلى العميل (client):
 
 ```js
 handleHotUpdate({ server }) {

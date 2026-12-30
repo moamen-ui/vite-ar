@@ -1,5 +1,5 @@
 ---
-title: Announcing Vite 2.0
+title: الإعلان عن Vite 2.0
 author:
   - name: The Vite Team
 sidebar: false
@@ -10,75 +10,75 @@ head:
       content: website
   - - meta
     - property: og:title
-      content: Announcing Vite 2.0
+      content: الإعلان عن Vite 2.0
   - - meta
     - property: og:url
       content: https://moamen-ui.github.io/vite-ar/blog/announcing-vite2
   - - meta
     - property: og:description
-      content: Vite 2 Release Announcement
+      content: إعلان إصدار Vite 2
 ---
 
-# Announcing Vite 2.0 {#announcing-vite-2-0}
+# الإعلان عن Vite 2.0 {#announcing-vite-2-0}
 
-_February 16, 2021_ - Check out the [Vite 3.0 announcement](./announcing-vite3.md)
+_16 فبراير 2021_ - اطّلع على [الإعلان عن Vite 3.0](./announcing-vite3.md)
 
 <p style="text-align:center">
   <img src="/logo.svg" style="height:200px">
 </p>
 
-Today we are excited to announce the official release of Vite 2.0!
+يسعدنا اليوم أن نعلن عن الإصدار الرسمي من Vite 2.0!
 
-Vite (French word for "fast", pronounced `/vit/`) is a new kind of build tool for frontend web development. Think a pre-configured dev server + bundler combo, but leaner and faster. It leverages browser's [native ES modules](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide/Modules) support and tools written in compile-to-native languages like [esbuild](https://esbuild.github.io/) to deliver a snappy and modern development experience.
+Vite (كلمة فرنسية تعني «سريع»، وتُنطق `/vit/`) نوع جديد من أدوات البناء لتطوير الـ frontend للويب. تخيّل مزيجًا جاهزًا من dev server وbundler، لكنه أخف وأسرع. فهو يستفيد من دعم المتصفح لـ [native ES modules](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide/Modules) ومن أدوات مكتوبة بلغات تُصرَّف إلى شيفرة native مثل [esbuild](https://esbuild.github.io/) ليقدّم تجربة تطوير سريعة الاستجابة وحديثة.
 
-To get a sense of how fast Vite is, check out [this video comparison](https://twitter.com/amasad/status/1355379680275128321) of booting up a React application on Repl.it using Vite vs. `create-react-app` (CRA).
+لتكوّن فكرة عن سرعة Vite، شاهد [هذه المقارنة المصوّرة](https://twitter.com/amasad/status/1355379680275128321) لتشغيل تطبيق React على Repl.it باستخدام Vite مقابل `create-react-app` (CRA).
 
-If you've never heard of Vite before and would love to learn more about it, check out [the rationale behind the project](https://vite.dev/guide/why.html). If you are interested in how Vite differs from other similar tools, check out the [comparisons](https://v5.vite.dev/guide/comparisons.html).
+وإن لم تسمع بـ Vite من قبل وتريد معرفة المزيد عنه، فاطّلع على [المبررات وراء المشروع](https://vite.dev/guide/why.html). وإن كنت مهتمًا بما يميز Vite عن الأدوات المشابهة، فاطّلع على [المقارنات](https://v5.vite.dev/guide/comparisons.html).
 
-## What's New in 2.0 {#what-s-new-in-2-0}
+## الجديد في 2.0 {#what-s-new-in-2-0}
 
-Since we decided to completely refactor the internals before 1.0 got out of RC, this is in fact the first stable release of Vite. That said, Vite 2.0 brings about many big improvements over its previous incarnation:
+بما أننا قررنا إعادة هيكلة الأجزاء الداخلية بالكامل قبل أن يخرج 1.0 من مرحلة الـ RC، فهذا في الحقيقة أول إصدار مستقر من Vite. ومع ذلك يحمل Vite 2.0 تحسينات كبيرة كثيرة مقارنةً بنسخته السابقة:
 
-### Framework Agnostic Core {#framework-agnostic-core}
+### نواة مستقلة عن أطر العمل {#framework-agnostic-core}
 
-The original idea of Vite started as a [hacky prototype that serves Vue single-file components over native ESM](https://github.com/vuejs/vue-dev-server). Vite 1 was a continuation of that idea with HMR implemented on top.
+بدأت فكرة Vite الأولى [نموذجًا أوليًا مرتجلًا يقدّم single-file components في Vue عبر native ESM](https://github.com/vuejs/vue-dev-server). وكان Vite 1 امتدادًا لتلك الفكرة مع إضافة الـ HMR فوقها.
 
-Vite 2.0 takes what we learned along the way and is redesigned from scratch with a more robust internal architecture. It is now completely framework agnostic, and all framework-specific support is delegated to plugins. There are now [official templates for Vue, React, Preact, Lit Element](https://github.com/vitejs/vite/tree/main/packages/create-vite), and ongoing community efforts for Svelte integration.
+يستفيد Vite 2.0 مما تعلمناه في الطريق، وقد أُعيد تصميمه من الصفر ببنية داخلية أكثر متانة. وهو الآن مستقل تمامًا عن أطر العمل (framework)، ويُفوَّض كل دعم خاص بإطار عمل إلى الـ plugins. وتوجد الآن قوالب (template) رسمية [لـ Vue وReact وPreact وLit Element](https://github.com/vitejs/vite/tree/main/packages/create-vite)، وجهود جارية من المجتمع لدمج Svelte.
 
-### New Plugin Format and API {#new-plugin-format-and-api}
+### صيغة جديدة للـ plugins وAPI جديد {#new-plugin-format-and-api}
 
-Inspired by [WMR](https://github.com/preactjs/wmr), the new plugin system extends Rollup's plugin interface and is [compatible with many Rollup plugins](https://vite-rollup-plugins.patak.dev/) out of the box. Plugins can use Rollup-compatible hooks, with additional Vite-specific hooks and properties to adjust Vite-only behavior (e.g. differentiating dev vs. build or custom handling of HMR).
+استلهامًا من [WMR](https://github.com/preactjs/wmr)، يوسّع نظام الـ plugins الجديد واجهة (interface) الـ plugins في Rollup، وهو [متوافق مع كثير من plugins الخاصة بـ Rollup](https://vite-rollup-plugins.patak.dev/) دون إعداد. ويمكن للـ plugins استخدام hooks متوافقة مع Rollup، إضافةً إلى hooks وخصائص (property) خاصة بـ Vite لتعديل السلوك الخاص بـ Vite وحده (مثل التمييز بين التطوير والبناء أو المعالجة المخصصة للـ HMR).
 
-The [programmatic API](https://vite.dev/guide/api-javascript.html) has also been greatly improved to facilitate higher level tools / frameworks built on top of Vite.
+وحُسّن [الـ API البرمجي](https://vite.dev/guide/api-javascript.html) كثيرًا أيضًا لتسهيل بناء أدوات وأطر عمل (framework) عالية المستوى فوق Vite.
 
-### esbuild Powered Dep Pre-Bundling {#esbuild-powered-dep-pre-bundling}
+### الـ pre-bundling للـ dependencies المدعوم بـ esbuild {#esbuild-powered-dep-pre-bundling}
 
-Since Vite is a native ESM dev server, it pre-bundles dependencies to reduce the number browser requests and handle CommonJS to ESM conversion. Previously Vite did this using Rollup, and in 2.0 it now uses `esbuild` which results in 10-100x faster dependency pre-bundling. As a reference, cold-booting a test app with heavy dependencies like React Material UI previously took 28 seconds on an M1-powered MacBook Pro and now takes ~1.5 seconds. Expect similar improvements if you are switching from a traditional bundler based setup.
+بما أن Vite هو dev server يعتمد native ESM، فإنه يعمل pre-bundle للـ dependencies لتقليل عدد طلبات (request) المتصفح ولتحويل CommonJS إلى ESM. وكان Vite يفعل ذلك سابقًا باستخدام Rollup، أما في 2.0 فيستخدم `esbuild`، مما يجعل الـ pre-bundling للـ dependencies أسرع بما بين 10 و100 ضعف. وللمقارنة، كان تشغيل تطبيق تجريبي له dependencies ثقيلة مثل React Material UI من الصفر دون cache يستغرق 28 ثانية على MacBook Pro بمعالج M1، وصار يستغرق الآن نحو 1.5 ثانية. وتوقّع تحسينات مماثلة إذا كنت تنتقل من إعداد تقليدي قائم على bundler.
 
-### First-class CSS Support {#first-class-css-support}
+### دعم كامل لـ CSS {#first-class-css-support}
 
-Vite treats CSS as a first-class citizen of the module graph and supports the following out of the box:
+يتعامل Vite مع CSS بوصفه جزءًا أصيلًا من الـ module graph، ويدعم ما يلي دون إعداد:
 
-- **Resolver enhancement**: `@import` and `url()` paths in CSS are enhanced with Vite's resolver to respect aliases and npm dependencies.
-- **URL rebasing**: `url()` paths are automatically rebased regardless of where the file is imported from.
-- **CSS code splitting**: a code-split JS chunk also emits a corresponding CSS file, which is automatically loaded in parallel with the JS chunk when requested.
+- **تحسين الـ resolver**: تُحسَّن مسارات `@import` و`url()` في CSS بواسطة الـ resolver في Vite لتراعي الـ aliases والـ dependencies من npm.
+- **الـ URL rebasing**: يعيد Vite تلقائيًا احتساب (rebase) مسارات `url()` بغض النظر عن المكان الذي يُستورد منه الملف.
+- **الـ code splitting في CSS**: يُصدر الـ JS chunk المقسَّم (code-split) أيضًا ملف CSS مقابلًا له، يُحمَّل تلقائيًا بالتوازي (parallel) مع الـ JS chunk عند طلبه.
 
-### Server-Side Rendering (SSR) Support {#server-side-rendering-ssr-support}
+### دعم الـ SSR (Server-Side Rendering) {#server-side-rendering-ssr-support}
 
-Vite 2.0 ships with [experimental SSR support](https://vite.dev/guide/ssr.html). Vite provides APIs to efficiently load and update ESM-based source code in Node.js during development (almost like server-side HMR), and automatically externalizes CommonJS-compatible dependencies to improve development and SSR build speed. The production server can be completely decoupled from Vite, and the same setup can be easily adapted to perform pre-rendering / SSG.
+يأتي Vite 2.0 مع [دعم تجريبي (experimental) للـ SSR](https://vite.dev/guide/ssr.html). يوفّر Vite APIs لتحميل الشيفرة المصدرية القائمة على ESM وتحديثها بكفاءة في Node.js أثناء التطوير (أشبه بالـ HMR على جانب الخادم (server))، ويعمل تلقائيًا externalize للـ dependencies المتوافقة مع CommonJS لتحسين سرعة التطوير وسرعة بناء الـ SSR. ويمكن فصل خادم الإنتاج عن Vite فصلًا تامًا، ويمكن تكييف الإعداد نفسه بسهولة لإجراء prerender / SSG.
 
-Vite SSR is provided as a low-level feature and we are expecting to see higher level frameworks leveraging it under the hood.
+يُقدَّم الـ SSR في Vite ميزةً منخفضة المستوى، ونتوقع أن نرى أطر عمل (framework) عالية المستوى تستفيد منه داخليًا.
 
-### Opt-in Legacy Browser Support {#opt-in-legacy-browser-support}
+### دعم المتصفحات القديمة عند تفعيله صراحةً {#opt-in-legacy-browser-support}
 
-Vite targets modern browsers with native ESM support by default, but you can also opt-in to support legacy browsers via the official [@vitejs/plugin-legacy](https://github.com/vitejs/vite/tree/main/packages/plugin-legacy). The plugin automatically generates dual modern/legacy bundles, and delivers the right bundle based on browser feature detection, ensuring more efficient code in modern browsers that support them.
+يستهدف Vite افتراضيًا المتصفحات الحديثة التي تدعم native ESM، لكن يمكنك أيضًا تفعيل دعم المتصفحات القديمة (legacy) صراحةً (opt in) عبر [@vitejs/plugin-legacy](https://github.com/vitejs/vite/tree/main/packages/plugin-legacy) الرسمي. يولّد الـ plugin تلقائيًا bundles مزدوجة حديثة وقديمة، ويقدّم الـ bundle المناسب بحسب اكتشاف ميزات المتصفح، مما يضمن شيفرة أكثر كفاءة في المتصفحات الحديثة التي تدعمها.
 
-## Give it a Try! {#give-it-a-try}
+## جرّبه! {#give-it-a-try}
 
-That was a lot of features, but getting started with Vite is simple! You can spin up a Vite-powered app literally in a minute, starting with the following command (make sure you have Node.js >=12):
+كانت تلك ميزات كثيرة، لكن البدء مع Vite بسيط! يمكنك تشغيل تطبيق يعمل بـ Vite في دقيقة واحدة حرفيًا، بدءًا بالأمر التالي (تأكد من توفر Node.js 12 أو أحدث):
 
 ```bash
 npm init @vitejs/app
 ```
 
-Then, check out [the guide](https://vite.dev/guide/) to see what Vite provides out of the box. You can also check out the source code on [GitHub](https://github.com/vitejs/vite), follow updates on [Twitter](https://twitter.com/vite_js), or join discussions with other Vite users on our [Discord chat server](https://chat.vite.dev).
+ثم اطّلع على [الدليل](https://vite.dev/guide/) لترى ما يوفّره Vite دون إعداد. ويمكنك أيضًا الاطلاع على الشيفرة المصدرية على [GitHub](https://github.com/vitejs/vite)، أو متابعة المستجدات على [Twitter](https://twitter.com/vite_js)، أو الانضمام إلى النقاشات مع مستخدمي Vite الآخرين على [مجتمع Discord للدردشة](https://chat.vite.dev).

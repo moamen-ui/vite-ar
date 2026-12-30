@@ -1,25 +1,25 @@
-# Dep Optimization Options {#dep-optimization-options}
+# خيارات تحسين الـ dependencies {#dep-optimization-options}
 
-- **Related:** [Dependency Pre-Bundling](/guide/dep-pre-bundling)
+- **ذو صلة:** [الـ pre-bundling للـ dependencies](/guide/dep-pre-bundling)
 
-Unless noted, the options in this section are only applied to the dependency optimizer, which is only used in dev.
+ما لم يُذكر خلاف ذلك، تُطبَّق الخيارات في هذا القسم على أداة تحسين الـ dependencies فقط، وهي لا تُستخدم إلا في التطوير.
 
 ## optimizeDeps.entries <NonInheritBadge /> {#optimizedeps-entries}
 
-- **Type:** `string | string[]`
+- **النوع:** `string | string[]`
 
-By default, Vite will crawl all your `.html` files to detect dependencies that need to be pre-bundled (ignoring `node_modules`, `build.outDir`, `__tests__` and `coverage`). If the top-level [`input`](/config/shared-options#input) or `build.rolldownOptions.input` is specified, Vite will crawl those entry points instead.
+افتراضيًا يفحص Vite جميع ملفات `.html` في مشروعك لاكتشاف الـ dependencies التي يجب أن يعمل لها pre-bundle (مع تجاهل `node_modules` و`build.outDir` و`__tests__` و`coverage`). وإذا حُدِّد [`input`](/config/shared-options#input) على المستوى الأعلى أو `build.rolldownOptions.input`، فسيفحص Vite الـ entry points هذه بدلًا من ذلك.
 
-If neither of these fit your needs, you can specify custom entries using this option - the value should be a [`tinyglobby` pattern](https://superchupu.dev/tinyglobby/comparison) or array of patterns that are relative from Vite project root. This will overwrite default entries inference. Only `node_modules` and `build.outDir` folders will be ignored by default when `optimizeDeps.entries` is explicitly defined. If other folders need to be ignored, you can use an ignore pattern as part of the entries list, marked with an initial `!`. `node_modules` will not be ignored for patterns that explicitly include the string `node_modules`.
+وإذا لم يناسبك أي من الخيارين، فيمكنك تحديد entries مخصصة بهذا الخيار، بحيث تكون القيمة [نمط `tinyglobby`](https://superchupu.dev/tinyglobby/comparison) أو مصفوفة (array) من الأنماط (pattern) نسبةً إلى جذر مشروع Vite. وهذا يستبدل استنتاج الـ entries الافتراضي. وعند تحديد `optimizeDeps.entries` صراحةً، لا يُتجاهل افتراضيًا إلا المجلدان `node_modules` و`build.outDir`. وإذا احتجت إلى تجاهل مجلدات أخرى، فيمكنك إضافة نمط تجاهل ضمن قائمة الـ entries، يُعلَّم ببادئة `!`. ولا يُتجاهل `node_modules` في الأنماط التي تتضمن السلسلة النصية `node_modules` صراحةً.
 
 ## optimizeDeps.exclude <NonInheritBadge /> {#optimizedeps-exclude}
 
-- **Type:** `string[]`
+- **النوع:** `string[]`
 
-Dependencies to exclude from pre-bundling.
+الـ dependencies التي تُستثنى من الـ pre-bundling.
 
 :::warning CommonJS
-CommonJS dependencies should not be excluded from optimization. If an ESM dependency is excluded from optimization, but has a nested CommonJS dependency, the CommonJS dependency should be added to `optimizeDeps.include`. Example:
+لا ينبغي استثناء الـ dependencies من نوع CommonJS من التحسين. فإذا استُثني dependency من نوع ESM من التحسين، وكان يعتمد على dependency متداخل (nested) من نوع CommonJS، فينبغي إضافة الـ dependency من نوع CommonJS إلى `optimizeDeps.include`. مثال:
 
 ```js twoslash
 import { defineConfig } from 'vite'
@@ -35,11 +35,11 @@ export default defineConfig({
 
 ## optimizeDeps.include <NonInheritBadge /> {#optimizedeps-include}
 
-- **Type:** `string[]`
+- **النوع:** `string[]`
 
-By default, linked packages not inside `node_modules` are not pre-bundled. Use this option to force a linked package to be pre-bundled.
+افتراضيًا لا يعمل Vite pre-bundle للـ linked packages الموجودة خارج `node_modules`. استخدم هذا الخيار لإجبار Vite على عمل pre-bundle لـ linked package.
 
-**Experimental:** If you're using a library with many deep imports, you can also specify a trailing glob pattern to pre-bundle all deep imports at once. This will avoid constantly pre-bundling whenever a new deep import is used. [Give Feedback](https://github.com/vitejs/vite/discussions/15833). For example:
+**تجريبي:** إذا كنت تستخدم مكتبة تحتوي على كثير من الـ deep imports، فيمكنك أيضًا تحديد نمط (pattern) glob لاحق (trailing) لعمل pre-bundle لجميع الـ deep imports دفعة واحدة. وهذا يتجنب تكرار الـ pre-bundling كلما استُخدم deep import جديد. [شاركنا ملاحظاتك](https://github.com/vitejs/vite/discussions/15833). مثال:
 
 ```js twoslash
 import { defineConfig } from 'vite'
@@ -53,60 +53,60 @@ export default defineConfig({
 
 ## optimizeDeps.rolldownOptions <NonInheritBadge /> {#optimizedeps-rolldownoptions}
 
-- **Type:** <code>Omit<<a href="https://rolldown.rs/reference/Interface.RolldownOptions">RolldownOptions</a>, 'input' | 'logLevel' | 'output'> & { output?: Omit<<a href="https://rolldown.rs/reference/#:~:text=Output%20Options">RolldownOutputOptions</a>, 'format' | 'sourcemap' | 'dir' | 'banner'> }</code>
+- **النوع:** <code>Omit<<a href="https://rolldown.rs/reference/Interface.RolldownOptions">RolldownOptions</a>, 'input' | 'logLevel' | 'output'> & { output?: Omit<<a href="https://rolldown.rs/reference/#:~:text=Output%20Options">RolldownOutputOptions</a>, 'format' | 'sourcemap' | 'dir' | 'banner'> }</code>
 
-Options to pass to Rolldown during the dep scanning and optimization.
+الخيارات التي تُمرَّر إلى Rolldown أثناء فحص الـ dependencies وتحسينها.
 
-Certain options are omitted since changing them would not be compatible with Vite's dep optimization.
+استُبعدت بعض الخيارات لأن تغييرها لا يتوافق مع تحسين الـ dependencies في Vite.
 
-- `plugins` are merged with Vite's dep plugin
+- تُدمج `plugins` مع الـ dep plugin الخاص بـ Vite
 
 ## optimizeDeps.esbuildOptions <NonInheritBadge /> {#optimizedeps-esbuildoptions}
 
-- **Type:** <code>Omit<<a href="https://esbuild.github.io/api/#general-options">EsbuildBuildOptions</a>, 'bundle' | 'entryPoints' | 'external' | 'write' | 'watch' | 'outdir' | 'outfile' | 'outbase' | 'outExtension' | 'metafile'></code>
-- **Deprecated**
+- **النوع:** <code>Omit<<a href="https://esbuild.github.io/api/#general-options">EsbuildBuildOptions</a>, 'bundle' | 'entryPoints' | 'external' | 'write' | 'watch' | 'outdir' | 'outfile' | 'outbase' | 'outExtension' | 'metafile'></code>
+- **مهمل (deprecated)**
 
-This option is converted to `optimizeDeps.rolldownOptions` internally. Use `optimizeDeps.rolldownOptions` instead.
+يحوّل Vite هذا الخيار داخليًا إلى `optimizeDeps.rolldownOptions`. استخدم `optimizeDeps.rolldownOptions` بدلًا منه.
 
 ## optimizeDeps.force <NonInheritBadge /> {#optimizedeps-force}
 
-- **Type:** `boolean`
+- **النوع:** `boolean`
 
-Set to `true` to force dependency pre-bundling, ignoring previously cached optimized dependencies.
+اضبط القيمة على `true` لإجبار Vite على عمل pre-bundle للـ dependencies، مع تجاهل نتائج التحسين المخزَّنة سابقًا في الـ cache.
 
 ## optimizeDeps.noDiscovery <NonInheritBadge /> {#optimizedeps-nodiscovery}
 
-- **Type:** `boolean`
-- **Default:** `false`
+- **النوع:** `boolean`
+- **الافتراضي:** `false`
 
-When set to `true`, automatic dependency discovery will be disabled and only dependencies listed in `optimizeDeps.include` will be optimized. CJS-only dependencies must be present in `optimizeDeps.include` during dev.
+عند ضبط القيمة على `true` يُعطَّل الاكتشاف التلقائي للـ dependencies، ولا يُحسَّن إلا ما هو مذكور في `optimizeDeps.include`. ويجب أن تكون الـ dependencies التي لا تدعم إلا CJS مذكورة في `optimizeDeps.include` أثناء التطوير.
 
 ## optimizeDeps.holdUntilCrawlEnd <NonInheritBadge /> {#optimizedeps-holduntilcrawlend}
 
-- **Experimental:** [Give Feedback](https://github.com/vitejs/vite/discussions/15834)
-- **Type:** `boolean`
-- **Default:** `true`
+- **تجريبي:** [شاركنا ملاحظاتك](https://github.com/vitejs/vite/discussions/15834)
+- **النوع:** `boolean`
+- **الافتراضي:** `true`
 
-When enabled, it will hold the first optimized deps results until all static imports are crawled on cold start. This avoids the need for full-page reloads when new dependencies are discovered and they trigger the generation of new common chunks. If all dependencies are found by the scanner plus the explicitly defined ones in `include`, it is better to disable this option to let the browser process more requests in parallel.
+عند تفعيل هذا الخيار، يحتجز Vite نتائج أول تحسين للـ dependencies إلى أن تُفحص جميع الـ static imports عند الـ cold start. وهذا يتجنب الحاجة إلى إعادة تحميل الصفحة كاملة عند اكتشاف dependencies جديدة تؤدي إلى توليد chunks مشتركة جديدة. وإذا كان الـ scanner يعثر على جميع الـ dependencies، إضافةً إلى ما حُدِّد صراحةً في `include`، فمن الأفضل تعطيل هذا الخيار ليعالج المتصفح مزيدًا من الطلبات (request) بالتوازي.
 
 ## optimizeDeps.disabled <NonInheritBadge /> {#optimizedeps-disabled}
 
-- **Deprecated**
-- **Experimental:** [Give Feedback](https://github.com/vitejs/vite/discussions/13839)
-- **Type:** `boolean | 'build' | 'dev'`
-- **Default:** `'build'`
+- **مهمل (deprecated)**
+- **تجريبي:** [شاركنا ملاحظاتك](https://github.com/vitejs/vite/discussions/13839)
+- **النوع:** `boolean | 'build' | 'dev'`
+- **الافتراضي:** `'build'`
 
-This option is deprecated. As of Vite 5.1, pre-bundling of dependencies during build have been removed. Setting `optimizeDeps.disabled` to `true` or `'dev'` disables the optimizer, and configured to `false` or `'build'` leaves the optimizer during dev enabled.
+هذا الخيار مهمل. فمنذ Vite 5.1 أُزيل الـ pre-bundling للـ dependencies أثناء البناء. وضبط `optimizeDeps.disabled` على `true` أو `'dev'` يعطّل أداة التحسين، أما ضبطه على `false` أو `'build'` فيُبقي أداة التحسين مفعّلة أثناء التطوير.
 
-To disable the optimizer completely, use `optimizeDeps.noDiscovery: true` to disallow automatic discovery of dependencies and leave `optimizeDeps.include` undefined or empty.
+ولتعطيل أداة التحسين تعطيلًا كاملًا، استخدم `optimizeDeps.noDiscovery: true` لمنع الاكتشاف التلقائي للـ dependencies، واترك `optimizeDeps.include` غير معرَّف أو فارغًا.
 
 :::warning
-Optimizing dependencies during build time was an **experimental** feature. Projects trying out this strategy also removed `@rollup/plugin-commonjs` using `build.commonjsOptions: { include: [] }`. If you did so, a warning will guide you to re-enable it to support CJS only packages while bundling.
+كان تحسين الـ dependencies وقت البناء (build time) ميزة **تجريبية**. وقد أزالت المشاريع التي جرّبت هذا الأسلوب أيضًا الـ plugin المسمّى `@rollup/plugin-commonjs` باستخدام `build.commonjsOptions: { include: [] }`. فإذا فعلت ذلك، فسيرشدك تحذير إلى إعادة تفعيله لدعم الـ packages التي تدعم CJS فقط أثناء الـ bundling.
 :::
 
 ## optimizeDeps.needsInterop <NonInheritBadge /> {#optimizedeps-needsinterop}
 
-- **Experimental**
-- **Type:** `string[]`
+- **تجريبي**
+- **النوع:** `string[]`
 
-Forces ESM interop when importing these dependencies. Vite is able to properly detect when a dependency needs interop, so this option isn't generally needed. However, different combinations of dependencies could cause some of them to be prebundled differently. Adding these packages to `needsInterop` can speed up cold start by avoiding full-page reloads. You'll receive a warning if this is the case for one of your dependencies, suggesting to add the package name to this array in your config.
+يفرض ESM interop عند استيراد هذه الـ dependencies. يستطيع Vite اكتشاف حاجة الـ dependency إلى interop اكتشافًا صحيحًا، ولذلك لا يلزم هذا الخيار عادةً. لكن اختلاف تركيبات الـ dependencies قد يؤدي إلى أن يعمل Vite pre-bundle لبعضها بطريقة مختلفة. وإضافة هذه الـ packages إلى `needsInterop` قد تسرّع الـ cold start بتجنب إعادة تحميل الصفحة كاملة. وإذا انطبق ذلك على إحدى الـ dependencies فسيظهر لك تحذير يقترح إضافة اسم الـ package إلى هذه المصفوفة (array) في الإعدادات.

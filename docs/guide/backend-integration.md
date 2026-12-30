@@ -1,12 +1,12 @@
-# Backend Integration {#backend-integration}
+# التكامل مع الـ backend {#backend-integration}
 
-:::tip Note
-If you want to serve the HTML using a traditional backend (e.g. Rails, Laravel) but use Vite for serving assets, check for existing integrations listed in [Awesome Vite](https://github.com/vitejs/awesome-vite#integrations-with-backends).
+:::tip ملاحظة
+إذا كنت تريد تقديم HTML عبر backend تقليدي (مثل Rails وLaravel) مع استخدام Vite لتقديم الـ assets، فاطّلع على التكاملات الجاهزة المدرجة في [Awesome Vite](https://github.com/vitejs/awesome-vite#integrations-with-backends).
 
-If you need a custom integration, you can follow the steps in this guide to configure it manually.
+وإذا احتجت إلى تكامل مخصص، فيمكنك اتباع الخطوات الواردة في هذا الدليل لضبطه يدويًا.
 :::
 
-1. In your Vite config, configure the entry and enable build manifest:
+1. في ملف إعدادات Vite، حدّد الـ entry وفعّل الـ manifest الخاص بالبناء:
 
    ```js twoslash [vite.config.js]
    import { defineConfig } from 'vite'
@@ -27,14 +27,14 @@ If you need a custom integration, you can follow the steps in this guide to conf
    })
    ```
 
-   If you haven't disabled the [module preload polyfill](/config/build-options.md#build-modulepreload), you also need to import the polyfill in your entry
+   وإذا لم تعطّل [الـ module preload polyfill](/config/build-options.md#build-modulepreload)، فعليك أيضًا استيراد الـ polyfill في الـ entry الخاص بك
 
    ```js
    // add the beginning of your app entry
    import 'vite/modulepreload-polyfill'
    ```
 
-2. For development, inject the following in your server's HTML template (substitute `http://localhost:5173` with the local URL Vite is running at):
+2. للتطوير، احقن ما يلي في قالب HTML الخاص بخادمك (واستبدل `http://localhost:5173` بالـ URL المحلي الذي يعمل عليه Vite):
 
    ```html
    <!-- if development -->
@@ -42,13 +42,13 @@ If you need a custom integration, you can follow the steps in this guide to conf
    <script type="module" src="http://localhost:5173/main.js"></script>
    ```
 
-   In order to properly serve assets, you have two options:
-   - Make sure the server is configured to proxy static assets requests to the Vite server
-   - Set [`server.origin`](/config/server-options.md#server-origin) so that generated asset URLs will be resolved using the back-end server URL instead of a relative path
+   ولتقديم الـ assets بالشكل الصحيح، لديك خياران:
+   - تأكد من ضبط الخادم ليعمل proxy لطلبات الـ assets الثابتة (static) إلى خادم Vite
+   - اضبط [`server.origin`](/config/server-options.md#server-origin) حتى تُحلَّل عناوين URL الخاصة بالـ assets المولَّدة باستخدام عنوان URL لخادم الـ backend بدلًا من مسار نسبي (relative)
 
-   This is needed for assets such as images to load properly.
+   وهذا ضروري كي تُحمَّل الـ assets، مثل الصور، تحميلًا صحيحًا.
 
-   Note if you are using React with `@vitejs/plugin-react`, you'll also need to add this before the above scripts, since the plugin is not able to modify the HTML you are serving (substitute `http://localhost:5173` with the local URL Vite is running at):
+   لاحظ أنك إذا كنت تستخدم React مع `@vitejs/plugin-react`، فعليك أيضًا إضافة ما يلي قبل السكربتات أعلاه، لأن الـ plugin لا يستطيع تعديل HTML الذي تقدّمه (واستبدل `http://localhost:5173` بالـ URL المحلي الذي يعمل عليه Vite):
 
    ```html
    <script type="module">
@@ -60,7 +60,7 @@ If you need a custom integration, you can follow the steps in this guide to conf
    </script>
    ```
 
-3. For production, after running `vite build`, a `.vite/manifest.json` file will be generated alongside other asset files. An example manifest file looks like this:
+3. للإنتاج، بعد تشغيل `vite build`، يُولَّد ملف `.vite/manifest.json` بجانب ملفات الـ assets الأخرى. ويبدو مثال على ملف الـ manifest على النحو التالي:
 
    ```json [.vite/manifest.json] style:max-height:400px
    {
@@ -102,7 +102,7 @@ If you need a custom integration, you can follow the steps in this guide to conf
    }
    ```
 
-   The manifest maps source files to their build outputs and dependencies:
+   يربط الـ manifest الملفات المصدرية بنواتج بنائها وبالـ dependencies الخاصة بها:
 
    ```dot
    digraph manifest {
@@ -127,7 +127,7 @@ If you need a custom integration, you can follow the steps in this guide to conf
    }
    ```
 
-   The manifest has a `Record<name, chunk>` structure where each chunk follows the `ManifestChunk` interface:
+   وللـ manifest بنية `Record<name, chunk>`، حيث يتبع كل chunk الواجهة (interface) `ManifestChunk`:
 
    ```ts style:max-height:400px
    interface ManifestChunk {
@@ -184,21 +184,21 @@ If you need a custom integration, you can follow the steps in this guide to conf
    }
    ```
 
-   Each entry in the manifest represents one of the following:
-   - **Entry chunks**: Generated from files specified in [`build.rolldownOptions.input`](https://rolldown.rs/reference/InputOptions.input#input). These chunks have `isEntry: true` and their key is the relative src path from project root.
-   - **Dynamic entry chunks**: Generated from dynamic imports. These chunks have `isDynamicEntry: true` and their key is the relative src path from project root.
-   - **Non-entry chunks**: Their key is the base name of the generated file prefixed with `_`.
-   - **Worker chunks**: Generated from imported web workers. These chunks have `isWorker: true`. Worker entries also have `isWorkerEntry: true`. Their keys use the generated file name prefixed with `_worker_`.
-   - **Asset chunks**: Generated from imported assets like images, fonts. Their key is the relative src path from project root.
-   - **CSS files**: When [`build.cssCodeSplit`](/config/build-options.md#build-csscodesplit) is `false`, a single CSS file is generated with the key `style.css`. When `build.cssCodeSplit` is not `false`, the key is generated similar to JS chunks (i.e. entry chunks will not have `_` prefix and non-entry chunks will have `_` prefix).
+   ويمثّل كل عنصر في الـ manifest أحد الأنواع التالية:
+   - **الـ entry chunks**: تُولَّد من الملفات المحددة في [`build.rolldownOptions.input`](https://rolldown.rs/reference/InputOptions.input#input). تحمل هذه الـ chunks القيمة `isEntry: true`، ومفتاحها هو مسار المصدر النسبي من جذر المشروع.
+   - **الـ dynamic entry chunks**: تُولَّد من الـ dynamic imports. تحمل هذه الـ chunks القيمة `isDynamicEntry: true`، ومفتاحها هو مسار المصدر النسبي من جذر المشروع.
+   - **الـ chunks غير الـ entry**: مفتاحها هو الاسم الأساسي للملف المولَّد مسبوقًا بـ `_`.
+   - **الـ worker chunks**: تُولَّد من الـ Web Workers المستوردة. تحمل هذه الـ chunks القيمة `isWorker: true`، وتحمل مداخل الـ worker أيضًا `isWorkerEntry: true`. وتستخدم مفاتيحها اسم الملف المولَّد مسبوقًا بـ `_worker_`.
+   - **الـ asset chunks**: تُولَّد من الـ assets المستوردة مثل الصور والخطوط. مفتاحها هو مسار المصدر النسبي من جذر المشروع.
+   - **ملفات CSS**: عندما يكون [`build.cssCodeSplit`](/config/build-options.md#build-csscodesplit) هو `false`، يُولَّد ملف CSS واحد مفتاحه `style.css`. وعندما لا يكون `build.cssCodeSplit` هو `false`، يُولَّد المفتاح بطريقة مشابهة لـ chunks الـ JS (أي أن الـ entry chunks لا تحمل البادئة `_`، بينما تحملها الـ chunks غير الـ entry).
 
-   JS chunks (chunks other than assets or CSS) will contain information on their static and dynamic imports (both are keys that map to the corresponding chunk in the manifest). Chunks also list their corresponding CSS and asset files if they have any.
+   وتحتوي chunks الـ JS (أي الـ chunks عدا الـ assets وملفات CSS) على معلومات عن الـ imports الثابتة والديناميكية فيها (وكلتاهما مفاتيح تشير إلى الـ chunk المقابل في الـ manifest). كما تسرد الـ chunks ملفات CSS والـ assets المرتبطة بها إن وُجدت.
 
-4. You can use this file to render links or preload directives with hashed filenames.
+4. يمكنك استخدام هذا الملف لعرض روابط أو توجيهات preload بأسماء ملفات تتضمن الـ hash.
 
-   Here is an example HTML template to render the proper links. The syntax here is for
-   explanation only, substitute with your server templating language. The `importedChunks`
-   function is for illustration and isn't provided by Vite.
+   وفيما يلي مثال لقالب HTML يعرض الروابط الصحيحة. والصياغة هنا للتوضيح
+   فقط، فاستبدلها بلغة القوالب في خادمك. أما الدالة `importedChunks`
+   فهي للتوضيح ولا يوفّرها Vite.
 
    ```html
    <!-- if production -->
@@ -216,16 +216,16 @@ If you need a custom integration, you can follow the steps in this guide to conf
    <link rel="modulepreload" href="/{{ chunk.file }}" />
    ```
 
-   Specifically, a backend generating HTML should include the following tags given a manifest
-   file and an entry point. Note that following this order is recommended for optimal performance:
-   1. A `<link rel="stylesheet">` tag for each file in the entry point chunk's `css` list (if it exists)
-   2. Recursively follow all chunks in the entry point's `imports` list and include a
-      `<link rel="stylesheet">` tag for each CSS file of each imported chunk's `css` list (if it exists).
-   3. A tag for the `file` key of the entry point chunk. This can be `<script type="module">` for JavaScript, `<link rel="stylesheet">` for CSS.
-   4. Optionally, `<link rel="modulepreload">` tag for the `file` of each imported JavaScript
-      chunk, again recursively following the imports starting from the entry point chunk.
+   وتحديدًا، ينبغي أن يضمّن الـ backend الذي يولّد HTML الوسوم التالية بالاعتماد على ملف
+   الـ manifest ونقطة الـ entry. لاحظ أن اتباع هذا الترتيب موصى به للحصول على أفضل أداء:
+   1. وسم `<link rel="stylesheet">` لكل ملف في قائمة `css` الخاصة بـ chunk نقطة الـ entry (إن وُجدت)
+   2. اتباع كل الـ chunks في قائمة `imports` الخاصة بنقطة الـ entry بصورة تعاودية (recursive)، وتضمين
+      وسم `<link rel="stylesheet">` لكل ملف CSS في قائمة `css` الخاصة بكل chunk مستورد (إن وُجدت).
+   3. وسم للمفتاح `file` الخاص بـ chunk نقطة الـ entry. ويمكن أن يكون `<script type="module">` لـ JavaScript، أو `<link rel="stylesheet">` لـ CSS.
+   4. اختياريًا، وسم `<link rel="modulepreload">` للـ `file` الخاص بكل
+      chunk JavaScript مستورد، مع اتباع الـ imports بصورة تعاودية من جديد بدءًا من chunk نقطة الـ entry.
 
-   Following the above example manifest, for the entry point `views/foo.js` the following tags should be included in production:
+   وبحسب الـ manifest المثالي أعلاه، ينبغي تضمين الوسوم التالية في الإنتاج لنقطة الـ entry `views/foo.js`:
 
    ```html
    <link rel="stylesheet" href="assets/foo-5UjPuW-k.css" />
@@ -235,7 +235,7 @@ If you need a custom integration, you can follow the steps in this guide to conf
    <link rel="modulepreload" href="assets/shared-B7PI925R.js" />
    ```
 
-   While the following should be included for the entry point `views/bar.js`:
+   بينما ينبغي تضمين الوسوم التالية لنقطة الـ entry `views/bar.js`:
 
    ```html
    <link rel="stylesheet" href="assets/shared-ChJ_j-JJ.css" />
@@ -244,9 +244,9 @@ If you need a custom integration, you can follow the steps in this guide to conf
    <link rel="modulepreload" href="assets/shared-B7PI925R.js" />
    ```
 
-   ::: details Pseudo implementation of `importedChunks`
-   An example pseudo implementation of `importedChunks` in TypeScript (This will
-   need to be adapted for your programming language and templating language):
+   ::: details تنفيذ تقريبي للدالة `importedChunks`
+   فيما يلي مثال لتنفيذ تقريبي (pseudo) للدالة `importedChunks` بلغة TypeScript (ستحتاج إلى تكييفه
+   مع لغة البرمجة ولغة القوالب لديك):
 
    ```ts
    import type { Manifest, ManifestChunk } from 'vite'
@@ -279,9 +279,9 @@ If you need a custom integration, you can follow the steps in this guide to conf
 
    :::
 
-   :::info Chunk Import Maps Support (Experimental)
+   :::info دعم import maps للـ chunks (تجريبي)
 
-   If you are using the experimental [`build.chunkImportMap`](/config/build-options#build-chunkimportmap) option, you also need to inject the import map into the HTML.
+   إذا كنت تستخدم الخيار التجريبي [`build.chunkImportMap`](/config/build-options#build-chunkimportmap)، فعليك أيضًا حقن الـ import map في HTML.
 
-   The import map is output to `importmap.json` in the output directory. Make sure to inject the `<script type="importmap">` tag before any `<script type="module">` tags or `<link rel="modulepreload">` tags.
+   يُكتب الـ import map في الملف `importmap.json` داخل مجلد الإخراج. احرص على حقن الوسم `<script type="importmap">` قبل أي وسوم `<script type="module">` أو `<link rel="modulepreload">`.
    :::

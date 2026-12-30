@@ -1,7 +1,7 @@
 ---
-title: Vite 4.3 is out!
+title: صدر Vite 4.3!
 author:
-  name: The Vite Team
+  name: فريق Vite
 date: 2023-04-20
 sidebar: false
 head:
@@ -10,7 +10,7 @@ head:
       content: website
   - - meta
     - property: og:title
-      content: Announcing Vite 4.3
+      content: الإعلان عن Vite 4.3
   - - meta
     - property: og:image
       content: https://vite.dev/og-image-announcing-vite4-3.webp
@@ -19,72 +19,72 @@ head:
       content: https://moamen-ui.github.io/vite-ar/blog/announcing-vite4-3
   - - meta
     - property: og:description
-      content: Vite 4.3 Release Announcement
+      content: إعلان إصدار Vite 4.3
   - - meta
     - name: twitter:card
       content: summary_large_image
 ---
 
-# Vite 4.3 is out! {#vite-4-3-is-out}
+# صدر Vite 4.3! {#vite-4-3-is-out}
 
-_April 20, 2023_
+_20 أبريل 2023_
 
-![Vite 4.3 Announcement Cover Image](/og-image-announcing-vite4-3.webp)
+![صورة غلاف الإعلان عن Vite 4.3](/og-image-announcing-vite4-3.webp)
 
-Quick links:
+روابط سريعة:
 
-- Docs: [English](/), [简体中文](https://cn.vite.dev/), [日本語](https://ja.vite.dev/), [Español](https://es.vite.dev/), [Português](https://pt.vite.dev/)
-- [Vite 4.3 Changelog](https://github.com/vitejs/vite/blob/main/packages/vite/CHANGELOG.md#430-2023-04-20)
+- التوثيق: [English](/)، [简体中文](https://cn.vite.dev/)، [日本語](https://ja.vite.dev/)، [Español](https://es.vite.dev/)، [Português](https://pt.vite.dev/)
+- [سجل التغييرات في Vite 4.3](https://github.com/vitejs/vite/blob/main/packages/vite/CHANGELOG.md#430-2023-04-20)
 
-## Performance Improvements {#performance-improvements}
+## تحسينات الأداء {#performance-improvements}
 
-In this minor, we focused on improving the dev server performance. The resolve logic got streamlined, improving hot paths and implementing smarter caching for finding `package.json`, TS config files, and resolved URL in general.
+ركّزنا في هذا الإصدار الـ minor على تحسين أداء الـ dev server. فقد بُسّط منطق الـ resolve، فتحسّنت المسارات كثيرة الاستخدام (hot paths)، وصار الـ caching أذكى عند البحث عن `package.json` وملفات إعدادات TS والـ URLs التي جرى resolve لها عمومًا.
 
-You can read a detailed walkthrough of the performance work done in this blog post by one of Vite Contributors: [How we made Vite 4.3 faaaaster 🚀](https://sun0day.github.io/blog/vite/why-vite4_3-is-faster.html).
+يمكنك قراءة شرح مفصّل للعمل الذي أُنجز لتحسين الأداء في هذه المقالة لأحد المساهمين في Vite: [كيف جعلنا Vite 4.3 أسرع بكثير 🚀](https://sun0day.github.io/blog/vite/why-vite4_3-is-faster.html).
 
-This sprint resulted in speed improvements across the board compared to Vite 4.2.
+وقد أثمرت هذه الجولة من العمل تحسينات في السرعة على جميع المستويات مقارنةً بـ Vite 4.2.
 
-These are the performance improvements as measured by [sapphi-red/performance-compare](https://github.com/sapphi-red/performance-compare), which tests an app with 1000 React Components cold and warm dev server startup time as well as HMR times for a root and a leaf component:
+وهذه تحسينات الأداء كما قاسها [sapphi-red/performance-compare](https://github.com/sapphi-red/performance-compare)، الذي يختبر تطبيقًا فيه 1000 component من React، ويقيس وقت بدء تشغيل الـ dev server من الصفر ومع الـ cache، إضافةً إلى أوقات الـ HMR لـ component جذري وآخر طرفي:
 
-| **Vite (babel)**   |  Vite 4.2 | Vite 4.3 | Improvement |
-| :----------------- | --------: | -------: | ----------: |
-| **dev cold start** | 17249.0ms | 5132.4ms |      -70.2% |
-| **dev warm start** |  6027.8ms | 4536.1ms |      -24.7% |
-| **Root HMR**       |    46.8ms |   26.7ms |      -42.9% |
-| **Leaf HMR**       |    27.0ms |   12.9ms |      -52.2% |
+| **Vite (babel)**         |  Vite 4.2 | Vite 4.3 | التحسن |
+| :----------------------- | --------: | -------: | -----: |
+| **الـ cold start للتطوير** | 17249.0ms | 5132.4ms | -70.2% |
+| **الـ warm start للتطوير** |  6027.8ms | 4536.1ms | -24.7% |
+| **الـ HMR للجذر**        |    46.8ms |   26.7ms | -42.9% |
+| **الـ HMR للطرف**        |    27.0ms |   12.9ms | -52.2% |
 
-| **Vite (swc)**     |  Vite 4.2 | Vite 4.3 | Improvement |
-| :----------------- | --------: | -------: | ----------: |
-| **dev cold start** | 13552.5ms | 3201.0ms |      -76.4% |
-| **dev warm start** |  4625.5ms | 2834.4ms |      -38.7% |
-| **Root HMR**       |    30.5ms |   24.0ms |      -21.3% |
-| **Leaf HMR**       |    16.9ms |   10.0ms |      -40.8% |
+| **Vite (swc)**           |  Vite 4.2 | Vite 4.3 | التحسن |
+| :----------------------- | --------: | -------: | -----: |
+| **الـ cold start للتطوير** | 13552.5ms | 3201.0ms | -76.4% |
+| **الـ warm start للتطوير** |  4625.5ms | 2834.4ms | -38.7% |
+| **الـ HMR للجذر**        |    30.5ms |   24.0ms | -21.3% |
+| **الـ HMR للطرف**        |    16.9ms |   10.0ms | -40.8% |
 
-![Vite 4.3 vs 4.2 startup time comparison](../images/vite4-3-startup-time.webp)
+![مقارنة وقت بدء التشغيل بين Vite 4.3 وVite 4.2](../images/vite4-3-startup-time.webp)
 
-![Vite 4.3 vs 4.2 HMR time comparison](../images/vite4-3-hmr-time.webp)
+![مقارنة وقت الـ HMR بين Vite 4.3 وVite 4.2](../images/vite4-3-hmr-time.webp)
 
-You can read more information about the benchmark [here](https://gist.github.com/sapphi-red/25be97327ee64a3c1dce793444afdf6e). Specs and Versions for this performance run:
+يمكنك قراءة مزيد من المعلومات عن الـ benchmark [هنا](https://gist.github.com/sapphi-red/25be97327ee64a3c1dce793444afdf6e). وهذه مواصفات هذه التجربة وإصداراتها:
 
-- CPU: Ryzen 9 5900X, Memory: DDR4-3600 32GB, SSD: WD Blue SN550 NVME SSD
-- Windows 10 Pro 21H2 19044.2846
-- Node.js 18.16.0
-- Vite and React Plugin versions
+- المعالج (CPU): Ryzen 9 5900X، الذاكرة: DDR4-3600 32GB، القرص: WD Blue SN550 NVME SSD
+- نظام Windows 10 Pro 21H2 19044.2846
+- الإصدار 18.16.0 من Node.js
+- إصدارات Vite والـ plugin الخاص بـ React
   - Vite 4.2 (babel): Vite 4.2.1 + plugin-react 3.1.0
   - Vite 4.3 (babel): Vite 4.3.0 + plugin-react 4.0.0-beta.1
   - Vite 4.2 (swc): Vite 4.2.1 + plugin-react-swc 3.2.0
   - Vite 4.3 (swc): Vite 4.3.0 + plugin-react-swc 3.3.0
 
-Early adopters have also reported seeing 1.5x-2x dev startup time improvement on real apps while testing the Vite 4.3 beta. We'd love to know the results for your apps.
+وأفاد المتبنّون الأوائل أيضًا بأنهم لاحظوا تحسنًا بمقدار 1.5 إلى 2 ضعف في وقت بدء تشغيل الـ dev server على تطبيقات حقيقية أثناء اختبار الإصدار beta من Vite 4.3. ويسعدنا أن نعرف النتائج على تطبيقاتك.
 
-## Profiling {#profiling}
+## تحليل الأداء {#profiling}
 
-We'll continue to work on Vite's performance. We're working on an official [Benchmark tool](https://github.com/vitejs/vite-benchmark) for Vite that let us get performance metrics for each Pull Request.
+سنواصل العمل على أداء Vite. ونعمل على [أداة benchmark](https://github.com/vitejs/vite-benchmark) رسمية لـ Vite تتيح لنا الحصول على مقاييس الأداء لكل pull request.
 
-And [vite-plugin-inspect](https://github.com/antfu/vite-plugin-inspect) now has more performance-related features to help you identify which plugins or middlewares are the bottleneck for your applications.
+وصار لدى [vite-plugin-inspect](https://github.com/antfu/vite-plugin-inspect) الآن مزيد من الميزات المتعلقة بالأداء لمساعدتك على معرفة أي الـ plugins أو الـ middlewares تمثل عنق الزجاجة (bottleneck) في تطبيقاتك.
 
-Using `vite --profile` (and then pressing `p`) once the page loads will save a CPU profile of the dev server startup. You can open them in an app as [speedscope](https://www.speedscope.app/) to identify performance issues. And you can share your findings with the Vite Team in a [Discussion](https://github.com/vitejs/vite/discussions) or in [Vite's Discord](https://chat.vite.dev).
+يؤدي استخدام `vite --profile` (ثم الضغط على `p`) بعد تحميل الصفحة إلى حفظ CPU profile لبدء تشغيل الـ dev server. ويمكنك فتحها في تطبيق مثل [speedscope](https://www.speedscope.app/) لاكتشاف مشكلات الأداء. ويمكنك مشاركة ما توصلت إليه مع فريق Vite في [Discussion](https://github.com/vitejs/vite/discussions) أو في [Discord الخاص بـ Vite](https://chat.vite.dev).
 
-## Next Steps {#next-steps}
+## الخطوات التالية {#next-steps}
 
-We decided to do a single Vite Major this year aligning with the [EOL of Node.js 16](https://endoflife.date/nodejs) in September, dropping support for both Node.js 14 and 16 in it. If you would like to get involved, we started a [Vite 5 Discussion](https://github.com/vitejs/vite/discussions/12466) to gather early feedback.
+قررنا إصدار major واحد فقط من Vite هذا العام، بالتزامن مع [نهاية عمر Node.js 16 (EOL)](https://endoflife.date/nodejs) في سبتمبر، وسنتوقف فيه عن دعم Node.js 14 و16 معًا. وإن أردت المشاركة، فقد بدأنا [Discussion عن Vite 5](https://github.com/vitejs/vite/discussions/12466) لجمع الملاحظات مبكرًا.

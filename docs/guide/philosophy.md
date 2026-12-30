@@ -1,27 +1,27 @@
-# Project Philosophy {#project-philosophy}
+# فلسفة المشروع {#project-philosophy}
 
-## Lean Extendable Core {#lean-extendable-core}
+## نواة خفيفة وقابلة للتوسعة {#lean-extendable-core}
 
-Vite aims to support the most common patterns to build Web apps out-of-the-box, while keeping [Vite core](https://github.com/vitejs/vite) lean and maintainable long-term. We believe the best way to support diverse use cases is to provide strong primitives and APIs that plugins can build on, and we actively expand the core to make Vite more extensible. [Vite's plugin system](./api-plugin.md) is based on a superset of Rollup's plugin API, and it enables plugins like [vite-plugin-pwa](https://vite-pwa-org.netlify.app/) and the many [well maintained plugins](https://registry.vite.dev/plugins) available to cover your needs. Vite's bundler, [Rolldown](https://rolldown.rs/), maintains compatibility with Rollup's plugin interface, so plugins can often be used across both Vite and plain Rollup projects.
+يهدف Vite إلى دعم أكثر الأنماط شيوعًا في بناء تطبيقات الويب دون إعداد، مع الإبقاء على [نواة Vite](https://github.com/vitejs/vite) خفيفة وقابلة للصيانة على المدى البعيد. ونحن نعتقد أن أفضل طريقة لدعم حالات الاستخدام المتنوعة هي توفير primitives والـ APIs قوية يمكن للـ plugins أن تبني عليها، ونعمل بنشاط على توسيع النواة ليصبح Vite أكثر قابلية للتوسعة. ويقوم [نظام الـ plugins في Vite](./api-plugin.md) على مجموعة شاملة (superset) من الـ plugin API في Rollup، وهو ما يتيح لـ plugins مثل [vite-plugin-pwa](https://vite-pwa-org.netlify.app/) ولكثير من [الـ plugins المصانة جيدًا](https://registry.vite.dev/plugins) أن تغطي احتياجاتك. ويحافظ [Rolldown](https://rolldown.rs/)، وهو الـ bundler في Vite، على توافقه مع واجهة (interface) الـ plugins في Rollup، ولذلك يمكن في الغالب استخدام الـ plugins نفسها في مشاريع Vite ومشاريع Rollup العادية.
 
-## Pushing the Modern Web {#pushing-the-modern-web}
+## دفع الويب الحديث إلى الأمام {#pushing-the-modern-web}
 
-Vite provides opinionated features that push writing modern code. For example:
+يقدّم Vite ميزات تعبّر عن رؤية محددة (opinionated) وتدفع نحو كتابة شيفرة حديثة. فعلى سبيل المثال:
 
-- The source code can only be written in ESM, where non-ESM dependencies need to be [pre-bundled as ESM](./dep-pre-bundling) in order to work.
-- Web workers are encouraged to be written with the [`new Worker` syntax](./features#web-workers) to follow modern standards.
-- Node.js modules cannot be used in the browser.
+- لا يمكن كتابة الشيفرة المصدرية إلا بصيغة ESM، وأي dependencies لا تستخدم ESM يجب أن [يعمل Vite pre-bundle لها بصيغة ESM](./dep-pre-bundling) كي تعمل.
+- يُشجَّع على كتابة Web Workers باستخدام [الصياغة (syntax) `new Worker`](./features#web-workers) اتباعًا للمعايير الحديثة.
+- لا يمكن استخدام modules الخاصة بـ Node.js في المتصفح.
 
-When adding new features, these patterns are followed to create a future-proof API, which may not always be compatible with other build tools.
+وعند إضافة ميزات جديدة تُتَّبع هذه الأنماط للحصول على API يصلح للمستقبل، وقد لا يكون متوافقًا دائمًا مع أدوات البناء الأخرى.
 
-## A Pragmatic Approach to Performance {#a-pragmatic-approach-to-performance}
+## نهج عملي في الأداء {#a-pragmatic-approach-to-performance}
 
-Vite has been focused on performance since its [origins](./why.md). Its dev server architecture allows HMR that stays fast as projects scale. Vite is based on native tools that include the [Oxc toolchain](https://oxc.rs/) and [Rolldown](https://rolldown.rs/) to implement intensive tasks but keeps the rest of the code in JS to balance speed with flexibility. When needed, framework plugins will tap into [Babel](https://babeljs.io/) to compile user code. Thanks to Rolldown's Rollup plugin compatibility, Vite has access to a wide ecosystem of plugins.
+يركّز Vite على الأداء منذ [نشأته](./why.md). فبنية الـ dev server فيه تتيح HMR يبقى سريعًا مهما كبرت المشاريع. ويعتمد Vite على أدوات native، ومنها [toolchain الخاص بـ Oxc](https://oxc.rs/) و[Rolldown](https://rolldown.rs/)، لتنفيذ المهام الثقيلة، لكنه يُبقي بقية الشيفرة بلغة JS لتحقيق التوازن بين السرعة والمرونة. وعند الحاجة، تستعين الـ plugins الخاصة بأطر العمل (framework) بـ [Babel](https://babeljs.io/) لتصريف شيفرة المستخدم. وبفضل توافق Rolldown مع الـ plugins الخاصة بـ Rollup، يستفيد Vite من منظومة واسعة من الـ plugins.
 
-## Building Frameworks on Top of Vite {#building-frameworks-on-top-of-vite}
+## بناء أطر العمل فوق Vite {#building-frameworks-on-top-of-vite}
 
-Although Vite can be used by users directly, it shines as a tool to create frameworks. Vite core is framework agnostic, but there are polished plugins for each UI framework. Its [JS API](./api-javascript.md) allows App Framework authors to use Vite features to create tailored experiences for their users. Vite includes support for [SSR primitives](./ssr.md), usually present in higher-level tools but fundamental to building modern web frameworks. And Vite plugins complete the picture by offering a way to share between frameworks. Vite is also a great fit when paired with [Backend frameworks](./backend-integration.md) like [Ruby](https://vite-ruby.netlify.app/) and [Laravel](https://laravel.com/docs/vite).
+يمكن للمستخدمين استخدام Vite مباشرةً، لكنه يتألق أكثر بوصفه أداة لإنشاء أطر العمل (framework). فنواة Vite لا ترتبط بإطار عمل معيّن، ومع ذلك توجد plugins متقنة لكل إطار عمل لواجهات المستخدم. ويتيح [الـ JS API](./api-javascript.md) فيه لمطوري أطر عمل التطبيقات الاستفادة من ميزات Vite لتقديم تجارب مصممة خصيصًا لمستخدميهم. ويتضمن Vite دعمًا لـ [primitives الخاصة بالـ SSR](./ssr.md)، وهي موجودة عادةً في الأدوات عالية المستوى لكنها أساسية لبناء أطر عمل الويب الحديثة. وتكمل الـ plugins الصورة بتوفير وسيلة للمشاركة بين أطر العمل. كما أن Vite مناسب جدًا عند استخدامه مع [أطر عمل الـ backend](./backend-integration.md) مثل [Ruby](https://vite-ruby.netlify.app/) و[Laravel](https://laravel.com/docs/vite).
 
-## An Active Ecosystem {#an-active-ecosystem}
+## منظومة نشطة {#an-active-ecosystem}
 
-Vite evolution is a cooperation between framework and plugin maintainers, users, and the Vite team. We encourage active participation in Vite's Core development once a project adopts Vite. We work closely with the main projects in the ecosystem to minimize regressions on each release, aided by tools like [vite-ecosystem-ci](https://github.com/vitejs/vite-ecosystem-ci). It allows us to run the CI of major projects using Vite on selected PRs and gives us a clear status of how the Ecosystem would react to a release. We strive to fix regressions before they hit users and allow projects to update to the next versions as soon as they are released. If you are working with Vite, we invite you to join [Vite's Discord](https://chat.vite.dev) and get involved in the project too.
+يقوم تطور Vite على التعاون بين القائمين على أطر العمل (framework) والـ plugins، والمستخدمين، وفريق Vite. ونشجّع على المشاركة الفعّالة في تطوير نواة Vite متى اعتمد المشروع عليه. ونعمل بالتعاون الوثيق مع المشاريع الرئيسية في المنظومة لتقليل الـ regressions في كل إصدار، بمساعدة أدوات مثل [vite-ecosystem-ci](https://github.com/vitejs/vite-ecosystem-ci). وهو يتيح لنا تشغيل الـ CI للمشاريع الكبرى التي تستخدم Vite على pull requests مختارة، ويعطينا صورة واضحة عن كيفية تفاعل المنظومة مع أي إصدار. ونحرص على إصلاح الـ regressions قبل أن تصل إلى المستخدمين، وعلى تمكين المشاريع من التحديث إلى الإصدارات التالية بمجرد صدورها. وإذا كنت تعمل مع Vite، فندعوك إلى الانضمام إلى [Discord الخاص بـ Vite](https://chat.vite.dev) والمشاركة في المشروع أيضًا.

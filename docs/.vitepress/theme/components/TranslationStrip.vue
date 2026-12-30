@@ -6,10 +6,11 @@ import { computed } from 'vue'
 import base from '../../translation-base.json'
 
 const { page } = useData()
-const date = new Intl.DateTimeFormat('ar-EG-u-nu-latn', {
-  dateStyle: 'long',
-  timeZone: 'UTC',
-}).format(new Date(base.date))
+// Not Intl: browsers write this date differently from the build, which breaks hydration.
+const months =
+  'يناير فبراير مارس أبريل مايو يونيو يوليو أغسطس سبتمبر أكتوبر نوفمبر ديسمبر'.split(' ')
+const [year, month, day] = base.date.split('-').map(Number)
+const date = `${day} ${months[month - 1]} ${year}`
 const commit = base.commit.slice(0, 8)
 
 // The same page in English; pages that only this translation has lead to the home page.

@@ -1,7 +1,7 @@
 ---
-title: Vite 5.0 is out!
+title: صدر Vite 5.0!
 author:
-  name: The Vite Team
+  name: فريق Vite
 date: 2023-11-16
 sidebar: false
 head:
@@ -10,7 +10,7 @@ head:
       content: website
   - - meta
     - property: og:title
-      content: Announcing Vite 5
+      content: الإعلان عن Vite 5
   - - meta
     - property: og:image
       content: https://vite.dev/og-image-announcing-vite5.webp
@@ -19,92 +19,92 @@ head:
       content: https://moamen-ui.github.io/vite-ar/blog/announcing-vite5
   - - meta
     - property: og:description
-      content: Vite 5 Release Announcement
+      content: إعلان إصدار Vite 5
   - - meta
     - name: twitter:card
       content: summary_large_image
 ---
 
-# Vite 5.0 is out! {#vite-5-0-is-out}
+# صدر Vite 5.0! {#vite-5-0-is-out}
 
-_November 16, 2023_
+_16 نوفمبر 2023_
 
-![Vite 5 Announcement Cover Image](/og-image-announcing-vite5.webp)
+![صورة غلاف الإعلان عن Vite 5](/og-image-announcing-vite5.webp)
 
-Vite 4 [was released](./announcing-vite4.md) almost a year ago, and it served as a solid base for the ecosystem. npm downloads per week jumped from 2.5 million to 7.5 million, as projects keep building on a shared infrastructure. Frameworks continued to innovate, and on top of [Astro](https://astro.build/), [Nuxt](https://nuxt.com/), [SvelteKit](https://kit.svelte.dev/), [Solid Start](https://www.solidjs.com/blog/introducing-solidstart), [Qwik City](https://qwik.builder.io/qwikcity/overview/), between others, we saw new frameworks joining and making the ecosystem stronger. [RedwoodJS](https://redwoodjs.com/) and [Remix](https://remix.run/) switching to Vite paves the way for further adoption in the React ecosystem. [Vitest](https://vitest.dev) kept growing at an even faster pace than Vite. Its team has been hard at work and will soon [release Vitest 1.0](https://github.com/vitest-dev/vitest/issues/3596). The story of Vite when used with other tools such as [Storybook](https://storybook.js.org), [Nx](https://nx.dev), and [Playwright](https://playwright.dev) kept improving, and the same goes for environments, with Vite dev working both in [Deno](https://deno.com) and [Bun](https://bun.sh).
+[صدر](./announcing-vite4.md) Vite 4 قبل نحو عام، وكان أساسًا متينًا للمنظومة. فقد قفزت تنزيلات npm الأسبوعية من 2.5 مليون إلى 7.5 مليون، مع استمرار المشاريع في البناء على بنية تحتية مشتركة. وواصلت أطر العمل (framework) الابتكار؛ فإلى جانب [Astro](https://astro.build/) و[Nuxt](https://nuxt.com/) و[SvelteKit](https://kit.svelte.dev/) و[Solid Start](https://www.solidjs.com/blog/introducing-solidstart) و[Qwik City](https://qwik.builder.io/qwikcity/overview/) وغيرها، رأينا أطر عمل جديدة تنضم إلى المنظومة وتقوّيها. وانتقال [RedwoodJS](https://redwoodjs.com/) و[Remix](https://remix.run/) إلى Vite يمهّد الطريق لمزيد من الانتشار في منظومة React. أما [Vitest](https://vitest.dev) فظل ينمو بوتيرة أسرع من Vite نفسه، ويعمل فريقه بجد، وسيُصدر قريبًا [Vitest 1.0](https://github.com/vitest-dev/vitest/issues/3596). وتواصل تجربة استخدام Vite مع أدوات أخرى مثل [Storybook](https://storybook.js.org) و[Nx](https://nx.dev) و[Playwright](https://playwright.dev) التحسن، وكذلك الحال مع بيئات التشغيل (runtime)، إذ يعمل الـ dev server في Vite على [Deno](https://deno.com) و[Bun](https://bun.sh) معًا.
 
-We had the second edition of [ViteConf](https://viteconf.org/23/replay) a month ago, hosted by [StackBlitz](https://stackblitz.com). Like last year, most of the projects in the ecosystem got together to share ideas and connect to keep expanding the commons. We're also seeing new pieces complement the meta-framework tool belt like [Volar](https://volarjs.dev/) and [Nitro](https://nitro.build/). The Rollup team released [Rollup 4](https://rollupjs.org) that same day, a tradition Lukas started last year.
+أقمنا قبل شهر النسخة الثانية من [ViteConf](https://viteconf.org/23/replay)، التي استضافتها [StackBlitz](https://stackblitz.com). وكما في العام الماضي، اجتمعت معظم مشاريع المنظومة لتتبادل الأفكار وتتواصل من أجل مواصلة توسيع المشترك بينها. ونرى أيضًا قطعًا جديدة تكمل عدّة الـ metaframework، مثل [Volar](https://volarjs.dev/) و[Nitro](https://nitro.build/). وأصدر فريق Rollup الإصدار [Rollup 4](https://rollupjs.org) في اليوم نفسه، وهو تقليد بدأه Lukas في العام الماضي.
 
-Six months ago, Vite 4.3 [was released](./announcing-vite4.md). This release significantly improved the dev server performance. However, there is still ample room for improvement. At ViteConf, [Evan You unveiled Vite's long-term plan to work on Rolldown](https://www.youtube.com/watch?v=hrdwQHoAp0M), a Rust-port of Rollup with compatible APIs. Once it is ready, we intend to use it in Vite Core to take on the tasks of both Rollup and esbuild. This will mean a boost in build performance (and later on in dev performance too as we move perf-sensitive parts of Vite itself to Rust), and a big reduction of inconsistencies between dev and build. Rolldown is currently in early stages and the team is preparing to open source the codebase before the end of the year. Stay tuned!
+صدر [Vite 4.3](./announcing-vite4.md) قبل ستة أشهر، وقد حسّن أداء الـ dev server تحسينًا كبيرًا. ومع ذلك ما زال هناك مجال واسع للتحسين. وفي ViteConf، [كشف Evan You عن خطة Vite الطويلة الأمد للعمل على Rolldown](https://www.youtube.com/watch?v=hrdwQHoAp0M)، وهو نسخة من Rollup مكتوبة بلغة Rust وبـ APIs متوافقة معه. وعندما يصبح جاهزًا، ننوي استخدامه في Vite Core ليتولى مهام Rollup وesbuild معًا. وهذا يعني تحسنًا في أداء البناء (ثم في أداء التطوير أيضًا عندما ننقل إلى Rust الأجزاء الحساسة للأداء في Vite نفسه)، وتقليلًا كبيرًا للتباينات بين التطوير والبناء. ولا يزال Rolldown في مراحله الأولى، ويستعد فريقه لفتح شيفرته المصدرية قبل نهاية العام. ترقبوا ذلك!
 
-Today, we mark another big milestone in Vite's path. The Vite [team](/team), [contributors](https://github.com/vitejs/vite/graphs/contributors), and ecosystem partners, are excited to announce the release of Vite 5. Vite is now using [Rollup 4](https://github.com/vitejs/vite/pull/14508), which already represents a big boost in build performance. And there are also new options to improve your dev server performance profile.
+نضع اليوم علامة فارقة أخرى في مسيرة Vite. ويسعد [فريق](/team) Vite و[المساهمين](https://github.com/vitejs/vite/graphs/contributors) وشركاء المنظومة أن يعلنوا عن صدور Vite 5. يستخدم Vite الآن [Rollup 4](https://github.com/vitejs/vite/pull/14508)، وهذا وحده يمثل تحسنًا كبيرًا في أداء البناء. كما توجد خيارات جديدة لتحسين أداء الـ dev server.
 
-Vite 5 focuses on cleaning up the API (removing deprecated features) and streamlines several features closing long-standing issues, for example switching `define` to use proper AST replacements instead of regexes. We also continue to take steps to future-proof Vite (Node.js 18+ is now required, and [the CJS Node API has been deprecated](https://v5.vite.dev/guide/migration#deprecate-cjs-node-api)).
+يركّز Vite 5 على تنظيف الـ API (بإزالة الميزات المهملة (deprecated)) وتبسيط عدة ميزات وإغلاق issues قديمة، ومن ذلك مثلًا تحويل `define` إلى استبدالات AST صحيحة بدلًا من الـ regexes. ونواصل أيضًا اتخاذ خطوات تجعل Vite جاهزًا للمستقبل (إذ صار Node.js 18 أو أحدث مطلوبًا الآن، و[أُهمل الـ CJS Node API](https://v5.vite.dev/guide/migration#deprecate-cjs-node-api)).
 
-Quick links:
+روابط سريعة:
 
-- [Docs](/)
-- [Migration Guide](/guide/migration)
-- [Changelog](https://github.com/vitejs/vite/blob/main/packages/vite/CHANGELOG.md#500-2023-11-16)
+- [التوثيق](/)
+- [دليل الـ migration](/guide/migration)
+- [سجل التغييرات](https://github.com/vitejs/vite/blob/main/packages/vite/CHANGELOG.md#500-2023-11-16)
 
-Docs in other languages:
+التوثيق بلغات أخرى:
 
 - [简体中文](https://cn.vite.dev/)
 - [日本語](https://ja.vite.dev/)
 - [Español](https://es.vite.dev/)
 - [Português](https://pt.vite.dev/)
 - [한국어](https://ko.vite.dev/)
-- [Deutsch](https://de.vite.dev/) (new translation!)
+- [Deutsch](https://de.vite.dev/) (ترجمة جديدة!)
 
-If you're new to Vite, we suggest reading first the [Getting Started](/guide/) and [Features](/guide/features) guides.
+إذا كنت جديدًا على Vite، فننصحك بقراءة دليلي [البدء](/guide/) و[الميزات](/guide/features) أولًا.
 
-We appreciate the more than [850 contributors to Vite Core](https://github.com/vitejs/vite/graphs/contributors), and the maintainers and contributors of Vite plugins, integrations, tools, and translations that have helped us reach here. We encourage you to get involved and continue to improve Vite with us. You can learn more at our [Contributing Guide](https://github.com/vitejs/vite/blob/main/CONTRIBUTING.md). To get started, we recommend [triaging issues](https://github.com/vitejs/vite/issues), [reviewing PRs](https://github.com/vitejs/vite/pulls), sending failing tests PRs based on open issues, and helping others in [Discussions](https://github.com/vitejs/vite/discussions) and Vite Land's [help forum](https://discord.com/channels/804011606160703521/1019670660856942652). You'll learn a lot along the way and have a smooth path to further contributions to the project. If you have doubts, join us on our [Discord community](https://chat.vite.dev) and say hi on the [#contributing channel](https://discord.com/channels/804011606160703521/804439875226173480).
+نشكر أكثر من [850 مساهمًا في Vite Core](https://github.com/vitejs/vite/graphs/contributors)، والقائمين على الـ plugins والتكاملات والأدوات والترجمات في منظومة Vite ومساهميها، فقد ساعدونا في الوصول إلى هنا. وندعوك إلى المشاركة ومواصلة تحسين Vite معنا. وللمزيد، اطّلع على [دليل المساهمة](https://github.com/vitejs/vite/blob/main/CONTRIBUTING.md). وللبدء، نقترح أن تساعد في [فرز الـ issues](https://github.com/vitejs/vite/issues)، و[مراجعة الـ PRs](https://github.com/vitejs/vite/pulls)، وإرسال PRs لاختبارات فاشلة بناءً على الـ issues المفتوحة، ودعم الآخرين في [Discussions](https://github.com/vitejs/vite/discussions) وفي [منتدى المساعدة](https://discord.com/channels/804011606160703521/1019670660856942652) على Vite Land. ستتعلم الكثير في الطريق، وسيكون مسارك إلى مزيد من المساهمات في المشروع سلسًا. وإن ساورتك شكوك، فانضم إلى [مجتمعنا على Discord](https://chat.vite.dev) وألقِ التحية في [قناة #contributing](https://discord.com/channels/804011606160703521/804439875226173480).
 
-To stay up to date, follow us on [X](https://twitter.com/vite_js) or [Mastodon](https://webtoo.ls/@vite).
+ولمتابعة آخر الأخبار، تابعنا على [X](https://twitter.com/vite_js) أو [Mastodon](https://webtoo.ls/@vite).
 
-## Quick start with Vite 5 {#quick-start-with-vite-5}
+## البدء السريع مع Vite 5 {#quick-start-with-vite-5}
 
-Use `pnpm create vite` to scaffold a Vite project with your preferred framework, or open a started template online to play with Vite 5 using [vite.new](https://vite.new). You can also run `pnpm create vite-extra` to get access to templates from other frameworks and runtimes (Solid, Deno, SSR, and library starters). `create vite-extra` templates are also available when you run `create vite` under the `Others` option.
+يمكنك استخدام `pnpm create vite` لإنشاء هيكل مشروع Vite مع إطار العمل (framework) الذي تفضّله، أو فتح قالب (template) جاهز على الإنترنت لتجربة Vite 5 عبر [vite.new](https://vite.new). ويمكنك أيضًا تشغيل `pnpm create vite-extra` للوصول إلى قوالب من أطر عمل وبيئات تشغيل (runtime) أخرى (Solid وDeno وSSR وقوالب البدء للمكتبات). كما تتوفر قوالب `create vite-extra` عند تشغيل `create vite` ضمن الخيار `Others`.
 
-Note that Vite starter templates are intended to be used as a playground to test Vite with different frameworks. When building your next project, we recommend reaching out to the starters recommended by each framework. Some frameworks now redirect in `create vite` to their starters too (`create-vue` and `Nuxt 3` for Vue, and `SvelteKit` for Svelte).
+وقوالب البدء في Vite مخصصة لتكون playground لتجربة Vite مع أطر عمل مختلفة. أما عند بناء مشروعك القادم، فننصحك بالرجوع إلى قوالب البدء التي يوصي بها كل إطار عمل. وتحيل بعض أطر العمل الآن في `create vite` إلى قوالب البدء الخاصة بها أيضًا (`create-vue` و`Nuxt 3` لـ Vue، و`SvelteKit` لـ Svelte).
 
-## Node.js Support {#node-js-support}
+## دعم Node.js {#node-js-support}
 
-Vite no longer supports Node.js 14 / 16 / 17 / 19, which reached its EOL. Node.js 18 / 20+ is now required.
+لم يعد Vite يدعم Node.js 14 / 16 / 17 / 19، فقد بلغت نهاية عمرها (EOL). والمطلوب الآن Node.js 18 / 20 أو أحدث.
 
-## Performance {#performance}
+## الأداء {#performance}
 
-On top of Rollup 4's build performance improvements, there is a new guide to help you identify and fix common performance issues at [https://vite.dev/guide/performance](/guide/performance).
+إضافةً إلى تحسينات أداء البناء في Rollup 4، يوجد دليل جديد يساعدك على اكتشاف مشكلات الأداء الشائعة وإصلاحها في [https://vite.dev/guide/performance](/guide/performance).
 
-Vite 5 also introduces [server.warmup](/guide/performance.html#warm-up-frequently-used-files), a new feature to improve startup time. It lets you define a list of modules that should be pre-transformed as soon as the server starts. When using [`--open` or `server.open`](/config/server-options.html#server-open), Vite will also automatically warm up the entry point of your app or the provided URL to open.
+ويقدّم Vite 5 كذلك [server.warmup](/guide/performance.html#warm-up-frequently-used-files)، وهي ميزة جديدة لتحسين وقت بدء التشغيل. فهي تتيح لك تحديد قائمة من الـ modules التي ينبغي تحويلها مسبقًا بمجرد بدء تشغيل الخادم (server). وعند استخدام [`--open` أو `server.open`](/config/server-options.html#server-open)، يعمل Vite أيضًا warmup تلقائيًا للـ entry point الخاص بتطبيقك أو للـ URL المحدد لفتحه.
 
-## Main Changes {#main-changes}
+## أهم التغييرات {#main-changes}
 
-- [Vite is now powered by Rollup 4](https://v5.vite.dev/guide/migration#rollup-4)
-- [The CJS Node API has been deprecated](https://v5.vite.dev/guide/migration#deprecate-cjs-node-api)
-- [Rework `define` and `import.meta.env.*` replacement strategy](https://v5.vite.dev/guide/migration#rework-define-and-import-meta-env-replacement-strategy)
-- [SSR externalized modules value now matches production](https://v5.vite.dev/guide/migration#ssr-externalized-modules-value-now-matches-production)
-- [`worker.plugins` is now a function](https://v5.vite.dev/guide/migration#worker-plugins-is-now-a-function)
-- [Allow path containing `.` to fallback to index.html](https://v5.vite.dev/guide/migration#allow-path-containing-to-fallback-to-index-html)
-- [Align dev and preview HTML serving behavior](https://v5.vite.dev/guide/migration#align-dev-and-preview-html-serving-behaviour)
-- [Manifest files are now generated in `.vite` directory by default](https://v5.vite.dev/guide/migration#manifest-files-are-now-generated-in-vite-directory-by-default)
-- [CLI shortcuts require an additional `Enter` press](https://v5.vite.dev/guide/migration#cli-shortcuts-require-an-additional-enter-press)
-- [Update `experimentalDecorators` and `useDefineForClassFields` TypeScript behavior](https://v5.vite.dev/guide/migration#update-experimentaldecorators-and-usedefineforclassfields-typescript-behaviour)
-- [Remove `--https` flag and `https: true`](https://v5.vite.dev/guide/migration#remove-https-flag-and-https-true)
-- [Remove `resolvePackageEntry` and `resolvePackageData` APIs](https://v5.vite.dev/guide/migration#remove-resolvepackageentry-and-resolvepackagedata-apis)
-- [Removes previously deprecated APIs](https://v5.vite.dev/guide/migration#removed-deprecated-apis)
-- [Read more about advanced changes affecting plugin and tool authors](https://v5.vite.dev/guide/migration#advanced)
+- [يعمل Vite الآن بـ Rollup 4](https://v5.vite.dev/guide/migration#rollup-4)
+- [إهمال الـ CJS Node API](https://v5.vite.dev/guide/migration#deprecate-cjs-node-api)
+- [إعادة صياغة آلية استبدال `define` و`import.meta.env.*`](https://v5.vite.dev/guide/migration#rework-define-and-import-meta-env-replacement-strategy)
+- [قيمة الـ modules التي يعمل Vite externalize لها في الـ SSR تطابق الإنتاج الآن](https://v5.vite.dev/guide/migration#ssr-externalized-modules-value-now-matches-production)
+- [صار الخيار `worker.plugins` دالة (function)](https://v5.vite.dev/guide/migration#worker-plugins-is-now-a-function)
+- [السماح للمسارات التي تحتوي على `.` بالرجوع إلى index.html كبديل احتياطي (fallback)](https://v5.vite.dev/guide/migration#allow-path-containing-to-fallback-to-index-html)
+- [مواءمة سلوك تقديم HTML بين التطوير والمعاينة](https://v5.vite.dev/guide/migration#align-dev-and-preview-html-serving-behaviour)
+- [تُولَّد ملفات الـ manifest الآن في المجلد `.vite` افتراضيًا](https://v5.vite.dev/guide/migration#manifest-files-are-now-generated-in-vite-directory-by-default)
+- [تتطلب اختصارات الـ CLI ضغطة `Enter` إضافية](https://v5.vite.dev/guide/migration#cli-shortcuts-require-an-additional-enter-press)
+- [تحديث سلوك TypeScript للخيارين `experimentalDecorators` و`useDefineForClassFields`](https://v5.vite.dev/guide/migration#update-experimentaldecorators-and-usedefineforclassfields-typescript-behaviour)
+- [إزالة الخيار `--https` و`https: true`](https://v5.vite.dev/guide/migration#remove-https-flag-and-https-true)
+- [إزالة الـ APIs المسمّاة `resolvePackageEntry` و`resolvePackageData`](https://v5.vite.dev/guide/migration#remove-resolvepackageentry-and-resolvepackagedata-apis)
+- [إزالة الـ APIs التي أُهملت سابقًا](https://v5.vite.dev/guide/migration#removed-deprecated-apis)
+- [اقرأ المزيد عن التغييرات المتقدمة التي تؤثر في كتّاب الـ plugins والأدوات](https://v5.vite.dev/guide/migration#advanced)
 
-## Migrating to Vite 5 {#migrating-to-vite-5}
+## الانتقال إلى Vite 5 {#migrating-to-vite-5}
 
-We have worked with ecosystem partners to ensure a smooth migration to this new major. Once again, [vite-ecosystem-ci](https://www.youtube.com/watch?v=7L4I4lDzO48) has been crucial to help us make bolder changes while avoiding regressions. We're thrilled to see other ecosystems adopt similar schemes to improve the collaboration between their projects and downstream maintainers.
+عملنا مع شركاء المنظومة لضمان انتقال سلس إلى هذا الإصدار major الجديد. وقد كان [vite-ecosystem-ci](https://www.youtube.com/watch?v=7L4I4lDzO48) حاسمًا مرة أخرى في مساعدتنا على إجراء تغييرات أجرأ مع تفادي التراجعات. ويسعدنا أن نرى منظومات أخرى تعتمد أساليب مشابهة لتحسين التعاون بين مشاريعها والقائمين على المشاريع الـ downstream.
 
-For most projects, the update to Vite 5 should be straight forward. But we advise reviewing the [detailed Migration Guide](/guide/migration) before upgrading.
+وفي معظم المشاريع، ينبغي أن تكون الترقية إلى Vite 5 سهلة. لكننا ننصحك بمراجعة [دليل الـ migration المفصّل](/guide/migration) قبل الترقية.
 
-A low level breakdown with the full list of changes to Vite core can be found at the [Vite 5 Changelog](https://github.com/vitejs/vite/blob/main/packages/vite/CHANGELOG.md#500-2023-11-16).
+ويمكنك الاطلاع على تفصيل منخفض المستوى (low-level) بالقائمة الكاملة للتغييرات في نواة Vite في [سجل التغييرات الخاص بـ Vite 5](https://github.com/vitejs/vite/blob/main/packages/vite/CHANGELOG.md#500-2023-11-16).
 
-## Acknowledgments {#acknowledgments}
+## شكر وتقدير {#acknowledgments}
 
-Vite 5 is the result of long hours of work by our community of contributors, downstream maintainers, plugins authors, and the [Vite Team](/team). A big shout out to [Bjorn Lu](https://twitter.com/bluwyoo) for leading the release process for this major.
+Vite 5 ثمرة ساعات طويلة من العمل بذلها مجتمع المساهمين والقائمين على المشاريع الـ downstream وكتّاب الـ plugins و[فريق Vite](/team). وتحية كبيرة إلى [Bjorn Lu](https://twitter.com/bluwyoo) لقيادته عملية إصدار هذا الإصدار major.
 
-We're also thankful to individuals and companies sponsoring Vite development. [StackBlitz](https://stackblitz.com/), [Nuxt Labs](https://nuxtlabs.com/), and [Astro](https://astro.build) continue to invest in Vite by hiring Vite team members. A shout out to sponsors on [Vite's GitHub Sponsors](https://github.com/sponsors/vitejs), [Vite's Open Collective](https://opencollective.com/vite), and [Evan You's GitHub Sponsors](https://github.com/sponsors/yyx990803). A special mention to [Remix](https://remix.run/) for becoming a Gold sponsor and contributing back after switching to Vite.
+ونشكر كذلك الأفراد والشركات الذين يرعون تطوير Vite. فما زالت [StackBlitz](https://stackblitz.com/) و[Nuxt Labs](https://nuxtlabs.com/) و[Astro](https://astro.build) تستثمر في Vite بتوظيف أعضاء من فريقه. وتحية إلى الرعاة على [GitHub Sponsors الخاص بـ Vite](https://github.com/sponsors/vitejs) و[Open Collective الخاص بـ Vite](https://opencollective.com/vite) و[GitHub Sponsors الخاص بـ Evan You](https://github.com/sponsors/yyx990803). ونخص بالذكر [Remix](https://remix.run/) لانضمامها راعيًا ذهبيًا (Gold) ولمساهمتها في المشروع بعد انتقالها إلى Vite.

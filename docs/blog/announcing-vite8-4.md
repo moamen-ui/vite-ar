@@ -1,7 +1,7 @@
 ---
-title: Vite 8.4 is out!
+title: صدر Vite 8.4!
 author:
-  name: The Vite Team
+  name: فريق Vite
 date: 2026-11-26
 sidebar: false
 head:
@@ -10,7 +10,7 @@ head:
       content: website
   - - meta
     - property: og:title
-      content: Announcing Vite 8.4
+      content: الإعلان عن Vite 8.4
   - - meta
     - property: og:image
       content: https://vite.dev/og-image-announcing-vite8-4.webp
@@ -19,46 +19,46 @@ head:
       content: https://moamen-ui.github.io/vite-ar/blog/announcing-vite8-4
   - - meta
     - property: og:description
-      content: Vite 8.4 Release Announcement
+      content: إعلان إصدار Vite 8.4
 
   - - meta
     - name: twitter:card
       content: summary_large_image
 ---
 
-# Vite 8.4 is out! {#vite-8-4-is-out}
+# صدر Vite 8.4! {#vite-8-4-is-out}
 
-_November 26, 2026_
+_26 نوفمبر 2026_
 
-![Vite 8.4 Announcement Cover Image](/og-image-announcing-vite8-4.webp)
+![صورة غلاف الإعلان عن Vite 8.4](/og-image-announcing-vite8-4.webp)
 
-Quick links:
+روابط سريعة:
 
-- [Docs](/)
-- Translations: [简体中文](https://cn.vite.dev/), [日本語](https://ja.vite.dev/), [Español](https://es.vite.dev/), [한국어](https://ko.vite.dev/), [Deutsch](https://de.vite.dev/)
-- [GitHub Changelog](https://github.com/vitejs/vite/blob/main/packages/vite/CHANGELOG.md)
+- [التوثيق](/)
+- الترجمات: [简体中文](https://cn.vite.dev/)، [日本語](https://ja.vite.dev/)، [Español](https://es.vite.dev/)، [한국어](https://ko.vite.dev/)، [Deutsch](https://de.vite.dev/)
+- [سجل التغييرات على GitHub](https://github.com/vitejs/vite/blob/main/packages/vite/CHANGELOG.md)
 
-Play online with Vite 8.4 using [vite.new](https://vite.new) or scaffold a Vite app locally with your preferred framework running `pnpm create vite`. Check out the [Getting Started Guide](/guide/) for more information.
+جرّب Vite 8.4 على الإنترنت عبر [vite.new](https://vite.new)، أو أنشئ هيكل تطبيق Vite محليًا مع إطار العمل (framework) الذي تفضّله بتشغيل الأمر `pnpm create vite`. وللمزيد من المعلومات، راجع [دليل البدء](/guide/).
 
-We invite you to help us improve Vite (joining the more than [1.3K contributors to Vite Core](https://github.com/vitejs/vite/graphs/contributors)), our dependencies, or plugins and projects in the ecosystem. Learn more at our [Contributing Guide](https://github.com/vitejs/vite/blob/main/CONTRIBUTING.md). A good way to get started is by [triaging issues](https://github.com/vitejs/vite/issues), [reviewing PRs](https://github.com/vitejs/vite/pulls), sending tests PRs based on open issues, and supporting others in [Discussions](https://github.com/vitejs/vite/discussions) or Vite Land's [help forum](https://discord.com/channels/804011606160703521/1019670660856942652). If you have questions, join our [Discord community](https://chat.vite.dev) and talk to us in the [#contributing channel](https://discord.com/channels/804011606160703521/804439875226173480).
+ندعوك إلى مساعدتنا في تحسين Vite (لتنضم إلى أكثر من [1.3 ألف مساهم في Vite Core](https://github.com/vitejs/vite/graphs/contributors))، أو تحسين الـ dependencies التي يعتمد عليها، أو الـ plugins والمشاريع في المنظومة. وللمزيد، اطّلع على [دليل المساهمة](https://github.com/vitejs/vite/blob/main/CONTRIBUTING.md). وخير طريقة للبدء هي [فرز الـ issues](https://github.com/vitejs/vite/issues)، و[مراجعة الـ PRs](https://github.com/vitejs/vite/pulls)، وإرسال PRs للاختبارات بناءً على الـ issues المفتوحة، ودعم الآخرين في [Discussions](https://github.com/vitejs/vite/discussions) أو في [منتدى المساعدة](https://discord.com/channels/804011606160703521/1019670660856942652) على Vite Land. وإن كانت لديك أسئلة، فانضم إلى [مجتمعنا على Discord](https://chat.vite.dev) وتحدّث معنا في [قناة #contributing](https://discord.com/channels/804011606160703521/804439875226173480).
 
-Stay updated and connect with others building on top of Vite by following us on [Bluesky](https://bsky.app/profile/vite.dev) or [X](https://twitter.com/vite_js).
+وللبقاء على اطلاع والتواصل مع الآخرين الذين يبنون على Vite، تابعنا على [Bluesky](https://bsky.app/profile/vite.dev) أو [X](https://twitter.com/vite_js).
 
-## Features {#features}
+## الميزات {#features}
 
-### Allow-list Based File Serve Check {#allow-list-based-file-serve-check}
+### فحص تقديم الملفات القائم على قائمة السماح {#allow-list-based-file-serve-check}
 
-The [`server.fs`](/config/server-options#server-fs-strict) file serve check is a security feature to disallow files to be served in case the dev server is reachable from a threat actor. It was first introduced in Vite 2.7 and had been improved over the years. The check was a block-list based approach where you and Vite needed to list the sensitive files. This made sense initially as one of Vite's feature is to have implicit entrypoints.
+يُعدّ فحص تقديم الملفات الذي يضبطه الخيار [`server.fs`](/config/server-options#server-fs-strict) ميزة أمان تمنع تقديم الملفات إذا أمكن لجهة مهاجِمة الوصول إلى الـ dev server. وقد ظهر هذا الفحص أول مرة في Vite 2.7 وتحسّن على مرّ السنين. وكان يعتمد على قائمة المنع، أي أن عليك وعلى Vite تعداد الملفات الحساسة. وكان هذا منطقيًا في البداية لأن من ميزات Vite وجود entry points ضمنية.
 
-Due to the nature of the block-list approach, we have to fix the bypasses exploiting the quirks of the file system, HTTP parsing. While we had been patching the block-list approach for less breakage in the ecosystem, given that the number of attacks are increasing, Vite 8.4 introduces a stricter allow-list based check. `server.fs.strict: 'extended'` was added to also apply the checks to modules loaded by plugins, and Vite now registers the referenced modules in the allow list not only via `import` but also via other ways such as `url()` in CSS.
+وبسبب طبيعة قائمة المنع، اضطررنا إلى إصلاح حالات التجاوز التي تستغل خصوصيات نظام الملفات وتحليل HTTP. وقد واصلنا ترقيع أسلوب قائمة المنع لتقليل الأعطال في المنظومة، لكن مع تزايد عدد الهجمات يقدّم Vite 8.4 فحصًا أكثر صرامة قائمًا على قائمة السماح. وأضفنا القيمة `server.fs.strict: 'extended'` لتطبيق الفحص كذلك على الـ modules التي تحمّلها الـ plugins، وصار Vite يسجّل الـ modules المشار إليها في قائمة السماح لا عبر `import` فحسب، بل عبر طرق أخرى مثل `url()` في CSS أيضًا.
 
-Combining `server.fs.strict: 'extended'` with `server.fs.allow: []`, you can now opt in to the allow-list based approach. This will only allow the files referenced from the entrypoint, including the transitive references. We intend to switch to this approach by default in the next major.
+وبدمج `server.fs.strict: 'extended'` مع `server.fs.allow: []` يمكنك الآن أن تفعّل صراحةً (opt in) الأسلوب القائم على قائمة السماح. وسيسمح هذا بالملفات المشار إليها من الـ entry point فقط، بما فيها الإشارات غير المباشرة. وننوي جعل هذا الأسلوب هو الافتراضي في الإصدار major التالي.
 
-If a plugin generates a module that references an asset not by `import`, it can call [`this.environment.addSafeModule`](/guide/api-environment-plugins#registering-safe-modules) so that users don't need to add the referenced module in `server.fs.allow`.
+وإذا ولّد أحد الـ plugins module يشير إلى asset دون استخدام `import`، فيمكنه استدعاء [`this.environment.addSafeModule`](/guide/api-environment-plugins#registering-safe-modules) كي لا يضطر المستخدمون إلى إضافة الـ module المشار إليه في `server.fs.allow`.
 
-### Refetching Dynamic Imports {#refetching-dynamic-imports}
+### إعادة جلب الـ dynamic imports {#refetching-dynamic-imports}
 
-[The HTML specification has been updated](https://github.com/whatwg/html/pull/10327) this July to let browsers retry failed module fetches for dynamic imports. The new behavior is implemented by Chrome 156+, Firefox 155+, Safari Technology Preview 252. Vite 8.4 improves the preload helper for the dynamic imports so that the CSS for the dynamic chunk is re-fetched when the dynamic import is re-executed.
+[حُدّثت مواصفة HTML](https://github.com/whatwg/html/pull/10327) في يوليو الماضي لتتيح للمتصفحات إعادة محاولة جلب الـ modules الفاشلة في الـ dynamic imports. وتنفّذ السلوك الجديد المتصفحات Chrome 156+ وFirefox 155+ وSafari Technology Preview 252. وقد حسّن Vite 8.4 الـ preload helper الخاص بالـ dynamic imports بحيث يُعاد جلب CSS الخاص بالـ chunk الذي يحمّله الـ dynamic import عند إعادة تنفيذه.
 
 ```js
 export const onClick = async () => {
@@ -73,26 +73,26 @@ export const onClick = async () => {
 }
 ```
 
-### Subpath imports in CSS `url()` {#subpath-imports-in-css-url}
+### الـ subpath imports في `url()` داخل CSS {#subpath-imports-in-css-url}
 
-While Vite has been supporting [subpath imports](https://nodejs.org/docs/latest-v26.x/api/packages.html#subpath-imports) for a while, it was not supported for CSS `url()`. This was due to the conflict with the hash URLs.
+رغم أن Vite يدعم [subpath imports](https://nodejs.org/docs/latest-v26.x/api/packages.html#subpath-imports) منذ مدة، فإنها لم تكن مدعومة داخل `url()` في CSS، بسبب التعارض مع الـ URLs التي تحتوي على hash.
 
-Now Vite tries to resolve as a subpath import and falls back as the raw hash URL if the resolution failed.
+أما الآن فيحاول Vite أن يعمل resolve للمسار على أنه subpath import، ثم يرجع إلى الـ URL الخام الذي يحتوي على hash إذا فشل الـ resolution.
 
-We now recommend using subpath imports over [`resolve.alias`](/config/shared-options#resolve-alias) or [tsconfig paths](/config/shared-options#resolve-tsconfigpaths), as it is supported by Node.js and TypeScript.
+ونوصي الآن باستخدام الـ subpath imports بدلًا من [`resolve.alias`](/config/shared-options#resolve-alias) أو [tsconfig paths](/config/shared-options#resolve-tsconfigpaths)، لأنها مدعومة في Node.js وTypeScript.
 
-### Duplicate CLI Process Detection {#duplicate-cli-process-detection}
+### اكتشاف عمليات CLI المكررة {#duplicate-cli-process-detection}
 
-Now Vite detects duplicate CLI processes. If you run a dev server for the same project with a similar option while it's running, Vite exits with an error message so it avoids running the same project:
+يكتشف Vite الآن عمليات الـ CLI المكررة. فإذا شغّلت dev server للمشروع نفسه بخيار مشابه بينما هناك واحد قيد العمل، ينتهي Vite بخطأ مع رسالة توضّح ذلك، فيتجنب تشغيل المشروع نفسه مرتين:
 
 ```
 Found another Vite dev process for this project at http://localhost:5173/ (PID 12345).
 Pass --bypass-lock to bypass this check.
 ```
 
-### Wasm Source Phase Import {#wasm-source-phase-import}
+### الـ Wasm source phase import {#wasm-source-phase-import}
 
-[Source phase import](https://github.com/tc39/proposal-source-phase-imports) for Wasm is now supported in Vite. You can now import wasm files with source phase imports and get the `WebAssembly.Module` value:
+صار Vite يدعم [source phase import](https://github.com/tc39/proposal-source-phase-imports) لملفات Wasm. ويمكنك الآن أن تستورد ملفات wasm باستخدام source phase imports وتحصل على القيمة `WebAssembly.Module`:
 
 ```ts
 import source mod from './mod.wasm'
@@ -102,18 +102,18 @@ const instance = await WebAssembly.instantiate(mod, {
 })
 ```
 
-This is going to be supported by TypeScript 7.1, which is [currently beta](https://devblogs.microsoft.com/typescript/announcing-typescript-7-1-beta/). Once TypeScript 7.1 is stable, we will recommend using it over [the Vite-specific `.wasm?init` feature](/guide/features#manual-initialization).
+وسيدعم TypeScript 7.1 هذه الميزة، وهو [حاليًا في مرحلة beta](https://devblogs.microsoft.com/typescript/announcing-typescript-7-1-beta/). وبمجرد استقرار TypeScript 7.1 سنوصي باستخدامه بدلًا من [الميزة الخاصة بـ Vite `.wasm?init`](/guide/features#manual-initialization).
 
-See [the guide](/guide/features#esm-integration) for more details.
+لمزيد من التفاصيل، انظر [الدليل](/guide/features#esm-integration).
 
-### Highly Experimental Bundled Dev Mode for SSR {#highly-experimental-bundled-dev-mode-for-ssr}
+### وضع التطوير المعتمد على الـ bundle للـ SSR (تجريبي إلى حد كبير) {#highly-experimental-bundled-dev-mode-for-ssr}
 
-Highly experimental support of bundled dev mode for SSR is now available. This is the foundation for the bundled dev mode support for meta-frameworks. We'll be continuing to work on it.
+صار متاحًا دعم تجريبي إلى حد كبير لوضع التطوير المعتمد على الـ bundle للـ SSR. وهذا هو الأساس لدعم هذا الوضع في الـ metaframeworks. وسنواصل العمل عليه.
 
-## Other Changes {#other-changes}
+## تغييرات أخرى {#other-changes}
 
-Check out the [Changelog](https://github.com/vitejs/vite/blob/v8.4.0/packages/vite/CHANGELOG.md) for other features and bug fixes.
+اطّلع على [سجل التغييرات](https://github.com/vitejs/vite/blob/v8.4.0/packages/vite/CHANGELOG.md) لمعرفة الميزات الأخرى وإصلاحات الأخطاء.
 
-## Acknowledgments {#acknowledgments}
+## شكر وتقدير {#acknowledgments}
 
-Vite 8.4 is possible thanks to our community of contributors, maintainers in the ecosystem, and the [Vite Team](/team). Vite is brought to you by [VoidZero](https://voidzero.dev), in partnership with [Bolt](https://bolt.new/) and [Nuxt Labs](https://nuxtlabs.com/). We also want to thank our sponsors on [Vite's GitHub Sponsors](https://github.com/sponsors/vitejs) and [Vite's Open Collective](https://opencollective.com/vite).
+أصبح Vite 8.4 ممكنًا بفضل مجتمع المساهمين، والقائمين على المشاريع في المنظومة، و[فريق Vite](/team). ويأتيكم Vite من [VoidZero](https://voidzero.dev) بالشراكة مع [Bolt](https://bolt.new/) و[Nuxt Labs](https://nuxtlabs.com/). ونود أيضًا أن نشكر رعاتنا على [GitHub Sponsors الخاص بـ Vite](https://github.com/sponsors/vitejs) و[Open Collective الخاص بـ Vite](https://opencollective.com/vite).

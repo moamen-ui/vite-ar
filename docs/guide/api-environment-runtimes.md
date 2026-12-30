@@ -1,23 +1,23 @@
-# Environment API for Runtimes {#environment-api-for-runtimes}
+# الـ Environment API لبيئات التشغيل {#environment-api-for-runtimes}
 
-:::info Release Candidate
-The Environment API is generally in the release candidate phase. We'll maintain stability in the APIs between major releases to allow the ecosystem to experiment and build upon them. However, note that [some specific APIs](/changes/#considering) are still considered experimental.
+:::info Release candidate
+الـ Environment API في مرحلة الـ release candidate عمومًا. سنحافظ على استقرار الـ APIs بين إصدارات major لإتاحة الفرصة للمنظومة كي تجرّب عليها وتبني فوقها. لكن لاحظ أن [بعض الـ APIs المحددة](/changes/#considering) لا تزال تُعدّ تجريبية.
 
-We plan to stabilize these new APIs (with potential breaking changes) in a future major release once downstream projects have had time to experiment with the new features and validate them.
+نخطط لتثبيت هذه الـ APIs الجديدة (مع احتمال حدوث تغييرات كاسرة (breaking change)) في إصدار major مستقبلي، بعد أن يتاح للمشاريع downstream وقت لتجربة الميزات الجديدة والتحقق منها.
 
-Resources:
+الموارد:
 
-- [Feedback discussion](https://github.com/vitejs/vite/discussions/16358) where we are gathering feedback about the new APIs.
-- [Environment API PR](https://github.com/vitejs/vite/pull/16471) where the new APIs were implemented and reviewed.
+- [نقاش الملاحظات](https://github.com/vitejs/vite/discussions/16358) الذي نجمع فيه الملاحظات حول الـ APIs الجديدة.
+- [الـ PR الخاص بالـ Environment API](https://github.com/vitejs/vite/pull/16471) حيث نُفّذت الـ APIs الجديدة وروجعت.
 
-Please share your feedback with us.
+نرجو أن تشاركنا ملاحظاتك.
 :::
 
-This page is for runtime providers, authors who integrate a JavaScript runtime with Vite. A runtime here is the JavaScript engine where transformed code executes, such as Node.js, the browser, Cloudflare's workerd, or a Worker thread. A runtime provider packages the integration for one of these runtimes, so framework authors and end users (the developers building an app) don't have to set it up themselves.
+هذه الصفحة موجهة لمقدمي بيئات التشغيل (runtime)، أي المؤلفين الذين يدمجون بيئة تشغيل JavaScript مع Vite. وبيئة التشغيل هنا هي محرك JavaScript الذي تُنفَّذ فيه الشيفرة المحوّلة، مثل Node.js أو المتصفح أو workerd من Cloudflare أو Worker thread. ويقدّم مقدّم بيئة التشغيل التكامل مع إحدى بيئات التشغيل هذه جاهزًا، فلا يضطر مؤلفو أطر العمل (framework) ولا المستخدمون النهائيون (أي المطورون الذين يبنون تطبيقًا) إلى إعداده بأنفسهم.
 
-## Environment Factories {#environment-factories}
+## الـ environment factories {#environment-factories}
 
-Environment factories are intended to be implemented by runtime providers, not by end users. Environment factories return an `EnvironmentOptions` for the most common case of using the target runtime for both dev and build environments. The default environment options can also be set so the user doesn't need to do it.
+الـ environment factories مخصصة ليطبّقها مقدمو بيئات التشغيل (runtime)، لا المستخدمون النهائيون. وتُرجع قيمة `EnvironmentOptions` للحالة الأكثر شيوعًا، وهي استخدام بيئة التشغيل المستهدفة في بيئات (environment) التطوير والبناء معًا. ويمكن أيضًا ضبط خيارات البيئة الافتراضية حتى لا يحتاج المستخدم إلى ذلك.
 
 ```ts
 function createWorkerdEnvironment(
@@ -47,7 +47,7 @@ function createWorkerdEnvironment(
 }
 ```
 
-Then the config file can be written as:
+ثم يمكن كتابة ملف الإعدادات على النحو التالي:
 
 ```js
 import { createWorkerdEnvironment } from 'vite-environment-workerd'
@@ -68,19 +68,19 @@ export default {
 }
 ```
 
-and frameworks can use an environment with the workerd runtime to do SSR using:
+ويمكن لأطر العمل (framework) استخدام بيئة تعمل على بيئة التشغيل workerd لتنفيذ الـ SSR باستخدام:
 
 ```js
 const ssrEnvironment = server.environments.ssr
 ```
 
-## Creating a New Environment Factory {#creating-a-new-environment-factory}
+## إنشاء environment factory جديد {#creating-a-new-environment-factory}
 
-A Vite dev server exposes two environments by default: a `client` environment and an `ssr` environment. The client environment is a browser environment by default, and the module runner is implemented by importing the virtual module `/@vite/client` to client apps. The SSR environment runs in the same Node runtime as the Vite server by default and allows application servers to be used to render requests during dev with full HMR support.
+يعرض الـ dev server في Vite بيئتين افتراضيًا: بيئة (environment) `client` وبيئة `ssr`. وبيئة `client` هي بيئة متصفح افتراضيًا، ويُنفَّذ الـ module runner فيها باستيراد الـ virtual module المسمّى `/@vite/client` في تطبيقات جهة العميل (client). أما بيئة الـ SSR فتعمل افتراضيًا في بيئة تشغيل (runtime) Node نفسها التي يعمل فيها خادم (server) Vite، وتتيح استخدام خوادم التطبيقات لعمل render للصفحات عند ورود الطلبات (request) أثناء التطوير بدعم HMR كامل.
 
-The transformed source code is called a module, and the relationships between the modules processed in each environment are kept in a module graph. The transformed code for these modules is sent to the runtimes associated with each environment to be executed. When a module is evaluated in the runtime, its imported modules will be requested triggering the processing of a section of the module graph.
+تُسمّى الشيفرة المصدرية المحوّلة module، وتُحفظ العلاقات بين الـ modules المعالجة في كل بيئة داخل module graph. وتُرسل الشيفرة المحوّلة لهذه الـ modules إلى بيئات التشغيل المرتبطة بكل بيئة لتنفيذها. وعندما يُنفَّذ module في بيئة التشغيل، تُطلب الـ modules التي يستوردها، فتُشغَّل معالجة جزء من الـ module graph.
 
-A Vite Module Runner allows running any code by processing it with Vite plugins first. It is different from `server.ssrLoadModule` because the runner implementation is decoupled from the server. This allows library and framework authors to implement their layer of communication between the Vite server and the runner. The browser communicates with its corresponding environment using the server WebSocket and through HTTP requests. The Node Module runner can directly do function calls to process modules as it is running in the same process. Other environments could run modules connecting to a JS runtime like workerd, or a Worker Thread as Vitest does.
+يتيح الـ Module Runner في Vite تشغيل أي شيفرة بعد معالجتها أولًا بالـ plugins الخاصة بـ Vite. ويختلف عن `server.ssrLoadModule` لأن تنفيذ الـ runner منفصل عن الخادم. وهذا يتيح لمؤلفي المكتبات وأطر العمل (framework) بناء طبقة الاتصال الخاصة بهم بين خادم Vite والـ runner. ويتواصل المتصفح مع بيئته المقابلة عبر WebSocket الخاص بالخادم وعبر طلبات HTTP. أما الـ Module Runner في Node فيستطيع استدعاء الدوال (function) مباشرةً لمعالجة الـ modules لأنه يعمل في العملية نفسها. ويمكن لبيئات أخرى تشغيل الـ modules عبر الاتصال ببيئة تشغيل JavaScript مثل workerd أو Worker Thread كما يفعل Vitest.
 
 ```dot
 digraph module_runner {
@@ -128,7 +128,7 @@ digraph module_runner {
 }
 ```
 
-One of the goals of this feature is to provide a customizable API to process and run code. Users can create new environment factories using the exposed primitives.
+من أهداف هذه الميزة توفير API قابل للتخصيص لمعالجة الشيفرة وتشغيلها. ويمكن للمستخدمين إنشاء environment factories جديدة باستخدام الـ primitives المعروضة.
 
 ```ts
 import { DevEnvironment, HotChannel } from 'vite'
@@ -156,15 +156,15 @@ function createWorkerdDevEnvironment(
 }
 ```
 
-By default, `HotChannel` transports have `server.fs` restrictions applied, meaning only files within the allowed directories can be served. If your transport is not exposed over the network (e.g., it communicates via worker threads or in-process calls), you can set `skipFsCheck: true` on the `HotChannel` to bypass these restrictions.
+افتراضيًا تُطبَّق قيود `server.fs` على الـ transports الخاصة بـ `HotChannel`، أي أنه لا يمكن تقديم إلا الملفات الموجودة داخل المجلدات المسموح بها. وإذا كان الـ transport الخاص بك غير معروض عبر الشبكة (مثلًا يتواصل عبر worker threads أو استدعاءات داخل العملية نفسها)، فيمكنك ضبط `skipFsCheck: true` في `HotChannel` لتجاوز هذه القيود.
 
-There are [multiple communication levels for the `DevEnvironment`](/guide/api-environment-frameworks#devenvironment-communication-levels). To make it easier for frameworks to write runtime agnostic code, we recommend to implement the most flexible communication level possible.
+توجد [عدة مستويات للتواصل مع `DevEnvironment`](/guide/api-environment-frameworks#devenvironment-communication-levels). ولتسهيل كتابة أطر العمل لشيفرة مستقلة عن بيئة التشغيل، نوصي بتطبيق أكثر مستويات التواصل مرونة ما أمكن.
 
 ## `ModuleRunner` {#modulerunner}
 
-A module runner is instantiated in the target runtime. All APIs in the next section are imported from `vite/module-runner` unless stated otherwise. This export entry point is kept as lightweight as possible, only exporting the minimal needed to create module runners.
+يُنشأ الـ module runner في بيئة التشغيل (runtime) المستهدفة. وتُستورد كل الـ APIs في القسم التالي من `vite/module-runner` ما لم يُذكر خلاف ذلك. وقد أُبقي الـ export entry point هذا خفيفًا قدر الإمكان، فلا يصدّر إلا الحد الأدنى اللازم لإنشاء module runners.
 
-**Type Signature:**
+**توقيع النوع:**
 
 ```ts
 export class ModuleRunner {
@@ -194,11 +194,11 @@ export class ModuleRunner {
 }
 ```
 
-The module evaluator in `ModuleRunner` is responsible for executing the code. Vite exports `ESModulesEvaluator` out of the box, it uses `new AsyncFunction` to evaluate the code. You can provide your own implementation if your JavaScript runtime doesn't support unsafe evaluation.
+يتولى module evaluator في `ModuleRunner` تنفيذ الشيفرة. ويصدّر Vite `ESModulesEvaluator` دون إعداد، وهو يستخدم `new AsyncFunction` لتنفيذ الشيفرة. ويمكنك توفير تنفيذ خاص بك إذا كانت بيئة تشغيل JavaScript لديك لا تدعم تنفيذ الشيفرة غير الآمن (unsafe evaluation).
 
-Module runner exposes `import` method. When Vite server triggers `full-reload` HMR event, all affected modules will be re-executed. Be aware that Module Runner doesn't update `exports` object when this happens (it overrides it), you would need to run `import` or get the module from `evaluatedModules` again if you rely on having the latest `exports` object.
+يوفّر الـ module runner الدالة `import`. وعندما يطلق خادم Vite حدث (event) HMR المسمّى `full-reload`، يُعاد تنفيذ كل الـ modules المتأثرة. لاحظ أن الـ Module Runner لا يحدّث كائن (object) `exports` عند حدوث ذلك (بل يستبدله)، لذا ستحتاج إلى استدعاء `import` مرة أخرى أو جلب الـ module من `evaluatedModules` من جديد إذا كنت تعتمد على أحدث كائن `exports`.
 
-**Example Usage:**
+**مثال على الاستخدام:**
 
 ```js
 import {
@@ -269,7 +269,7 @@ interface ModuleRunnerOptions {
 
 ## `ModuleEvaluator` {#moduleevaluator}
 
-**Type Signature:**
+**توقيع النوع:**
 
 ```ts twoslash
 import type { Debug } from '@type-challenges/utils'
@@ -302,11 +302,11 @@ export interface ModuleEvaluator {
 }
 ```
 
-Vite exports `ESModulesEvaluator` that implements this interface by default. It uses `new AsyncFunction` to evaluate code, so if the code has inlined source map it should contain an [offset of 2 lines](https://tc39.es/ecma262/#sec-createdynamicfunction) to accommodate for new lines added. This is done automatically by the `ESModulesEvaluator`. Custom evaluators will not add additional lines.
+يصدّر Vite `ESModulesEvaluator` الذي ينفّذ هذه الواجهة (interface) افتراضيًا. وهو يستخدم `new AsyncFunction` لتنفيذ الشيفرة، فإذا كانت الشيفرة تحتوي على source map مضمّن (inline) فيجب أن تتضمن [إزاحة بمقدار سطرين](https://tc39.es/ecma262/#sec-createdynamicfunction) لمراعاة الأسطر الجديدة المضافة. ويحدث ذلك تلقائيًا في `ESModulesEvaluator`. أما الـ evaluators المخصصة فلا تضيف أسطرًا إضافية.
 
 ## `ModuleRunnerTransport` {#modulerunnertransport}
 
-**Type Signature:**
+**توقيع النوع:**
 
 ```ts twoslash
 import type { ModuleRunnerTransportHandlers } from 'vite/module-runner'
@@ -322,9 +322,9 @@ interface ModuleRunnerTransport {
 }
 ```
 
-Transport object that communicates with the environment via an RPC or by directly calling the function. When `invoke` method is not implemented, the `send` method and `connect` method is required to be implemented. Vite will construct the `invoke` internally.
+كائن (object) transport يتواصل مع البيئة (environment) عبر RPC أو باستدعاء الدالة (function) مباشرةً. وعندما لا تُنفَّذ الدالة `invoke`، يلزم تنفيذ الدالتين `send` و`connect`، وسيبني Vite الدالة `invoke` داخليًا.
 
-You need to couple it with the `HotChannel` instance on the server like in this example where module runner is created in the worker thread:
+تحتاج إلى ربطه بنسخة (instance) `HotChannel` على الخادم (server)، كما في هذا المثال الذي يُنشأ فيه الـ module runner داخل worker thread:
 
 ::: code-group
 
@@ -431,9 +431,9 @@ await createServer({
 
 :::
 
-Make sure to implement the `vite:client:connect` / `vite:client:disconnect` events in the `on` / `off` methods when those methods exist. `vite:client:connect` event should be emitted when the connection is established, and `vite:client:disconnect` event should be emitted when the connection is closed. The `HotChannelClient` object passed to the event handler must have the same reference for the same connection.
+احرص على تنفيذ الحدثين `vite:client:connect` و`vite:client:disconnect` في الدالتين `on` و`off` عندما تكونان موجودتين. فيجب إصدار الحدث `vite:client:connect` عند إنشاء الاتصال، والحدث `vite:client:disconnect` عند إغلاقه. ويجب أن يحمل الكائن `HotChannelClient` الممرَّر إلى معالج (handler) الحدث (event) المرجع (reference) نفسه للاتصال نفسه.
 
-A different example using an HTTP request to communicate between the runner and the server:
+ومثال آخر يستخدم طلب HTTP للتواصل بين الـ runner والخادم:
 
 ```ts
 import { ESModulesEvaluator, ModuleRunner } from 'vite/module-runner'
@@ -457,7 +457,7 @@ export const runner = new ModuleRunner(
 await runner.import('/entry.js')
 ```
 
-In this case, the `handleInvoke` method in the `NormalizedHotChannel` can be used:
+وفي هذه الحالة يمكن استخدام الدالة `handleInvoke` في `NormalizedHotChannel`:
 
 ```ts
 const customEnvironment = new DevEnvironment(name, config, context)
@@ -473,9 +473,9 @@ server.onRequest((request: Request) => {
 })
 ```
 
-But note that for HMR support, `send` and `connect` methods are required. The `send` method is usually called when the custom event is triggered (like, `import.meta.hot.send("my-event")`).
+لكن لاحظ أنه لدعم HMR تلزم الدالتان `send` و`connect`. وتُستدعى الدالة `send` عادةً عند إطلاق حدث مخصص (مثل `import.meta.hot.send("my-event")`).
 
-For an SSR environment running in the same Node.js process as the Vite server, Vite exports `createServerHotChannel` as a ready-made `HotChannel`:
+وفي بيئة SSR تعمل في عملية Node.js نفسها التي يعمل فيها خادم Vite، يصدّر Vite الدالة `createServerHotChannel` على أنها `HotChannel` جاهز:
 
 ```js
 import { createServerHotChannel, DevEnvironment } from 'vite'

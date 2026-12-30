@@ -1,26 +1,26 @@
-# Breaking Changes {#breaking-changes}
+# التغييرات الكاسرة {#breaking-changes}
 
-List of breaking changes in Vite including API deprecations, removals, and changes. Most of the changes below can be opt-in using the [`future` option](/config/shared-options.html#future) in your Vite config.
+قائمة بالتغييرات الكاسرة (breaking change) في Vite، وتشمل إهمال (deprecation) بعض الـ APIs وإزالتها وتغييرها. يمكن تفعيل معظم التغييرات أدناه صراحةً (opt in) عبر [الخيار `future`](/config/shared-options.html#future) في إعدادات Vite.
 
-## Planned {#planned}
+## المخطط لها {#planned}
 
-These changes are planned for the next major version of Vite. The deprecation or usage warnings will guide you where possible, and we're reaching out to framework, plugin authors, and users to apply these changes.
+هذه التغييرات مخطط لها للإصدار major القادم من Vite. وستدلّك تحذيرات الإهمال أو الاستخدام على ما ينبغي فعله حيثما أمكن، ونتواصل مع مطوري أطر العمل (framework) والـ plugins والمستخدمين لتطبيق هذه التغييرات.
 
-- [`this.environment` in Hooks](/changes/this-environment-in-hooks)
-- [HMR `hotUpdate` Plugin Hook](/changes/hotupdate-hook)
-- [SSR Using `ModuleRunner` API](/changes/ssr-using-modulerunner)
+- [استخدام `this.environment` في الـ hooks](/changes/this-environment-in-hooks)
+- [الـ plugin hook المسمّى `hotUpdate` للـ HMR](/changes/hotupdate-hook)
+- [الـ SSR باستخدام `ModuleRunner` API](/changes/ssr-using-modulerunner)
 
-## Considering {#considering}
+## قيد الدراسة {#considering}
 
-These changes are being considered and are often experimental APIs that intend to improve upon current usage patterns. As not all changes are listed here, please check out the [Experimental Label in Vite GitHub Discussions](https://github.com/vitejs/vite/discussions/categories/feedback?discussions_q=label%3Aexperimental+category%3AFeedback) for the full list.
+هذه التغييرات قيد الدراسة، وهي في الغالب APIs تجريبية (experimental) تهدف إلى تحسين أنماط الاستخدام الحالية. ولأن القائمة هنا لا تضم كل التغييرات، يمكنك الاطلاع على القائمة الكاملة في [وسم experimental في GitHub Discussions الخاصة بـ Vite](https://github.com/vitejs/vite/discussions/categories/feedback?discussions_q=label%3Aexperimental+category%3AFeedback).
 
-We don't recommend switching to these APIs yet. They are included in Vite to help us gather feedback. Please check these proposals and let us know how they work in your use case in each's linked GitHub Discussions.
+لا ننصح بالانتقال إلى هذه الـ APIs بعد، فهي مضمّنة في Vite لمساعدتنا على جمع الملاحظات. اطّلع على هذه المقترحات وأخبرنا كيف تعمل في حالة استخدامك عبر GitHub Discussion المرتبط بكل منها.
 
-- [Move to Per-environment APIs](/changes/per-environment-apis)
-- [Shared Plugins During Build](/changes/shared-plugins-during-build)
+- [الانتقال إلى APIs لكل بيئة](/changes/per-environment-apis)
+- [مشاركة الـ plugins أثناء البناء](/changes/shared-plugins-during-build)
 
-## Past {#past}
+## السابقة {#past}
 
-The changes below have been done or reverted. They are no longer relevant in the current major version.
+التغييرات أدناه نُفّذت أو جرى التراجع عنها، ولم تعد ذات صلة بالإصدار major الحالي.
 
-- _No past changes yet_
+- _لا توجد تغييرات سابقة حتى الآن_

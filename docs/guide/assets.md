@@ -1,11 +1,11 @@
-# Static Asset Handling {#static-asset-handling}
+# التعامل مع الـ assets الثابتة {#static-asset-handling}
 
-- Related: [Public Base Path](./build#public-base-path)
-- Related: [`assetsInclude` config option](/config/shared-options.md#assetsinclude)
+- ذو صلة: [المسار الأساسي العام](./build#public-base-path)
+- ذو صلة: [الخيار `assetsInclude` في الإعدادات](/config/shared-options.md#assetsinclude)
 
-## Importing Asset as URL {#importing-asset-as-url}
+## استيراد asset كـ URL {#importing-asset-as-url}
 
-Importing a static asset will return the resolved public URL when it is served:
+يُرجع استيراد asset ثابت (static) الـ URL العام بعد الـ resolve عند تقديمه:
 
 ```js twoslash
 import 'vite/client'
@@ -14,26 +14,26 @@ import imgUrl from './img.png'
 document.getElementById('hero-img').src = imgUrl
 ```
 
-For example, `imgUrl` will be `/src/img.png` during development, and become `/assets/img.2d8efhg.png` in the production build.
+فمثلًا، سيكون `imgUrl` هو `/src/img.png` أثناء التطوير، ويصبح `/assets/img.2d8efhg.png` في بناء الإنتاج.
 
-The behavior is similar to webpack's `file-loader`. The difference is that the import can be either using absolute public paths (based on project root during dev) or relative paths.
+ويشبه هذا السلوك `file-loader` في webpack. والفرق أن الـ import يمكن أن يستخدم إما مسارات عامة مطلقة (absolute) تعتمد على جذر المشروع أثناء التطوير، وإما مسارات نسبية (relative).
 
-- `url()` references in CSS are handled the same way.
+- تُعالَج مراجع `url()` في CSS بالطريقة نفسها.
 
-- If using the Vue plugin, asset references in Vue SFC templates are automatically converted into imports.
+- إذا كنت تستخدم الـ plugin الخاص بـ Vue، فإن مراجع الـ assets داخل قوالب Vue SFC تتحول تلقائيًا إلى imports.
 
-- Common image, media, and font filetypes are detected as assets automatically. You can extend the internal list using the [`assetsInclude` option](/config/shared-options.md#assetsinclude).
+- تُكتشف تلقائيًا أنواع ملفات الصور والوسائط والخطوط الشائعة بوصفها assets. ويمكنك توسيع القائمة الداخلية باستخدام [الخيار `assetsInclude`](/config/shared-options.md#assetsinclude).
 
-- Referenced assets are included as part of the build assets graph, will get hashed file names, and can be processed by plugins for optimization.
+- تُدرج الـ assets المشار إليها ضمن الـ asset graph الخاص بالبناء، وتحصل على أسماء ملفات تحتوي على hash، ويمكن للـ plugins معالجتها لتحسينها.
 
-- Assets smaller in bytes than the [`assetsInlineLimit` option](/config/build-options.md#build-assetsinlinelimit) will be inlined as base64 data URLs.
+- الـ assets الأصغر حجمًا بالبايت من قيمة [الخيار `assetsInlineLimit`](/config/build-options.md#build-assetsinlinelimit) تُضمَّن (inline) على هيئة base64 data URLs.
 
-- Git LFS placeholders are automatically excluded from inlining because they do not contain the content of the file they represent. To get inlining, make sure to download the file contents via Git LFS before building.
+- تُستثنى عناصر Git LFS النائبة (placeholder) تلقائيًا من التضمين (inlining)، لأنها لا تحتوي على محتوى الملف الذي تمثّله. وللحصول على التضمين، تأكد من تنزيل محتويات الملف عبر Git LFS قبل البناء.
 
-- TypeScript, by default, does not recognize static asset imports as valid modules. To fix this, include [`vite/client`](./features#client-types).
+- لا يتعرّف TypeScript افتراضيًا على استيراد الـ assets الثابتة بوصفها modules صالحة. ولمعالجة ذلك، أدرج [`vite/client`](./features#client-types).
 
-::: tip Inlining SVGs through `url()`
-When passing a URL of SVG to a manually constructed `url()` by JS, the variable should be wrapped within double quotes.
+::: tip تضمين ملفات SVG عبر `url()`
+عند تمرير URL لملف SVG إلى `url()` يُبنى يدويًا بواسطة JS، ينبغي وضع المتغير (variable) بين علامتي اقتباس مزدوجتين.
 
 ```js twoslash
 import 'vite/client'
@@ -44,9 +44,9 @@ document.getElementById('hero-img').style.background = `url("${imgUrl}")`
 
 :::
 
-### Explicit URL Imports {#explicit-url-imports}
+### استيراد URL صريح {#explicit-url-imports}
 
-Assets that are not included in the internal list or in `assetsInclude` can be explicitly imported as a URL using the `?url` suffix. This is useful, for example, to import [Houdini Paint Worklets](https://developer.mozilla.org/en-US/docs/Web/API/CSS/paintWorklet_static).
+يمكن استيراد الـ assets غير المدرجة في القائمة الداخلية ولا في `assetsInclude` على هيئة URL صراحةً باستخدام اللاحقة (suffix) `?url`. وهذا مفيد مثلًا لاستيراد [Houdini Paint Worklets](https://developer.mozilla.org/en-US/docs/Web/API/CSS/paintWorklet_static).
 
 ```js twoslash
 import 'vite/client'
@@ -55,9 +55,9 @@ import workletURL from 'extra-scalloped-border/worklet.js?url'
 CSS.paintWorklet.addModule(workletURL)
 ```
 
-### Explicit Inline Handling {#explicit-inline-handling}
+### التحكم الصريح في التضمين {#explicit-inline-handling}
 
-Assets can be explicitly imported with inlining or no inlining using the `?inline` or `?no-inline` suffix respectively.
+يمكن استيراد الـ assets مع التضمين أو دونه صراحةً باستخدام اللاحقة `?inline` أو `?no-inline` على التوالي.
 
 ```js twoslash
 import 'vite/client'
@@ -67,9 +67,9 @@ import imgUrl1 from './img.svg?no-inline'
 import imgUrl2 from './img.png?inline'
 ```
 
-### Importing Asset as String {#importing-asset-as-string}
+### استيراد asset كسلسلة نصية {#importing-asset-as-string}
 
-Assets can be imported as strings using the `?raw` suffix.
+يمكن استيراد الـ assets كسلاسل نصية (string) باستخدام اللاحقة `?raw`.
 
 ```js twoslash
 import 'vite/client'
@@ -77,9 +77,9 @@ import 'vite/client'
 import shaderString from './shader.glsl?raw'
 ```
 
-### Importing Script as a Worker {#importing-script-as-a-worker}
+### استيراد سكربت كـ worker {#importing-script-as-a-worker}
 
-Scripts can be imported as web workers with the `?worker` or `?sharedworker` suffix.
+يمكن استيراد السكربتات بوصفها Web Workers باستخدام اللاحقة `?worker` أو `?sharedworker`.
 
 ```js twoslash
 import 'vite/client'
@@ -104,31 +104,31 @@ import 'vite/client'
 import InlineWorker from './shader.js?worker&inline'
 ```
 
-Check out the [Web Worker section](./features.md#web-workers) for more details.
+انظر [قسم الـ Web Worker](./features.md#web-workers) لمزيد من التفاصيل.
 
-## The `public` Directory {#the-public-directory}
+## المجلد `public` {#the-public-directory}
 
-If you have assets that are:
+إذا كانت لديك assets:
 
-- Never referenced in source code (e.g. `robots.txt`)
-- Must retain the exact same file name (without hashing)
-- ...or you simply don't want to have to import an asset first just to get its URL
+- لا يُشار إليها أبدًا في الشيفرة المصدرية (مثل `robots.txt`)
+- أو يجب أن تحتفظ باسم الملف نفسه تمامًا (دون hash)
+- ...أو لا تريد ببساطة أن تضطر إلى استيراد asset أولًا لمجرد الحصول على الـ URL الخاص به
 
-Then you can place the asset in a special `public` directory under your project root. Assets in this directory will be served at root path `/` during dev, and copied to the root of the dist directory as-is.
+فيمكنك وضعها في مجلد خاص اسمه `public` ضمن جذر المشروع. وستُقدَّم الـ assets الموجودة في هذا المجلد عند المسار الجذر `/` أثناء التطوير، وتُنسخ إلى جذر مجلد dist كما هي.
 
-The directory defaults to `<root>/public`, but can be configured via the [`publicDir` option](/config/shared-options.md#publicdir).
+والمجلد الافتراضي هو `<root>/public`، لكن يمكن ضبطه عبر [الخيار `publicDir`](/config/shared-options.md#publicdir).
 
-Note that you should always reference `public` assets using root absolute path - for example, `public/icon.png` should be referenced in source code as `/icon.png`.
+لاحظ أنه ينبغي دائمًا الإشارة إلى الـ assets الموجودة في المجلد `public` باستخدام المسار المطلق من الجذر؛ فمثلًا يُشار في الشيفرة المصدرية إلى `public/icon.png` بالمسار `/icon.png`.
 
-::: tip Choosing between imports and the `public` directory
+::: tip الاختيار بين الـ imports والمجلد `public`
 
-In general, prefer **importing assets** unless you specifically need the guarantees provided by the `public` directory.
+بوجه عام، فضّل **استيراد الـ assets** ما لم تكن بحاجة تحديدًا إلى الضمانات التي يوفرها المجلد `public`.
 
 :::
 
-## new URL(url, import.meta.url) {#new-url-url-import-meta-url}
+## استخدام new URL(url, import.meta.url) {#new-url-url-import-meta-url}
 
-[import.meta.url](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Statements/import.meta) is a native ESM feature that exposes the current module's URL. Combining it with the native [URL constructor](https://developer.mozilla.org/en-US/docs/Web/API/URL), we can obtain the full, resolved URL of a static asset using relative path from a JavaScript module:
+[import.meta.url](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Statements/import.meta) ميزة في native ESM تكشف عن الـ URL الخاص بالـ module الحالي. وبدمجها مع [مُنشئ URL (URL constructor)](https://developer.mozilla.org/en-US/docs/Web/API/URL) الذي يدعمه المتصفح مباشرةً، يمكننا الحصول على الـ URL الكامل بعد الـ resolve لأي asset ثابت، انطلاقًا من مسار نسبي داخل module بلغة JavaScript:
 
 ```js
 const imgUrl = new URL('./img.png', import.meta.url).href
@@ -136,9 +136,9 @@ const imgUrl = new URL('./img.png', import.meta.url).href
 document.getElementById('hero-img').src = imgUrl
 ```
 
-This works natively in modern browsers - in fact, Vite doesn't need to process this code at all during development!
+ويعمل هذا مباشرةً في المتصفحات الحديثة، بل إن Vite لا يحتاج إلى معالجة هذه الشيفرة إطلاقًا أثناء التطوير!
 
-This pattern also supports dynamic URLs via template literals:
+كما يدعم هذا النمط (pattern) الـ URLs الديناميكية (dynamic) عبر template literals:
 
 ```js
 function getImageUrl(name) {
@@ -147,16 +147,16 @@ function getImageUrl(name) {
 }
 ```
 
-During the production build, Vite will perform necessary transforms so that the URLs still point to the correct location even after bundling and asset hashing. However, the URL string must be static so it can be analyzed, otherwise the code will be left as is, which can cause runtime errors if `build.target` does not support `import.meta.url`.
+وأثناء بناء الإنتاج، ينفّذ Vite التحويلات اللازمة بحيث تظل الـ URLs تشير إلى الموقع الصحيح حتى بعد الـ bundling وإضافة الـ hash إلى أسماء الـ assets. لكن يجب أن تكون سلسلة الـ URL ثابتة (static) كي يمكن تحليلها، وإلا تُترك الشيفرة كما هي، وقد يؤدي ذلك إلى أخطاء وقت التشغيل (runtime) إذا كان `build.target` لا يدعم `import.meta.url`.
 
 ```js
 // Vite will not transform this
 const imgUrl = new URL(imagePath, import.meta.url).href
 ```
 
-::: details How it works
+::: details كيف يعمل
 
-Vite will transform the `getImageUrl` function to:
+سيحوّل Vite الدالة `getImageUrl` إلى:
 
 ```js
 import __img0png from './dir/img0.png'
@@ -173,6 +173,6 @@ function getImageUrl(name) {
 
 :::
 
-::: warning Does not work with SSR
-This pattern does not work if you are using Vite for Server-Side Rendering, because `import.meta.url` has different semantics in browsers vs. Node.js. The server bundle also cannot determine the client host URL ahead of time.
+::: warning لا يعمل مع الـ SSR
+لا يعمل هذا النمط إذا كنت تستخدم Vite مع الـ Server-Side Rendering، لأن `import.meta.url` له دلالات مختلفة في المتصفحات عنها في Node.js. كما لا يستطيع server bundle تحديد الـ URL الخاص بمضيف العميل (client) مسبقًا.
 :::

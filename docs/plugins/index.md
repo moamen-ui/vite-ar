@@ -1,53 +1,53 @@
-# Plugins {#plugins}
+# الـ plugins {#plugins}
 
-:::tip NOTE
-Vite aims to provide out-of-the-box support for common web development patterns. Before searching for a Vite or Compatible Rollup plugin, check out the [Features Guide](../guide/features.md). A lot of the cases where a plugin would be needed in a Rollup project are already covered in Vite.
+:::tip ملاحظة
+يهدف Vite إلى توفير دعم جاهز دون إعداد لأنماط تطوير الويب الشائعة. قبل أن تبحث عن plugin لـ Vite أو plugin لـ Rollup متوافق معه، اطّلع على [دليل الميزات](../guide/features.md). فكثير من الحالات التي تحتاج فيها مشاريع Rollup إلى plugin يغطيها Vite أصلًا.
 :::
 
-Check out [Using Plugins](../guide/using-plugins) for information on how to use plugins.
+لمعرفة كيفية استخدام الـ plugins، انظر [استخدام الـ plugins](../guide/using-plugins).
 
-## Official Plugins {#official-plugins}
+## الـ plugins الرسمية {#official-plugins}
 
 ### [@vitejs/plugin-vue](https://github.com/vitejs/vite-plugin-vue/tree/main/packages/plugin-vue) {#vitejs-plugin-vue}
 
-Provides Vue 3 Single File Components support.
+يوفّر دعم Single File Components في Vue 3.
 
 ### [@vitejs/plugin-vue-jsx](https://github.com/vitejs/vite-plugin-vue/tree/main/packages/plugin-vue-jsx) {#vitejs-plugin-vue-jsx}
 
-Provides Vue 3 JSX support (via [dedicated Babel transform](https://github.com/vuejs/babel-plugin-jsx)).
+يوفّر دعم JSX في Vue 3 (عبر [Babel transform مخصص](https://github.com/vuejs/babel-plugin-jsx)).
 
 ### [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/tree/main/packages/plugin-react) {#vitejs-plugin-react}
 
-Provides React Fast Refresh support via [Oxc Transformer](https://oxc.rs/docs/guide/usage/transformer).
+يوفّر دعم React Fast Refresh عبر [Oxc Transformer](https://oxc.rs/docs/guide/usage/transformer).
 
 ### [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/tree/main/packages/plugin-react-swc) {#vitejs-plugin-react-swc}
 
-Replaces Oxc with [SWC](https://swc.rs/) during development for SWC plugin usage. During production builds, SWC+Oxc Transformer are used when using plugins. For big projects that require custom plugins, cold start and Hot Module Replacement (HMR) can be significantly faster, if the plugin is also available for SWC.
+يستبدل [SWC](https://swc.rs/) بـ Oxc أثناء التطوير، لتتمكن من استخدام الـ plugins الخاصة بـ SWC. أما في البناء للإنتاج، فيُستخدم SWC مع Oxc Transformer عند استخدام الـ plugins. وفي المشاريع الكبيرة التي تتطلب plugins مخصصة، قد يصبح الـ cold start والـ Hot Module Replacement (HMR) أسرع بكثير إذا كان الـ plugin متوفرًا لـ SWC أيضًا.
 
 ### [@vitejs/plugin-rsc](https://github.com/vitejs/vite-plugin-react/tree/main/packages/plugin-rsc) {#vitejs-plugin-rsc}
 
-Vite supports [React Server Components (RSC)](https://react.dev/reference/rsc/server-components) through the plugin. It utilizes the [Environment API](/guide/api-environment) to provide low-level primitives that React frameworks can use to integrate RSC features. You can try a minimal standalone RSC application with:
+يدعم Vite [React Server Components (RSC)](https://react.dev/reference/rsc/server-components) عبر هذا الـ plugin. ويعتمد على [الـ Environment API](/guide/api-environment) ليوفّر primitives منخفضة المستوى يمكن لأطر عمل React (framework) استخدامها لدمج ميزات الـ RSC. ويمكنك تجربة تطبيق RSC مستقل بسيط بالأمر:
 
 ```bash
 npm create vite@latest -- --template rsc
 ```
 
-Read the [plugin documentation](https://github.com/vitejs/vite-plugin-react/tree/main/packages/plugin-rsc) to learn more.
+اقرأ [توثيق الـ plugin](https://github.com/vitejs/vite-plugin-react/tree/main/packages/plugin-rsc) لمعرفة المزيد.
 
 ### [@vitejs/plugin-legacy](https://github.com/vitejs/vite/tree/main/packages/plugin-legacy) {#vitejs-plugin-legacy}
 
-Provides legacy browsers support for the production build.
+يوفّر دعم المتصفحات القديمة في البناء للإنتاج.
 
-## Community Plugins {#community-plugins}
+## الـ plugins التي يطوّرها المجتمع {#community-plugins}
 
-Check out [Vite Plugin Registry](https://registry.vite.dev/plugins) for the list of plugins published to npm.
+اطّلع على [سجل الـ plugins الخاص بـ Vite](https://registry.vite.dev/plugins) لمعرفة قائمة الـ plugins المنشورة على npm.
 
-## Rolldown Built-in Plugins {#rolldown-built-in-plugins}
+## الـ plugins المدمجة في Rolldown {#rolldown-built-in-plugins}
 
-Vite uses [Rolldown](https://rolldown.rs/) under the hood and it provides a few built-in plugins for common use cases.
+يعتمد Vite داخليًا على [Rolldown](https://rolldown.rs/)، الذي يوفّر بعض الـ plugins المدمجة لحالات الاستخدام الشائعة.
 
-Read the [Rolldown Built-in Plugins section](https://rolldown.rs/builtin-plugins/) for more information.
+اقرأ [قسم الـ plugins المدمجة في Rolldown](https://rolldown.rs/builtin-plugins/) لمزيد من المعلومات.
 
-## Rolldown / Rollup Plugins {#rolldown-rollup-plugins}
+## الـ plugins الخاصة بـ Rolldown / Rollup {#rolldown-rollup-plugins}
 
-[Vite plugins](../guide/api-plugin) are an extension of Rollup's plugin interface. Check out the [Rollup Plugin Compatibility section](../guide/api-plugin#rolldown-plugin-compatibility) for more information.
+[الـ plugins الخاصة بـ Vite](../guide/api-plugin) امتداد لواجهة (interface) الـ plugins في Rollup. ولمزيد من المعلومات، انظر [قسم توافق الـ plugins مع Rollup](../guide/api-plugin#rolldown-plugin-compatibility).

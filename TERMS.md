@@ -117,3 +117,4 @@ Names stay English without «الـ»: Vite, Rolldown, Rollup, Oxc, esbuild, Lig
 - Do not write heading ids (`{#…}`): the kit adds the English ones, so links keep working.
 - Code comments and texts inside code stay English.
 - `python3 tools/translate.py check <page>` must be clean. Its `hint` lines show first uses in a section that may lack their brackets: look at each one, correct it when it is right; a wrong hint may stay. When the check reports a word that is right in that place, use another wording.
+- Error messages quoted from a tool (`> Error: …` in troubleshooting) stay in English, without an Arabic text beside them.

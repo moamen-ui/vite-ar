@@ -1,12 +1,12 @@
 ---
-title: Configuring Vite
+title: ضبط Vite
 ---
 
-# Configuring Vite {#configuring-vite}
+# ضبط Vite {#configuring-vite}
 
-When running `vite` from the command line, Vite will automatically try to resolve a config file named `vite.config.js` inside [project root](/guide/#index-html-and-project-root) (other JS and TS extensions are also supported).
+عند تشغيل `vite` من سطر الأوامر، يحاول Vite تلقائيًا العثور على ملف إعدادات باسم `vite.config.js` داخل [جذر المشروع](/guide/#index-html-and-project-root) (وتُدعم أيضًا امتدادات JS وTS الأخرى).
 
-The most basic config file looks like this:
+أبسط ملف إعدادات يبدو هكذا:
 
 ```js [vite.config.js]
 export default {
@@ -14,23 +14,23 @@ export default {
 }
 ```
 
-Note that to use ES modules syntax in the config file, it should be in a file detected as ESM by Node.js, e.g. `.mjs` or `.js` with `"type": "module"` in closest `package.json`.
+لاحظ أنه لاستخدام صياغة (syntax) الـ ES modules في ملف الإعدادات، يجب أن يكون الملف مما يتعرّف عليه Node.js على أنه ESM، مثل `.mjs` أو `.js` مع `"type": "module"` في أقرب ملف `package.json`.
 
-You can also explicitly specify a config file to use with the `--config` CLI option (resolved relative to `cwd`):
+ويمكنك أيضًا تحديد ملف الإعدادات صراحةً بالخيار `--config` في سطر الأوامر (ويعمل Vite resolve للمسار نسبةً إلى `cwd`):
 
 ```bash
 vite --config my-config.js
 ```
 
-<ScrimbaLink href="https://scrimba.com/intro-to-vite-c03p6pbbdq/~05jg?via=vite" title="Configuring Vite">Watch an interactive lesson on Scrimba</ScrimbaLink>
+<ScrimbaLink href="https://scrimba.com/intro-to-vite-c03p6pbbdq/~05jg?via=vite" title="ضبط Vite">شاهد درسًا تفاعليًا على Scrimba (بالإنجليزية)</ScrimbaLink>
 
-::: tip CONFIG LOADING
-By default, Vite uses [Rolldown](https://rolldown.rs/) to bundle the config into a temporary file and load it. If you're using an environment that supports TypeScript (e.g. Node 22.18+), or if you're only writing plain JavaScript, you can specify `--configLoader native` to use the environment's native runtime to load the config file. `configLoader: 'native'` is planned to become the default in a future major version.
+::: tip تحميل الإعدادات
+افتراضيًا يستخدم Vite أداة [Rolldown](https://rolldown.rs/) لعمل bundle للإعدادات في ملف مؤقت ثم تحميله. وإذا كنت تعمل في بيئة تشغيل (runtime) تدعم TypeScript (مثل Node 22.18 أو أحدث)، أو كنت تكتب JavaScript عادية فقط، فيمكنك تحديد `--configLoader native` ليستخدم Vite بيئة التشغيل نفسها لتحميل ملف الإعدادات. ومن المخطط أن يصبح `configLoader: 'native'` هو الخيار الافتراضي في إصدار major قادم.
 :::
 
-## Config Intellisense {#config-intellisense}
+## الإكمال التلقائي للإعدادات {#config-intellisense}
 
-Since Vite ships with TypeScript typings, you can leverage your IDE's intellisense with JSDoc type hints:
+بما أن Vite يأتي مع تعريفات الأنواع (type definitions) الخاصة بـ TypeScript، يمكنك الاستفادة من الإكمال التلقائي (IntelliSense) في الـ IDE عبر تلميحات الأنواع (type hints) في JSDoc:
 
 ```js
 /** @type {import('vite').UserConfig} */
@@ -39,7 +39,7 @@ export default {
 }
 ```
 
-Alternatively, you can use the `defineConfig` helper which should provide intellisense without the need for JSDoc annotations:
+وبدلًا من ذلك، يمكنك استخدام الدالة (function) المساعدة `defineConfig` التي توفّر الإكمال التلقائي دون الحاجة إلى تعليقات JSDoc:
 
 ```js
 import { defineConfig } from 'vite'
@@ -49,7 +49,7 @@ export default defineConfig({
 })
 ```
 
-Vite also supports TypeScript config files. You can use `vite.config.ts` with the `defineConfig` helper function above, or with the `satisfies` operator:
+ويدعم Vite كذلك ملفات الإعدادات المكتوبة بـ TypeScript. يمكنك استخدام `vite.config.ts` مع الدالة المساعدة `defineConfig` المذكورة أعلاه، أو مع العامل `satisfies`:
 
 ```ts
 import type { UserConfig } from 'vite'
@@ -59,9 +59,9 @@ export default {
 } satisfies UserConfig
 ```
 
-## Conditional Config {#conditional-config}
+## إعدادات مشروطة {#conditional-config}
 
-If the config needs to conditionally determine options based on the command (`serve` or `build`), the [mode](/guide/env-and-mode#modes) being used, if it's an SSR build (`isSsrBuild`), or is previewing the build (`isPreview`), it can export a function instead:
+إذا كانت الإعدادات تحتاج إلى تحديد بعض الخيارات بحسب الأمر (`serve` أو `build`)، أو الـ [وضع](/guide/env-and-mode#modes) المستخدم، أو ما إذا كان البناء بناء SSR (`isSsrBuild`)، أو كان الهدف معاينة ناتج البناء (`isPreview`)، فيمكنها تصدير دالة (function) بدلًا من كائن (object):
 
 ```js twoslash
 import { defineConfig } from 'vite'
@@ -80,13 +80,13 @@ export default defineConfig(({ command, mode, isSsrBuild, isPreview }) => {
 })
 ```
 
-It is important to note that in Vite's API the `command` value is `serve` during dev (in the cli [`vite`](/guide/cli#vite), `vite dev`, and `vite serve` are aliases), and `build` when building for production ([`vite build`](/guide/cli#vite-build)).
+من المهم أن تعرف أن قيمة `command` في الـ API الخاص بـ Vite تكون `serve` أثناء التطوير (في سطر الأوامر، الأمر [`vite`](/guide/cli#vite) و`vite dev` و`vite serve` أسماء بديلة لأمر واحد)، وتكون `build` عند البناء للإنتاج ([`vite build`](/guide/cli#vite-build)).
 
-`isSsrBuild` and `isPreview` are additional optional flags to differentiate the kind of `build` and `serve` commands respectively. Some tools that load the Vite config may not support these flags and will pass `undefined` instead. Hence, it's recommended to use explicit comparison against `true` and `false`.
+أما `isSsrBuild` و`isPreview` فهما خياران اختياريان إضافيان للتمييز بين نوعَي الأمرين `build` و`serve` على التوالي. وقد لا تدعم بعض الأدوات التي تحمّل إعدادات Vite هذين الخيارين، فتمرّر `undefined` بدلًا منهما. لذلك يُنصح بالمقارنة الصريحة مع `true` و`false`.
 
-## Async Config {#async-config}
+## إعدادات غير متزامنة {#async-config}
 
-If the config needs to call async functions, it can export an async function instead. And this async function can also be passed through `defineConfig` for improved intellisense support:
+إذا كانت الإعدادات تحتاج إلى استدعاء دوال غير متزامنة (asynchronous)، فيمكنها تصدير دالة async بدلًا من ذلك. ويمكن أيضًا تمرير هذه الدالة عبر `defineConfig` لتحسين الإكمال التلقائي:
 
 ```js twoslash
 import { defineConfig } from 'vite'
@@ -99,13 +99,13 @@ export default defineConfig(async ({ command, mode }) => {
 })
 ```
 
-## Using Environment Variables in Config {#using-environment-variables-in-config}
+## استخدام متغيرات البيئة في الإعدادات {#using-environment-variables-in-config}
 
-Environment variables available while the config itself is being evaluated are only those that already exist in the current process environment (`process.env`). Vite deliberately defers loading any `.env*` files until _after_ the user config has been resolved because the set of files to load depends on config options like [`root`](/guide/#index-html-and-project-root) and [`envDir`](/config/shared-options.md#envdir), and also on the final `mode`.
+متغيرات البيئة (environment variable) المتاحة أثناء تقييم الإعدادات نفسها هي فقط الموجودة أصلًا في بيئة العملية الحالية (`process.env`). ويؤجّل Vite عن قصد تحميل أي ملف `.env*` إلى ما _بعد_ أن يعمل resolve لإعدادات المستخدم، لأن مجموعة الملفات المطلوب تحميلها تعتمد على خيارات في الإعدادات مثل [`root`](/guide/#index-html-and-project-root) و[`envDir`](/config/shared-options.md#envdir)، وعلى الـ `mode` النهائي أيضًا.
 
-This means: variables defined in `.env`, `.env.local`, `.env.[mode]`, or `.env.[mode].local` are **not** automatically injected into `process.env` while your `vite.config.*` is running. They _are_ automatically loaded later and exposed to application code via `import.meta.env` (with the default `VITE_` prefix filter) exactly as documented in [Env Variables and Modes](/guide/env-and-mode.html). So if you only need to pass values from `.env*` files to the app, you don't need to call anything in the config.
+وهذا يعني أن المتغيرات المعرّفة في `.env` و`.env.local` و`.env.[mode]` و`.env.[mode].local` **لا** تُحقن تلقائيًا في `process.env` أثناء تشغيل `vite.config.*`. لكنها _تُحمَّل_ تلقائيًا في مرحلة لاحقة وتُتاح لشيفرة التطبيق عبر `import.meta.env` (مع تصفية البادئة (prefix) `VITE_` الافتراضية) تمامًا كما هو موثّق في [متغيرات البيئة والأوضاع](/guide/env-and-mode.html). لذا إذا كنت تحتاج فقط إلى تمرير قيم من ملفات `.env*` إلى التطبيق، فلا حاجة إلى استدعاء أي شيء في الإعدادات.
 
-If, however, values from `.env*` files must influence the config itself (for example to set `server.port`, conditionally enable plugins, or compute `define` replacements), you can load them manually using the exported [`loadEnv`](/guide/api-javascript.html#loadenv) helper.
+أما إذا كان لا بد أن تؤثر القيم الموجودة في ملفات `.env*` في الإعدادات نفسها (مثل ضبط `server.port`، أو تفعيل بعض الـ plugins بشرط، أو حساب قيم `define`)، فيمكنك تحميلها يدويًا بالدالة (function) المساعدة المصدَّرة [`loadEnv`](/guide/api-javascript.html#loadenv).
 
 ```js twoslash
 import { defineConfig, loadEnv } from 'vite'
@@ -128,17 +128,17 @@ export default defineConfig(({ mode }) => {
 })
 ```
 
-## Debugging the Config File in VS Code {#debugging-the-config-file-in-vs-code}
+## تصحيح أخطاء ملف الإعدادات في VS Code {#debugging-the-config-file-in-vs-code}
 
-For the most reliable debugging experience, use the native config loader when starting Vite:
+للحصول على تجربة تصحيح أخطاء أكثر موثوقية، استخدم محمّل الإعدادات native عند تشغيل Vite:
 
 ```bash
 vite --configLoader native
 ```
 
-The native loader executes the original config file directly, so breakpoints in the config file and in plugin hooks such as `transform` map to the original source. It requires a runtime that supports the syntax used by your config file, such as Node.js 22.18+ for TypeScript files.
+ينفّذ المحمّل native ملف الإعدادات الأصلي مباشرةً، فترتبط نقاط التوقف (breakpoints) في ملف الإعدادات وفي الـ plugin hooks مثل `transform` بالشيفرة المصدرية الأصلية. ويتطلب بيئة تشغيل (runtime) تدعم الصياغة المستخدمة في ملف الإعدادات، مثل Node.js 22.18 أو أحدث لملفات TypeScript.
 
-When using `--configLoader bundle` (the current default, though `native` is planned to become the default in a future major version), Vite generates an inline source map and writes the bundled config to `node_modules/.vite-temp` before loading it. If you need to use the bundle loader, add the temporary directory for the JavaScript Debug Terminal in `.vscode/settings.json`:
+وعند استخدام `--configLoader bundle` (وهو الافتراضي حاليًا، مع أن المخطط أن يصبح `native` هو الافتراضي في إصدار major قادم)، يولّد Vite source map مضمّنة (inline) ويكتب الإعدادات بعد الـ bundling في `node_modules/.vite-temp` قبل تحميلها. وإذا احتجت إلى استخدام محمّل الـ bundle، فأضف المجلد المؤقت إلى JavaScript Debug Terminal في `.vscode/settings.json`:
 
 ```json
 {
@@ -152,7 +152,7 @@ When using `--configLoader bundle` (the current default, though `native` is plan
 }
 ```
 
-This setting only applies to the JavaScript Debug Terminal, it does not affect launch configurations started from the Run and Debug view. To support this for the Run and Debug view, add the temporary directory in `.vscode/launch.json`:
+يسري هذا الإعداد على JavaScript Debug Terminal فقط، ولا يؤثر في إعدادات التشغيل (launch configurations) التي تبدأ من عرض Run and Debug. ولدعم ذلك في عرض Run and Debug، أضف المجلد المؤقت في `.vscode/launch.json`:
 
 ```json
 {

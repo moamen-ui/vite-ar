@@ -1,6 +1,6 @@
 ---
-title: Acknowledgements
-description: Vite is built upon the shoulders of giants. Thank you to all the projects and contributors that make Vite possible.
+title: شكر وتقدير
+description: بُني Vite على أكتاف عمالقة. شكرًا لكل المشاريع والمساهمين الذين جعلوا Vite ممكنًا.
 ---
 
 <script setup>
@@ -11,51 +11,51 @@ function npmUrl(name) {
 }
 </script>
 
-# Acknowledgements {#acknowledgements}
+# شكر وتقدير {#acknowledgements}
 
-Vite is built upon the shoulders of giants. We would like to express our gratitude to all the projects, contributors, and sponsors that make Vite possible.
+بُني Vite على أكتاف عمالقة. ونود أن نعبّر عن امتناننا لكل المشاريع والمساهمين والرعاة الذين جعلوا Vite ممكنًا.
 
-## Contributors {#contributors}
+## المساهمون {#contributors}
 
-Vite is developed by an international team of contributors. See the [Team page](/team) to meet the core team members.
+يطوّر Vite فريق دولي من المساهمين. انظر [صفحة الفريق](/team) للتعرف على أعضاء الفريق الأساسي.
 
-We also thank all the [contributors on GitHub](https://github.com/vitejs/vite/graphs/contributors) who have helped improve Vite through code contributions, bug reports, documentation, and documentation translation.
+ونشكر كذلك جميع [المساهمين على GitHub](https://github.com/vitejs/vite/graphs/contributors) الذين ساعدوا في تحسين Vite بمساهماتهم في الشيفرة وتقارير الأخطاء والتوثيق وترجمة التوثيق.
 
-## Sponsors {#sponsors}
+## الرعاة {#sponsors}
 
-Vite's development is supported by generous sponsors. You can support Vite through [GitHub Sponsors](https://github.com/sponsors/vitejs) or [Open Collective](https://opencollective.com/vite).
+يحظى تطوير Vite بدعم رعاة كرماء. يمكنك دعم Vite عبر [GitHub Sponsors](https://github.com/sponsors/vitejs) أو [Open Collective](https://opencollective.com/vite).
 
 تجد قائمة الرعاة الحالية في [صفحة Vite الأصلية](https://vite.dev/acknowledgements#sponsors).
 
-## Dependencies {#dependencies}
+## الـ dependencies {#dependencies}
 
-Vite depends on these amazing open source projects:
+يعتمد Vite على هذه المشاريع الرائعة مفتوحة المصدر:
 
-### Notable Dependencies {#notable-dependencies}
+### الـ dependencies البارزة {#notable-dependencies}
 
 <div class="deps-list notable">
   <div v-for="dep in data.notableDependencies" :key="dep.name" class="dep-item">
     <div class="dep-header">
       <a :href="npmUrl(dep.name)" target="_blank" rel="noopener"><code>{{ dep.name }}</code></a>
       <span class="dep-links">
-        <a v-if="dep.repository" :href="dep.repository" target="_blank" rel="noopener" class="dep-link">Repo</a>
-        <a v-if="dep.funding" :href="dep.funding" target="_blank" rel="noopener" class="dep-link sponsor">Sponsor</a>
+        <a v-if="dep.repository" :href="dep.repository" target="_blank" rel="noopener" class="dep-link">المستودع</a>
+        <a v-if="dep.funding" :href="dep.funding" target="_blank" rel="noopener" class="dep-link sponsor">رعاية</a>
       </span>
     </div>
     <p v-if="dep.author" class="dep-author">
-      by <a v-if="dep.authorUrl" :href="dep.authorUrl" target="_blank" rel="noopener">{{ dep.author }}</a><template v-else>{{ dep.author }}</template>
+      بواسطة <a v-if="dep.authorUrl" :href="dep.authorUrl" target="_blank" rel="noopener">{{ dep.author }}</a><template v-else>{{ dep.author }}</template>
     </p>
     <p v-if="dep.description">{{ dep.description }}</p>
   </div>
 </div>
 
-### Bundled Dependency Authors {#bundled-dependency-authors}
+### مؤلفو الـ dependencies المضمّنة في الـ bundle {#bundled-dependency-authors}
 
 <table class="authors-table">
   <thead>
     <tr>
-      <th>Author</th>
-      <th>Packages</th>
+      <th>المؤلف</th>
+      <th>الـ packages</th>
     </tr>
   </thead>
   <tbody>
@@ -63,58 +63,58 @@ Vite depends on these amazing open source projects:
       <td>
         <a v-if="author.url" :href="author.url" target="_blank" rel="noopener">{{ author.name }}</a>
         <template v-else>{{ author.name }}</template>
-        <a v-if="author.funding" :href="author.funding" target="_blank" rel="noopener" class="sponsor-link">Sponsor</a>
+        <a v-if="author.funding" :href="author.funding" target="_blank" rel="noopener" class="sponsor-link">رعاية</a>
       </td>
       <td>
         <template v-for="(pkg, index) in author.packages" :key="pkg.name">
-          <span class="pkg-item"><a :href="npmUrl(pkg.name)" target="_blank" rel="noopener"><code>{{ pkg.name }}</code></a><a v-if="pkg.funding" :href="pkg.funding" target="_blank" rel="noopener" class="sponsor-link">Sponsor</a></span><template v-if="index < author.packages.length - 1">, </template>
+          <span class="pkg-item"><a :href="npmUrl(pkg.name)" target="_blank" rel="noopener"><code>{{ pkg.name }}</code></a><a v-if="pkg.funding" :href="pkg.funding" target="_blank" rel="noopener" class="sponsor-link">رعاية</a></span><template v-if="index < author.packages.length - 1">, </template>
         </template>
       </td>
     </tr>
   </tbody>
 </table>
 
-::: tip For package authors
-This section is automatically generated from the `author` and `funding` fields in each package's `package.json`. If you'd like to update how your package appears here, you can update these fields in your package.
+::: tip لمؤلفي الـ packages
+يُولَّد هذا القسم تلقائيًا من الحقلين `author` و`funding` في ملف `package.json` الخاص بكل package. وإذا أردت تغيير طريقة ظهور الـ package الخاص بك هنا، فعدّل هذين الحقلين فيه.
 :::
 
-## Development Tools {#development-tools}
+## أدوات التطوير {#development-tools}
 
-Vite's development workflow is powered by these tools:
+تعتمد عملية التطوير في Vite على هذه الأدوات:
 
 <div class="deps-list notable">
   <div v-for="dep in data.devTools" :key="dep.name" class="dep-item">
     <div class="dep-header">
       <a :href="npmUrl(dep.name)" target="_blank" rel="noopener"><code>{{ dep.name }}</code></a>
       <span class="dep-links">
-        <a v-if="dep.repository" :href="dep.repository" target="_blank" rel="noopener" class="dep-link">Repo</a>
-        <a v-if="dep.funding" :href="dep.funding" target="_blank" rel="noopener" class="dep-link sponsor">Sponsor</a>
+        <a v-if="dep.repository" :href="dep.repository" target="_blank" rel="noopener" class="dep-link">المستودع</a>
+        <a v-if="dep.funding" :href="dep.funding" target="_blank" rel="noopener" class="dep-link sponsor">رعاية</a>
       </span>
     </div>
     <p v-if="dep.author" class="dep-author">
-      by <a v-if="dep.authorUrl" :href="dep.authorUrl" target="_blank" rel="noopener">{{ dep.author }}</a><template v-else>{{ dep.author }}</template>
+      بواسطة <a v-if="dep.authorUrl" :href="dep.authorUrl" target="_blank" rel="noopener">{{ dep.author }}</a><template v-else>{{ dep.author }}</template>
     </p>
     <p v-if="dep.description">{{ dep.description }}</p>
   </div>
 </div>
 
-## Past Notable Dependencies {#past-notable-dependencies}
+## الـ dependencies البارزة سابقًا {#past-notable-dependencies}
 
-We also thank the maintainers of these projects that Vite used in previous versions:
+ونشكر كذلك القائمين على هذه المشاريع التي استخدمها Vite في إصدارات سابقة:
 
 <table>
   <thead>
     <tr>
-      <th>Package</th>
-      <th>Description</th>
-      <th>Links</th>
+      <th>الـ package</th>
+      <th>الوصف</th>
+      <th>الروابط</th>
     </tr>
   </thead>
   <tbody>
     <tr v-for="dep in data.pastNotableDependencies" :key="dep.name">
       <td><a :href="npmUrl(dep.name)" target="_blank" rel="noopener"><code>{{ dep.name }}</code></a></td>
       <td>{{ dep.description }}</td>
-      <td><a :href="dep.repository" target="_blank" rel="noopener">Repo</a></td>
+      <td><a :href="dep.repository" target="_blank" rel="noopener">المستودع</a></td>
     </tr>
   </tbody>
 </table>

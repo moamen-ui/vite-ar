@@ -1,111 +1,111 @@
-# Features {#features}
+# الميزات {#features}
 
-At the very basic level, developing using Vite is not that different from using a static file server. However, Vite provides many enhancements over native ESM imports to support various features that are typically seen in bundler-based setups.
+على المستوى الأساسي جدًا، لا يختلف التطوير باستخدام Vite كثيرًا عن استخدام خادم ملفات ثابتة. غير أن Vite يوفّر تحسينات كثيرة فوق الـ imports في native ESM لدعم ميزات متنوعة نراها عادةً في الإعدادات القائمة على الـ bundler.
 
-## npm Dependency Resolving and Pre-Bundling {#npm-dependency-resolving-and-pre-bundling}
+## الـ resolution والـ pre-bundling للـ dependencies من npm {#npm-dependency-resolving-and-pre-bundling}
 
-Native ES imports do not support bare module imports like the following:
+لا تدعم الـ imports الأصلية في ES الـ bare imports للـ modules، مثل ما يلي:
 
 ```js
 import { someMethod } from 'my-dep'
 ```
 
-The above import will throw an error in the browser. Vite will detect such bare module imports in all served source files and perform the following:
+سيرمي الـ import أعلاه خطأ في المتصفح. يكتشف Vite هذه الـ bare imports في جميع الملفات المصدرية التي يقدّمها، ثم ينفّذ ما يلي:
 
-1. [Pre-bundle](./dep-pre-bundling) them to improve page loading speed and convert CommonJS / UMD modules to ESM. The pre-bundling step is performed with [Rolldown](https://rolldown.rs/) and makes Vite's cold start time significantly faster than any JavaScript-based bundler.
+1. يعمل [pre-bundle](./dep-pre-bundling) لها لتحسين سرعة تحميل الصفحة وتحويل الـ modules بصيغة CommonJS / UMD إلى ESM. تتم خطوة الـ pre-bundling باستخدام [Rolldown](https://rolldown.rs/)، وهي تجعل الـ cold start في Vite أسرع بكثير من أي bundler مكتوب بلغة JavaScript.
 
-2. Rewrite the imports to valid URLs like `/node_modules/.vite/deps/my-dep.js?v=f3sf2ebd` so that the browser can import them properly.
+2. يعيد كتابة الـ imports إلى عناوين URL صالحة مثل `/node_modules/.vite/deps/my-dep.js?v=f3sf2ebd` ليتمكن المتصفح من استيرادها بشكل صحيح.
 
-**Dependencies are Strongly Cached**
+**الـ dependencies تُحفظ في الـ cache بقوة**
 
-Vite caches dependency requests via HTTP headers, so if you wish to locally edit/debug a dependency, follow the steps [here](./dep-pre-bundling#browser-cache).
+يحفظ Vite طلبات الـ dependencies في الـ cache عبر الـ headers في HTTP، لذا إن أردت تعديل dependency محليًا أو تصحيح أخطائها، فاتبع الخطوات [الموضحة هنا](./dep-pre-bundling#browser-cache).
 
-## Hot Module Replacement {#hot-module-replacement}
+## الـ Hot Module Replacement {#hot-module-replacement}
 
-Vite provides an [HMR API](./api-hmr) over native ESM. Frameworks with HMR capabilities can leverage the API to provide instant, precise updates without reloading the page or blowing away application state. Vite provides first-party HMR integrations for [Vue Single File Components](https://github.com/vitejs/vite-plugin-vue/tree/main/packages/plugin-vue) and [React Fast Refresh](https://github.com/vitejs/vite-plugin-react/tree/main/packages/plugin-react). There are also official integrations for Preact via [@prefresh/vite](https://github.com/JoviDeCroock/prefresh/tree/main/packages/vite).
+يوفّر Vite الـ [HMR API](./api-hmr) فوق native ESM. يمكن لأطر العمل (framework) التي تدعم الـ HMR الاستفادة من هذا الـ API لتقديم تحديثات فورية ودقيقة دون إعادة تحميل الصفحة ودون فقدان حالة (state) التطبيق. ويوفّر Vite تكاملات HMR رسمية مع [Vue Single File Components](https://github.com/vitejs/vite-plugin-vue/tree/main/packages/plugin-vue) و[React Fast Refresh](https://github.com/vitejs/vite-plugin-react/tree/main/packages/plugin-react). وهناك أيضًا تكاملات رسمية مع Preact عبر [@prefresh/vite](https://github.com/JoviDeCroock/prefresh/tree/main/packages/vite).
 
-Note you don't need to manually set these up - when you [create an app via `create-vite`](./), the selected templates would have these pre-configured for you already.
+لاحظ أنك لا تحتاج إلى إعداد هذه التكاملات يدويًا، فعندما [تنشئ تطبيقًا عبر `create-vite`](./)، تكون القوالب (template) التي تختارها مضبوطة مسبقًا بها.
 
 ## TypeScript {#typescript}
 
-Vite supports importing `.ts` files out of the box.
+يدعم Vite استيراد ملفات `.ts` دون إعداد.
 
-### Transpile Only {#transpile-only}
+### الـ transpile فقط {#transpile-only}
 
-Note that Vite only performs transpilation on `.ts` files and does **NOT** perform type checking. It assumes type checking is taken care of by your IDE and build process.
+لاحظ أن Vite يعمل transpile لملفات `.ts` فقط ولا يجري فحص الأنواع (type checking) **إطلاقًا**. فهو يفترض أن فحص الأنواع تتولاه الـ IDE وعملية البناء لديك.
 
-The reason Vite does not perform type checking as part of the transform process is because the two jobs work fundamentally differently. Transpilation can work on a per-file basis and aligns perfectly with Vite's on-demand compile model. In comparison, type checking requires knowledge of the entire module graph. Shoe-horning type checking into Vite's transform pipeline will inevitably compromise Vite's speed benefits.
+السبب في أن Vite لا يجري فحص الأنواع ضمن عملية التحويل هو أن المهمتين تعملان بطريقة مختلفة جذريًا. فالـ transpilation تعمل على مستوى كل ملف على حدة، وتتوافق تمامًا مع نموذج التصريف (compile) عند الطلب في Vite. أما فحص الأنواع فيحتاج إلى معرفة الـ module graph بأكمله. وإقحام فحص الأنواع في خط التحويل (pipeline) في Vite سيضر حتمًا بمزايا السرعة فيه.
 
-Vite's job is to get your source modules into a form that can run in the browser as fast as possible. To that end, we recommend separating static analysis checks from Vite's transform pipeline. This principle applies to other static analysis checks such as ESLint.
+مهمة Vite هي أن يحوّل الـ modules المصدرية إلى صيغة يمكن تشغيلها في المتصفح بأسرع ما يمكن. ولهذا ننصح بفصل فحوصات التحليل الثابت (static) عن خط التحويل في Vite. ويسري هذا المبدأ على فحوصات التحليل الثابت الأخرى مثل ESLint.
 
-- For production builds, you can run `tsc --noEmit` in addition to Vite's build command.
+- في عمليات البناء للإنتاج، يمكنك تشغيل `tsc --noEmit` إضافةً إلى أمر البناء في Vite.
 
-- During development, if you need more than IDE hints, we recommend running `tsc --noEmit --watch` in a separate process, or use [vite-plugin-checker](https://github.com/fi3ework/vite-plugin-checker) if you prefer having type errors directly reported in the browser.
+- أثناء التطوير، إن احتجت إلى أكثر من تلميحات الـ IDE، فننصح بتشغيل `tsc --noEmit --watch` في عملية منفصلة، أو استخدام [vite-plugin-checker](https://github.com/fi3ework/vite-plugin-checker) إن كنت تفضّل أن تظهر أخطاء الأنواع مباشرةً في المتصفح.
 
-Vite uses [Oxc Transformer](https://oxc.rs/docs/guide/usage/transformer.html) to transpile TypeScript into JavaScript which is faster than vanilla `tsc`, and HMR updates can reflect in the browser in under 50ms.
+يستخدم Vite الـ [Oxc Transformer](https://oxc.rs/docs/guide/usage/transformer.html) لعمل transpile لـ TypeScript إلى JavaScript، وهو أسرع من `tsc` العادي، ويمكن أن تظهر تحديثات الـ HMR في المتصفح في أقل من 50 ميلي ثانية.
 
-Use the [Type-Only Imports and Export](https://www.typescriptlang.org/docs/handbook/release-notes/typescript-3-8.html#type-only-imports-and-export) syntax to avoid potential problems like type-only imports being incorrectly bundled, for example:
+استخدم صياغة (syntax) [الـ imports والـ exports للأنواع فقط](https://www.typescriptlang.org/docs/handbook/release-notes/typescript-3-8.html#type-only-imports-and-export) لتفادي مشكلات محتملة، مثل أن يُضمَّن import خاص بالأنواع فقط في الـ bundle بالخطأ. مثال:
 
 ```ts
 import type { T } from 'only/types'
 export type { T }
 ```
 
-### TypeScript Compiler Options {#typescript-compiler-options}
+### خيارات المصرّف في TypeScript {#typescript-compiler-options}
 
-Vite respects some of the options in `tsconfig.json` and sets the corresponding Oxc Transformer options. By default, Vite uses the closest parent `tsconfig.json` that matches each file. A config referenced by that config's [`references`](https://www.typescriptlang.org/tsconfig/#references) field is used when it matches the file. Vite treats a config as matching the file when the file satisfies the config's [`files`](https://www.typescriptlang.org/tsconfig/#files), [`include`](https://www.typescriptlang.org/tsconfig/#include), and [`exclude`](https://www.typescriptlang.org/tsconfig/#exclude) fields.
+يحترم Vite بعض الخيارات في `tsconfig.json` ويضبط بناءً عليها خيارات الـ Oxc Transformer المقابلة. افتراضيًا يستخدم Vite أقرب ملف `tsconfig.json` في المجلدات الأب يطابق كل ملف. ويُستخدم الملف المشار إليه في الحقل [`references`](https://www.typescriptlang.org/tsconfig/#references) في ذلك الملف عندما يطابق الملف المعني. ويعدّ Vite ملف الإعدادات مطابقًا للملف عندما يستوفي الملف الحقول [`files`](https://www.typescriptlang.org/tsconfig/#files) و[`include`](https://www.typescriptlang.org/tsconfig/#include) و[`exclude`](https://www.typescriptlang.org/tsconfig/#exclude) فيه.
 
-When the options are set in both the Vite config and the `tsconfig.json`, the value in the Vite config takes precedence.
+عندما يُضبط الخيار في إعدادات Vite وفي `tsconfig.json` معًا، تكون الأولوية للقيمة الموجودة في إعدادات Vite.
 
-Some configuration fields under `compilerOptions` in `tsconfig.json` require special attention.
+تحتاج بعض الحقول ضمن `compilerOptions` في `tsconfig.json` إلى انتباه خاص.
 
 #### `isolatedModules` {#isolatedmodules}
 
-- [TypeScript documentation](https://www.typescriptlang.org/tsconfig#isolatedModules)
+- [توثيق TypeScript](https://www.typescriptlang.org/tsconfig#isolatedModules)
 
-Should be set to `true`.
+يجب ضبطه على `true`.
 
-It is because Oxc transformer only performs transpilation without type information, it doesn't support certain features like const enum and implicit type-only imports.
+والسبب أن الـ Oxc transformer ينفّذ الـ transpilation فقط دون معلومات الأنواع (type)، ولذلك لا يدعم بعض الميزات مثل const enum والـ imports الضمنية للأنواع فقط.
 
-You must set `"isolatedModules": true` in your `tsconfig.json` under `compilerOptions`, so that TS will warn you against the features that do not work with isolated transpilation.
+يجب أن تضبط `"isolatedModules": true` في `tsconfig.json` ضمن `compilerOptions`، لكي ينبّهك TS إلى الميزات التي لا تعمل مع الـ transpilation المعزولة.
 
-If a dependency doesn't work well with `"isolatedModules": true`, you can use `"skipLibCheck": true` to temporarily suppress the errors until it is fixed upstream.
+إذا كانت dependency لا تعمل جيدًا مع `"isolatedModules": true`، فيمكنك استخدام `"skipLibCheck": true` لإخفاء الأخطاء مؤقتًا إلى أن تُعالج في المشروع الأصلي.
 
 #### `useDefineForClassFields` {#usedefineforclassfields}
 
-- [TypeScript documentation](https://www.typescriptlang.org/tsconfig#useDefineForClassFields)
+- [توثيق TypeScript](https://www.typescriptlang.org/tsconfig#useDefineForClassFields)
 
-The default value will be `true` if the TypeScript target is `ES2022` or newer including `ESNext`. It is consistent with the [behavior of TypeScript 4.3.2+](https://github.com/microsoft/TypeScript/pull/42663).
-Other TypeScript targets will default to `false`.
+ستكون القيمة الافتراضية `true` إذا كان الـ target في TypeScript هو `ES2022` أو أحدث، بما في ذلك `ESNext`. وهذا يتسق مع [سلوك TypeScript 4.3.2 وما بعده](https://github.com/microsoft/TypeScript/pull/42663).
+أما الـ targets الأخرى في TypeScript فقيمتها الافتراضية `false`.
 
-`true` is the standard ECMAScript runtime behavior.
+القيمة `true` هي سلوك وقت التشغيل (runtime) القياسي في ECMAScript.
 
-If you are using a library that heavily relies on class fields, please be careful about the library's intended usage of it.
-While most libraries expect `"useDefineForClassFields": true`, you can explicitly set `useDefineForClassFields` to `false` if your library doesn't support it.
+إذا كنت تستخدم مكتبة تعتمد بشدة على حقول الأصناف (class)، فاحرص على معرفة الاستخدام الذي قصدته المكتبة لها.
+ومع أن معظم المكتبات تتوقع `"useDefineForClassFields": true`، يمكنك ضبط `useDefineForClassFields` صراحةً على `false` إذا كانت مكتبتك لا تدعمه.
 
 #### `target` {#target}
 
-- [TypeScript documentation](https://www.typescriptlang.org/tsconfig#target)
+- [توثيق TypeScript](https://www.typescriptlang.org/tsconfig#target)
 
-Vite ignores the `target` value in the `tsconfig.json`, following the same behavior as [esbuild](https://esbuild.github.io/).
+يتجاهل Vite قيمة `target` في `tsconfig.json`، وهو في ذلك يتبع سلوك [esbuild](https://esbuild.github.io/).
 
-To specify the target in dev, the [`oxc.target`](/config/shared-options.html#oxc) option can be used, which defaults to `esnext` for minimal transpilation. In builds, the [`build.target`](/config/build-options.html#build-target) option takes higher priority over `oxc.target` and can also be set if needed.
+لتحديد الـ target أثناء التطوير، يمكن استخدام الخيار [`oxc.target`](/config/shared-options.html#oxc) الذي قيمته الافتراضية `esnext` لتقليل الـ transpilation إلى أدنى حد. وفي عمليات البناء، تكون للخيار [`build.target`](/config/build-options.html#build-target) أولوية أعلى من `oxc.target`، ويمكن ضبطه أيضًا عند الحاجة.
 
 #### `emitDecoratorMetadata` {#emitdecoratormetadata}
 
-- [TypeScript documentation](https://www.typescriptlang.org/tsconfig#emitDecoratorMetadata)
+- [توثيق TypeScript](https://www.typescriptlang.org/tsconfig#emitDecoratorMetadata)
 
-This option is only partially supported. Full support requires type inference by the TypeScript compiler, which is not supported. See [Oxc Transformer's documentation](https://oxc.rs/docs/guide/usage/transformer/typescript.html#decorators) for details.
+هذا الخيار مدعوم جزئيًا فقط. فالدعم الكامل يتطلب استنتاج الأنواع (type inference) من مصرّف TypeScript، وهو غير مدعوم. لمزيد من التفاصيل، انظر [توثيق Oxc Transformer](https://oxc.rs/docs/guide/usage/transformer/typescript.html#decorators).
 
 #### `paths` {#paths}
 
-- [TypeScript documentation](https://www.typescriptlang.org/tsconfig/#paths)
+- [توثيق TypeScript](https://www.typescriptlang.org/tsconfig/#paths)
 
-[`resolve.tsconfigPaths: true`](/config/shared-options.md#resolve-tsconfigpaths) can be specified to tell Vite to use the `paths` option in `tsconfig.json` to resolve imports.
+يمكن تحديد [`resolve.tsconfigPaths: true`](/config/shared-options.md#resolve-tsconfigpaths) ليستخدم Vite الخيار `paths` في `tsconfig.json` عند عمل resolve للـ imports.
 
-Note that this feature has a performance cost and is [discouraged by the TypeScript team to use this option to change the behavior of the external tools](https://www.typescriptlang.org/tsconfig/#paths:~:text=Note%20that%20this%20feature%20does%20not%20change%20how%20import%20paths%20are%20emitted%20by%20tsc%2C%20so%20paths%20should%20only%20be%20used%20to%20inform%20TypeScript%20that%20another%20tool%20has%20this%20mapping%20and%20will%20use%20it%20at%20runtime%20or%20when%20bundling.).
+لاحظ أن هذه الميزة لها كلفة على الأداء، وأن [فريق TypeScript لا يشجّع على استخدام هذا الخيار لتغيير سلوك الأدوات الخارجية](https://www.typescriptlang.org/tsconfig/#paths:~:text=Note%20that%20this%20feature%20does%20not%20change%20how%20import%20paths%20are%20emitted%20by%20tsc%2C%20so%20paths%20should%20only%20be%20used%20to%20inform%20TypeScript%20that%20another%20tool%20has%20this%20mapping%20and%20will%20use%20it%20at%20runtime%20or%20when%20bundling.).
 
-#### Other Compiler Options Affecting the Build Result {#other-compiler-options-affecting-the-build-result}
+#### خيارات أخرى للمصرّف تؤثر في ناتج البناء {#other-compiler-options-affecting-the-build-result}
 
 - [`extends`](https://www.typescriptlang.org/tsconfig#extends)
 - [`importsNotUsedAsValues`](https://www.typescriptlang.org/tsconfig#importsNotUsedAsValues)
@@ -118,12 +118,12 @@ Note that this feature has a performance cost and is [discouraged by the TypeScr
 - [`experimentalDecorators`](https://www.typescriptlang.org/tsconfig#experimentalDecorators)
 
 ::: tip `skipLibCheck`
-Vite starter templates have `"skipLibCheck": true` by default to avoid typechecking dependencies, as they may choose to only support specific versions and configurations of TypeScript. You can learn more at [vuejs/vue-cli#5688](https://github.com/vuejs/vue-cli/pull/5688).
+تأتي قوالب Vite الأولية وفيها `"skipLibCheck": true` افتراضيًا لتفادي فحص أنواع الـ dependencies، إذ قد تختار هذه الـ dependencies دعم إصدارات وإعدادات محددة من TypeScript فقط. يمكنك معرفة المزيد في [vuejs/vue-cli#5688](https://github.com/vuejs/vue-cli/pull/5688).
 :::
 
-### Client Types {#client-types}
+### أنواع جهة العميل {#client-types}
 
-Vite's default types are for its Node.js API. To shim the environment of client-side code in a Vite application, you can add `vite/client` to `compilerOptions.types` inside `tsconfig.json`:
+الأنواع (type) الافتراضية في Vite مخصصة للـ Node.js API فيه. ولمحاكاة بيئة الشيفرة التي تعمل في جهة العميل (client) في تطبيق Vite، يمكنك إضافة `vite/client` إلى `compilerOptions.types` داخل `tsconfig.json`:
 
 ```json [tsconfig.json]
 {
@@ -133,11 +133,11 @@ Vite's default types are for its Node.js API. To shim the environment of client-
 }
 ```
 
-Note that if [`compilerOptions.types`](https://www.typescriptlang.org/tsconfig#types) is specified, only these packages will be included in the global scope (instead of all visible ”@types” packages). This is recommended since TS 5.9.
+لاحظ أنه إذا حُدّد [`compilerOptions.types`](https://www.typescriptlang.org/tsconfig#types)، فلن تُضمَّن في النطاق العام (scope) إلا هذه الـ packages (بدلًا من جميع الـ packages الظاهرة في ”@types“). وهذا موصى به منذ TS 5.9.
 
-::: details Using triple-slash directive
+::: details استخدام توجيه الشرطات المائلة الثلاث
 
-Alternatively, you can add a `d.ts` declaration file:
+بدلًا من ذلك، يمكنك إضافة ملف تصريح بصيغة `d.ts`:
 
 ```typescript [vite-env.d.ts]
 /// <reference types="vite/client" />
@@ -145,31 +145,31 @@ Alternatively, you can add a `d.ts` declaration file:
 
 :::
 
-`vite/client` provides the following type shims:
+يوفّر `vite/client` محاكاة الأنواع التالية:
 
-- Asset imports (e.g. importing an `.svg` file)
-- Types for the Vite-injected [constants](./env-and-mode#env-variables) on `import.meta.env`
-- Types for the [HMR API](./api-hmr) on `import.meta.hot`
+- الـ imports للـ assets (مثل استيراد ملف `.svg`)
+- أنواع [الثوابت (constant)](./env-and-mode#env-variables) التي يحقنها Vite في `import.meta.env`
+- أنواع الـ [HMR API](./api-hmr) في `import.meta.hot`
 
 ::: tip
-To override the default typing, add a type definition file that contains your typings. Then, add the type reference before `vite/client`.
+لتجاوز الأنواع الافتراضية، أضف ملف تعريفات أنواع (type definitions) يحتوي على الأنواع التي تريدها، ثم أضف مرجع الأنواع قبل `vite/client`.
 
-For example, to make the default import of `*.svg` a React component:
+فمثلًا، لجعل الـ default import لـ `*.svg` عبارة عن component في React:
 
-- `vite-env-override.d.ts` (the file that contains your typings):
+- `vite-env-override.d.ts` (الملف الذي يحتوي على أنواعك):
   ```ts
   declare module '*.svg' {
     const content: React.FC<React.SVGProps<SVGElement>>
     export default content
   }
   ```
-- If you are using `compilerOptions.types`, ensure the file is included in `tsconfig.json`:
+- إذا كنت تستخدم `compilerOptions.types`، فتأكد من تضمين الملف في `tsconfig.json`:
   ```json [tsconfig.json]
   {
     "include": ["src", "./vite-env-override.d.ts"]
   }
   ```
-- If you are using triple-slash directives, update the file containing the reference to `vite/client` (normally `vite-env.d.ts`):
+- إذا كنت تستخدم توجيهات الشرطات المائلة الثلاث، فحدّث الملف الذي يحتوي على المرجع إلى `vite/client` (وهو عادةً `vite-env.d.ts`):
   ```ts
   /// <reference types="./vite-env-override.d.ts" />
   /// <reference types="vite/client" />
@@ -179,31 +179,31 @@ For example, to make the default import of `*.svg` a React component:
 
 ## HTML {#html}
 
-HTML files stand [front-and-center](/guide/#index-html-and-project-root) of a Vite project, serving as the entry points for your application, making it simple to build single-page and [multi-page applications](/guide/build.html#multi-page-app).
+تحتل ملفات HTML [مكان الصدارة](/guide/#index-html-and-project-root) في مشروع Vite، فهي الـ entry points لتطبيقك، مما يسهّل بناء تطبيقات الصفحة الواحدة و[التطبيقات متعددة الصفحات](/guide/build.html#multi-page-app).
 
-Any HTML files in your project root can be directly accessed by its respective directory path:
+يمكن الوصول مباشرةً إلى أي ملف HTML في جذر المشروع عبر مساره في المجلدات:
 
 - `<root>/index.html` -> `http://localhost:5173/`
 - `<root>/about.html` -> `http://localhost:5173/about.html`
 - `<root>/blog/index.html` -> `http://localhost:5173/blog/index.html`
 
-Assets referenced by HTML elements such as `<script type="module" src>` and `<link href>` are processed and bundled as part of the app. The full list of supported elements is as below:
+تُعالَج الـ assets المشار إليها في عناصر (element) HTML مثل `<script type="module" src>` و`<link href>` وتُضمَّن في الـ bundle ضمن التطبيق. وفيما يلي القائمة الكاملة بالعناصر المدعومة:
 
 - `<audio src>`
 - `<embed src>`
-- `<img src>` and `<img srcset>`
-- `<image href>` and `<image xlink:href>`
+- `<img src>` و`<img srcset>`
+- `<image href>` و`<image xlink:href>`
 - `<input src>`
-- `<link href>` and `<link imagesrcset>`
+- `<link href>` و`<link imagesrcset>`
 - `<object data>`
 - `<script type="module" src>`
-- `<source src>` and `<source srcset>`
+- `<source src>` و`<source srcset>`
 - `<track src>`
-- `<use href>` and `<use xlink:href>`
-- `<video src>` and `<video poster>`
+- `<use href>` و`<use xlink:href>`
+- `<video src>` و`<video poster>`
 - `<meta content>`
-  - Only if `name` attribute matches `msapplication-tileimage`, `msapplication-square70x70logo`, `msapplication-square150x150logo`, `msapplication-wide310x150logo`, `msapplication-square310x310logo`, `msapplication-config`, or `twitter:image`
-  - Or only if `property` attribute matches `og:image`, `og:image:url`, `og:image:secure_url`, `og:audio`, `og:audio:secure_url`, `og:video`, or `og:video:secure_url`
+  - فقط إذا طابقت السمة `name` إحدى القيم `msapplication-tileimage` أو `msapplication-square70x70logo` أو `msapplication-square150x150logo` أو `msapplication-wide310x150logo` أو `msapplication-square310x310logo` أو `msapplication-config` أو `twitter:image`
+  - أو فقط إذا طابقت السمة `property` إحدى القيم `og:image` أو `og:image:url` أو `og:image:secure_url` أو `og:audio` أو `og:audio:secure_url` أو `og:video` أو `og:video:secure_url`
 
 ```html {4-5,8-9}
 <!doctype html>
@@ -219,27 +219,27 @@ Assets referenced by HTML elements such as `<script type="module" src>` and `<li
 </html>
 ```
 
-To opt-out of HTML processing on certain elements, you can add the `vite-ignore` attribute on the element, which can be useful when referencing external assets or CDN.
+لاستثناء (opt out) عناصر معينة من معالجة HTML، يمكنك إضافة السمة `vite-ignore` إلى العنصر، وهذا مفيد عند الإشارة إلى assets خارجية أو إلى CDN.
 
-## Frameworks {#frameworks}
+## أطر العمل {#frameworks}
 
-All modern frameworks maintain integrations with Vite. Most framework plugins are maintained by each framework team, with the exception of the official Vue and React Vite plugins that are maintained in the vite org:
+تحافظ جميع أطر العمل (framework) الحديثة على تكاملات مع Vite. ومعظم الـ plugins الخاصة بأطر العمل يصونها فريق كل إطار، باستثناء الـ plugins الرسمية لـ Vue وReact في Vite التي تُصان في منظمة vite:
 
-- Vue support via [@vitejs/plugin-vue](https://github.com/vitejs/vite-plugin-vue/tree/main/packages/plugin-vue)
-- Vue JSX support via [@vitejs/plugin-vue-jsx](https://github.com/vitejs/vite-plugin-vue/tree/main/packages/plugin-vue-jsx)
-- React support via [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/tree/main/packages/plugin-react)
-- React using SWC support via [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/tree/main/packages/plugin-react-swc)
-- [React Server Components (RSC)](https://react.dev/reference/rsc/server-components) support via [@vitejs/plugin-rsc](https://github.com/vitejs/vite-plugin-react/tree/main/packages/plugin-rsc)
+- دعم Vue عبر [@vitejs/plugin-vue](https://github.com/vitejs/vite-plugin-vue/tree/main/packages/plugin-vue)
+- دعم Vue JSX عبر [@vitejs/plugin-vue-jsx](https://github.com/vitejs/vite-plugin-vue/tree/main/packages/plugin-vue-jsx)
+- دعم React عبر [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/tree/main/packages/plugin-react)
+- دعم React باستخدام SWC عبر [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/tree/main/packages/plugin-react-swc)
+- دعم [React Server Components (RSC)](https://react.dev/reference/rsc/server-components) عبر [@vitejs/plugin-rsc](https://github.com/vitejs/vite-plugin-react/tree/main/packages/plugin-rsc)
 
-Check out the [Plugins Guide](/plugins/) for more information.
+اطلع على [دليل الـ plugins](/plugins/) لمزيد من المعلومات.
 
 ## JSX {#jsx}
 
-`.jsx` and `.tsx` files are also supported out of the box. JSX transpilation is also handled via [Oxc Transformer](https://oxc.rs/docs/guide/usage/transformer.html).
+ملفات `.jsx` و`.tsx` مدعومة أيضًا دون إعداد. وتتولى الـ [Oxc Transformer](https://oxc.rs/docs/guide/usage/transformer.html) كذلك الـ transpilation لـ JSX.
 
-Your framework of choice will already configure JSX out of the box (for example, Vue users should use the official [@vitejs/plugin-vue-jsx](https://github.com/vitejs/vite-plugin-vue/tree/main/packages/plugin-vue-jsx) plugin, which provides Vue 3 specific features including HMR, global component resolving, directives and slots).
+سيضبط إطار العمل (framework) الذي تختاره JSX دون إعداد منك (فمثلًا، ينبغي لمستخدمي Vue استخدام الـ plugin الرسمي [@vitejs/plugin-vue-jsx](https://github.com/vitejs/vite-plugin-vue/tree/main/packages/plugin-vue-jsx)، الذي يوفّر ميزات خاصة بـ Vue 3 منها الـ HMR والـ resolution العام للـ components والتوجيهات (directive) والـ slots).
 
-If using JSX with your own framework, custom `jsxFactory` and `jsxFragment` can be configured using the [`oxc` option](/config/shared-options.md#oxc). For example, the Preact plugin would use:
+إذا كنت تستخدم JSX مع إطار عمل خاص بك، فيمكن ضبط `jsxFactory` و`jsxFragment` مخصصين عبر [الخيار `oxc`](/config/shared-options.md#oxc). فمثلًا، سيستخدم الـ plugin الخاص بـ Preact ما يلي:
 
 ```js twoslash [vite.config.js]
 import { defineConfig } from 'vite'
@@ -253,9 +253,9 @@ export default defineConfig({
 })
 ```
 
-More details in [Oxc Transformer docs](https://oxc.rs/docs/guide/usage/transformer/jsx.html).
+لمزيد من التفاصيل، انظر [توثيق Oxc Transformer](https://oxc.rs/docs/guide/usage/transformer/jsx.html).
 
-You can inject the JSX helpers using `jsxInject` (which is a Vite-only option) to avoid manual imports:
+يمكنك حقن مساعدات (helper) JSX باستخدام `jsxInject` (وهو خيار خاص بـ Vite) لتفادي الـ imports اليدوية:
 
 ```js twoslash [vite.config.js]
 import { defineConfig } from 'vite'
@@ -269,23 +269,23 @@ export default defineConfig({
 
 ## CSS {#css}
 
-Importing `.css` files will inject its content to the page via a `<style>` tag with HMR support.
+استيراد ملفات `.css` يحقن محتواها في الصفحة عبر وسم `<style>` مع دعم الـ HMR.
 
-### `@import` Inlining and Rebasing {#import-inlining-and-rebasing}
+### تضمين `@import` وإعادة تأسيس المسارات {#import-inlining-and-rebasing}
 
-Vite is pre-configured to support CSS `@import` inlining via `postcss-import`. Vite aliases are also respected for CSS `@import`. In addition, all CSS `url()` references, even if the imported files are in different directories, are always automatically rebased to ensure correctness.
+يأتي Vite مضبوطًا مسبقًا لدعم تضمين `@import` في CSS عبر `postcss-import`. كما تُحترم الـ aliases في Vite داخل `@import` في CSS. إضافةً إلى ذلك، تُعاد دائمًا وتلقائيًا كتابة جميع مراجع `url()` في CSS نسبةً إلى موقعها الصحيح (rebase) لضمان سلامتها، حتى لو كانت الملفات المستوردة في مجلدات مختلفة.
 
-`@import` aliases and URL rebasing are also supported for Sass and Less files (see [CSS Pre-processors](#css-pre-processors)).
+وتُدعم الـ aliases في `@import` والـ rebase للـ URLs في ملفات Sass وLess أيضًا (انظر [الـ pre-processors في CSS](#css-pre-processors)).
 
 ### PostCSS {#postcss}
 
-If the project contains valid PostCSS config (any format supported by [postcss-load-config](https://github.com/postcss/postcss-load-config), e.g. `postcss.config.js`), it will be automatically applied to all imported CSS.
+إذا كان المشروع يحتوي على إعدادات PostCSS صالحة (بأي صيغة يدعمها [postcss-load-config](https://github.com/postcss/postcss-load-config)، مثل `postcss.config.js`)، فستُطبَّق تلقائيًا على جميع ملفات CSS المستوردة.
 
-Note that CSS minification will run after PostCSS and will use the [`build.cssTarget`](/config/build-options.md#build-csstarget) option.
+لاحظ أن الـ minification لـ CSS تعمل بعد PostCSS وتستخدم الخيار [`build.cssTarget`](/config/build-options.md#build-csstarget).
 
 ### CSS Modules {#css-modules}
 
-Any CSS file ending with `.module.css` is considered a [CSS modules file](https://github.com/css-modules/css-modules). Importing such a file will return the corresponding module object:
+أي ملف CSS ينتهي بـ `.module.css` يُعدّ [ملف CSS modules](https://github.com/css-modules/css-modules). واستيراد ملف كهذا يُرجع كائن (object) الـ module المقابل:
 
 ```css [example.module.css]
 .red {
@@ -300,9 +300,9 @@ import classes from './example.module.css'
 document.getElementById('foo').className = classes.red
 ```
 
-CSS modules behavior can be configured via the [`css.modules` option](/config/shared-options.md#css-modules).
+يمكن ضبط سلوك CSS modules عبر [الخيار `css.modules`](/config/shared-options.md#css-modules).
 
-If `css.modules.localsConvention` is set to enable camelCase locals (e.g. `localsConvention: 'camelCaseOnly'`), you can also use named imports:
+إذا ضُبط `css.modules.localsConvention` لتفعيل الأسماء المحلية بصيغة camelCase (مثل `localsConvention: 'camelCaseOnly'`)، فيمكنك أيضًا استخدام الـ named imports:
 
 ```js twoslash
 import 'vite/client'
@@ -312,11 +312,11 @@ import { applyColor } from './example.module.css'
 document.getElementById('foo').className = applyColor
 ```
 
-### CSS Pre-processors {#css-pre-processors}
+### الـ pre-processors في CSS {#css-pre-processors}
 
-Because Vite targets modern browsers only, it is recommended to use native CSS variables with PostCSS plugins that implement CSSWG drafts (e.g. [postcss-nesting](https://github.com/csstools/postcss-plugins/tree/main/plugins/postcss-nesting)) and author plain, future-standards-compliant CSS.
+بما أن Vite يستهدف المتصفحات الحديثة فقط، يُنصح باستخدام متغيرات (variable) CSS الأصلية مع plugins لـ PostCSS تنفّذ مسودات CSSWG (مثل [postcss-nesting](https://github.com/csstools/postcss-plugins/tree/main/plugins/postcss-nesting))، وكتابة CSS عادي متوافق مع المعايير المستقبلية.
 
-That said, Vite does provide built-in support for `.scss`, `.sass`, `.less`, `.styl` and `.stylus` files. There is no need to install Vite-specific plugins for them, but the corresponding pre-processor itself must be installed:
+ومع ذلك، يوفّر Vite دعمًا مدمجًا لملفات `.scss` و`.sass` و`.less` و`.styl` و`.stylus`. لا حاجة إلى تثبيت plugins خاصة بـ Vite لها، لكن يجب تثبيت الـ pre-processor نفسه:
 
 ```bash
 # .scss and .sass
@@ -330,17 +330,17 @@ npm add -D less
 npm add -D stylus
 ```
 
-If using Vue single file components, this also automatically enables `<style lang="sass">` et al.
+إذا كنت تستخدم Vue single file components، فهذا يفعّل تلقائيًا أيضًا `<style lang="sass">` وما شابهه.
 
-Vite improves `@import` resolving for Sass and Less so that Vite aliases are also respected. In addition, relative `url()` references inside imported Sass/Less files that are in different directories from the root file are also automatically rebased to ensure correctness. Rebasing `url()` references that start with a variable or an interpolation is not supported due to its API constraints.
+يحسّن Vite الـ resolution لـ `@import` في Sass وLess بحيث تُحترم الـ aliases في Vite أيضًا. وإضافةً إلى ذلك، تُعاد تلقائيًا كتابة مراجع `url()` النسبية (relative) داخل ملفات Sass/Less المستوردة والموجودة في مجلدات مختلفة عن الملف الجذر (rebase) لضمان سلامتها. أما الـ rebase لمراجع `url()` التي تبدأ بمتغير أو بـ interpolation فغير مدعومة بسبب قيود الـ API في هذه الأدوات.
 
-`@import` alias and url rebasing are not supported for Stylus due to its API constraints.
+والـ aliases في `@import` والـ rebase للـ URLs غير مدعومة في Stylus بسبب قيود الـ API فيه.
 
-You can also use CSS modules combined with pre-processors by prepending `.module` to the file extension, for example `style.module.scss`.
+يمكنك أيضًا استخدام CSS modules مع الـ pre-processors بإضافة `.module` قبل امتداد الملف، مثل `style.module.scss`.
 
-### Disabling CSS injection into the page {#disabling-css-injection-into-the-page}
+### تعطيل حقن CSS في الصفحة {#disabling-css-injection-into-the-page}
 
-The automatic injection of CSS contents can be turned off via the `?inline` query parameter. In this case, the processed CSS string is returned as the module's default export as usual, but the styles aren't injected to the page.
+يمكن إيقاف الحقن التلقائي لمحتوى CSS عبر معامل (parameter) الـ query المسمّى `?inline`. وفي هذه الحالة تُرجَع سلسلة نصية (string) من CSS بعد معالجتها بوصفها الـ default export للـ module كالمعتاد، لكن الأنماط لا تُحقن في الصفحة.
 
 ```js twoslash
 import 'vite/client'
@@ -349,23 +349,23 @@ import './foo.css' // will be injected into the page
 import otherStyles from './bar.css?inline' // will not be injected
 ```
 
-::: tip NOTE
-Default and named imports from CSS files (e.g `import style from './foo.css'`) are removed since Vite 5. Use the `?inline` query instead.
+::: tip ملاحظة
+أُزيلت الـ default imports والـ named imports من ملفات CSS (مثل `import style from './foo.css'`) منذ Vite 5. استخدم الـ query المسمّى `?inline` بدلًا منها.
 :::
 
 ### Lightning CSS {#lightning-css}
 
-Vite uses [Lightning CSS](https://lightningcss.dev/) to minify CSS in production builds by default. However, PostCSS is still used for other CSS processing.
+يستخدم Vite افتراضيًا [Lightning CSS](https://lightningcss.dev/) لعمل minify لـ CSS في عمليات البناء للإنتاج. لكن PostCSS ما زال مستخدمًا في بقية معالجات CSS.
 
-There is experimental support for using Lightning CSS for CSS processing entirely. You can opt into it by adding [`css.transformer: 'lightningcss'`](../config/shared-options.md#css-transformer).
+وهناك دعم تجريبي (experimental) لاستخدام Lightning CSS في معالجة CSS بالكامل. يمكنك تفعيله صراحةً (opt in) بإضافة [`css.transformer: 'lightningcss'`](../config/shared-options.md#css-transformer).
 
-To configure it, you can pass Lightning CSS options to the [`css.lightningcss`](../config/shared-options.md#css-lightningcss) config option. To configure CSS Modules, you should use [`css.lightningcss.cssModules`](https://lightningcss.dev/css-modules.html) instead of [`css.modules`](../config/shared-options.md#css-modules) (which configures the way PostCSS handles CSS modules).
+ولضبطه، يمكنك تمرير خيارات Lightning CSS إلى خيار الإعدادات [`css.lightningcss`](../config/shared-options.md#css-lightningcss). ولضبط CSS Modules، ينبغي استخدام [`css.lightningcss.cssModules`](https://lightningcss.dev/css-modules.html) بدلًا من [`css.modules`](../config/shared-options.md#css-modules) (الذي يضبط طريقة تعامل PostCSS مع CSS modules).
 
-## Static Assets {#static-assets}
+## التعامل مع الـ assets الثابتة {#static-assets}
 
-<ScrimbaLink href="https://scrimba.com/intro-to-vite-c03p6pbbdq/~05pq?via=vite" title="Static Assets in Vite">Watch an interactive lesson on Scrimba</ScrimbaLink>
+<ScrimbaLink href="https://scrimba.com/intro-to-vite-c03p6pbbdq/~05pq?via=vite" title="Static Assets in Vite">شاهد درسًا تفاعليًا على Scrimba (بالإنجليزية)</ScrimbaLink>
 
-Importing a static asset will return the resolved public URL when it is served:
+استيراد asset ثابت يُرجع الـ URL العام بعد الـ resolve عند تقديمه:
 
 ```js twoslash
 import 'vite/client'
@@ -374,7 +374,7 @@ import imgUrl from './img.png'
 document.getElementById('hero-img').src = imgUrl
 ```
 
-Special queries can modify how assets are loaded:
+يمكن للـ queries الخاصة تعديل طريقة تحميل الـ assets:
 
 ```js twoslash
 import 'vite/client'
@@ -404,11 +404,11 @@ import 'vite/client'
 import InlineWorker from './worker.js?worker&inline'
 ```
 
-More details in [Static Asset Handling](./assets).
+لمزيد من التفاصيل، انظر [التعامل مع الـ assets الثابتة](./assets).
 
 ## JSON {#json}
 
-JSON files can be directly imported - named imports are also supported:
+يمكن استيراد ملفات JSON مباشرةً، والـ named imports مدعومة أيضًا:
 
 ```js twoslash
 import 'vite/client'
@@ -419,9 +419,9 @@ import json from './example.json'
 import { field } from './example.json'
 ```
 
-## Glob Import {#glob-import}
+## الـ Glob Import {#glob-import}
 
-Vite supports importing multiple modules from the file system via the special `import.meta.glob` function:
+يدعم Vite استيراد عدة modules من نظام الملفات عبر الدالة الخاصة `import.meta.glob`:
 
 ```js twoslash
 import 'vite/client'
@@ -429,7 +429,7 @@ import 'vite/client'
 const modules = import.meta.glob('./dir/*.js')
 ```
 
-The above will be transformed into the following:
+سيتحوّل ما سبق إلى ما يلي:
 
 ```js
 // code produced by vite
@@ -439,7 +439,7 @@ const modules = {
 }
 ```
 
-You can then iterate over the keys of the `modules` object to access the corresponding modules:
+يمكنك بعد ذلك المرور على مفاتيح (key) الكائن `modules` للوصول إلى الـ modules المقابلة:
 
 ```js
 for (const path in modules) {
@@ -449,7 +449,7 @@ for (const path in modules) {
 }
 ```
 
-Matched files are by default lazy-loaded via dynamic import and will be split into separate chunks during build. If you'd rather import all the modules directly (e.g. relying on side-effects in these modules to be applied first), you can pass `{ eager: true }` as the second argument:
+تُحمَّل الملفات المطابقة افتراضيًا بـ lazy loading عبر dynamic import، وتُقسَّم إلى chunks منفصلة أثناء البناء. وإذا أردت استيراد جميع الـ modules مباشرةً (مثلًا لأنك تعتمد على تطبيق الـ side effects في هذه الـ modules أولًا)، فيمكنك تمرير `{ eager: true }` وسيطًا ثانيًا (argument):
 
 ```js twoslash
 import 'vite/client'
@@ -457,7 +457,7 @@ import 'vite/client'
 const modules = import.meta.glob('./dir/*.js', { eager: true })
 ```
 
-The above will be transformed into the following:
+سيتحوّل ما سبق إلى ما يلي:
 
 ```js
 // code produced by vite
@@ -469,9 +469,9 @@ const modules = {
 }
 ```
 
-### Multiple Patterns {#multiple-patterns}
+### أنماط متعددة {#multiple-patterns}
 
-The first argument can be an array of globs, for example
+يمكن أن يكون الوسيط (argument) الأول مصفوفة (array) من أنماط (pattern) glob، مثل
 
 ```js twoslash
 import 'vite/client'
@@ -479,9 +479,9 @@ import 'vite/client'
 const modules = import.meta.glob(['./dir/*.js', './another/*.js'])
 ```
 
-### Negative Patterns {#negative-patterns}
+### الأنماط السالبة {#negative-patterns}
 
-Negative glob patterns are also supported (prefixed with `!`). To ignore some files from the result, you can add exclude glob patterns to the first argument:
+الأنماط (pattern) السالبة في glob مدعومة أيضًا (وتبدأ بـ `!`). ولاستبعاد بعض الملفات من النتيجة، يمكنك إضافة أنماط استبعاد إلى الوسيط (argument) الأول:
 
 ```js twoslash
 import 'vite/client'
@@ -496,9 +496,9 @@ const modules = {
 }
 ```
 
-#### Named Imports {#named-imports}
+#### الـ named imports {#named-imports}
 
-It's possible to only import parts of the modules with the `import` options.
+يمكن استيراد أجزاء من الـ modules فقط باستخدام الخيار `import`.
 
 ```ts twoslash
 import 'vite/client'
@@ -514,7 +514,7 @@ const modules = {
 }
 ```
 
-When combined with `eager` it's even possible to have tree-shaking enabled for those modules.
+وعند دمجه مع `eager` يمكن حتى تفعيل الـ tree-shaking لهذه الـ modules.
 
 ```ts twoslash
 import 'vite/client'
@@ -535,7 +535,7 @@ const modules = {
 }
 ```
 
-Set `import` to `default` to import the default export.
+اضبط `import` على `default` لاستيراد الـ default export.
 
 ```ts twoslash
 import 'vite/client'
@@ -556,9 +556,9 @@ const modules = {
 }
 ```
 
-#### Custom Queries {#custom-queries}
+#### الـ queries المخصصة {#custom-queries}
 
-You can also use the `query` option to provide queries to imports, for example, to import assets [as a string](/guide/assets.html#importing-asset-as-string) or [as a url](/guide/assets.html#importing-asset-as-url):
+يمكنك أيضًا استخدام الخيار `query` لتمرير queries إلى الـ imports، مثلًا لاستيراد الـ assets [كسلسلة نصية (string)](/guide/assets.html#importing-asset-as-string) أو [كـ URL](/guide/assets.html#importing-asset-as-url):
 
 ```ts twoslash
 import 'vite/client'
@@ -585,7 +585,7 @@ const moduleUrls = {
 }
 ```
 
-You can also provide custom queries for other plugins to consume:
+ويمكنك أيضًا تمرير queries مخصصة لتستهلكها plugins أخرى:
 
 ```ts twoslash
 import 'vite/client'
@@ -595,9 +595,9 @@ const modules = import.meta.glob('./dir/*.js', {
 })
 ```
 
-#### Base Path {#base-path}
+#### المسار الأساسي {#base-path}
 
-You can also use the `base` option to provide base path for the imports:
+يمكنك أيضًا استخدام الخيار `base` لتحديد المسار الأساسي للـ imports:
 
 ```ts twoslash
 import 'vite/client'
@@ -615,15 +615,15 @@ const modulesWithBase = {
 }
 ```
 
-The base option can only be a directory path relative to the importer file or absolute against the project root. Aliases and virtual modules aren't supported.
+لا يمكن أن يكون الخيار base إلا مسار مجلد نسبيًا (relative) إلى الملف المستورِد، أو مطلقًا (absolute) بالنسبة إلى جذر المشروع. ولا تُدعم الـ aliases ولا الـ virtual modules.
 
-Only the globs that are relative paths are interpreted as relative to the resolved base.
+ولا تُفسَّر على أنها نسبية إلى المسار الأساسي بعد الـ resolve إلا أنماط glob التي هي مسارات نسبية.
 
-All the resulting module keys are modified to be relative to the base if provided.
+وتُعدَّل جميع مفاتيح الـ modules الناتجة لتكون نسبية إلى المسار الأساسي إن وُجد.
 
-#### Case Sensitive Matching {#case-sensitive-matching}
+#### المطابقة الحساسة لحالة الأحرف {#case-sensitive-matching}
 
-By default, glob pattern matching is case-sensitive. You can use the `caseSensitive` option to change this behavior:
+افتراضيًا، تكون مطابقة أنماط glob حساسة لحالة الأحرف. ويمكنك استخدام الخيار `caseSensitive` لتغيير هذا السلوك:
 
 ```ts twoslash
 import 'vite/client'
@@ -633,42 +633,45 @@ const modules = import.meta.glob('./dir/module*.js', {
 })
 ```
 
-With `caseSensitive: false`, the glob will match files regardless of case (e.g., `Module.js`, `module.js`, `MODULE.js` will all be matched by `module*.js`).
+مع `caseSensitive: false`، سيطابق الـ glob الملفات بغض النظر عن حالة الأحرف (فمثلًا، سيطابق `module*.js` الملفات `Module.js` و`module.js` و`MODULE.js` جميعها).
 
-### Glob Import Caveats {#glob-import-caveats}
+### محاذير الـ Glob Import {#glob-import-caveats}
 
-Note that:
+لاحظ ما يلي:
 
-- This is a Vite-only feature and is not a web or ES standard.
-- The glob patterns are treated like import specifiers: they must be either relative (start with `./`) or absolute (start with `/`, resolved relative to project root) or an alias path (see [`resolve.alias` option](/config/shared-options.md#resolve-alias)).
-- The glob matching is done via [`tinyglobby`](https://github.com/SuperchupuDev/tinyglobby) - check out its documentation for [supported glob patterns](https://superchupu.dev/tinyglobby/comparison).
-- You should also be aware that all the arguments in the `import.meta.glob` must be **passed as literals**. You can NOT use variables or expressions in them.
+- هذه ميزة خاصة بـ Vite وليست من معايير الويب أو ES.
+- تُعامل أنماط (pattern) glob معاملة الـ import specifiers: يجب أن تكون إما نسبية (relative) (تبدأ بـ `./`) أو مطلقة (absolute) (تبدأ بـ `/` وتُحلّ نسبةً إلى جذر المشروع) أو مسارًا يستخدم alias (انظر [الخيار `resolve.alias`](/config/shared-options.md#resolve-alias)).
+- تتم مطابقة glob عبر [`tinyglobby`](https://github.com/SuperchupuDev/tinyglobby)، فاطلع على توثيقه لمعرفة [أنماط glob المدعومة](https://superchupu.dev/tinyglobby/comparison).
+- ويجب أن تنتبه أيضًا إلى أن جميع الوسائط (argument) في `import.meta.glob` يجب أن **تُمرَّر كقيم حرفية (literal)**. فلا يمكنك استخدام متغيرات (variable) أو تعبيرات فيها.
 
-## Dynamic Import {#dynamic-import}
+## الـ Dynamic Import {#dynamic-import}
 
-Similar to [glob import](#glob-import), Vite also supports dynamic import with variables.
+على غرار [الـ glob import](#glob-import)، يدعم Vite أيضًا الـ dynamic import مع المتغيرات (variable).
 
 ```ts
 const module = await import(`./dir/${file}.js`)
 ```
 
-Note that variables only represent file names one level deep. If `file` is `'foo/bar'`, the import would fail. For more advanced usage, you can use the [glob import](#glob-import) feature.
+لاحظ أن المتغيرات تمثّل أسماء ملفات بعمق مستوى واحد فقط. فإذا كانت قيمة `file` هي `'foo/bar'`، فسيفشل الـ import. وللاستخدامات الأكثر تقدمًا، يمكنك الاستعانة بميزة [الـ glob import](#glob-import).
 
-Also note that the dynamic import must match the following rules to be bundled:
+ولاحظ أيضًا أن الـ dynamic import يجب أن يطابق القواعد التالية لكي يدخل في الـ bundle:
 
-- Imports must start with `./` or `../` or `#`: ``import(`./dir/${foo}.js`)`` is valid, but ``import(`${foo}.js`)`` is not.
-- Imports must end with a file extension: ``import(`./dir/${foo}.js`)`` is valid, but ``import(`./dir/${foo}`)`` is not.
-- Imports to the own directory must specify a file name pattern: ``import(`./prefix-${foo}.js`)`` is valid, but ``import(`./${foo}.js`)`` is not.
+- يجب أن تبدأ الـ imports بـ `./` أو `../` أو `#`: فـ ``import(`./dir/${foo}.js`)`` صالح،
+  أما ``import(`${foo}.js`)`` فغير صالح.
+- يجب أن تنتهي الـ imports بامتداد ملف: فـ ``import(`./dir/${foo}.js`)`` صالح،
+  أما ``import(`./dir/${foo}`)`` فغير صالح.
+- يجب أن تحدد الـ imports إلى المجلد نفسه نمطًا (pattern) لاسم الملف: فـ ``import(`./prefix-${foo}.js`)`` صالح،
+  أما ``import(`./${foo}.js`)`` فغير صالح.
 
-These rules are enforced to prevent accidentally importing files that are not intended to be bundled. For example, without these rules, `import(foo)` would bundle everything in the file system.
+تُفرض هذه القواعد لمنع استيراد ملفات لم يُقصد تضمينها في الـ bundle بالخطأ. فمثلًا، لولا هذه القواعد لأدخل `import(foo)` في الـ bundle كل ما في نظام الملفات.
 
 ## WebAssembly {#webassembly}
 
-Vite supports importing pre-compiled `.wasm` files in two ways: directly as an [ES module](#esm-integration) when you only need the module's exports, or with [`?init`](#manual-initialization) when you need explicit control over instantiation.
+يدعم Vite استيراد ملفات `.wasm` المصرَّفة مسبقًا بطريقتين: مباشرةً بوصفها [ES module](#esm-integration) عندما تحتاج فقط إلى الـ exports الخاصة بالـ module، أو عبر [`?init`](#manual-initialization) عندما تحتاج إلى تحكم صريح في الإنشاء (instantiation).
 
-### ESM Integration {#esm-integration}
+### الـ ESM Integration {#esm-integration}
 
-A `.wasm` file can be imported directly. Vite reads the module's imports and exports from the binary, instantiates it, and re-exposes its exports as named ES module exports:
+يمكن استيراد ملف `.wasm` مباشرةً. يقرأ Vite الـ imports والـ exports الخاصة بالـ module من الملف الثنائي، وينشئ نسخة (instance) منه، ثم يعيد إتاحة الـ exports الخاصة به بوصفها named exports في ES module:
 
 ```js
 import { add } from './add.wasm'
@@ -676,15 +679,15 @@ import { add } from './add.wasm'
 console.log(add(1, 2)) // 3
 ```
 
-If the WebAssembly module declares imports of its own, Vite resolves them from JavaScript modules. Each import's module name is treated as an import specifier (resolved relative to the `.wasm` file) and the requested members are wired into the instance automatically.
+إذا كان الـ module في WebAssembly يعلن عن imports خاصة به، فيعمل Vite resolve لها من modules JavaScript. يُعامل اسم الـ module في كل import بوصفه import specifier (يُحَلّ نسبةً إلى ملف `.wasm`)، وتُوصَّل الأعضاء المطلوبة بالنسخة تلقائيًا.
 
-This follows the [WebAssembly/ES Module Integration proposal](https://github.com/WebAssembly/esm-integration). Because a WebAssembly module is instantiated asynchronously, a directly imported `.wasm` file behaves as an async module and requires top-level `await` support.
+يتبع هذا [مقترح WebAssembly/ES Module Integration](https://github.com/WebAssembly/esm-integration). ولأن الـ module في WebAssembly يُنشأ بصورة غير متزامنة (asynchronous)، فإن ملف `.wasm` المستورَد مباشرةً يتصرف كـ module غير متزامن ويتطلب دعم `await` على المستوى الأعلى (top-level).
 
-Modules are compiled with the [JS String Builtins](https://github.com/WebAssembly/js-string-builtins) and [Imported String Constants](https://github.com/WebAssembly/js-string-builtins) proposals enabled, matching the WebAssembly/ES Module Integration loader.
+تُصرَّف الـ modules مع تفعيل مقترحي [JS String Builtins](https://github.com/WebAssembly/js-string-builtins) و[Imported String Constants](https://github.com/WebAssembly/js-string-builtins)، بما يطابق loader الخاص بـ WebAssembly/ES Module Integration.
 
-::: tip TypeScript support
+::: tip دعم TypeScript
 
-Since the types of `.wasm` files are unknown, TypeScript will report errors like `Module '"*.wasm"' has no exported member 'add'`. To fix this, enable [`allowArbitraryExtensions`](https://www.typescriptlang.org/tsconfig/#allowArbitraryExtensions) in your `tsconfig.json` and create a declaration file next to your `.wasm` file. With `allowArbitraryExtensions` enabled, TypeScript will look for a declaration file named `{filename}.d.wasm.ts` when resolving a `.wasm` import. For example, for `add.wasm`, create `add.d.wasm.ts`:
+بما أن أنواع (type) ملفات `.wasm` غير معروفة، سيعرض TypeScript أخطاء مثل `Module '"*.wasm"' has no exported member 'add'`. ولإصلاح ذلك، فعّل [`allowArbitraryExtensions`](https://www.typescriptlang.org/tsconfig/#allowArbitraryExtensions) في `tsconfig.json` وأنشئ ملف تصريح بجوار ملف `.wasm`. وعند تفعيل `allowArbitraryExtensions`، سيبحث TypeScript عن ملف تصريح باسم `{filename}.d.wasm.ts` عند عمل resolve لـ import من ملف `.wasm`. فمثلًا، للملف `add.wasm` أنشئ `add.d.wasm.ts`:
 
 ```ts [add.d.wasm.ts]
 export function add(a: number, b: number): number
@@ -692,11 +695,11 @@ export function add(a: number, b: number): number
 
 :::
 
-::: details Source Phase Imports Support
+::: details دعم الـ Source Phase Imports
 
-#### Source Phase Imports {#source-phase-imports}
+#### الـ Source Phase Imports {#source-phase-imports}
 
-The ESM Integration proposal also defines [source phase imports](https://github.com/tc39/proposal-source-phase-imports) for `.wasm` files, giving you the compiled [`WebAssembly.Module`](https://developer.mozilla.org/en-US/docs/WebAssembly/JavaScript_interface/Module) without instantiating it, leaving instantiation entirely to you. This is the standard way to take control over instantiation and will be the recommended alternative to [`?init`](#manual-initialization) once [TypeScript 7.1](https://devblogs.microsoft.com/typescript/announcing-typescript-7-1-beta/#source-phase-imports) is released as stable:
+يعرّف مقترح الـ ESM Integration أيضًا [source phase imports](https://github.com/tc39/proposal-source-phase-imports) لملفات `.wasm`، وتمنحك [`WebAssembly.Module`](https://developer.mozilla.org/en-US/docs/WebAssembly/JavaScript_interface/Module) المصرَّفة دون إنشاء نسخة (instance) منها، وتترك الإنشاء كله لك. وهذه هي الطريقة القياسية للتحكم في الإنشاء، وستكون البديل الموصى به لـ [`?init`](#manual-initialization) بعد إصدار [TypeScript 7.1](https://devblogs.microsoft.com/typescript/announcing-typescript-7-1-beta/#source-phase-imports) بصورة مستقرة:
 
 ```js
 import source mod from './example.wasm'
@@ -706,7 +709,7 @@ const instance = await WebAssembly.instantiate(mod)
 instance.exports.test()
 ```
 
-Because you own the `WebAssembly.Instance`, you can satisfy the module's own imports and instantiate it as many times as needed:
+ولأنك أنت من يملك `WebAssembly.Instance`، يمكنك تلبية الـ imports الخاصة بالـ module وإنشاء نسخ منه بعدد ما تحتاج:
 
 ```js
 import source mod from './example.wasm'
@@ -720,7 +723,7 @@ const instance = await WebAssembly.instantiate(mod, {
 })
 ```
 
-The dynamic form resolves to the `WebAssembly.Module` as well:
+وتُحَلّ الصيغة الديناميكية (dynamic) إلى `WebAssembly.Module` أيضًا:
 
 ```js
 const mod = await import.source('./example.wasm')
@@ -728,9 +731,9 @@ const mod = await import.source('./example.wasm')
 
 :::
 
-### Manual Initialization {#manual-initialization}
+### التهيئة اليدوية {#manual-initialization}
 
-When you need control over when and how the module is instantiated, import it with `?init`. The default export will be an initialization function that returns a Promise of the [`WebAssembly.Instance`](https://developer.mozilla.org/en-US/docs/WebAssembly/JavaScript_interface/Instance):
+عندما تحتاج إلى التحكم في وقت إنشاء الـ module وطريقته، استورده باستخدام `?init`. سيكون الـ default export دالة (function) تهيئة تُرجع Promise يحمل الـ [`WebAssembly.Instance`](https://developer.mozilla.org/en-US/docs/WebAssembly/JavaScript_interface/Instance):
 
 ```js twoslash
 import 'vite/client'
@@ -742,7 +745,7 @@ init().then((instance) => {
 })
 ```
 
-The init function can also take an importObject which is passed along to [`WebAssembly.instantiate`](https://developer.mozilla.org/en-US/docs/WebAssembly/JavaScript_interface/instantiate) as its second argument:
+ويمكن لدالة التهيئة أن تأخذ أيضًا importObject يُمرَّر إلى [`WebAssembly.instantiate`](https://developer.mozilla.org/en-US/docs/WebAssembly/JavaScript_interface/instantiate) وسيطًا (argument) ثانيًا:
 
 ```js twoslash
 import 'vite/client'
@@ -759,17 +762,17 @@ init({
 })
 ```
 
-In the production build, `.wasm` files smaller than `assetsInlineLimit` will be inlined as base64 strings. Otherwise, they will be treated as a [static asset](./assets) and fetched on-demand.
+في البناء للإنتاج، تُضمَّن (inline) ملفات `.wasm` الأصغر من `assetsInlineLimit` على شكل سلاسل نصية (string) بصيغة base64. أما غير ذلك فتُعامل بوصفها [asset ثابت](./assets) وتُجلب عند الطلب.
 
-::: warning For SSR build, Node.js compatible runtimes are only supported
+::: warning في البناء للـ SSR، لا تُدعم إلا بيئات التشغيل المتوافقة مع Node.js
 
-Due to the lack of a universal way to load a file, the internal implementation for direct `.wasm` imports, source phase imports, and `.wasm?init` relies on the `node:fs` module. This means that these features will only work in Node.js compatible runtimes for SSR builds.
+لعدم وجود طريقة عامة لتحميل ملف، يعتمد التنفيذ الداخلي للـ imports المباشرة لملفات `.wasm` والـ source phase imports و`.wasm?init` على الـ module المسمّى `node:fs`. وهذا يعني أن هذه الميزات لن تعمل في البناء للـ SSR إلا في بيئات التشغيل (runtime) المتوافقة مع Node.js.
 
 :::
 
-### Accessing the WebAssembly Module {#accessing-the-webassembly-module}
+### الوصول إلى الـ WebAssembly Module {#accessing-the-webassembly-module}
 
-If you need access to the `Module` object, e.g. to instantiate it multiple times, use an [explicit URL import](./assets#explicit-url-imports) to resolve the asset, and then perform the instantiation:
+إذا احتجت إلى الوصول إلى الكائن `Module`، مثلًا لإنشاء عدة نسخ (instance) منه، فاستخدم [الـ explicit URL import](./assets#explicit-url-imports) لعمل resolve للـ asset، ثم نفّذ الإنشاء:
 
 ```js twoslash
 import 'vite/client'
@@ -786,17 +789,17 @@ const main = async () => {
 main()
 ```
 
-## Web Workers {#web-workers}
+## الـ Web Workers {#web-workers}
 
-### Import with Constructors {#import-with-constructors}
+### الاستيراد باستخدام الـ constructors {#import-with-constructors}
 
-A web worker script can be imported using [`new Worker()`](https://developer.mozilla.org/en-US/docs/Web/API/Worker/Worker) and [`new SharedWorker()`](https://developer.mozilla.org/en-US/docs/Web/API/SharedWorker/SharedWorker). Compared to the worker suffixes, this syntax leans closer to the standards and is the **recommended** way to create workers.
+يمكن استيراد سكربت web worker باستخدام [`new Worker()`](https://developer.mozilla.org/en-US/docs/Web/API/Worker/Worker) و[`new SharedWorker()`](https://developer.mozilla.org/en-US/docs/Web/API/SharedWorker/SharedWorker). وبالمقارنة مع اللواحق (suffix) الخاصة بالـ worker، فإن هذه الصياغة (syntax) أقرب إلى المعايير وهي الطريقة **الموصى بها** لإنشاء الـ workers.
 
 ```ts
 const worker = new Worker(new URL('./worker.js', import.meta.url))
 ```
 
-The worker constructor also accepts options, which can be used to create "module" workers:
+يقبل الـ constructor الخاص بالـ worker خيارات أيضًا، ويمكن استخدامها لإنشاء workers من نوع "module":
 
 ```ts
 const worker = new Worker(new URL('./worker.js', import.meta.url), {
@@ -804,11 +807,11 @@ const worker = new Worker(new URL('./worker.js', import.meta.url), {
 })
 ```
 
-The worker detection will only work if the `new URL()` constructor is used directly inside the `new Worker()` declaration. Otherwise it is handled as a [static asset URL](./assets#new-url-url-import-meta-url) instead. Additionally, all options parameters must be static values (i.e. string literals).
+لن يعمل اكتشاف الـ worker إلا إذا استُخدم الـ constructor المسمّى `new URL()` مباشرةً داخل تصريح `new Worker()`. وإلا فسيُعامل بوصفه [URL لـ asset ثابت](./assets#new-url-url-import-meta-url). وإضافةً إلى ذلك، يجب أن تكون جميع معاملات (parameter) الخيارات قيمًا ثابتة (static)، أي سلاسل نصية (string) حرفية.
 
-### Import with Query Suffixes {#import-with-query-suffixes}
+### الاستيراد باستخدام لواحق الـ query {#import-with-query-suffixes}
 
-A web worker script can be directly imported by appending `?worker` or `?sharedworker` to the import request. The default export will be a custom worker constructor:
+يمكن استيراد سكربت web worker مباشرةً بإلحاق `?worker` أو `?sharedworker` بطلب (request) الـ import. وسيكون الـ default export هو constructor مخصصًا للـ worker:
 
 ```js twoslash
 import 'vite/client'
@@ -818,9 +821,9 @@ import MyWorker from './worker?worker'
 const worker = new MyWorker()
 ```
 
-The worker script can also use ESM `import` statements instead of `importScripts()`. **Note**: During development this relies on [browser native support](https://caniuse.com/?search=module%20worker), but for the production build it is compiled away.
+ويمكن لسكربت الـ worker أيضًا استخدام عبارات `import` الخاصة بـ ESM بدلًا من `importScripts()`. **ملاحظة**: أثناء التطوير يعتمد هذا على [دعم المتصفح المباشر](https://caniuse.com/?search=module%20worker)، أما في البناء للإنتاج فيُزال أثناء التصريف (compile).
 
-By default, the worker script will be emitted as a separate chunk in the production build. If you wish to inline the worker as base64 strings, add the `inline` query:
+افتراضيًا، يُصدَر سكربت الـ worker بوصفه chunk منفصلًا في البناء للإنتاج. وإذا أردت تضمين الـ worker على شكل سلاسل نصية (string) بصيغة base64، فأضف الـ query المسمّى `inline`:
 
 ```js twoslash
 import 'vite/client'
@@ -828,7 +831,7 @@ import 'vite/client'
 import MyWorker from './worker?worker&inline'
 ```
 
-If you wish to retrieve the worker as a URL, add the `url` query:
+وإذا أردت الحصول على الـ worker بوصفه URL، فأضف الـ query المسمّى `url`:
 
 ```js twoslash
 import 'vite/client'
@@ -836,33 +839,33 @@ import 'vite/client'
 import MyWorker from './worker?worker&url'
 ```
 
-See [Worker Options](/config/worker-options.md) for details on configuring the bundling of all workers.
+انظر [خيارات الـ worker](/config/worker-options.md) للتفاصيل حول ضبط الـ bundling لجميع الـ workers.
 
-## Content Security Policy (CSP) {#content-security-policy-csp}
+## سياسة أمان المحتوى (CSP) {#content-security-policy-csp}
 
-To deploy CSP, certain directives or configs must be set due to Vite's internals.
+لنشر CSP، يجب ضبط توجيهات (directive) أو إعدادات معينة بسبب الآلية الداخلية في Vite.
 
 ### [`'nonce-{RANDOM}'`](https://developer.mozilla.org/en-US/docs/Web/HTTP/Headers/Content-Security-Policy/Sources#nonce-base64-value) {#nonce-random}
 
-When [`html.cspNonce`](/config/shared-options#html-cspnonce) is set, Vite adds a nonce attribute with the specified value to any `<script>` and `<style>` tags, as well as `<link>` tags for stylesheets and module preloading. Additionally, when this option is set, Vite will inject a meta tag (`<meta property="csp-nonce" nonce="PLACEHOLDER" />`).
+عندما يُضبط [`html.cspNonce`](/config/shared-options#html-cspnonce)، يضيف Vite السمة nonce بالقيمة المحددة إلى أي وسم `<script>` و`<style>`، وكذلك إلى وسوم `<link>` الخاصة بملفات الأنماط (stylesheet) والتحميل المسبق للـ modules. وإضافةً إلى ذلك، يحقن Vite عند ضبط هذا الخيار وسم meta (`<meta property="csp-nonce" nonce="PLACEHOLDER" />`).
 
-The nonce value of a meta tag with `property="csp-nonce"` will be used by Vite whenever necessary during both dev and after build.
+وسيستخدم Vite قيمة الـ nonce في وسم meta الذي يحمل `property="csp-nonce"` كلما لزم ذلك، أثناء التطوير وبعد البناء على السواء.
 
 :::warning
-Ensure that you replace the placeholder with a unique value for each request. This is important to prevent bypassing a resource's policy, which can otherwise be easily done.
+احرص على استبدال العنصر النائب (placeholder) بقيمة فريدة لكل طلب (request). فهذا مهم لمنع تجاوز سياسة المورد، وهو أمر يسهل تنفيذه بخلاف ذلك.
 :::
 
 ### [`data:`](<https://developer.mozilla.org/en-US/docs/Web/HTTP/Headers/Content-Security-Policy/Sources#scheme-source:~:text=schemes%20(not%20recommended).-,data%3A,-Allows%20data%3A>) {#data}
 
-By default, during build, Vite inlines small assets as data URIs. Allowing `data:` for related directives (e.g. [`img-src`](https://developer.mozilla.org/en-US/docs/Web/HTTP/Headers/Content-Security-Policy/img-src), [`font-src`](https://developer.mozilla.org/en-US/docs/Web/HTTP/Headers/Content-Security-Policy/font-src)), or, disabling it by setting [`build.assetsInlineLimit: 0`](/config/build-options#build-assetsinlinelimit) is necessary.
+افتراضيًا، يضمّن Vite (inline) الـ assets الصغيرة بصيغة data URIs أثناء البناء. ولذلك يلزم إما السماح بـ `data:` في التوجيهات (directive) المرتبطة (مثل [`img-src`](https://developer.mozilla.org/en-US/docs/Web/HTTP/Headers/Content-Security-Policy/img-src) و[`font-src`](https://developer.mozilla.org/en-US/docs/Web/HTTP/Headers/Content-Security-Policy/font-src))، أو تعطيل ذلك بضبط [`build.assetsInlineLimit: 0`](/config/build-options#build-assetsinlinelimit).
 
 :::warning
-Do not allow `data:` for [`script-src`](https://developer.mozilla.org/en-US/docs/Web/HTTP/Headers/Content-Security-Policy/script-src). It will allow injection of arbitrary scripts.
+لا تسمح بـ `data:` في [`script-src`](https://developer.mozilla.org/en-US/docs/Web/HTTP/Headers/Content-Security-Policy/script-src). فذلك سيسمح بحقن سكربتات عشوائية.
 :::
 
-## License {#license}
+## الترخيص {#license}
 
-Vite can generate a file of all the dependencies' licenses used in the build with the [`build.license`](/config/build-options.md#build-license) option. It can be hosted to display and acknowledge the dependencies used by the app.
+يمكن لـ Vite توليد ملف يضم تراخيص جميع الـ dependencies المستخدمة في البناء عبر الخيار [`build.license`](/config/build-options.md#build-license). ويمكن استضافة هذا الملف لعرض الـ dependencies التي يستخدمها التطبيق والإقرار بها.
 
 ```js twoslash [vite.config.js]
 import { defineConfig } from 'vite'
@@ -874,7 +877,7 @@ export default defineConfig({
 })
 ```
 
-This will generate a `.vite/license.md` file with an output that may look like this:
+سيولّد هذا ملف `.vite/license.md` بمحتوى قد يبدو كما يلي:
 
 ```md
 # Licenses
@@ -894,59 +897,59 @@ MIT License
 ...
 ```
 
-To serve the file at a different path, you can pass `{ fileName: 'license.md' }` for example, so that it's served at `https://example.com/license.md`. See the [`build.license`](/config/build-options.md#build-license) docs for more information.
+ولتقديم الملف من مسار مختلف، يمكنك تمرير `{ fileName: 'license.md' }` مثلًا، فيُقدَّم عندئذٍ على `https://example.com/license.md`. انظر توثيق [`build.license`](/config/build-options.md#build-license) لمزيد من المعلومات.
 
-## Build Optimizations {#build-optimizations}
+## تحسينات البناء {#build-optimizations}
 
-> Features listed below are automatically applied (except for the experimental chunk import map feature) as part of the build process and there is no need for explicit configuration unless you want to disable them.
+> تُطبَّق التحسينات المذكورة أدناه تلقائيًا (باستثناء ميزة chunk import map التجريبية (experimental)) ضمن عملية البناء، ولا حاجة إلى إعداد صريح لها ما لم ترد تعطيلها.
 
-### CSS Code Splitting {#css-code-splitting}
+### الـ CSS Code Splitting {#css-code-splitting}
 
-Vite automatically extracts the CSS used by modules in an async chunk and generates a separate file for it. The CSS file is automatically loaded via a `<link>` tag when the associated async chunk is loaded, and the async chunk is guaranteed to only be evaluated after the CSS is loaded to avoid [FOUC](https://en.wikipedia.org/wiki/Flash_of_unstyled_content#:~:text=A%20flash%20of%20unstyled%20content,before%20all%20information%20is%20retrieved.).
+يستخرج Vite تلقائيًا ملفات CSS التي تستخدمها الـ modules في chunk غير متزامن (async)، ويولّد لها ملفًا منفصلًا. ويُحمَّل ملف CSS تلقائيًا عبر وسم `<link>` عند تحميل الـ async chunk المرتبط به، ويُضمن ألا يُنفَّذ (evaluate) الـ async chunk إلا بعد تحميل CSS، لتفادي [FOUC](https://en.wikipedia.org/wiki/Flash_of_unstyled_content#:~:text=A%20flash%20of%20unstyled%20content,before%20all%20information%20is%20retrieved.).
 
-If you'd rather have all the CSS extracted into a single file, you can disable CSS code splitting by setting [`build.cssCodeSplit`](/config/build-options.md#build-csscodesplit) to `false`.
+وإذا فضّلت استخراج كل CSS في ملف واحد، فيمكنك تعطيل الـ CSS code splitting بضبط [`build.cssCodeSplit`](/config/build-options.md#build-csscodesplit) على `false`.
 
-### Preload Directives Generation {#preload-directives-generation}
+### توليد توجيهات الـ preload {#preload-directives-generation}
 
-Vite automatically generates `<link rel="modulepreload">` directives for entry chunks and their direct imports in the built HTML.
+يولّد Vite تلقائيًا توجيهات (directive) `<link rel="modulepreload">` للـ entry chunks وللـ imports المباشرة فيها داخل ملف HTML الناتج عن البناء.
 
-### Async Chunk Loading Optimization {#async-chunk-loading-optimization}
+### تحسين تحميل الـ async chunks {#async-chunk-loading-optimization}
 
-In real world applications, Rollup often generates "common" chunks - code that is shared between two or more other chunks. Combined with dynamic imports, it is quite common to have the following scenario:
+في التطبيقات الواقعية، كثيرًا ما يولّد Rollup chunks "مشتركة"، أي شيفرة مشتركة بين اثنتين أو أكثر من الـ chunks الأخرى. ومع الـ dynamic imports، من الشائع جدًا أن ينشأ السيناريو التالي:
 
 <script setup>
 import graphSvg from '../images/graph.svg?raw'
 </script>
 <svg-image :svg="graphSvg" />
 
-In the non-optimized scenarios, when async chunk `A` is imported, the browser will have to request and parse `A` before it can figure out that it also needs the common chunk `C`. This results in an extra network roundtrip:
+في السيناريوهات غير المحسّنة، عند استيراد الـ async chunk المسمّى `A`، سيضطر المتصفح إلى طلب `A` وتحليله قبل أن يعرف أنه يحتاج أيضًا إلى الـ chunk المشترك `C`. وينتج عن ذلك round trip إضافي على الشبكة:
 
 ```
 Entry ---> A ---> C
 ```
 
-Vite automatically rewrites code-split dynamic import calls with a preload step so that when `A` is requested, `C` is fetched **in parallel**:
+يعيد Vite تلقائيًا كتابة استدعاءات الـ dynamic import المقسّمة (code-split) بإضافة خطوة preload، بحيث يُجلب `C` **بالتوازي** عند طلب `A`:
 
 ```
 Entry ---> (A + C)
 ```
 
-It is possible for `C` to have further imports, which will result in even more roundtrips in the un-optimized scenario. Vite's optimization will trace all the direct imports to completely eliminate the roundtrips regardless of import depth.
+وقد يحتوي `C` على imports أخرى، مما ينتج عنه round trips أكثر في السيناريو غير المحسّن. ويتتبع تحسين Vite جميع الـ imports المباشرة ليلغي الـ round trips كليًا مهما بلغ عمق الـ imports.
 
-### Chunk Import Map Optimization {#chunk-import-map-optimization}
+### تحسين الـ Chunk Import Map {#chunk-import-map-optimization}
 
-To improve the cache hit rate of chunks, Vite can create an import map for chunks. This prevents the cascading cache invalidation issue, which is a problem with ES Modules.
+لتحسين نسبة إصابة الـ cache للـ chunks، يمكن لـ Vite إنشاء import map للـ chunks. وهذا يمنع مشكلة إبطال الـ cache المتتالي، وهي مشكلة في ES Modules.
 
-For example, consider the following scenario:
+فمثلًا، لنفترض السيناريو التالي:
 
 ```
 Entry --> A ---> C
 ```
 
-If `C` is updated, the only chunk that inherently needs to be invalidated is `C`. However, if `A` references `C` via a normal URL in a static import (i.e. the hash of `C` is included in the URL), the content of `A` is changed, thus `A` would also need to be invalidated. The same applies to `Entry`.
+إذا تحدّث `C`، فإن الـ chunk الوحيد الذي يلزم إبطاله بطبيعة الحال هو `C`. لكن إذا كان `A` يشير إلى `C` عبر URL عادي في static import (أي أن الـ hash الخاص بـ `C` مضمّن في الـ URL)، فإن محتوى `A` يتغير، ولذلك يلزم إبطال `A` أيضًا. وينطبق الأمر نفسه على `Entry`.
 
-By utilizing the import maps feature, this issue can be avoided. When this optimization is enabled, Vite will create an import map that maps each chunk's ID to its URL and uses the chunk ID in the import statements instead of the URL. This way, when a chunk is updated, only the updated chunk needs to be invalidated, while the chunks that reference it will not be invalidated.
+وباستخدام ميزة import maps يمكن تفادي هذه المشكلة. فعند تفعيل هذا التحسين، ينشئ Vite import map يربط معرّف (ID) كل chunk بالـ URL الخاص به، ويستخدم معرّف الـ chunk في عبارات الـ import بدلًا من الـ URL. وبهذه الطريقة، عند تحديث chunk لا يلزم إبطال سوى الـ chunk المحدَّث، بينما لا تُبطَل الـ chunks التي تشير إليها.
 
-Note that this optimization currently does not apply to CSS and assets. If you update an asset, the chunks that reference it will be invalidated. That said, the invalidation would not cascade and the chunk importing the invalidated chunk would not be invalidated.
+لاحظ أن هذا التحسين لا ينطبق حاليًا على CSS والـ assets. فإذا حدّثت asset، فستُبطَل الـ chunks التي تشير إليه. ومع ذلك، لن يكون الإبطال متتاليًا، ولن يُبطَل الـ chunk الذي يستورد الـ chunk المُبطَل.
 
-To enable this feature, set [`build.chunkImportMap`](/config/build-options.md#build-chunkimportmap) to `true`.
+لتفعيل هذه الميزة، اضبط [`build.chunkImportMap`](/config/build-options.md#build-chunkimportmap) على `true`.

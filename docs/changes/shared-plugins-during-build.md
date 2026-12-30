@@ -1,24 +1,24 @@
-# Shared Plugins during Build {#shared-plugins-during-build}
+# مشاركة الـ plugins أثناء البناء {#shared-plugins-during-build}
 
-::: tip Feedback
-Give us feedback at [Environment API feedback discussion](https://github.com/vitejs/vite/discussions/16358)
+::: tip ملاحظاتكم
+شاركنا ملاحظاتك في [نقاش ملاحظات الـ Environment API](https://github.com/vitejs/vite/discussions/16358)
 :::
 
-See [Shared plugins during build](/guide/api-environment-plugins.md#shared-plugins-during-build).
+انظر [مشاركة الـ plugins أثناء البناء](/guide/api-environment-plugins.md#shared-plugins-during-build).
 
-Affected scope: `Vite Plugin Authors`
+**نطاق التأثير:** `Vite Plugin Authors`
 
-::: warning Future Default Change
-`builder.sharedConfigBuild` was first introduced in `v6.0`. You can set it true to check how your plugins work with a shared config. We're looking for feedback about changing the default in a future major once the plugin ecosystem is ready.
+::: warning تغيير مستقبلي في القيمة الافتراضية
+أُضيف `builder.sharedConfigBuild` أول مرة في `v6.0`. يمكنك تفعيله لتختبر كيف تعمل الـ plugins مع إعدادات مشتركة. ونتطلع إلى ملاحظاتكم حول تغيير القيمة الافتراضية في إصدار major قادم متى أصبحت منظومة الـ plugins جاهزة.
 :::
 
-## Motivation {#motivation}
+## الدافع {#motivation}
 
-Align dev and build plugin pipelines.
+مواءمة خطَّي معالجة الـ plugins في التطوير والبناء.
 
-## Migration Guide {#migration-guide}
+## دليل الـ migration {#migration-guide}
 
-To be able to share plugins across environments, plugin state must be keyed by the current environment. A plugin of the following form will count the number of transformed modules across all environments.
+لتتمكن من مشاركة الـ plugins بين البيئات، يجب ربط حالة (state) الـ plugin بالبيئة (environment) الحالية. فالـ plugin بالصيغة التالية سيحسب عدد الـ modules المحوَّلة في جميع البيئات مجتمعةً.
 
 ```js
 function CountTransformedModulesPlugin() {
@@ -38,7 +38,7 @@ function CountTransformedModulesPlugin() {
 }
 ```
 
-If we instead want to count the number of transformed modules for each environment, we need to keep a map:
+أما إذا أردنا حساب عدد الـ modules المحوَّلة في كل بيئة على حدة، فعلينا الاحتفاظ بـ map:
 
 ```ts
 function PerEnvironmentCountTransformedModulesPlugin() {
@@ -59,7 +59,7 @@ function PerEnvironmentCountTransformedModulesPlugin() {
 }
 ```
 
-To simplify this pattern, Vite exports a `perEnvironmentState` helper:
+ولتبسيط هذا النمط (pattern)، يصدّر Vite الـ helper المسمّى `perEnvironmentState`:
 
 ```ts
 function PerEnvironmentCountTransformedModulesPlugin() {

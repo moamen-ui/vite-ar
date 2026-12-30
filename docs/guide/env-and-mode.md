@@ -1,8 +1,8 @@
-# Env Variables and Modes {#env-variables-and-modes}
+# متغيرات البيئة والأوضاع {#env-variables-and-modes}
 
-Vite exposes certain constants under the special `import.meta.env` object. These constants are defined as global variables during dev and statically replaced at build time to make tree-shaking effective.
+يكشف Vite عن بعض الثوابت (constant) ضمن الكائن (object) الخاص `import.meta.env`. وتُعرَّف هذه الثوابت كمتغيرات (variable) عامة أثناء التطوير، وتُستبدل بقيمها بشكل ثابت وقت البناء (build time) ليكون الـ tree-shaking فعّالًا.
 
-:::details Example
+:::details مثال
 
 ```js
 if (import.meta.env.DEV) {
@@ -13,55 +13,55 @@ if (import.meta.env.DEV) {
 
 :::
 
-<ScrimbaLink href="https://scrimba.com/intro-to-vite-c03p6pbbdq/~05an?via=vite" title="Env Variables in Vite">Watch an interactive lesson on Scrimba</ScrimbaLink>
+<ScrimbaLink href="https://scrimba.com/intro-to-vite-c03p6pbbdq/~05an?via=vite" title="متغيرات البيئة في Vite">شاهد درسًا تفاعليًا على Scrimba (بالإنجليزية)</ScrimbaLink>
 
-## Built-in Constants {#built-in-constants}
+## الثوابت المدمجة {#built-in-constants}
 
-Some built-in constants are available in all cases:
+تتوفر بعض الثوابت المدمجة في جميع الحالات:
 
-- **`import.meta.env.MODE`**: {string} the [mode](#modes) the app is running in.
+- **`import.meta.env.MODE`**: {string} [الوضع](#modes) الذي يعمل به التطبيق.
 
-- **`import.meta.env.BASE_URL`**: {string} the base url the app is being served from. This is determined by the [`base` config option](/config/shared-options.md#base).
+- **`import.meta.env.BASE_URL`**: {string} الـ URL الأساسي الذي يُقدَّم منه التطبيق. ويُحدَّد بحسب [الخيار `base`](/config/shared-options.md#base).
 
-- **`import.meta.env.PROD`**: {boolean} whether the app is running in production (running the dev server with `NODE_ENV='production'` or running an app built with `NODE_ENV='production'`).
+- **`import.meta.env.PROD`**: {boolean} هل يعمل التطبيق في الإنتاج (أي تشغيل الـ dev server مع `NODE_ENV='production'`، أو تشغيل تطبيق بُني مع `NODE_ENV='production'`).
 
-- **`import.meta.env.DEV`**: {boolean} whether the app is running in development (always the opposite of `import.meta.env.PROD`)
+- **`import.meta.env.DEV`**: {boolean} هل يعمل التطبيق في التطوير (وهو دائمًا عكس `import.meta.env.PROD`)
 
-- **`import.meta.env.SSR`**: {boolean} whether the app is running in the [server](./ssr.md#conditional-logic).
+- **`import.meta.env.SSR`**: {boolean} هل يعمل التطبيق على [الخادم](./ssr.md#conditional-logic).
 
-## Env Variables {#env-variables}
+## متغيرات البيئة {#env-variables}
 
-Vite exposes env variables under the `import.meta.env` object as strings automatically.
+يكشف Vite تلقائيًا عن متغيرات البيئة (environment variable) ضمن الكائن `import.meta.env` على هيئة سلاسل نصية (string).
 
-Variables prefixed with `VITE_` will be exposed in client-side source code after Vite bundling. To prevent accidentally leaking env variables to the client, avoid using this prefix. As an example, consider the following:
+وتُكشف المتغيرات التي تبدأ بالبادئة `VITE_` في الشيفرة المصدرية من جهة العميل (client) بعد الـ bundling بواسطة Vite. ولمنع تسريب متغيرات البيئة إلى العميل عن غير قصد، تجنّب استخدام هذه البادئة. فمثلًا، لنفترض الملف التالي:
 
 ```[.env]
 VITE_SOME_KEY=123
 DB_PASSWORD=foobar
 ```
 
-The parsed value of `VITE_SOME_KEY` – `"123"` – will be exposed on the client, but the value of `DB_PASSWORD` will not. You can test this by adding the following to your code:
+ستُكشف على العميل القيمة المحلَّلة للمتغير `VITE_SOME_KEY` وهي `"123"`، أما قيمة `DB_PASSWORD` فلن تُكشف. ويمكنك اختبار ذلك بإضافة ما يلي إلى شيفرتك:
 
 ```js
 console.log(import.meta.env.VITE_SOME_KEY) // "123"
 console.log(import.meta.env.DB_PASSWORD) // undefined
 ```
 
-If you want to customize the env variables prefix, see the [envPrefix](/config/shared-options.html#envprefix) option.
+وإذا أردت تخصيص بادئة متغيرات البيئة، فانظر الخيار [envPrefix](/config/shared-options.html#envprefix).
 
-:::tip Env parsing
-As shown above, `VITE_SOME_KEY` is a number but returns a string when parsed. The same would also happen for boolean env variables. Make sure to convert to the desired type when using it in your code.
+:::tip تحليل متغيرات البيئة
+كما يظهر أعلاه، `VITE_SOME_KEY` رقم لكنه يُرجع سلسلة نصية عند تحليله. وينطبق الأمر نفسه على متغيرات البيئة المنطقية (boolean). احرص على التحويل إلى النوع (type) المطلوب عند استخدامه في شيفرتك.
 :::
 
-:::warning Protecting secrets
+:::warning حماية الأسرار
 
-`VITE_*` variables should _not_ contain sensitive information such as API keys. The values of these variables are bundled into your source code at build time. For production deployments, consider a backend server or serverless/edge functions to properly secure secrets.
+لا ينبغي أن تحتوي المتغيرات `VITE_*` على معلومات حساسة مثل مفاتيح الـ API. فقيم هذه المتغيرات تُضمَّن في شيفرتك المصدرية وقت البناء (build time). وفي عمليات النشر للإنتاج، فكّر في استخدام خادم backend أو دوال (function) serverless/edge لحماية الأسرار بالشكل الصحيح.
 
 :::
 
-### `.env` Files {#env-files}
+### ملفات `.env` {#env-files}
 
-Vite uses [dotenv](https://github.com/motdotla/dotenv) to load additional environment variables from the following files in your [environment directory](/config/shared-options.md#envdir):
+يستخدم Vite الأداة [dotenv](https://github.com/motdotla/dotenv) لتحميل متغيرات بيئة (environment variable) إضافية من الملفات التالية الموجودة في [مجلد البيئة](/config/shared-options.md#envdir):
 
 ```
 .env                # loaded in all cases
@@ -70,27 +70,27 @@ Vite uses [dotenv](https://github.com/motdotla/dotenv) to load additional enviro
 .env.[mode].local   # only loaded in specified mode, ignored by git
 ```
 
-:::tip Env Loading Priorities
+:::tip أولويات تحميل متغيرات البيئة
 
-An env file for a specific mode (e.g. `.env.production`) will take higher priority than a generic one (e.g. `.env`).
+يتقدم ملف البيئة الخاص بوضع معيّن (مثل `.env.production`) في الأولوية على الملف العام (مثل `.env`).
 
-Vite will always load `.env` and `.env.local` in addition to the mode-specific `.env.[mode]` file. Variables declared in mode-specific files will take precedence over those in generic files, but variables defined only in `.env` or `.env.local` will still be available in the environment.
+يحمّل Vite دائمًا الملفين `.env` و`.env.local` إضافةً إلى الملف الخاص بالوضع `.env.[mode]`. وتتقدم المتغيرات المعرَّفة في الملفات الخاصة بالأوضاع على المعرَّفة في الملفات العامة، لكن المتغيرات المعرَّفة في `.env` أو `.env.local` فقط تبقى متاحة في البيئة.
 
-In addition, environment variables that already exist when Vite is executed have the highest priority and will not be overwritten by `.env` files. For example, when running `VITE_SOME_KEY=123 vite build`.
+وإضافةً إلى ذلك، فإن لمتغيرات البيئة الموجودة أصلًا عند تشغيل Vite أعلى أولوية، ولن تستبدلها ملفات `.env`. مثال ذلك تشغيل `VITE_SOME_KEY=123 vite build`.
 
-`.env` files are loaded at the start of Vite. Restart the server after making changes.
-
-:::
-
-:::warning Bun users
-
-When using [Bun](https://bun.sh), be aware that Bun automatically loads `.env` files before your script runs. This built-in behavior loads environment variables directly into `process.env` and can interfere with Vite's feature, as it respects existing `process.env` values. See [oven-sh/bun#5515](https://github.com/oven-sh/bun/issues/5515) for workarounds.
+تُحمَّل ملفات `.env` عند بدء تشغيل Vite. أعد تشغيل الخادم بعد إجراء أي تغييرات.
 
 :::
 
-Also, Vite uses [dotenv-expand](https://github.com/motdotla/dotenv-expand) to expand variables written in env files out of the box. To learn more about the syntax, check out [their docs](https://github.com/motdotla/dotenv-expand#what-rules-does-the-expansion-engine-follow).
+:::warning لمستخدمي Bun
 
-Note that if you want to use `$` inside your environment value, you have to escape it with `\`.
+عند استخدام [Bun](https://bun.sh)، انتبه إلى أنه يحمّل ملفات `.env` تلقائيًا قبل تشغيل السكربت الخاص بك. ويحمّل هذا السلوك المدمج متغيرات البيئة مباشرةً في `process.env`، وقد يتعارض مع ميزة Vite لأنها تحترم قيم `process.env` الموجودة. انظر [oven-sh/bun#5515](https://github.com/oven-sh/bun/issues/5515) للاطلاع على حلول بديلة.
+
+:::
+
+كما يستخدم Vite الأداة [dotenv-expand](https://github.com/motdotla/dotenv-expand) لتوسيع المتغيرات المكتوبة في ملفات البيئة دون إعداد. ولمعرفة المزيد عن الصياغة (syntax)، راجع [توثيقها](https://github.com/motdotla/dotenv-expand#what-rules-does-the-expansion-engine-follow).
+
+لاحظ أنك إذا أردت استخدام `$` داخل قيمة متغير البيئة، فعليك تهريبه باستخدام `\`.
 
 ```[.env]
 KEY=123
@@ -99,34 +99,34 @@ NEW_KEY2=test\$foo  # test$foo
 NEW_KEY3=test$KEY   # test123
 ```
 
-::: details Expanding variables in reverse order
+::: details توسيع المتغيرات بترتيب عكسي
 
-Vite supports expanding variables in reverse order.
-For example, the `.env` below will be evaluated as `VITE_FOO=foobar`, `VITE_BAR=bar`.
+يدعم Vite توسيع المتغيرات بترتيب عكسي.
+فمثلًا، سيُقيَّم ملف `.env` أدناه على أن `VITE_FOO=foobar` و`VITE_BAR=bar`.
 
 ```[.env]
 VITE_FOO=foo${VITE_BAR}
 VITE_BAR=bar
 ```
 
-This does not work in shell scripts and other tools like `docker compose`.
-That said, Vite supports this behavior as this has been supported by `dotenv-expand` for a long time and other tools in JavaScript ecosystem use older versions that support this behavior.
+ولا يعمل هذا في سكربتات shell ولا في أدوات أخرى مثل `docker compose`.
+ومع ذلك يدعم Vite هذا السلوك لأن `dotenv-expand` يدعمه منذ زمن طويل، ولأن أدوات أخرى في منظومة JavaScript تستخدم إصدارات أقدم تدعمه.
 
-To avoid interop issues, it is recommended to avoid relying on this behavior. Vite may start emitting warnings for this behavior in the future.
-
-:::
-
-:::warning Ignoring local `.env` files
-
-`.env.*.local` files are local-only and can contain sensitive variables. You should add `*.local` to your `.gitignore` to avoid them being checked into git.
+ولتجنب مشكلات التوافق، يُنصح بعدم الاعتماد على هذا السلوك. وقد يبدأ Vite في إصدار تحذيرات بشأنه مستقبلًا.
 
 :::
 
-## IntelliSense for TypeScript {#intellisense-for-typescript}
+:::warning تجاهل ملفات `.env` المحلية
 
-By default, Vite provides type definitions for `import.meta.env` in [`vite/client.d.ts`](https://github.com/vitejs/vite/blob/main/packages/vite/client.d.ts). While you can define more custom env variables in `.env.[mode]` files, you may want to get TypeScript IntelliSense for user-defined env variables that are prefixed with `VITE_`.
+ملفات `.env.*.local` محلية فقط، وقد تحتوي على متغيرات حساسة. ينبغي أن تضيف `*.local` إلى ملف `.gitignore` لتجنب إضافتها إلى مستودع git.
 
-To achieve this, you can create a `vite-env.d.ts` in the `src` directory, then augment `ImportMetaEnv` like this:
+:::
+
+## الإكمال التلقائي (IntelliSense) في TypeScript {#intellisense-for-typescript}
+
+يوفّر Vite افتراضيًا تعريفات الأنواع (type definitions) الخاصة بـ `import.meta.env` في [`vite/client.d.ts`](https://github.com/vitejs/vite/blob/main/packages/vite/client.d.ts). ورغم أنه يمكنك تعريف مزيد من متغيرات البيئة المخصصة في ملفات `.env.[mode]`، فقد ترغب في الحصول على الإكمال التلقائي في TypeScript لمتغيرات البيئة التي يعرّفها المستخدم وتبدأ بالبادئة `VITE_`.
+
+ولتحقيق ذلك، يمكنك إنشاء ملف `vite-env.d.ts` في المجلد `src`، ثم توسيع `ImportMetaEnv` على النحو التالي:
 
 ```typescript [vite-env.d.ts]
 interface ViteTypeOptions {
@@ -145,7 +145,7 @@ interface ImportMeta {
 }
 ```
 
-If your code relies on types from browser environments such as [DOM](https://github.com/microsoft/TypeScript/blob/main/tsc/internal/bundled/libs/lib.dom.d.ts) and [WebWorker](https://github.com/microsoft/TypeScript/blob/main/tsc/internal/bundled/libs/lib.webworker.d.ts), you can update the [lib](https://www.typescriptlang.org/tsconfig#lib) field in `tsconfig.json`.
+وإذا كانت شيفرتك تعتمد على أنواع (type) من بيئات المتصفح مثل [DOM](https://github.com/microsoft/TypeScript/blob/main/tsc/internal/bundled/libs/lib.dom.d.ts) و[WebWorker](https://github.com/microsoft/TypeScript/blob/main/tsc/internal/bundled/libs/lib.webworker.d.ts)، فيمكنك تحديث الحقل [lib](https://www.typescriptlang.org/tsconfig#lib) في `tsconfig.json`.
 
 ```json [tsconfig.json]
 {
@@ -153,83 +153,83 @@ If your code relies on types from browser environments such as [DOM](https://git
 }
 ```
 
-:::warning Imports will break type augmentation
+:::warning الـ imports تكسر توسيع الأنواع
 
-If the `ImportMetaEnv` augmentation does not work, make sure you do not have any `import` statements in `vite-env.d.ts`. See the [TypeScript documentation](https://www.typescriptlang.org/docs/handbook/2/modules.html#how-javascript-modules-are-defined) for more information.
+إذا لم يعمل توسيع `ImportMetaEnv`، فتأكد من أنه لا توجد أي عبارات `import` في `vite-env.d.ts`. وللمزيد من المعلومات، راجع [توثيق TypeScript](https://www.typescriptlang.org/docs/handbook/2/modules.html#how-javascript-modules-are-defined).
 
 :::
 
-## HTML Constant Replacement {#html-constant-replacement}
+## استبدال الثوابت في HTML {#html-constant-replacement}
 
-Vite also supports replacing constants in HTML files. Any properties in `import.meta.env` can be used in HTML files with a special `%CONST_NAME%` syntax:
+يدعم Vite أيضًا استبدال الثوابت في ملفات HTML. ويمكن استخدام أي خاصية (property) من `import.meta.env` في ملفات HTML بالصياغة الخاصة `%CONST_NAME%`:
 
 ```html
 <h1>Vite is running in %MODE%</h1>
 <p>Using data from %VITE_API_URL%</p>
 ```
 
-If the env doesn't exist in `import.meta.env`, e.g. `%NON_EXISTENT%`, it will be ignored and not replaced, unlike `import.meta.env.NON_EXISTENT` in JS where it's replaced as `undefined`.
+وإذا لم يكن المتغير (variable) موجودًا في `import.meta.env`، مثل `%NON_EXISTENT%`، فسيُتجاهل ولن يُستبدل، بخلاف `import.meta.env.NON_EXISTENT` في JS الذي يُستبدل بالقيمة `undefined`.
 
-Given that Vite is used by many frameworks, it is intentionally unopinionated about complex replacements like conditionals. Vite can be extended using [an existing userland plugin](https://github.com/vitejs/awesome-vite#transformers) or a custom plugin that implements the [`transformIndexHtml` hook](./api-plugin#transformindexhtml).
+ولأن كثيرًا من أطر العمل (framework) تستخدم Vite، فإنه لا يفرض عن قصد رؤية محددة في الاستبدالات المعقدة مثل الشروط. ويمكن توسعة Vite باستخدام [plugin قائم من مجتمع المستخدمين](https://github.com/vitejs/awesome-vite#transformers)، أو plugin مخصص ينفّذ [الـ hook المسمّى `transformIndexHtml`](./api-plugin#transformindexhtml).
 
-## Modes {#modes}
+## الأوضاع {#modes}
 
-By default, the dev server (`dev` command) runs in `development` mode and the `build` command runs in `production` mode.
+يعمل الـ dev server (الأمر `dev`) افتراضيًا في الوضع `development`، ويعمل الأمر `build` في الوضع `production`.
 
-This means when running `vite build`, it will load the env variables from `.env.production` if there is one:
+وهذا يعني أنه عند تشغيل `vite build` سيحمّل متغيرات البيئة من الملف `.env.production` إن وُجد:
 
 ```[.env.production]
 VITE_APP_TITLE=My App
 ```
 
-In your app, you can render the title using `import.meta.env.VITE_APP_TITLE`.
+ويمكنك في تطبيقك عرض العنوان باستخدام `import.meta.env.VITE_APP_TITLE`.
 
-In some cases, you may want to run `vite build` with a different mode to render a different title. You can overwrite the default mode used for a command by passing the `--mode` option flag. For example, if you want to build your app for a staging mode:
+وفي بعض الحالات قد ترغب في تشغيل `vite build` بوضع مختلف لعرض عنوان مختلف. ويمكنك تغيير الوضع الافتراضي المستخدم لأمر ما بتمرير الخيار `--mode`. فمثلًا، إذا أردت بناء تطبيقك للوضع staging:
 
 ```bash
 vite build --mode staging
 ```
 
-And create a `.env.staging` file:
+وأنشئ ملف `.env.staging`:
 
 ```[.env.staging]
 VITE_APP_TITLE=My App (staging)
 ```
 
-As `vite build` runs a production build by default, you can also change this and run a development build by using a different mode and `.env` file configuration:
+ولأن `vite build` ينفّذ افتراضيًا بناءً للإنتاج، يمكنك أيضًا تغيير ذلك وتنفيذ بناء للتطوير باستخدام وضع مختلف وإعداد ملف `.env` مناسب:
 
 ```[.env.testing]
 NODE_ENV=development
 ```
 
-### NODE_ENV and Modes {#node-env-and-modes}
+### NODE_ENV والأوضاع {#node-env-and-modes}
 
-It's important to note that `NODE_ENV` (`process.env.NODE_ENV`) and modes are two different concepts. Here's how different commands affect the `NODE_ENV` and mode:
+من المهم أن تلاحظ أن `NODE_ENV` (أي `process.env.NODE_ENV`) والأوضاع مفهومان مختلفان. وفيما يلي تأثير كل أمر في `NODE_ENV` وفي الوضع:
 
-| Command                                              | NODE_ENV        | Mode            |
+| الأمر                                                | NODE_ENV        | الوضع           |
 | ---------------------------------------------------- | --------------- | --------------- |
 | `vite build`                                         | `"production"`  | `"production"`  |
 | `vite build --mode development`                      | `"production"`  | `"development"` |
 | `NODE_ENV=development vite build`                    | `"development"` | `"production"`  |
 | `NODE_ENV=development vite build --mode development` | `"development"` | `"development"` |
 
-The different values of `NODE_ENV` and mode also reflect on its corresponding `import.meta.env` properties:
+وتنعكس القيم المختلفة لـ `NODE_ENV` والوضع أيضًا على الخصائص (property) المقابلة في `import.meta.env`:
 
-| Command                | `import.meta.env.PROD` | `import.meta.env.DEV` |
+| الأمر                  | `import.meta.env.PROD` | `import.meta.env.DEV` |
 | ---------------------- | ---------------------- | --------------------- |
 | `NODE_ENV=production`  | `true`                 | `false`               |
 | `NODE_ENV=development` | `false`                | `true`                |
 | `NODE_ENV=other`       | `false`                | `true`                |
 
-| Command              | `import.meta.env.MODE` |
+| الأمر                | `import.meta.env.MODE` |
 | -------------------- | ---------------------- |
 | `--mode production`  | `"production"`         |
 | `--mode development` | `"development"`        |
 | `--mode staging`     | `"staging"`            |
 
-:::tip `NODE_ENV` in `.env` files
+:::tip الخيار `NODE_ENV` في ملفات `.env`
 
-`NODE_ENV=...` can be set in the command, and also in your `.env` file. If `NODE_ENV` is specified in a `.env.[mode]` file, the mode can be used to control its value. However, both `NODE_ENV` and modes remain as two different concepts.
+يمكن ضبط `NODE_ENV=...` في الأمر، وكذلك في ملف `.env`. وإذا حُدِّد `NODE_ENV` في ملف `.env.[mode]`، فيمكن استخدام الوضع للتحكم في قيمته. ومع ذلك يبقى `NODE_ENV` والأوضاع مفهومين مختلفين.
 
-The main benefit with `NODE_ENV=...` in the command is that it allows Vite to detect the value early. It also allows you to read `process.env.NODE_ENV` in your Vite config as Vite can only load the env files once the config is evaluated.
+والفائدة الرئيسية من `NODE_ENV=...` في الأمر أنه يتيح لـ Vite اكتشاف القيمة مبكرًا. كما يتيح لك قراءة `process.env.NODE_ENV` في إعدادات Vite، لأن Vite لا يستطيع تحميل ملفات البيئة إلا بعد تقييم ملف الإعدادات.
 :::

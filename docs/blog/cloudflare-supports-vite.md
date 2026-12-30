@@ -1,7 +1,7 @@
 ---
-title: Cloudflare supports Vite's mission
+title: Cloudflare تدعم مهمة Vite
 author:
-  name: The Vite Team
+  name: فريق Vite
 date: 2026-06-04
 sidebar: false
 head:
@@ -10,7 +10,7 @@ head:
       content: website
   - - meta
     - property: og:title
-      content: Cloudflare supports Vite's mission
+      content: Cloudflare تدعم مهمة Vite
   - - meta
     - property: og:image
       content: https://vite.dev/og-image-cloudflare-supports-vite.webp
@@ -19,43 +19,43 @@ head:
       content: https://moamen-ui.github.io/vite-ar/blog/cloudflare-supports-vite
   - - meta
     - property: og:description
-      content: The VoidZero team is joining Cloudflare. Vite remains MIT, vendor-neutral and stewarded by the same wider team.
+      content: ينضم فريق VoidZero إلى Cloudflare. ويظل Vite بترخيص MIT ومحايدًا تجاه أي جهة تجارية، ويواصل الفريق الأوسع نفسه رعايته.
   - - meta
     - name: twitter:card
       content: summary_large_image
 ---
 
-# Cloudflare supports Vite's mission {#cloudflare-supports-vite-s-mission}
+# Cloudflare تدعم مهمة Vite {#cloudflare-supports-vite-s-mission}
 
-_June 4, 2026_
+_4 يونيو 2026_
 
-![Cloudflare Supports Vite's Mission Cover Image](/og-image-cloudflare-supports-vite.webp)
+![صورة غلاف: Cloudflare تدعم مهمة Vite](/og-image-cloudflare-supports-vite.webp)
 
-Today marks the start of a new stage for Vite. VoidZero is joining Cloudflare. You can read the full story from Evan You in [VoidZero's announcement](https://voidzero.dev/posts/voidzero-cloudflare). In [Cloudflare's blog post](https://blog.cloudflare.com/voidzero-joins-cloudflare/), they explain why they are investing in the Vite stack, which has now become part of the web's foundational infrastructure. Vite's team governance, mission, and philosophy aren't changing:
+يبدأ اليوم فصل جديد في قصة Vite. تنضم VoidZero إلى Cloudflare. يمكنك قراءة القصة كاملة من Evan You في [إعلان VoidZero](https://voidzero.dev/posts/voidzero-cloudflare). وفي [مقال Cloudflare](https://blog.cloudflare.com/voidzero-joins-cloudflare/) تشرح الشركة لماذا تستثمر في الـ toolchain الخاص بـ Vite الذي أصبح اليوم جزءًا من البنية التحتية الأساسية للويب. ولن تتغير حوكمة فريق Vite ولا مهمته ولا فلسفته:
 
-- Vite remains open source under the MIT license.
-- Vite remains vendor-agnostic, applications built with vite are meant to run anywhere.
-- Vite continues to be stewarded by the [Vite team](/team), which includes members employed by different organizations and independent members.
-- [Vite's Open Collective](https://opencollective.com/vite) funds are managed by the Vite team and are used to fund independent core team members, dependencies, and other key projects in the ecosystem.
-- The Vite team members employed by VoidZero are all joining Cloudflare and will continue to work on Vite.
+- يبقى Vite مفتوح المصدر بترخيص MIT.
+- يبقى Vite محايدًا تجاه أي جهة تجارية، فالتطبيقات المبنية بـ Vite مُعدّة لتعمل في أي مكان.
+- يواصل [فريق Vite](/team) رعاية المشروع، ويضم أعضاء يعملون لدى جهات مختلفة وأعضاء مستقلين.
+- تُدار أموال [Open Collective الخاص بـ Vite](https://opencollective.com/vite) بيد فريق Vite، وتُستخدم لتمويل أعضاء الفريق الأساسي المستقلين، والـ dependencies، ومشاريع رئيسية أخرى في المنظومة.
+- جميع أعضاء فريق Vite الذين يعملون لدى VoidZero ينضمون إلى Cloudflare وسيواصلون العمل على Vite.
 
-As stated in the VoidZero and Cloudflare announcements, the same applies to [Vitest](https://vitest.dev/team.html), [Rolldown](https://rolldown.rs/team), [Oxc](https://oxc.rs/team.html), and [Vite+](https://viteplus.dev/team).
+وكما جاء في إعلاني VoidZero وCloudflare، ينطبق الأمر نفسه على [Vitest](https://vitest.dev/team.html) و[Rolldown](https://rolldown.rs/team) و[Oxc](https://oxc.rs/team.html) و[Vite+](https://viteplus.dev/team).
 
-## Cloudflare's Vite Ecosystem Open Source Fund {#cloudflare-s-vite-ecosystem-open-source-fund}
+## صندوق Cloudflare مفتوح المصدر لمنظومة Vite {#cloudflare-s-vite-ecosystem-open-source-fund}
 
-Cloudflare is committed to helping Vite remain neutral and has also announced a new $1M open source fund for the Vite ecosystem. Alongside Vite's Open Collective (which stays managed by the Vite team), these funds will allow us to further improve Vite and its ecosystem, including:
+تلتزم Cloudflare بمساعدة Vite على البقاء محايدًا، وأعلنت أيضًا عن صندوق جديد مفتوح المصدر بقيمة مليون دولار لمنظومة Vite. وبجانب Open Collective الخاص بـ Vite (الذي يبقى بإدارة فريق Vite)، ستتيح هذه الأموال أن نواصل تحسين Vite ومنظومته، بما يشمل:
 
-- Fund more popular plugins and toolings in the ecosystem.
-- Adopt a core team member stipend to support independent team members.
-- Work closely with teams of the Vite stack, including Rolldown, Oxc, and Vite+.
-- Work closely with the ecosystem maintainers from frameworks, plugins, and deployment platforms.
-- Work with standard bodies and adopt new web platform features faster.
-- Audit and release security issues more quickly.
+- تمويل مزيد من الـ plugins والأدوات الشائعة في المنظومة.
+- اعتماد مخصصات شهرية لأعضاء الفريق الأساسي لدعم الأعضاء المستقلين.
+- العمل عن قرب مع فرق الـ toolchain الخاص بـ Vite، ومنها Rolldown وOxc وVite+.
+- العمل عن قرب مع القائمين على أطر العمل (framework) والـ plugins ومنصات النشر في المنظومة.
+- العمل مع هيئات المعايير واعتماد ميزات منصة الويب الجديدة بصورة أسرع.
+- تدقيق الثغرات الأمنية (vulnerability) والإفصاح عنها بسرعة أكبر.
 
-Many of which we had already started working on, which will help accelerate the process.
+وكنا قد بدأنا العمل على كثير منها فعلًا، وسيساعد هذا الدعم على تسريع العملية.
 
-## Thank You {#thank-you}
+## شكرًا لكم {#thank-you}
 
-We want to thank our current sponsors through [GitHub Sponsors](https://github.com/sponsors/vitejs) and [Open Collective](https://opencollective.com/vite), which remain invaluable to us. We'd also like to thank the teams from projects, ecosystem frameworks, and plugins whose collaboration helped Vite reach where it is today. And also to [the 1250+ contributors](https://github.com/vitejs/vite/graphs/contributors) to the Vite repo and the users who keep providing valuable feedback to improve Vite.
+نشكر رعاتنا الحاليين عبر [GitHub Sponsors](https://github.com/sponsors/vitejs) و[Open Collective](https://opencollective.com/vite)، فدعمهم لا يقدّر بثمن بالنسبة إلينا. ونود أيضًا أن نشكر فرق المشاريع وأطر العمل (framework) والـ plugins في المنظومة، التي ساعد تعاونها Vite على الوصول إلى ما هو عليه اليوم. وكذلك [أكثر من 1250 مساهمًا](https://github.com/vitejs/vite/graphs/contributors) في مستودع Vite، والمستخدمين الذين لا يتوقفون عن تقديم ملاحظات قيّمة لتحسين Vite.
 
-We talked about what's next in [Vite 8's announcement](/blog/announcing-vite8#looking-ahead). We have made good progress towards Full Bundle Mode and the new Ecosystem Sync Calls, that gathers members of different frameworks, deploy platforms, and plugins, have become a great motor for new ideas to further expand Vite's capabilities. We think we're on a good trajectory to stabilize Vite's Environment API on Vite 9. As Vite's story continues to unfold, we look forward to the long path ahead to keep building the web together.
+تحدثنا عمّا هو قادم في [الإعلان عن Vite 8](/blog/announcing-vite8#looking-ahead). وقد أحرزنا تقدمًا جيدًا نحو وضع الـ full bundle، كما أصبحت «مكالمات مزامنة المنظومة» الجديدة، التي تجمع أعضاء من أطر عمل ومنصات نشر وplugins مختلفة، محركًا رائعًا لأفكار جديدة توسّع إمكانات Vite أكثر. ونرى أننا نسير في مسار جيد نحو تثبيت الـ Environment API في Vite 9. ومع استمرار فصول قصة Vite، نتطلع إلى الطريق الطويل أمامنا لنواصل بناء الويب معًا.

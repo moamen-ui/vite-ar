@@ -2,61 +2,61 @@
 import SupportedVersions from './.vitepress/theme/components/SupportedVersions.vue';
 </script>
 
-# Releases {#releases}
+# الإصدارات {#releases}
 
-Vite releases follow [Semantic Versioning](https://semver.org/). You can see the latest stable version of Vite in the [Vite npm package page](https://www.npmjs.com/package/vite).
+تتبع إصدارات Vite نظام [الإصدارات الدلالية (Semantic Versioning)](https://semver.org/). يمكنك الاطلاع على أحدث إصدار مستقر من Vite في [صفحة الـ package الخاص بـ Vite على npm](https://www.npmjs.com/package/vite).
 
-A full changelog of past releases is [available on GitHub](https://github.com/vitejs/vite/blob/main/packages/vite/CHANGELOG.md).
+يتوفر سجل التغييرات الكامل للإصدارات السابقة [على GitHub](https://github.com/vitejs/vite/blob/main/packages/vite/CHANGELOG.md).
 
-## Release Cycle {#release-cycle}
+## دورة الإصدار {#release-cycle}
 
-Vite does not have a fixed release cycle.
+ليس لدى Vite دورة إصدار ثابتة.
 
-- **Patch** releases are released as needed (usually every week).
-- **Minor** releases always contain new features and are released as needed. Minor releases always have a beta pre-release phase (usually every two months).
-- **Major** releases generally align with [Node.js EOL schedule](https://endoflife.date/nodejs), and will be announced ahead of time. These releases will go through long-term discussions with the ecosystem, and have alpha and beta pre-release phases (usually every year).
+- تصدر إصدارات **patch** عند الحاجة (عادةً كل أسبوع).
+- تتضمن إصدارات **minor** دائمًا ميزات جديدة، وتصدر عند الحاجة. ولها دائمًا مرحلة pre-release من نوع beta (عادةً كل شهرين).
+- تتوافق إصدارات **major** عمومًا مع [جدول نهاية دعم Node.js (EOL)](https://endoflife.date/nodejs)، ويُعلن عنها مسبقًا. وتمر هذه الإصدارات بنقاشات طويلة الأمد مع المنظومة، ولها مرحلتا pre-release من نوع alpha ثم beta (عادةً كل سنة).
 
-## Supported Versions {#supported-versions}
+## الإصدارات المدعومة {#supported-versions}
 
-In summary, the current supported Vite versions are:
+باختصار، إصدارات Vite المدعومة حاليًا هي:
 
 <SupportedVersions />
 
 <br>
 
-The supported version ranges are automatically determined by:
+تُحدَّد نطاقات الإصدارات المدعومة تلقائيًا على النحو الآتي:
 
-- **Current Minor** gets regular fixes.
-- **Previous Major** (only for its latest minor) and **Previous Minor** receives important fixes and security patches.
-- **Second-to-last Major** (only for its latest minor) and **Second-to-last Minor** receives security patches.
-- All versions before these are no longer supported.
+- **الإصدار minor الحالي** يحصل على إصلاحات منتظمة.
+- **الإصدار major السابق** (لآخر إصدار minor فيه فقط) و**الإصدار minor السابق** يحصلان على الإصلاحات المهمة والتصحيحات الأمنية.
+- **الإصدار major الذي يسبق السابق** (لآخر إصدار minor فيه فقط) و**الإصدار minor الذي يسبق السابق** يحصلان على التصحيحات الأمنية فقط.
+- جميع الإصدارات التي تسبق هذه لم تعد مدعومة.
 
-We recommend updating Vite regularly. Check out the [Migration Guides](https://vite.dev/guide/migration.html) when you update to each Major. The Vite team works closely with the main projects in the ecosystem to ensure the quality of new versions. We test new Vite versions before releasing them through the [vite-ecosystem-ci project](https://github.com/vitejs/vite-ecosystem-ci). Most projects using Vite should be able to quickly offer support or migrate to new versions as soon as they are released.
+نوصي بترقية Vite بانتظام. راجع [أدلة الـ migration](https://vite.dev/guide/migration.html) عند الترقية إلى كل إصدار major. ويعمل فريق Vite بشكل وثيق مع المشاريع الرئيسية في المنظومة لضمان جودة الإصدارات الجديدة. فنختبر إصدارات Vite الجديدة قبل نشرها عبر [مشروع vite-ecosystem-ci](https://github.com/vitejs/vite-ecosystem-ci). ويستطيع معظم المشاريع التي تستخدم Vite أن تقدّم الدعم للإصدارات الجديدة أو تنتقل إليها بسرعة بمجرد صدورها.
 
-## Semantic Versioning Edge Cases {#semantic-versioning-edge-cases}
+## الحالات النادرة في الإصدارات الدلالية {#semantic-versioning-edge-cases}
 
-### TypeScript Definitions {#typescript-definitions}
+### تعريفات الأنواع في TypeScript {#typescript-definitions}
 
-We may ship incompatible changes to TypeScript definitions between minor versions. This is because:
+قد نُصدر تغييرات غير متوافقة في تعريفات الأنواع (type definitions) في TypeScript بين إصدارات minor، وذلك للأسباب الآتية:
 
-- Sometimes TypeScript itself ships incompatible changes between minor versions, and we may have to adjust types to support newer versions of TypeScript.
-- Occasionally we may need to adopt features that are only available in a newer version of TypeScript, raising the minimum required version of TypeScript.
-- If you are using TypeScript, you can use a semver range that locks the current minor and manually upgrade when a new minor version of Vite is released.
+- تُصدر TypeScript نفسها أحيانًا تغييرات غير متوافقة بين إصدارات minor، وقد نضطر إلى تعديل الأنواع لدعم إصداراتها الأحدث.
+- قد نحتاج أحيانًا إلى اعتماد ميزات لا تتوفر إلا في إصدار أحدث من TypeScript، فيرتفع الحد الأدنى المطلوب لإصدار TypeScript.
+- إذا كنت تستخدم TypeScript، فيمكنك استخدام نطاق semver يثبّت الإصدار minor الحالي، ثم ترقّي Vite يدويًا عند صدور إصدار minor جديد منه.
 
-### Node.js non-LTS versions {#node-js-non-lts-versions}
+### إصدارات Node.js غير LTS {#node-js-non-lts-versions}
 
-Non-LTS Node.js versions (odd-numbered) are not tested as part of Vite's CI, but they should still work before their [EOL](https://endoflife.date/nodejs).
+لا تُختبر إصدارات Node.js غير LTS (ذات الأرقام الفردية) ضمن الـ CI الخاص بـ Vite، لكن ينبغي أن تعمل مع ذلك قبل [نهاية دعمها (EOL)](https://endoflife.date/nodejs).
 
-## Pre Releases {#pre-releases}
+## إصدارات الـ pre-release {#pre-releases}
 
-Minor releases typically go through a non-fixed number of beta releases. Major releases will go through an alpha phase and a beta phase.
+تمر إصدارات minor عادةً بعدد غير ثابت من إصدارات beta. أما إصدارات major فتمر بمرحلة alpha ثم مرحلة beta.
 
-Pre-releases allow early adopters and maintainers from the Ecosystem to do integration and stability testing, and provide feedback. Do not use pre-releases in production. All pre-releases are considered unstable and may ship breaking changes in between. Always pin to exact versions when using pre-releases.
+تتيح إصدارات الـ pre-release للمتبنّين الأوائل وللقائمين على المشاريع في المنظومة إجراء اختبارات التكامل والاستقرار وتقديم ملاحظاتهم. لا تستخدم إصدارات الـ pre-release في الإنتاج. فجميعها غير مستقرة، وقد تتضمن تغييرات كاسرة (breaking change) فيما بينها. ثبّت دائمًا الإصدارات المحددة بدقة عند استخدام الـ pre-releases.
 
-## Deprecations {#deprecations}
+## الإهمال {#deprecations}
 
-We periodically deprecate features that have been superseded by better alternatives in Minor releases. Deprecated features will continue to work with a type or logged warning. They will be removed in the next major release after entering deprecated status. The [Migration Guide](https://vite.dev/guide/migration.html) for each major will list these removals and document an upgrade path for them.
+نُهمل بين حين وآخر، ضمن إصدارات minor، ميزات حلّت محلها بدائل أفضل. وتستمر الميزات المهملة في العمل مع تحذير في الأنواع أو في السجل. وتُزال في أول إصدار major بعد دخولها حالة الإهمال. ويسرد [دليل الـ migration](https://vite.dev/guide/migration.html) الخاص بكل إصدار major هذه الإزالات، ويوثّق مسار الترقية الخاص بها.
 
-## Experimental Features {#experimental-features}
+## الميزات التجريبية {#experimental-features}
 
-Some features are marked as experimental when released in a stable version of Vite. Experimental features allow us to gather real-world experience to influence their final design. The goal is to let users provide feedback by testing them in production. Experimental features themselves are considered unstable, and should only be used in a controlled manner. These features may change between Minors, so users must pin their Vite version when they rely on them. We will create [a GitHub discussion](https://github.com/vitejs/vite/discussions/categories/feedback?discussions_q=is%3Aopen+label%3Aexperimental+category%3AFeedback) for each experimental feature.
+تُوسَم بعض الميزات بأنها تجريبية (experimental) عند صدورها في إصدار مستقر من Vite. وتتيح لنا الميزات التجريبية جمع خبرة من الاستخدام الفعلي تؤثر في تصميمها النهائي. والهدف أن يقدّم المستخدمون ملاحظاتهم بتجربتها في الإنتاج. والميزات التجريبية نفسها غير مستقرة، ولا ينبغي استخدامها إلا بطريقة محكومة. وقد تتغير هذه الميزات بين إصدارات minor، لذا يجب على المستخدمين تثبيت إصدار Vite إذا اعتمدوا عليها. وسننشئ [نقاشًا على GitHub](https://github.com/vitejs/vite/discussions/categories/feedback?discussions_q=is%3Aopen+label%3Aexperimental+category%3AFeedback) لكل ميزة تجريبية.

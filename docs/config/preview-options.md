@@ -1,41 +1,41 @@
-# Preview Options {#preview-options}
+# خيارات المعاينة {#preview-options}
 
-Unless noted, the options in this section are only applied to preview.
+ما لم يُذكر خلاف ذلك، تُطبَّق الخيارات في هذا القسم على المعاينة فقط.
 
 ## preview.host {#preview-host}
 
-- **Type:** `string | boolean`
-- **Default:** [`server.host`](./server-options#server-host)
+- **النوع:** `string | boolean`
+- **الافتراضي:** [`server.host`](./server-options#server-host)
 
-Specify which IP addresses the server should listen on.
-Set this to `0.0.0.0` or `true` to listen on all addresses, including LAN and public addresses.
+حدّد عناوين IP التي يستمع إليها الخادم (server).
+اضبط القيمة على `0.0.0.0` أو `true` ليستمع على جميع العناوين، بما فيها عناوين الشبكة المحلية (LAN) والعناوين العامة.
 
-This can be set via the CLI using `--host 0.0.0.0` or `--host`.
+يمكن ضبط هذا الخيار من سطر الأوامر باستخدام `--host 0.0.0.0` أو `--host`.
 
-::: tip NOTE
+::: tip ملاحظة
 
-There are cases when other servers might respond instead of Vite.
-See [`server.host`](./server-options#server-host) for more details.
+في بعض الحالات قد تردّ خوادم أخرى بدلًا من Vite.
+لمزيد من التفاصيل، انظر [`server.host`](./server-options#server-host).
 
 :::
 
 ## preview.allowedHosts {#preview-allowedhosts}
 
-- **Type:** `string[] | true`
-- **Default:** [`server.allowedHosts`](./server-options#server-allowedhosts)
+- **النوع:** `string[] | true`
+- **الافتراضي:** [`server.allowedHosts`](./server-options#server-allowedhosts)
 
-The hostnames that Vite is allowed to respond to.
+أسماء المضيفين (hostnames) التي يُسمح لـ Vite بالردّ عليها.
 
-See [`server.allowedHosts`](./server-options#server-allowedhosts) for more details.
+لمزيد من التفاصيل، انظر [`server.allowedHosts`](./server-options#server-allowedhosts).
 
 ## preview.port {#preview-port}
 
-- **Type:** `number`
-- **Default:** `4173`
+- **النوع:** `number`
+- **الافتراضي:** `4173`
 
-Specify server port. Note if the port is already being used, Vite will automatically try the next available port so this may not be the actual port the server ends up listening on.
+حدّد منفذ الخادم (server). لاحظ أنه إذا كان المنفذ مستخدمًا بالفعل، فسيجرّب Vite المنفذ التالي المتاح تلقائيًا، ولذلك قد لا يكون هذا هو المنفذ الذي يستمع عليه الخادم فعليًا.
 
-**Example:**
+**مثال:**
 
 ```js
 export default defineConfig({
@@ -50,50 +50,50 @@ export default defineConfig({
 
 ## preview.strictPort {#preview-strictport}
 
-- **Type:** `boolean`
-- **Default:** [`server.strictPort`](./server-options#server-strictport)
+- **النوع:** `boolean`
+- **الافتراضي:** [`server.strictPort`](./server-options#server-strictport)
 
-Set to `true` to exit if port is already in use, instead of automatically trying the next available port.
+اضبط القيمة على `true` ليتوقف التشغيل إذا كان المنفذ مستخدمًا بالفعل، بدلًا من تجربة المنفذ التالي المتاح تلقائيًا.
 
 ## preview.https {#preview-https}
 
-- **Type:** `https.ServerOptions`
-- **Default:** [`server.https`](./server-options#server-https)
+- **النوع:** `https.ServerOptions`
+- **الافتراضي:** [`server.https`](./server-options#server-https)
 
-Enable TLS + HTTP/2.
+يفعّل TLS مع HTTP/2.
 
-See [`server.https`](./server-options#server-https) for more details.
+لمزيد من التفاصيل، انظر [`server.https`](./server-options#server-https).
 
 ## preview.open {#preview-open}
 
-- **Type:** `boolean | string`
-- **Default:** [`server.open`](./server-options#server-open)
+- **النوع:** `boolean | string`
+- **الافتراضي:** [`server.open`](./server-options#server-open)
 
-Automatically open the app in the browser on server start. When the value is a string, it will be used as the URL's pathname. If you want to open the server in a specific browser you like, you can set the env `process.env.BROWSER` (e.g. `firefox`). You can also set `process.env.BROWSER_ARGS` to pass additional arguments (e.g. `--incognito`).
+يفتح التطبيق في المتصفح تلقائيًا عند تشغيل الخادم (server). وإذا كانت القيمة سلسلة نصية (string) فتُستخدم مسارًا (pathname) للـ URL. وإذا أردت فتح الخادم في متصفح معيّن تفضّله، فيمكنك ضبط متغير البيئة (environment variable) `process.env.BROWSER` (مثل `firefox`). ويمكنك أيضًا ضبط `process.env.BROWSER_ARGS` لتمرير وسائط (argument) إضافية (مثل `--incognito`).
 
-`BROWSER` and `BROWSER_ARGS` are also special environment variables you can set in the `.env` file to configure it. See [the `open` package](https://github.com/sindresorhus/open#app) for more details.
+والمتغيران `BROWSER` و`BROWSER_ARGS` خاصان أيضًا، ويمكنك ضبطهما في ملف `.env` لإعداد هذا السلوك. لمزيد من التفاصيل، انظر [الـ package المسمّى `open`](https://github.com/sindresorhus/open#app).
 
 ## preview.proxy {#preview-proxy}
 
-- **Type:** `Record<string, string | ProxyOptions>`
-- **Default:** [`server.proxy`](./server-options#server-proxy)
+- **النوع:** `Record<string, string | ProxyOptions>`
+- **الافتراضي:** [`server.proxy`](./server-options#server-proxy)
 
-Configure custom proxy rules for the preview server. Expects an object of `{ key: options }` pairs. If the key starts with `^`, it will be interpreted as a `RegExp`. The `configure` option can be used to access the proxy instance.
+يضبط قواعد proxy مخصصة للـ preview server. ويتوقع كائنًا (object) من أزواج `{ key: options }`. وإذا بدأ المفتاح (key) بالرمز `^` فسيُفسَّر على أنه `RegExp`. ويمكن استخدام الخيار `configure` للوصول إلى نسخة (instance) الـ proxy.
 
-Uses [`http-proxy-3`](https://github.com/sagemathinc/http-proxy-3). Full options [here](https://github.com/sagemathinc/http-proxy-3#options).
+يستخدم [`http-proxy-3`](https://github.com/sagemathinc/http-proxy-3). وتجد الخيارات الكاملة [هنا](https://github.com/sagemathinc/http-proxy-3#options).
 
 ## preview.cors {#preview-cors}
 
-- **Type:** `boolean | CorsOptions`
-- **Default:** [`server.cors`](./server-options#server-cors)
+- **النوع:** `boolean | CorsOptions`
+- **الافتراضي:** [`server.cors`](./server-options#server-cors)
 
-Configure CORS for the preview server.
+يضبط CORS للـ preview server.
 
-See [`server.cors`](./server-options#server-cors) for more details.
+لمزيد من التفاصيل، انظر [`server.cors`](./server-options#server-cors).
 
 ## preview.headers {#preview-headers}
 
-- **Type:** `OutgoingHttpHeaders`
-- **Default:** [`server.headers`](./server-options#server-headers)
+- **النوع:** `OutgoingHttpHeaders`
+- **الافتراضي:** [`server.headers`](./server-options#server-headers)
 
-Specify server response headers.
+حدّد الـ headers الخاصة باستجابة (response) الخادم (server).

@@ -1,7 +1,7 @@
 ---
-title: Vite 6.0 is out!
+title: صدر Vite 6.0!
 author:
-  name: The Vite Team
+  name: فريق Vite
 date: 2024-11-26
 sidebar: false
 head:
@@ -10,7 +10,7 @@ head:
       content: website
   - - meta
     - property: og:title
-      content: Announcing Vite 6
+      content: الإعلان عن Vite 6
   - - meta
     - property: og:image
       content: https://vite.dev/og-image-announcing-vite6.webp
@@ -19,97 +19,97 @@ head:
       content: https://moamen-ui.github.io/vite-ar/blog/announcing-vite6
   - - meta
     - property: og:description
-      content: Vite 6 Release Announcement
+      content: إعلان إصدار Vite 6
   - - meta
     - name: twitter:card
       content: summary_large_image
 ---
 
-# Vite 6.0 is out! {#vite-6-0-is-out}
+# صدر Vite 6.0! {#vite-6-0-is-out}
 
-_November 26, 2024_
+_26 نوفمبر 2024_
 
-![Vite 6 Announcement Cover Image](/og-image-announcing-vite6.webp)
+![صورة غلاف الإعلان عن Vite 6](/og-image-announcing-vite6.webp)
 
-Today, we're taking another big step in Vite's story. The Vite [team](/team), [contributors](https://github.com/vitejs/vite/graphs/contributors), and ecosystem partners are excited to announce the release of Vite 6.
+نخطو اليوم خطوة كبيرة أخرى في قصة Vite. ويسعد [فريق](/team) Vite و[المساهمين](https://github.com/vitejs/vite/graphs/contributors) وشركاء المنظومة أن يعلنوا عن صدور Vite 6.
 
-It has been an eventful year. Vite adoption keeps growing, with npm downloads per week jumping from 7.5 million to 17 million since the release of Vite 5 a year ago. [Vitest](https://vitest.dev) is not only being favored more by users but is also starting to form an ecosystem of its own. For example, [Storybook](https://storybook.js.org) has new testing capabilities powered by Vitest.
+لقد كان عامًا حافلًا. فما زال انتشار Vite يتسع، إذ قفزت التنزيلات الأسبوعية على npm من 7.5 مليون إلى 17 مليونًا منذ صدور Vite 5 قبل عام. ولا يحظى [Vitest](https://vitest.dev) بتفضيل متزايد من المستخدمين فحسب، بل بدأ يكوّن منظومة خاصة به أيضًا. فمثلًا، صارت لدى [Storybook](https://storybook.js.org) إمكانات اختبار جديدة تعمل بـ Vitest.
 
-New frameworks have also joined the Vite ecosystem, including [TanStack Start](https://tanstack.com/start), [One](https://onestack.dev/), [Ember](https://emberjs.com/), and others. Web frameworks are innovating at an increasingly faster pace. You can check out the improvements folks have been doing at [Astro](https://astro.build/), [Nuxt](https://nuxt.com/), [SvelteKit](https://kit.svelte.dev/), [Solid Start](https://www.solidjs.com/blog/introducing-solidstart), [Qwik City](https://qwik.builder.io/qwikcity/overview/), [RedwoodJS](https://redwoodjs.com/), [React Router](https://reactrouter.com/), and the list goes on.
+وانضمت أطر عمل (framework) جديدة إلى منظومة Vite، منها [TanStack Start](https://tanstack.com/start) و[One](https://onestack.dev/) و[Ember](https://emberjs.com/) وغيرها. وتتسارع وتيرة الابتكار في أطر عمل الويب. ويمكنك الاطلاع على التحسينات التي يعمل عليها القائمون على [Astro](https://astro.build/) و[Nuxt](https://nuxt.com/) و[SvelteKit](https://kit.svelte.dev/) و[Solid Start](https://www.solidjs.com/blog/introducing-solidstart) و[Qwik City](https://qwik.builder.io/qwikcity/overview/) و[RedwoodJS](https://redwoodjs.com/) و[React Router](https://reactrouter.com/)، والقائمة تطول.
 
-Vite is used by OpenAI, Google, Apple, Microsoft, NASA, Shopify, Cloudflare, GitLab, Reddit, Linear, among many others. Two months ago, we started a list of [companies using Vite](https://github.com/vitejs/companies-using-vite). We're happy to see many developers sending us a PR to add their companies to the list. It's hard to believe how much the ecosystem we built together has grown since Vite gave its first steps.
+ويستخدم Vite كلٌّ من OpenAI وGoogle وApple وMicrosoft وNASA وShopify وCloudflare وGitLab وReddit وLinear، وغيرها كثير. وقبل شهرين بدأنا قائمة بـ[الشركات التي تستخدم Vite](https://github.com/vitejs/companies-using-vite). ويسعدنا أن نرى كثيرًا من المطورين يرسلون إلينا PRs لإضافة شركاتهم إلى القائمة. ومن الصعب تصديق كم نمت المنظومة التي بنيناها معًا منذ خطا Vite خطواته الأولى.
 
-![Vite weekly npm downloads](../images/vite6-npm-weekly-downloads.webp)
+![التنزيلات الأسبوعية لـ Vite على npm](../images/vite6-npm-weekly-downloads.webp)
 
-## Speeding up the Vite ecosystem {#speeding-up-the-vite-ecosystem}
+## تسريع منظومة Vite {#speeding-up-the-vite-ecosystem}
 
-Last month, the community gathered for the third edition of [ViteConf](https://viteconf.org/24/replay), hosted once more by [StackBlitz](https://stackblitz.com). It was the biggest Vite conference, with a broad representation of builders from the ecosystem. Among other announcements, Evan You announced [VoidZero](https://voidzero.dev/posts/announcing-voidzero-inc), a company dedicated to building an open-source, high-performance, and unified development toolchain for the JavaScript ecosystem. VoidZero is behind [Rolldown](https://rolldown.rs) and [Oxc](https://oxc.rs), and their team is making significant strides, getting them rapidly ready for being adopted by Vite. Watch Evan's keynote to learn more about the next steps for Vite's rust-powered future.
+في الشهر الماضي اجتمع المجتمع في النسخة الثالثة من [ViteConf](https://viteconf.org/24/replay)، التي استضافتها [StackBlitz](https://stackblitz.com) مرة أخرى. وكانت أكبر مؤتمرات Vite، بحضور واسع من البنّائين في المنظومة. ومن بين الإعلانات، أعلن Evan You عن [VoidZero](https://voidzero.dev/posts/announcing-voidzero-inc)، وهي شركة تتفرغ لبناء toolchain تطوير مفتوح المصدر وعالي الأداء وموحّد لمنظومة JavaScript. وتقف VoidZero وراء [Rolldown](https://rolldown.rs) و[Oxc](https://oxc.rs)، ويحقق فريقها تقدمًا كبيرًا يجعلهما جاهزين بسرعة ليعتمد Vite عليهما. شاهد كلمة Evan الرئيسية لتعرف المزيد عن الخطوات القادمة نحو مستقبل Vite القائم على Rust.
 
 <YouTubeVideo videoId="EKvvptbTx6k?si=EZ-rFJn4pDW3tUvp" />
 
-[Stackblitz](https://stackblitz.com) unveiled [bolt.new](https://bolt.new), a Remix app that combines Claude and WebContainers and lets you prompt, edit, run, and deploy full-stack apps. Nate Weiner announced [One](https://onestack.dev/), a new Vite-powered React framework for web and native. Storybook showcased their latest Vitest-powered [testing features](https://youtu.be/8t5wxrFpCQY?si=PYZoWKf-45goQYDt). And so much more. We encourage you to watch [all 43 talks](https://www.youtube.com/playlist?list=PLqGQbXn_GDmnObDzgjUF4Krsfl6OUKxtp). The speakers made a significant effort to share with us what each project has been up to.
+وكشفت [Stackblitz](https://stackblitz.com) عن [bolt.new](https://bolt.new)، وهو تطبيق Remix يجمع بين Claude وWebContainers ويتيح لك أن تكتب الأوامر النصية وتحرّر وتشغّل وتنشر تطبيقات full-stack. وأعلن Nate Weiner عن [One](https://onestack.dev/)، وهو إطار عمل (framework) جديد لـ React يعمل بـ Vite للويب والتطبيقات الأصلية. وعرضت Storybook أحدث [ميزات الاختبار](https://youtu.be/8t5wxrFpCQY?si=PYZoWKf-45goQYDt) لديها المعتمدة على Vitest. وغير ذلك كثير. وننصحك بمشاهدة [الكلمات الثلاث والأربعين كلها](https://www.youtube.com/playlist?list=PLqGQbXn_GDmnObDzgjUF4Krsfl6OUKxtp). فقد بذل المتحدثون جهدًا كبيرًا ليطلعونا على ما يعمل عليه كل مشروع.
 
-Vite also got a refreshed landing page and a clean domain. You should update your URLs to point to the new [vite.dev](https://vite.dev) domain moving forward. The new design and implementation was done by VoidZero, by the same folks that made their website. Shoutout to [Vicente Rodriguez](https://bento.me/rmoon) and [Simon Le Marchant](https://marchantweb.com/).
+وحصل Vite كذلك على صفحة رئيسية جديدة ونطاق نظيف. وينبغي أن تحدّث الـ URLs لديك لتشير إلى النطاق الجديد [vite.dev](https://vite.dev) من الآن فصاعدًا. وقد أنجزت VoidZero التصميم والتنفيذ الجديدين، على يد الفريق نفسه الذي صنع موقعها. ونوجّه تحية إلى [Vicente Rodriguez](https://bento.me/rmoon) و[Simon Le Marchant](https://marchantweb.com/).
 
-## The next Vite major is here {#the-next-vite-major-is-here}
+## وصل الإصدار major التالي من Vite {#the-next-vite-major-is-here}
 
-Vite 6 is the most significant major release since Vite 2. We're eager to partner with the ecosystem to keep expanding our shared commons through new APIs and, as usual, a more polished base upon which to build.
+يُعدّ Vite 6 أهم إصدار major منذ Vite 2. ونتطلع إلى الشراكة مع المنظومة لمواصلة توسيع ما نتشاركه عبر APIs جديدة، ومن خلال أساس أكثر إتقانًا نبني عليه كالمعتاد.
 
-Quick links:
+روابط سريعة:
 
-- [Docs](/)
-- Translations: [简体中文](https://cn.vite.dev/), [日本語](https://ja.vite.dev/), [Español](https://es.vite.dev/), [Português](https://pt.vite.dev/), [한국어](https://ko.vite.dev/), [Deutsch](https://de.vite.dev/)
-- [Migration Guide](/guide/migration)
-- [GitHub Changelog](https://github.com/vitejs/vite/blob/main/packages/vite/CHANGELOG.md#600-2024-11-26)
+- [التوثيق](/)
+- الترجمات: [简体中文](https://cn.vite.dev/)، [日本語](https://ja.vite.dev/)، [Español](https://es.vite.dev/)، [Português](https://pt.vite.dev/)، [한국어](https://ko.vite.dev/)، [Deutsch](https://de.vite.dev/)
+- [دليل الـ migration](/guide/migration)
+- [سجل التغييرات على GitHub](https://github.com/vitejs/vite/blob/main/packages/vite/CHANGELOG.md#600-2024-11-26)
 
-If you're new to Vite, we suggest reading the [Getting Started](/guide/) and [Features](/guide/features) guides first.
+إذا كنت جديدًا على Vite، فننصحك بقراءة دليلي [البدء](/guide/) و[الميزات](/guide/features) أولًا.
 
-We want to thank the more than [1K contributors to Vite Core](https://github.com/vitejs/vite/graphs/contributors) and the maintainers and contributors of Vite plugins, integrations, tools, and translations that have helped us craft this new major. We invite you to get involved and help us improve Vite for the whole ecosystem. Learn more at our [Contributing Guide](https://github.com/vitejs/vite/blob/main/CONTRIBUTING.md).
+نشكر أكثر من [ألف مساهم في Vite Core](https://github.com/vitejs/vite/graphs/contributors)، والقائمين على الـ plugins والتكاملات والأدوات والترجمات في منظومة Vite وكل من ساهم فيها، فقد ساعدونا في صياغة هذا الإصدار major الجديد. وندعوك إلى المشاركة ومساعدتنا في تحسين Vite للمنظومة كلها. وللمزيد، اطّلع على [دليل المساهمة](https://github.com/vitejs/vite/blob/main/CONTRIBUTING.md).
 
-To get started, we suggest helping [triage issues](https://github.com/vitejs/vite/issues), [review PRs](https://github.com/vitejs/vite/pulls), send failing tests PRs based on open issues, and support others in [Discussions](https://github.com/vitejs/vite/discussions) and Vite Land's [help forum](https://discord.com/channels/804011606160703521/1019670660856942652). If you'd like to talk to us, join our [Discord community](https://chat.vite.dev) and say hi on the [#contributing channel](https://discord.com/channels/804011606160703521/804439875226173480).
+وللبدء، نقترح أن تساعد في [فرز الـ issues](https://github.com/vitejs/vite/issues)، و[مراجعة الـ PRs](https://github.com/vitejs/vite/pulls)، وإرسال PRs لاختبارات فاشلة بناءً على الـ issues المفتوحة، ودعم الآخرين في [Discussions](https://github.com/vitejs/vite/discussions) وفي [منتدى المساعدة](https://discord.com/channels/804011606160703521/1019670660856942652) على Vite Land. وإن أردت التحدث إلينا، فانضم إلى [مجتمعنا على Discord](https://chat.vite.dev) وألقِ التحية في [قناة #contributing](https://discord.com/channels/804011606160703521/804439875226173480).
 
-For the latest news about the Vite ecosystem and Vite core, follow us on [Bluesky](https://bsky.app/profile/vite.dev), [X](https://twitter.com/vite_js), or [Mastodon](https://webtoo.ls/@vite).
+ولمتابعة آخر أخبار منظومة Vite ونواته، تابعنا على [Bluesky](https://bsky.app/profile/vite.dev) أو [X](https://twitter.com/vite_js) أو [Mastodon](https://webtoo.ls/@vite).
 
-## Getting started with Vite 6 {#getting-started-with-vite-6}
+## البدء مع Vite 6 {#getting-started-with-vite-6}
 
-You can use `pnpm create vite` to quickly scaffold a Vite app with your preferred framework or play online with Vite 6 using [vite.new](https://vite.new). You can also run `pnpm create vite-extra` to get access to templates from other frameworks and runtimes (Solid, Deno, SSR, and library starters). `create vite-extra` templates are also available when you run `create vite` under the `Others` option.
+يمكنك استخدام `pnpm create vite` لإنشاء هيكل تطبيق Vite سريعًا مع إطار العمل (framework) الذي تفضّله، أو تجربة Vite 6 على الإنترنت عبر [vite.new](https://vite.new). ويمكنك أيضًا تشغيل `pnpm create vite-extra` للوصول إلى قوالب (template) من أطر عمل وبيئات تشغيل (runtime) أخرى (Solid وDeno وSSR وقوالب البدء للمكتبات). كما تتوفر قوالب `create vite-extra` عند تشغيل `create vite` ضمن الخيار `Others`.
 
-The Vite starter templates are intended to be used as a playground to test Vite with different frameworks. When building your next project, you should reach out to the starter recommended by each framework. `create vite` also provides a shortcut to setup proper starters by some frameworks, like `create-vue`, `Nuxt 3`, `SvelteKit`, `Remix`, `Analog`, and `Angular`.
+وقوالب البدء في Vite مخصصة لتكون playground لتجربة Vite مع أطر عمل مختلفة. أما عند بناء مشروعك القادم، فينبغي أن تعتمد على قالب البدء الذي يوصي به كل إطار عمل. ويوفّر `create vite` أيضًا اختصارًا لإعداد قوالب البدء الصحيحة لدى بعض أطر العمل، مثل `create-vue` و`Nuxt 3` و`SvelteKit` و`Remix` و`Analog` و`Angular`.
 
-## Node.js Support {#node-js-support}
+## دعم Node.js {#node-js-support}
 
-Vite 6 supports Node.js 18, 20, and 22+, similar to Vite 5. Node.js 21 support has been dropped. Vite drops Node.js support for older versions after their [EOL](https://endoflife.date/nodejs). The Node.js 18 EOL is at the end of April 2025, after which we may release a new major to bump the required Node.js version.
+يدعم Vite 6 الإصدارات 18 و20 و22 فما فوق من Node.js، على غرار Vite 5. وقد أُسقط دعم Node.js 21. ويُسقط Vite دعم الإصدارات الأقدم من Node.js بعد وصولها إلى [نهاية عمرها (EOL)](https://endoflife.date/nodejs). وتنتهي صلاحية Node.js 18 في نهاية أبريل 2025، وبعدها قد نصدر إصدارًا major جديدًا لرفع الحد الأدنى المطلوب من Node.js.
 
-## Experimental Environment API {#experimental-environment-api}
+## الـ Environment API التجريبي {#experimental-environment-api}
 
-Vite is getting more flexible with the new Environment API. These new APIs will allow framework authors to offer a dev experience closer to production and for the Ecosystem to share new building blocks. Nothing changes if you're building a SPA; when you use Vite with a single client environment, everything works as before. And even for custom SSR apps, Vite 6 is backward compatible. The primary target audience for Environment API is framework authors.
+يزداد Vite مرونة مع الـ Environment API الجديد. وستتيح هذه الـ APIs الجديدة لمؤلفي أطر العمل (framework) أن يقدموا تجربة تطوير أقرب إلى الإنتاج، وللمنظومة أن تتشارك لبنات بناء جديدة. ولا يتغير شيء إن كنت تبني SPA؛ فعند استخدام Vite مع بيئة (environment) واحدة للعميل (client) تعمل الأمور كما كانت. وحتى تطبيقات الـ SSR المخصصة يظل Vite 6 متوافقًا معها من الإصدارات السابقة. والجمهور المستهدف الرئيسي للـ Environment API هم مؤلفو أطر العمل.
 
-For end users who are curious, [Sapphi](https://github.com/sapphi-red) wrote a great [Introduction to Environment API](https://green.sapphi.red/blog/increasing-vites-potential-with-the-environment-api) guide. It is a great place to start and understand why we're trying to make Vite even more flexible.
+وللمستخدمين النهائيين الفضوليين، كتب [Sapphi](https://github.com/sapphi-red) دليلًا ممتازًا هو [مقدمة إلى الـ Environment API](https://green.sapphi.red/blog/increasing-vites-potential-with-the-environment-api). وهو نقطة بداية رائعة لفهم سبب سعينا إلى جعل Vite أكثر مرونة.
 
-If you are a framework author or Vite plugin maintainer and would like to leverage the new APIs, you can learn more at the [Environment API Guides](https://main.vite.dev/guide/api-environment).
+وإذا كنت مؤلف إطار عمل أو قائمًا على أحد الـ plugins في Vite وتريد الاستفادة من الـ APIs الجديدة، فيمكنك معرفة المزيد في [أدلة الـ Environment API](https://main.vite.dev/guide/api-environment).
 
-We want to thank everyone involved in defining and implementing the new APIs. The story begins with Vite 2 adopting the unbundled SSR dev scheme pioneered by [Rich Harris](https://github.com/Rich-Harris) and the [SvelteKit](https://svelte.dev/docs/kit) team. Vite's SSR transform then unlocked [Anthony Fu](https://github.com/antfu/) and [Pooya Parsa](https://github.com/pi0) to create vite-node and improve [Nuxt's Dev SSR story](https://antfu.me/posts/dev-ssr-on-nuxt). Anthony went to use vite-node to power [Vitest](https://vitest.dev), and [Vladimir Sheremet](https://github.com/sheremet-va) kept improving it as part of his work maintaining Vitest. At the beginning of 2023, Vladimir started working to upstream vite-node to Vite Core, and we released it as Runtime API in Vite 5.1 a year later. Feedback from ecosystem partners (special shout-out to the Cloudflare team) pushed us to do a more ambitious rework of Vite's environments. You can learn more about the story at [Patak's ViteConf 24 talk](https://www.youtube.com/watch?v=WImor3HDyqU?si=EZ-rFJn4pDW3tUvp).
+ونشكر كل من شارك في تحديد الـ APIs الجديدة وتنفيذها. تبدأ القصة مع Vite 2 الذي تبنّى نموذج تطوير الـ SSR دون bundling الذي ابتكره [Rich Harris](https://github.com/Rich-Harris) وفريق [SvelteKit](https://svelte.dev/docs/kit). ثم فتح تحويل الـ SSR في Vite الباب أمام [Anthony Fu](https://github.com/antfu/) و[Pooya Parsa](https://github.com/pi0) لإنشاء vite-node وتحسين [تجربة الـ SSR أثناء التطوير في Nuxt](https://antfu.me/posts/dev-ssr-on-nuxt). واستخدم Anthony الأداة vite-node لتشغيل [Vitest](https://vitest.dev)، وواصل [Vladimir Sheremet](https://github.com/sheremet-va) تحسينها ضمن عمله على صيانة Vitest. وفي بداية 2023 بدأ Vladimir العمل على نقل vite-node إلى Vite Core، وأصدرناها بعد عام باسم Runtime API في Vite 5.1. ودفعتنا ملاحظات شركاء المنظومة (وتحية خاصة لفريق Cloudflare) إلى إعادة بناء بيئات Vite بصورة أكثر طموحًا. ويمكنك معرفة المزيد عن القصة في [كلمة Patak في ViteConf 24](https://www.youtube.com/watch?v=WImor3HDyqU?si=EZ-rFJn4pDW3tUvp).
 
-Everyone on the Vite team participated in defining the new API, which was co-designed with feedback from many projects in the Ecosystem. Thanks to everyone involved! We encourage you to get involved if you're building a framework, plugin, or tool on top of Vite. The new APIs are experimental. We will work with the Ecosystem to review how the new APIs will be used and stabilize them for the next major. If you'd like to ask questions or give feedback, there is an [open GitHub discussion here](https://github.com/vitejs/vite/discussions/16358).
+وشارك كل أعضاء فريق Vite في تحديد الـ API الجديد، وصُمّم بالتعاون مع ملاحظات من مشاريع كثيرة في المنظومة. شكرًا لكل من شارك! وندعوك إلى المشاركة إن كنت تبني إطار عمل أو plugin أو أداة فوق Vite. فالـ APIs الجديدة تجريبية. وسنعمل مع المنظومة لمراجعة كيفية استخدام هذه الـ APIs ثم نثبّتها في الإصدار major القادم. وإن أردت طرح أسئلة أو تقديم ملاحظات، فهناك [نقاش مفتوح على GitHub هنا](https://github.com/vitejs/vite/discussions/16358).
 
-## Main Changes {#main-changes}
+## أهم التغييرات {#main-changes}
 
-- [Default value for `resolve.conditions`](https://v6.vite.dev/guide/migration#default-value-for-resolve-conditions)
+- [القيمة الافتراضية للخيار `resolve.conditions`](https://v6.vite.dev/guide/migration#default-value-for-resolve-conditions)
 - [JSON stringify](https://v6.vite.dev/guide/migration#json-stringify)
-- [Extended support of asset references in HTML elements](https://v6.vite.dev/guide/migration#extended-support-of-asset-references-in-html-elements)
+- [دعم أوسع للإشارات إلى الـ assets في عناصر HTML](https://v6.vite.dev/guide/migration#extended-support-of-asset-references-in-html-elements)
 - [postcss-load-config](https://v6.vite.dev/guide/migration#postcss-load-config)
-- [Sass now uses modern API by default](https://v6.vite.dev/guide/migration#sass-now-uses-modern-api-by-default)
-- [Customize CSS output file name in library mode](https://v6.vite.dev/guide/migration#customize-css-output-file-name-in-library-mode)
-- [And more changes that should only affect a few users](https://v6.vite.dev/guide/migration#advanced)
+- [يستخدم Sass الآن الـ API الحديث افتراضيًا](https://v6.vite.dev/guide/migration#sass-now-uses-modern-api-by-default)
+- [تخصيص اسم ملف ناتج CSS في library mode](https://v6.vite.dev/guide/migration#customize-css-output-file-name-in-library-mode)
+- [وتغييرات أخرى لا يُتوقع أن تؤثر إلا في قلة من المستخدمين](https://v6.vite.dev/guide/migration#advanced)
 
-There is also a new [Breaking Changes](/changes/) page that lists all planned, considering, and past changes in Vite.
+وهناك أيضًا صفحة جديدة هي [التغييرات الكاسرة](/changes/) تسرد كل التغييرات المخطط لها والمدروسة والسابقة في Vite.
 
-## Migrating to Vite 6 {#migrating-to-vite-6}
+## الـ migration إلى Vite 6 {#migrating-to-vite-6}
 
-For most projects, the update to Vite 6 should be straightforward, but we advise reviewing the [detailed Migration Guide](/guide/migration) before upgrading.
+في معظم المشاريع ينبغي أن يكون الترقّي إلى Vite 6 مباشرًا، لكننا ننصح بمراجعة [دليل الـ migration المفصّل](/guide/migration) قبل الترقّي.
 
-The complete list of changes is at the [Vite 6 Changelog](https://github.com/vitejs/vite/blob/main/packages/vite/CHANGELOG.md#500-2024-11-26).
+القائمة الكاملة للتغييرات موجودة في [سجل تغييرات Vite 6](https://github.com/vitejs/vite/blob/main/packages/vite/CHANGELOG.md#500-2024-11-26).
 
-## Acknowledgments {#acknowledgments}
+## شكر وتقدير {#acknowledgments}
 
-Vite 6 results from long work hours by our community of contributors, downstream maintainers, plugin authors, and the [Vite Team](/team). We appreciate the individuals and companies sponsoring Vite development. Vite is brought to you by [VoidZero](https://voidzero.dev), in partnership with [StackBlitz](https://stackblitz.com/), [Nuxt Labs](https://nuxtlabs.com/), and [Astro](https://astro.build). A shout-out to sponsors on [Vite's GitHub Sponsors](https://github.com/sponsors/vitejs) and [Vite's Open Collective](https://opencollective.com/vite).
+جاء Vite 6 ثمرة ساعات عمل طويلة من مجتمع المساهمين، والقائمين على المشاريع التي تعتمد على Vite، ومؤلفي الـ plugins، و[فريق Vite](/team). ونقدّر الأفراد والشركات الذين يرعون تطوير Vite. ويأتيكم Vite من [VoidZero](https://voidzero.dev) بالشراكة مع [StackBlitz](https://stackblitz.com/) و[Nuxt Labs](https://nuxtlabs.com/) و[Astro](https://astro.build). وتحية للرعاة على [GitHub Sponsors الخاص بـ Vite](https://github.com/sponsors/vitejs) و[Open Collective الخاص بـ Vite](https://opencollective.com/vite).

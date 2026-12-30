@@ -1,24 +1,24 @@
-# `this.environment` in Hooks {#this-environment-in-hooks}
+# استخدام `this.environment` في الـ hooks {#this-environment-in-hooks}
 
-::: tip Feedback
-Give us feedback at [Environment API feedback discussion](https://github.com/vitejs/vite/discussions/16358)
+::: tip ملاحظاتكم
+شاركنا ملاحظاتك في [نقاش ملاحظات الـ Environment API](https://github.com/vitejs/vite/discussions/16358)
 :::
 
-Before Vite 6, only two environments were available: `client` and `ssr`. A single `options.ssr` plugin hook argument in `resolveId`, `load` and `transform` allowed plugin authors to differentiate between these two environments when processing modules in plugin hooks. In Vite 6, a Vite application can define any number of named environments as needed. We're introducing `this.environment` in the plugin context to interact with the environment of the current module in hooks.
+قبل Vite 6 كانت هناك بيئتان (environment) فقط: `client` و`ssr`. وكان وسيط (argument) واحد هو `options.ssr` في الـ hooks المسمّاة `resolveId` و`load` و`transform` يتيح لمطوري الـ plugins التمييز بين هاتين البيئتين عند معالجة الـ modules داخل الـ plugin hooks. أما في Vite 6 فيمكن لتطبيق Vite أن يعرّف أي عدد من البيئات المسمّاة بحسب الحاجة. ولذلك نقدّم `this.environment` في سياق الـ plugin للتعامل مع بيئة الـ module الحالي داخل الـ hooks.
 
-Affected scope: `Vite Plugin Authors`
+**نطاق التأثير:** `Vite Plugin Authors`
 
-::: warning Future Deprecation
-`this.environment` was introduced in `v6.0`. The deprecation of `options.ssr` is planned for a future major. At that point we'll start recommending migrating your plugins to use the new API. To identify your usage, set `future.removePluginHookSsrArgument` to `"warn"` in your vite config.
+::: warning إهمال مستقبلي
+أُضيف `this.environment` في `v6.0`. ويُخطَّط لإهمال `options.ssr` في إصدار major قادم، وعندها سنبدأ بالتوصية بنقل الـ plugins إلى الـ API الجديد. لمعرفة مواضع استخدامك له، اضبط `future.removePluginHookSsrArgument` على `"warn"` في إعدادات Vite.
 :::
 
-## Motivation {#motivation}
+## الدافع {#motivation}
 
-`this.environment` not only allow the plugin hook implementation to know the current environment name, it also gives access to the environment config options, module graph information, and transform pipeline (`environment.config`, `environment.moduleGraph`, `environment.transformRequest()`). Having the environment instance available in the context allows plugin authors to avoid the dependency of the whole dev server (typically cached at startup through the `configureServer` hook).
+لا يتيح `this.environment` لتنفيذ الـ plugin hook معرفة اسم البيئة (environment) الحالية فحسب، بل يمنحه أيضًا الوصول إلى خيارات إعدادات البيئة ومعلومات الـ module graph وخط تحويل الشيفرة (`environment.config` و`environment.moduleGraph` و`environment.transformRequest()`). ووجود نسخة (instance) البيئة في السياق يغني مطوري الـ plugins عن الاعتماد على الـ dev server كاملًا، وهو ما يُحفظ عادةً في الـ cache عند بدء التشغيل عبر الـ hook المسمّى `configureServer`.
 
-## Migration Guide {#migration-guide}
+## دليل الـ migration {#migration-guide}
 
-For the existing plugin to do a quick migration, replace the `options.ssr` argument with `this.environment.config.consumer === 'server'` in the `resolveId`, `load` and `transform` hooks:
+لنقل plugin قائم بسرعة، استبدل الوسيط (argument) `options.ssr` بالتعبير `this.environment.config.consumer === 'server'` في الـ hooks المسمّاة `resolveId` و`load` و`transform`:
 
 ```ts
 import { Plugin } from 'vite'
@@ -40,4 +40,4 @@ export function myPlugin(): Plugin {
 }
 ```
 
-For a more robust long term implementation, the plugin hook should handle for [multiple environments](/guide/api-environment-plugins.html#accessing-the-current-environment-in-hooks) using fine-grained environment options instead of relying on the environment name.
+ولتنفيذ أكثر متانة على المدى البعيد، ينبغي أن يتعامل الـ plugin hook مع [بيئات (environment) متعددة](/guide/api-environment-plugins.html#accessing-the-current-environment-in-hooks) باستخدام خيارات دقيقة خاصة بكل بيئة بدلًا من الاعتماد على اسمها.

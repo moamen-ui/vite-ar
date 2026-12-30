@@ -1,95 +1,95 @@
-# Server Options {#server-options}
+# خيارات الخادم {#server-options}
 
-Unless noted, the options in this section are only applied to dev.
+ما لم يُذكر خلاف ذلك، تُطبَّق الخيارات في هذا القسم على التطوير فقط.
 
 ## server.host {#server-host}
 
-- **Type:** `string | boolean`
-- **Default:** `'localhost'`
+- **النوع:** `string | boolean`
+- **الافتراضي:** `'localhost'`
 
-Specify which IP addresses the server should listen on.
-Set this to `0.0.0.0` or `true` to listen on all addresses, including LAN and public addresses.
+حدّد عناوين IP التي يستمع إليها الخادم (server).
+اضبط القيمة على `0.0.0.0` أو `true` ليستمع على جميع العناوين، بما فيها عناوين الشبكة المحلية (LAN) والعناوين العامة.
 
-This can be set via the CLI using `--host 0.0.0.0` or `--host`.
+يمكن ضبط هذا الخيار من سطر الأوامر باستخدام `--host 0.0.0.0` أو `--host`.
 
-::: tip NOTE
+::: tip ملاحظة
 
-There are cases when other servers might respond instead of Vite.
+في بعض الحالات قد تردّ خوادم أخرى بدلًا من Vite.
 
-The first case is when `localhost` is used. Node.js's [`dns.setDefaultResultOrder`](https://nodejs.org/docs/latest-v24.x/api/dns.html#dnssetdefaultresultorderorder) changes how DNS-resolved addresses are ordered, and browsers may use a different resolved address than the one Vite is listening to. Vite prints the resolved address when it differs.
+الحالة الأولى عند استخدام `localhost`. فالدالة [`dns.setDefaultResultOrder`](https://nodejs.org/docs/latest-v24.x/api/dns.html#dnssetdefaultresultorderorder) في Node.js تغيّر ترتيب العناوين التي يحلّها DNS، وقد يستخدم المتصفح عنوانًا محلولًا مختلفًا عن العنوان الذي يستمع عليه Vite. ويطبع Vite العنوان المحلول عندما يختلف عنه.
 
-The second case is when wildcard hosts (e.g. `0.0.0.0`) are used. This is because servers listening on non-wildcard hosts take priority over those listening on wildcard hosts.
+أما الحالة الثانية فعند استخدام مضيفين شاملين (wildcard)، مثل `0.0.0.0`. والسبب أن الخوادم التي تستمع على مضيفين غير شاملين لها الأولوية على الخوادم التي تستمع على مضيفين شاملين.
 
 :::
 
-::: tip Accessing the server on WSL2 from your LAN
+::: tip الوصول إلى الخادم على WSL2 من الشبكة المحلية
 
-When running Vite on WSL2, it is not sufficient to set `host: true` to access the server from your LAN.
-See [the WSL document](https://learn.microsoft.com/en-us/windows/wsl/networking#accessing-a-wsl-2-distribution-from-your-local-area-network-lan) for more details.
+عند تشغيل Vite على WSL2، لا يكفي ضبط `host: true` للوصول إلى الخادم من الشبكة المحلية (LAN).
+لمزيد من التفاصيل، انظر [توثيق WSL](https://learn.microsoft.com/en-us/windows/wsl/networking#accessing-a-wsl-2-distribution-from-your-local-area-network-lan).
 
 :::
 
 ## server.allowedHosts {#server-allowedhosts}
 
-- **Type:** `string[] | true`
-- **Default:** `[]`
+- **النوع:** `string[] | true`
+- **الافتراضي:** `[]`
 
-The hostnames that Vite is allowed to respond to.
-`localhost` and domains under `.localhost` and all IP addresses are allowed by default.
-When using HTTPS, this check is skipped.
+أسماء المضيفين (hostnames) التي يُسمح لـ Vite بالردّ عليها.
+يُسمح افتراضيًا بـ `localhost` والنطاقات (domains) الواقعة تحت `.localhost` وجميع عناوين IP.
+وعند استخدام HTTPS يُتخطى هذا الفحص.
 
-If a string starts with `.`, it will allow that hostname without the `.` and all subdomains under the hostname. For example, `.example.com` will allow `example.com`, `foo.example.com`, and `foo.bar.example.com`. If set to `true`, the server is allowed to respond to requests for any hosts.
+وإذا بدأت السلسلة النصية (string) بنقطة `.`، فسيُسمح باسم المضيف بدونها وبجميع النطاقات الفرعية تحته. فمثلًا يسمح `.example.com` بـ `example.com` و`foo.example.com` و`foo.bar.example.com`. وإذا ضُبطت القيمة على `true`، فيُسمح للخادم (server) بالردّ على الطلبات (request) الموجّهة إلى أي مضيف.
 
-::: details What hosts are safe to be added?
+::: details ما المضيفون الآمن إضافتهم؟
 
-Hosts that you have control over which IP addresses they resolve to are safe to add to the list of allowed hosts.
+المضيفون الذين تتحكم في عناوين IP التي تُحلّ إليها أسماؤهم يمكن إضافتهم بأمان إلى قائمة المضيفين المسموح بهم.
 
-For example, if you own a domain `vite.dev`, you can add `vite.dev` and `.vite.dev` to the list. If you don't own that domain and you cannot trust the owner of that domain, you should not add it.
+فمثلًا إذا كنت تملك النطاق `vite.dev`، فيمكنك إضافة `vite.dev` و`.vite.dev` إلى القائمة. أما إذا كنت لا تملك ذلك النطاق ولا يمكنك الوثوق بمالكه، فلا ينبغي أن تضيفه.
 
-Especially, you should never add Top-Level Domains like `.com` to the list. This is because anyone can purchase a domain like `example.com` and control the IP address it resolves to.
+وعلى وجه الخصوص، لا تضف أبدًا نطاقات المستوى الأعلى (Top-Level Domains) مثل `.com` إلى القائمة، لأن أي شخص يستطيع شراء نطاق مثل `example.com` والتحكم في عنوان IP الذي يُحلّ إليه.
 
 :::
 
 ::: danger
 
-Setting `server.allowedHosts` to `true` allows any website to send requests to your dev server through DNS rebinding attacks, allowing them to download your source code and content. We recommend always using an explicit list of allowed hosts. See [GHSA-vg6x-rcgg-rjx6](https://github.com/vitejs/vite/security/advisories/GHSA-vg6x-rcgg-rjx6) for more details.
+ضبط `server.allowedHosts` على `true` يتيح لأي موقع إرسال طلبات إلى الـ dev server لديك عبر هجمات DNS rebinding، فيتمكن من تنزيل شيفرتك المصدرية ومحتواك. نوصي دائمًا باستخدام قائمة صريحة بالمضيفين المسموح بهم. لمزيد من التفاصيل، انظر [GHSA-vg6x-rcgg-rjx6](https://github.com/vitejs/vite/security/advisories/GHSA-vg6x-rcgg-rjx6).
 
 :::
 
-::: details Configure via environment variable
-You can set the environment variable `__VITE_ADDITIONAL_SERVER_ALLOWED_HOSTS` to add additional allowed hosts. Use commas to separate multiple hosts (e.g., `host1.example.com,host2.example.com`).
+::: details الضبط عبر متغير البيئة
+يمكنك ضبط متغير البيئة (environment variable) `__VITE_ADDITIONAL_SERVER_ALLOWED_HOSTS` لإضافة مضيفين مسموح بهم. افصل بين المضيفين المتعددين بفواصل (مثل `host1.example.com,host2.example.com`).
 :::
 
 ## server.port {#server-port}
 
-- **Type:** `number`
-- **Default:** `5173`
+- **النوع:** `number`
+- **الافتراضي:** `5173`
 
-Specify server port. Note if the port is already being used, Vite will automatically try the next available port so this may not be the actual port the server ends up listening on.
+حدّد منفذ الخادم (server). لاحظ أنه إذا كان المنفذ مستخدمًا بالفعل، فسيجرّب Vite المنفذ التالي المتاح تلقائيًا، ولذلك قد لا يكون هذا هو المنفذ الذي يستمع عليه الخادم فعليًا.
 
 ## server.strictPort {#server-strictport}
 
-- **Type:** `boolean`
+- **النوع:** `boolean`
 
-Set to `true` to exit if port is already in use, instead of automatically trying the next available port.
+اضبط القيمة على `true` ليتوقف التشغيل إذا كان المنفذ مستخدمًا بالفعل، بدلًا من تجربة المنفذ التالي المتاح تلقائيًا.
 
 ## server.https {#server-https}
 
-- **Type:** `https.ServerOptions`
+- **النوع:** `https.ServerOptions`
 
-Enable TLS + HTTP/2. The value is an [options object](https://nodejs.org/api/https.html#https_https_createserver_options_requestlistener) passed to `https.createServer()`.
+يفعّل TLS مع HTTP/2. والقيمة [كائن خيارات](https://nodejs.org/api/https.html#https_https_createserver_options_requestlistener) (options object) يُمرَّر إلى `https.createServer()`.
 
-A valid certificate is needed. For a basic setup, you can add [@vitejs/plugin-basic-ssl](https://github.com/vitejs/vite-plugin-basic-ssl) to the project plugins, which will automatically create and cache a self-signed certificate. But we recommend creating your own certificates.
+يلزم وجود شهادة (certificate) صالحة. وللإعداد الأساسي يمكنك إضافة [@vitejs/plugin-basic-ssl](https://github.com/vitejs/vite-plugin-basic-ssl) إلى الـ plugins في مشروعك، فينشئ شهادة موقَّعة ذاتيًا ويحفظها في الـ cache تلقائيًا. لكننا نوصي بإنشاء شهاداتك الخاصة.
 
 ## server.open {#server-open}
 
-- **Type:** `boolean | string`
+- **النوع:** `boolean | string`
 
-Automatically open the app in the browser on server start. When the value is a string, it will be used as the URL's pathname. If you want to open the server in a specific browser you like, you can set the env `process.env.BROWSER` (e.g. `firefox`). You can also set `process.env.BROWSER_ARGS` to pass additional arguments (e.g. `--incognito`).
+يفتح التطبيق في المتصفح تلقائيًا عند تشغيل الخادم (server). وإذا كانت القيمة سلسلة نصية (string) فتُستخدم مسارًا (pathname) للـ URL. وإذا أردت فتح الخادم في متصفح معيّن تفضّله، فيمكنك ضبط متغير البيئة (environment variable) `process.env.BROWSER` (مثل `firefox`). ويمكنك أيضًا ضبط `process.env.BROWSER_ARGS` لتمرير وسائط (argument) إضافية (مثل `--incognito`).
 
-`BROWSER` and `BROWSER_ARGS` are also special environment variables you can set in the `.env` file to configure it. See [the `open` package](https://github.com/sindresorhus/open#app) for more details.
+والمتغيران `BROWSER` و`BROWSER_ARGS` خاصان أيضًا، ويمكنك ضبطهما في ملف `.env` لإعداد هذا السلوك. لمزيد من التفاصيل، انظر [الـ package المسمّى `open`](https://github.com/sindresorhus/open#app).
 
-**Example:**
+**مثال:**
 
 ```js
 export default defineConfig({
@@ -101,17 +101,17 @@ export default defineConfig({
 
 ## server.proxy {#server-proxy}
 
-- **Type:** `Record<string, string | ProxyOptions>`
+- **النوع:** `Record<string, string | ProxyOptions>`
 
-Configure custom proxy rules for the dev server. Expects an object of `{ key: options }` pairs. Any requests whose request path starts with that key will be proxied to the specified target. If the key starts with `^`, it will be interpreted as a `RegExp`. The `configure` option can be used to access the proxy instance. If a request matches any of the configured proxy rules, the request won't be transformed by Vite.
+يضبط قواعد proxy مخصصة للـ dev server. ويتوقع كائنًا (object) من أزواج `{ key: options }`. وكل طلب (request) يبدأ مساره بذلك المفتاح (key) يُمرَّر عبر الـ proxy إلى الهدف المحدد. وإذا بدأ المفتاح بالرمز `^` فسيُفسَّر على أنه `RegExp`. ويمكن استخدام الخيار `configure` للوصول إلى نسخة (instance) الـ proxy. وإذا طابق طلب أيًّا من قواعد الـ proxy المضبوطة، فلن يحوّله Vite.
 
-Note that if you are using non-relative [`base`](/config/shared-options.md#base), you must prefix each key with that `base`.
+لاحظ أنه إذا كنت تستخدم [`base`](/config/shared-options.md#base) غير نسبي، فيجب أن تضيف هذا الـ `base` بادئة لكل مفتاح.
 
-Extends [`http-proxy-3`](https://github.com/sagemathinc/http-proxy-3#options). Additional options are [here](https://github.com/vitejs/vite/blob/main/packages/vite/src/node/server/middlewares/proxy.ts#L13).
+يوسّع [`http-proxy-3`](https://github.com/sagemathinc/http-proxy-3#options). وتجد الخيارات الإضافية [هنا](https://github.com/vitejs/vite/blob/main/packages/vite/src/node/server/middlewares/proxy.ts#L13).
 
-In some cases, you might also want to configure the underlying dev server (e.g. to add custom middlewares to the internal [connect](https://github.com/senchalabs/connect) app). In order to do that, you need to write your own [plugin](/guide/using-plugins.html) and use [configureServer](/guide/api-plugin.html#configureserver) function.
+وفي بعض الحالات قد ترغب أيضًا في ضبط الـ dev server الأساسي (مثلًا لإضافة middlewares مخصصة إلى تطبيق [connect](https://github.com/senchalabs/connect) الداخلي). ولفعل ذلك عليك كتابة [plugin](/guide/using-plugins.html) خاص بك واستخدام الدالة [configureServer](/guide/api-plugin.html#configureserver).
 
-**Example:**
+**مثال:**
 
 ```js
 export default defineConfig({
@@ -160,60 +160,60 @@ export default defineConfig({
 })
 ```
 
-::: warning Origin check for WebSockets
+::: warning فحص الـ origin في WebSockets
 
-Vite does not check the origin of WebSocket requests before proxying. The proxy target is expected to check the `Origin` header or other checks. Note that the `rewriteWsOrigin` option will rewrite the origin to the target origin and will cause the origin check to be bypassed.
+لا يفحص Vite الـ origin لطلبات WebSocket قبل أن يمرّرها عبر الـ proxy. والمتوقع أن يفحص الهدف (target) الـ header المسمّى `Origin` أو يجري فحوصات أخرى. ولاحظ أن الخيار `rewriteWsOrigin` يعيد كتابة الـ origin ليصبح origin الهدف، فيؤدي إلى تجاوز فحص الـ origin.
 
 :::
 
 ## server.cors {#server-cors}
 
-- **Type:** `boolean | CorsOptions`
-- **Default:** `{ origin: /^https?:\/\/(?:(?:[^:]+\.)?localhost|127\.0\.0\.1|\[::1\])(?::\d+)?$/ }` (allows localhost, `127.0.0.1` and `::1`)
+- **النوع:** `boolean | CorsOptions`
+- **الافتراضي:** `{ origin: /^https?:\/\/(?:(?:[^:]+\.)?localhost|127\.0\.0\.1|\[::1\])(?::\d+)?$/ }` (يسمح بـ localhost و`127.0.0.1` و`::1`)
 
-Configure CORS for the dev server. Pass an [options object](https://github.com/expressjs/cors#configuration-options) to fine tune the behavior or `true` to allow any origin.
+يضبط CORS للـ dev server. مرّر [كائن خيارات](https://github.com/expressjs/cors#configuration-options) (options object) لضبط السلوك بدقة، أو `true` للسماح بأي origin.
 
 ::: danger
 
-Setting `server.cors` to `true` allows any website to send requests to your dev server and download your source code and content. We recommend always using an explicit list of allowed origins.
+ضبط `server.cors` على `true` يتيح لأي موقع إرسال طلبات إلى الـ dev server لديك وتنزيل شيفرتك المصدرية ومحتواك. نوصي دائمًا باستخدام قائمة صريحة بالـ origins المسموح بها.
 
 :::
 
 ## server.headers {#server-headers}
 
-- **Type:** `OutgoingHttpHeaders`
+- **النوع:** `OutgoingHttpHeaders`
 
-Specify server response headers.
+حدّد الـ headers الخاصة باستجابة (response) الخادم (server).
 
 ## server.hmr {#server-hmr}
 
-- **Type:** `boolean | { overlay?: boolean }`
+- **النوع:** `boolean | { overlay?: boolean }`
 
-Disable or configure HMR behavior.
+يعطّل سلوك الـ HMR أو يضبطه.
 
-Set `server.hmr.overlay` to `false` to disable the server error overlay.
+اضبط `server.hmr.overlay` على `false` لتعطيل الـ overlay الذي يعرض أخطاء الخادم (server).
 
-::: warning Deprecated Options
+::: warning خيارات مهملة
 
-The WebSocket-related options (`protocol`, `host`, `port`, `path`, `clientPort`, `timeout`, `server`) are deprecated. Use [`server.ws`](#server-ws) instead. These options are automatically synced, so existing configurations will continue to work.
+الخيارات المتعلقة بـ WebSocket (`protocol` و`host` و`port` و`path` و`clientPort` و`timeout` و`server`) مهملة (deprecated). استخدم [`server.ws`](#server-ws) بدلًا منها. وتُزامَن هذه الخيارات تلقائيًا، ولذلك ستستمر الإعدادات الحالية في العمل.
 
 :::
 
 ## server.ws {#server-ws}
 
-- **Type:** `false | { protocol?: string, host?: string, port?: number, path?: string, timeout?: number, clientPort?: number, server?: Server }`
+- **النوع:** `false | { protocol?: string, host?: string, port?: number, path?: string, timeout?: number, clientPort?: number, server?: Server }`
 
-Configure WebSocket connection options. Set to `false` to disable the WebSocket connection entirely.
+يضبط خيارات اتصال WebSocket. اضبط القيمة على `false` لتعطيل اتصال WebSocket تعطيلًا كاملًا.
 
-- `protocol` - WebSocket protocol (`ws` or `wss`)
-- `host` - WebSocket server host
-- `port` - WebSocket server port
-- `path` - WebSocket path
-- `clientPort` - Override the port on the client side, allowing you to serve the websocket on a different port than the client code looks for it on
-- `timeout` - Connection timeout in milliseconds (default: 30000)
-- `server` - Use a custom HTTP server for WebSocket connections
+- `protocol` - بروتوكول WebSocket (`ws` أو `wss`)
+- `host` - مضيف خادم (server) الـ WebSocket
+- `port` - منفذ خادم الـ WebSocket
+- `path` - مسار الـ WebSocket
+- `clientPort` - يتجاوز المنفذ في جهة العميل (client)، فتستطيع تقديم الـ websocket على منفذ مختلف عن المنفذ الذي تبحث عنه شيفرة العميل
+- `timeout` - مهلة الاتصال بالميلي ثانية (الافتراضي: 30000)
+- `server` - يستخدم خادم HTTP مخصصًا لاتصالات WebSocket
 
-When `server.ws.server` is defined, Vite will process the WebSocket connection requests through the provided server. If not in middleware mode, Vite will attempt to process WebSocket connection requests through the existing server. This can be helpful when using self-signed certificates or when you want to expose Vite over a network on a single port.
+عندما يكون `server.ws.server` معرَّفًا، يعالج Vite طلبات اتصال WebSocket عبر الخادم المُمرَّر. وإذا لم يكن Vite في الـ middleware mode، فسيحاول Vite معالجة طلبات اتصال WebSocket عبر الخادم القائم. وقد يفيد هذا عند استخدام شهادات موقَّعة ذاتيًا، أو عندما تريد إتاحة Vite عبر الشبكة على منفذ واحد.
 
 ```js
 export default defineConfig({
@@ -227,36 +227,36 @@ export default defineConfig({
 })
 ```
 
-Check out [`vite-setup-catalogue`](https://github.com/sapphi-red/vite-setup-catalogue) for some examples.
+اطّلع على [`vite-setup-catalogue`](https://github.com/sapphi-red/vite-setup-catalogue) للحصول على بعض الأمثلة.
 
-::: tip NOTE
+::: tip ملاحظة
 
-With the default configuration, reverse proxies in front of Vite are expected to support proxying WebSocket. If the Vite HMR client fails to connect WebSocket, the client will fall back to connecting the WebSocket directly to the Vite HMR server bypassing the reverse proxies:
+مع الإعدادات الافتراضية، يُتوقع أن تدعم الـ reverse proxies الموضوعة أمام Vite تمرير WebSocket عبر الـ proxy. وإذا فشل عميل الـ HMR في Vite في الاتصال عبر WebSocket، فسيعود إلى الاتصال المباشر بخادم الـ HMR في Vite متجاوزًا الـ reverse proxies:
 
 ```
 Direct websocket connection fallback. Check out https://vite.dev/config/server-options.html#server-ws to remove the previous connection error.
 ```
 
-The error that appears in the Browser when the fallback happens can be ignored. To avoid the error by directly bypassing reverse proxies, you could either:
+ويمكن تجاهل الخطأ الذي يظهر في المتصفح عند حدوث هذا الرجوع. ولتجنب الخطأ بتجاوز الـ reverse proxies مباشرةً، يمكنك فعل أحد ما يلي:
 
-- configure the reverse proxy to proxy WebSocket too
-- set [`server.strictPort = true`](#server-strictport) and set `server.ws.clientPort` to the same value with `server.port`
-- set `server.ws.port` to a different value from [`server.port`](#server-port)
+- ضبط الـ reverse proxy ليمرّر WebSocket عبر الـ proxy أيضًا
+- ضبط [`server.strictPort = true`](#server-strictport) وضبط `server.ws.clientPort` على القيمة نفسها التي في `server.port`
+- ضبط `server.ws.port` على قيمة مختلفة عن [`server.port`](#server-port)
 
 :::
 
 ## server.forwardConsole {#server-forwardconsole}
 
-- **Type:** `boolean | { unhandledErrors?: boolean, logLevels?: ('error' | 'warn' | 'info' | 'log' | 'debug')[] }`
-- **Default:** auto (`true` when an AI coding agent is detected based on [`std-env`](https://www.npmjs.com/package/std-env), otherwise `false`)
+- **النوع:** `boolean | { unhandledErrors?: boolean, logLevels?: ('error' | 'warn' | 'info' | 'log' | 'debug')[] }`
+- **الافتراضي:** تلقائي (`true` عند اكتشاف مساعد برمجة بالذكاء الاصطناعي اعتمادًا على [`std-env`](https://www.npmjs.com/package/std-env)، و`false` في غير ذلك)
 
-Forward browser runtime events to the Vite server console during development.
+يعيد توجيه أحداث (event) المتصفح أثناء التشغيل إلى طرفية خادم (server) Vite أثناء التطوير.
 
-- `true` enables forwarding unhandled errors and `console.error` / `console.warn` logs.
-- `unhandledErrors` controls forwarding uncaught exceptions and unhandled promise rejections.
-- `logLevels` controls which `console.*` calls are forwarded.
+- القيمة `true` تفعّل إعادة توجيه الأخطاء غير المعالجة وسجلات `console.error` / `console.warn`.
+- الخيار `unhandledErrors` يتحكم في إعادة توجيه الاستثناءات غير الملتقطة (uncaught exceptions) والـ promise rejections غير المعالجة.
+- الخيار `logLevels` يتحكم في استدعاءات `console.*` التي تُعاد توجيهها.
 
-For example:
+فمثلًا:
 
 ```js
 export default defineConfig({
@@ -269,7 +269,7 @@ export default defineConfig({
 })
 ```
 
-When unhandled errors are forwarded, they are logged in the server terminal with enhanced formatting, for example:
+وعند إعادة توجيه الأخطاء غير المعالجة، تُسجَّل في طرفية الخادم بتنسيق محسّن، مثل:
 
 ```log
 1:18:38 AM [vite] (client) [Unhandled error] Error: this is test error
@@ -285,14 +285,14 @@ When unhandled errors are forwarded, they are logged in the server terminal with
 
 ## server.warmup {#server-warmup}
 
-- **Type:** `{ clientFiles?: string[], ssrFiles?: string[] }`
-- **Related:** [Warm Up Frequently Used Files](/guide/performance.html#warm-up-frequently-used-files)
+- **النوع:** `{ clientFiles?: string[], ssrFiles?: string[] }`
+- **ذو صلة:** [تسخين الملفات كثيرة الاستخدام](/guide/performance.html#warm-up-frequently-used-files)
 
-Warm up files to transform and cache the results in advance. This improves the initial page load during server starts and prevents transform waterfalls.
+يسخّن الملفات (warm up) بتحويلها وحفظ نتائجها في الـ cache مسبقًا. وهذا يحسّن تحميل الصفحة الأول عند تشغيل الخادم (server)، ويمنع الـ transform waterfalls.
 
-`clientFiles` are files that are used in the client only, while `ssrFiles` are files that are used in SSR only. They accept an array of file paths or [`tinyglobby` patterns](https://superchupu.dev/tinyglobby/comparison) relative to the `root`.
+الخيار `clientFiles` للملفات التي تُستخدم في جهة العميل فقط، أما `ssrFiles` فللملفات التي تُستخدم في الـ SSR فقط. ويقبل كل منهما مصفوفة (array) من مسارات الملفات أو من [أنماط `tinyglobby`](https://superchupu.dev/tinyglobby/comparison) نسبةً إلى `root`.
 
-Make sure to only add files that are frequently used to not overload the Vite dev server on startup.
+احرص على إضافة الملفات كثيرة الاستخدام فقط، حتى لا تُرهق الـ dev server عند بدء التشغيل.
 
 ```js
 export default defineConfig({
@@ -307,47 +307,47 @@ export default defineConfig({
 
 ## server.watch {#server-watch}
 
-- **Type:** `object | null`
+- **النوع:** `object | null`
 
-File system watcher options to pass on to [chokidar](https://github.com/paulmillr/chokidar/tree/3.6.0#api).
+خيارات الـ file system watcher التي تُمرَّر إلى [chokidar](https://github.com/paulmillr/chokidar/tree/3.6.0#api).
 
-When bundled-dev mode is enabled, [Rolldown watch options](https://rolldown.rs/reference/InputOptions.watch) (for example, `watcher.usePolling`, `watcher.pollInterval`, `watcher.useDebounce`, `watcher.debounceDuration`, `include`, `exclude`) are also accepted. The chokidar-only options are still used by the chokidar watcher, which keeps watching files outside the module graph, such as config file dependencies and env files.
+وعند تفعيل bundled-dev mode، تُقبل أيضًا [خيارات المراقبة في Rolldown](https://rolldown.rs/reference/InputOptions.watch) (مثل `watcher.usePolling` و`watcher.pollInterval` و`watcher.useDebounce` و`watcher.debounceDuration` و`include` و`exclude`). ولا تزال الخيارات الخاصة بـ chokidar وحدها تُستخدم في الـ watcher المبني على chokidar، الذي يواصل مراقبة الملفات الواقعة خارج الـ module graph، مثل الملفات التي يعتمد عليها ملف الإعدادات وملفات env.
 
-The Vite server watcher watches the `root` and skips the `.git/`, `node_modules/`, `test-results/`, and Vite's `cacheDir` and `build.outDir` directories by default. When updating a watched file, Vite will apply HMR and update the page only if needed.
+يراقب الـ watcher في خادم (server) Vite المجلد `root` ويتخطى افتراضيًا المجلدات `.git/` و`node_modules/` و`test-results/` والمجلدين `cacheDir` و`build.outDir` الخاصين بـ Vite. وعند تحديث ملف مراقَب، يطبّق Vite الـ HMR ويحدّث الصفحة عند الحاجة فقط.
 
-If set to `null`, no files will be watched. [`server.watcher`](/guide/api-javascript.html#vitedevserver) will provide a compatible event emitter, but calling `add` or `unwatch` will have no effect.
+وإذا ضُبطت القيمة على `null`، فلن تُراقَب أي ملفات. وسيوفّر [`server.watcher`](/guide/api-javascript.html#vitedevserver) event emitter متوافقًا، لكن استدعاء `add` أو `unwatch` لن يكون له أي تأثير.
 
-::: warning Watching files in `node_modules`
+::: warning مراقبة الملفات في `node_modules`
 
-It's currently not possible to watch files and packages in `node_modules`. For further progress and workarounds, you can follow [issue #8619](https://github.com/vitejs/vite/issues/8619).
+لا يمكن حاليًا مراقبة الملفات والـ packages الموجودة في `node_modules`. ولمتابعة التقدم في ذلك ومعرفة الحلول البديلة، يمكنك متابعة [issue #8619](https://github.com/vitejs/vite/issues/8619).
 
 :::
 
-::: warning Using Vite on Windows Subsystem for Linux (WSL) 2
+::: warning استخدام Vite على Windows Subsystem for Linux (WSL) 2
 
-When running Vite on WSL2, file system watching does not work when a file is edited by Windows applications (non-WSL2 process). This is due to [a WSL2 limitation](https://github.com/microsoft/WSL/issues/4739). This also applies to running on Docker with a WSL2 backend.
+عند تشغيل Vite على WSL2، لا تعمل مراقبة نظام الملفات إذا عُدّل ملف بتطبيقات Windows (أي بعملية ليست من WSL2). والسبب [قيد في WSL2](https://github.com/microsoft/WSL/issues/4739). وينطبق ذلك أيضًا على التشغيل في Docker مع WSL2 كـ backend.
 
-To fix it, you could either:
+ولإصلاح ذلك يمكنك أحد أمرين:
 
-- **Recommended**: Use WSL2 applications to edit your files.
-  - It is also recommended to move the project folder outside of a Windows filesystem. Accessing Windows filesystem from WSL2 is slow. Removing that overhead will improve performance.
-- Set `{ usePolling: true }`.
-  - Note that [`usePolling` leads to high CPU utilization](https://github.com/paulmillr/chokidar/tree/3.6.0#performance).
+- **موصى به**: استخدم تطبيقات WSL2 لتعديل ملفاتك.
+  - ويوصى أيضًا بنقل مجلد المشروع إلى خارج نظام ملفات Windows، فالوصول إلى نظام ملفات Windows من WSL2 بطيء، وإزالة هذا العبء الإضافي (overhead) تحسّن الأداء.
+- ضبط `{ usePolling: true }`.
+  - لاحظ أن [`usePolling` يؤدي إلى استهلاك مرتفع للمعالج (CPU)](https://github.com/paulmillr/chokidar/tree/3.6.0#performance).
 
 :::
 
 ## server.middlewareMode {#server-middlewaremode}
 
-- **Type:** `boolean | { server: http.Server }`
-- **Default:** `false`
+- **النوع:** `boolean | { server: http.Server }`
+- **الافتراضي:** `false`
 
-Create Vite server in middleware mode.
+ينشئ خادم (server) Vite في الـ middleware mode.
 
-If [proxy](./server-options#server-proxy) is setup for WebSocket, the `server` should be provided to bind the proxy correctly.
+وإذا كان [الـ proxy](./server-options#server-proxy) مضبوطًا لـ WebSocket، فيجب تمرير `server` لربط الـ proxy ربطًا صحيحًا.
 
-- **Related:** [appType](./shared-options#apptype), [SSR - Setting Up the Dev Server](/guide/ssr#setting-up-the-dev-server)
+- **ذو صلة:** [appType](./shared-options#apptype)، [الـ SSR - إعداد الـ dev server](/guide/ssr#setting-up-the-dev-server)
 
-- **Example:**
+- **مثال:**
 
 ```js twoslash
 import express from 'express'
@@ -378,29 +378,29 @@ createServer()
 
 ## server.fs.strict {#server-fs-strict}
 
-- **Type:** `boolean | 'extended'`
-- **Default:** `true` (enabled by default since Vite 2.7)
+- **النوع:** `boolean | 'extended'`
+- **الافتراضي:** `true` (مفعّل افتراضيًا منذ Vite 2.7)
 
-Restrict serving files outside of [`server.fs.allow`](#server-fs-allow), which defaults to the workspace root.
+يمنع تقديم الملفات الواقعة خارج [`server.fs.allow`](#server-fs-allow)، وقيمته الافتراضية جذر الـ workspace.
 
-Set to `'extended'` to also apply the access checks to modules `load`ed by plugins except with the IDs starting with `\0`.
+اضبط القيمة على `'extended'` لتطبيق فحوصات الوصول أيضًا على الـ modules التي تحمّلها الـ plugins باستخدام `load`، باستثناء المعرّفات (IDs) التي تبدأ بـ `\0`.
 
 ## server.fs.allow {#server-fs-allow}
 
-- **Type:** `string[]`
+- **النوع:** `string[]`
 
-Restrict which files the dev server can serve, both under the project root and through `/@fs/`. When `server.fs.strict` is set to `true` or `'extended'`, accessing files outside this directory list that aren't imported from an allowed file will result in a 403.
+يقيّد الملفات التي يستطيع الـ dev server تقديمها، سواء تحت جذر المشروع أو عبر `/@fs/`. وعند ضبط `server.fs.strict` على `true` أو `'extended'`، فإن الوصول إلى ملفات خارج قائمة المجلدات هذه، ولا تُستورد من ملف مسموح به، يؤدي إلى الخطأ 403.
 
-Both directories and files can be provided.
+ويمكن تحديد مجلدات وملفات معًا.
 
-Vite will search for the root of the potential workspace and use it as default. A valid workspace met the following conditions, otherwise will fall back to the [project root](/guide/#index-html-and-project-root).
+يبحث Vite عن جذر الـ workspace المحتمل ويستخدمه قيمةً افتراضية. ويكون الـ workspace صالحًا إذا استوفى الشروط الآتية، وإلا فسيعود Vite إلى [جذر المشروع](/guide/#index-html-and-project-root).
 
-- contains `workspaces` field in `package.json`
-- contains one of the following file
+- يحتوي على الحقل `workspaces` في `package.json`
+- يحتوي على أحد الملفين الآتيين
   - `lerna.json`
   - `pnpm-workspace.yaml`
 
-Accepts a path to specify the custom workspace root. Could be a absolute path or a path relative to [project root](/guide/#index-html-and-project-root). For example:
+ويقبل مسارًا لتحديد جذر workspace مخصص. ويمكن أن يكون مسارًا مطلقًا (absolute) أو مسارًا نسبيًا (relative) إلى [جذر المشروع](/guide/#index-html-and-project-root). فمثلًا:
 
 ```js
 export default defineConfig({
@@ -413,7 +413,7 @@ export default defineConfig({
 })
 ```
 
-When `server.fs.allow` is specified, the auto workspace root detection will be disabled. To extend the original behavior, a utility `searchForWorkspaceRoot` is exposed:
+وعند تحديد `server.fs.allow`، يتعطل الاكتشاف التلقائي لجذر الـ workspace. ولتوسيع السلوك الأصلي، يوفّر Vite الدالة المساعدة `searchForWorkspaceRoot`:
 
 ```js
 import { defineConfig, searchForWorkspaceRoot } from 'vite'
@@ -435,30 +435,30 @@ export default defineConfig({
 
 ## server.fs.deny {#server-fs-deny}
 
-- **Type:** `string[]`
-- **Default:** `['.env', '.env.*', '*.{crt,pem,key,p12,pfx,cer,der}', '.npmrc', '.yarnrc.yml', '**/.git/**']`
+- **النوع:** `string[]`
+- **الافتراضي:** `['.env', '.env.*', '*.{crt,pem,key,p12,pfx,cer,der}', '.npmrc', '.yarnrc.yml', '**/.git/**']`
 
-Blocklist for sensitive files being restricted to be served by Vite dev server. This will have higher priority than [`server.fs.allow`](#server-fs-allow). [picomatch patterns](https://github.com/micromatch/picomatch#globbing-features) are supported.
+قائمة حظر للملفات الحساسة يمنع Vite تقديمها من الـ dev server. وأولويتها أعلى من [`server.fs.allow`](#server-fs-allow). وتُدعم [أنماط picomatch](https://github.com/micromatch/picomatch#globbing-features).
 
-Setting this option replaces the default list entirely. Include any default patterns you want to keep in your custom list.
+وضبط هذا الخيار يستبدل القائمة الافتراضية بالكامل. لذا أضف إلى قائمتك المخصصة أي أنماط (pattern) افتراضية تريد الإبقاء عليها.
 
-::: tip NOTE
+::: tip ملاحظة
 
-This blocklist does not apply to [the public directory](/guide/assets.md#the-public-directory). All files in the public directory are served without any filtering, since they are copied directly to the output directory during build.
+لا تنطبق قائمة الحظر هذه على [مجلد public](/guide/assets.md#the-public-directory). فجميع الملفات في مجلد public تُقدَّم دون أي تصفية، لأنها تُنسخ مباشرةً إلى مجلد الناتج أثناء البناء.
 
 :::
 
-::: tip NOTE
+::: tip ملاحظة
 
-The deny filter is applied against the module id and the id with query parameters stripped. Since a plugin can read files from any files in its load hook (including resolving symlinks to denied paths), Vite cannot guarantee that a denied file is inaccessible through an alternative path. If you have an alternative path, include it in the deny list as well.
+يُطبَّق مرشّح الحظر على معرّف (id) الـ module وعلى المعرّف بعد حذف معاملات (parameter) الـ query منه. ولأن الـ plugin يستطيع قراءة أي ملف داخل الـ hook المسمّى `load` (بما في ذلك عمل resolve للروابط الرمزية (symlink) المؤدية إلى مسارات محظورة)، فلا يستطيع Vite ضمان أن الملف المحظور لا يمكن الوصول إليه عبر مسار بديل. وإذا كان لديك مسار بديل، فأضفه إلى قائمة الحظر أيضًا.
 
 :::
 
 ## server.origin {#server-origin}
 
-- **Type:** `string`
+- **النوع:** `string`
 
-Defines the origin of the generated asset URLs during development.
+يحدّد الـ origin الخاص بعناوين URL للـ assets المولّدة أثناء التطوير.
 
 ```js
 export default defineConfig({
@@ -470,14 +470,14 @@ export default defineConfig({
 
 ## server.sourcemapIgnoreList {#server-sourcemapignorelist}
 
-- **Type:** `false | (sourcePath: string, sourcemapPath: string) => boolean`
-- **Default:** `(sourcePath) => /(?:^|[\\/])node_modules(?:[\\/]|$)/.test(sourcePath)`
+- **النوع:** `false | (sourcePath: string, sourcemapPath: string) => boolean`
+- **الافتراضي:** `(sourcePath) => /(?:^|[\\/])node_modules(?:[\\/]|$)/.test(sourcePath)`
 
-Whether or not to ignore source files in the server sourcemap, used to populate the `ignoreList` source map field (formerly known as the [`x_google_ignoreList` source map extension](https://developer.chrome.com/articles/x-google-ignore-list/)).
+يحدّد ما إذا كانت الملفات المصدرية تُتجاهل في الـ sourcemap الخاص بالخادم (server)، ويُستخدم لملء الحقل `ignoreList` في الـ source map (كان يُعرف سابقًا باسم [امتداد `x_google_ignoreList` للـ source map](https://developer.chrome.com/articles/x-google-ignore-list/)).
 
-`server.sourcemapIgnoreList` is the equivalent of [`build.rolldownOptions.output.sourcemapIgnoreList`](https://rolldown.rs/reference/OutputOptions.sourcemapIgnoreList) for the dev server. A difference between the two config options is that the Rolldown function is called with a relative path for `sourcePath` while `server.sourcemapIgnoreList` is called with an absolute path. During dev, most modules have the map and the source in the same folder, so the relative path for `sourcePath` is the file name itself. In these cases, absolute paths make it convenient to be used instead.
+الخيار `server.sourcemapIgnoreList` هو المكافئ للخيار [`build.rolldownOptions.output.sourcemapIgnoreList`](https://rolldown.rs/reference/OutputOptions.sourcemapIgnoreList) في الـ dev server. والفرق بين الخيارين أن الدالة (function) في Rolldown تُستدعى بمسار نسبي للمعامل `sourcePath`، أما `server.sourcemapIgnoreList` فتُستدعى بمسار مطلق. وأثناء التطوير تقع الخريطة والمصدر في المجلد نفسه لدى معظم الـ modules، فيكون المسار النسبي لـ `sourcePath` هو اسم الملف نفسه. وفي هذه الحالات يكون المسار المطلق أنسب للاستخدام.
 
-By default, it excludes all paths that contain `node_modules` as a path segment. You can pass `false` to disable this behavior, or, for full control, a function that takes the source path and sourcemap path and returns whether to ignore the source path.
+وافتراضيًا يستثني كل مسار يحتوي على `node_modules` بوصفه جزءًا من المسار. ويمكنك تمرير `false` لتعطيل هذا السلوك، أو، للتحكم الكامل، دالة تأخذ مسار المصدر ومسار الـ sourcemap وتُرجع ما إذا كان يجب تجاهل مسار المصدر.
 
 ```js
 export default defineConfig({
@@ -491,6 +491,6 @@ export default defineConfig({
 })
 ```
 
-::: tip Note
-[`server.sourcemapIgnoreList`](#server-sourcemapignorelist) and [`build.rolldownOptions.output.sourcemapIgnoreList`](https://rolldown.rs/reference/OutputOptions.sourcemapIgnoreList) need to be set independently. `server.sourcemapIgnoreList` is a server only config and doesn't get its default value from the defined Rolldown options.
+::: tip ملاحظة
+يجب ضبط [`server.sourcemapIgnoreList`](#server-sourcemapignorelist) و[`build.rolldownOptions.output.sourcemapIgnoreList`](https://rolldown.rs/reference/OutputOptions.sourcemapIgnoreList) كلٌّ على حدة. فـ `server.sourcemapIgnoreList` إعداد خاص بالخادم فقط، ولا يأخذ قيمته الافتراضية من خيارات Rolldown المعرَّفة.
 :::

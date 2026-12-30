@@ -1,7 +1,7 @@
 ---
-title: Vite 8.1 is out!
+title: صدر Vite 8.1!
 author:
-  name: The Vite Team
+  name: فريق Vite
 date: 2026-06-23
 sidebar: false
 head:
@@ -10,7 +10,7 @@ head:
       content: website
   - - meta
     - property: og:title
-      content: Announcing Vite 8.1
+      content: الإعلان عن Vite 8.1
   - - meta
     - property: og:image
       content: https://vite.dev/og-image-announcing-vite8-1.webp
@@ -19,58 +19,58 @@ head:
       content: https://moamen-ui.github.io/vite-ar/blog/announcing-vite8-1
   - - meta
     - property: og:description
-      content: Vite 8.1 Release Announcement
+      content: إعلان إصدار Vite 8.1
 
   - - meta
     - name: twitter:card
       content: summary_large_image
 ---
 
-# Vite 8.1 is out! {#vite-8-1-is-out}
+# صدر Vite 8.1! {#vite-8-1-is-out}
 
-_June 23, 2026_
+_23 يونيو 2026_
 
-![Vite 8 Announcement Cover Image](/og-image-announcing-vite8-1.webp)
+![صورة غلاف الإعلان عن Vite 8](/og-image-announcing-vite8-1.webp)
 
-Vite 8 [was released](./announcing-vite8.md) in March with a single unified bundler powered by [Rolldown](https://rolldown.rs/), opening the door to further improvements. It is now seeing 41.6 million weekly downloads, almost reaching the total downloads of Vite 7. Alongside resolving upgrade regressions, we've been working on new features, and we're excited to announce the release of Vite 8.1.
+[صدر Vite 8](./announcing-vite8.md) في مارس مع bundler واحد موحّد مبني على [Rolldown](https://rolldown.rs/)، ما فتح الباب أمام مزيد من التحسينات. ويصل عدد تنزيلاته الأسبوعية الآن إلى 41.6 مليون تنزيل، أي ما يقارب إجمالي تنزيلات Vite 7. وإلى جانب معالجة الانحدارات (regression) التي ظهرت بعد الترقية، عملنا على ميزات جديدة، ويسعدنا أن نعلن عن إصدار Vite 8.1.
 
-Quick links:
+روابط سريعة:
 
-- [Docs](/)
-- Translations: [简体中文](https://cn.vite.dev/), [日本語](https://ja.vite.dev/), [Español](https://es.vite.dev/), [Português](https://pt.vite.dev/), [한국어](https://ko.vite.dev/), [Deutsch](https://de.vite.dev/), [فارسی](https://fa.vite.dev/)
-- [GitHub Changelog](https://github.com/vitejs/vite/blob/main/packages/vite/CHANGELOG.md)
+- [التوثيق](/)
+- الترجمات: [简体中文](https://cn.vite.dev/)، [日本語](https://ja.vite.dev/)، [Español](https://es.vite.dev/)، [Português](https://pt.vite.dev/)، [한국어](https://ko.vite.dev/)، [Deutsch](https://de.vite.dev/)، [فارسی](https://fa.vite.dev/)
+- [سجل التغييرات على GitHub](https://github.com/vitejs/vite/blob/main/packages/vite/CHANGELOG.md)
 
-Play online with Vite 8.1 using [vite.new](https://vite.new) or scaffold a Vite app locally with your preferred framework running `pnpm create vite`. Check out the [Getting Started Guide](/guide/) for more information.
+جرّب Vite 8.1 على الإنترنت عبر [vite.new](https://vite.new)، أو أنشئ هيكل تطبيق Vite محليًا مع إطار العمل (framework) الذي تفضّله بتشغيل الأمر `pnpm create vite`. وللمزيد من المعلومات، راجع [دليل البدء](/guide/).
 
-We invite you to help us improve Vite (joining the more than [1.2K contributors to Vite Core](https://github.com/vitejs/vite/graphs/contributors)), our dependencies, or plugins and projects in the ecosystem. Learn more at our [Contributing Guide](https://github.com/vitejs/vite/blob/main/CONTRIBUTING.md). A good way to get started is by [triaging issues](https://github.com/vitejs/vite/issues), [reviewing PRs](https://github.com/vitejs/vite/pulls), sending tests PRs based on open issues, and supporting others in [Discussions](https://github.com/vitejs/vite/discussions) or Vite Land's [help forum](https://discord.com/channels/804011606160703521/1019670660856942652). If you have questions, join our [Discord community](https://chat.vite.dev) and talk to us in the [#contributing channel](https://discord.com/channels/804011606160703521/804439875226173480).
+ندعوك إلى مساعدتنا في تحسين Vite (لتنضم إلى أكثر من [1.2 ألف مساهم في Vite Core](https://github.com/vitejs/vite/graphs/contributors))، أو تحسين الـ dependencies التي يعتمد عليها، أو الـ plugins والمشاريع في المنظومة. وللمزيد، اطّلع على [دليل المساهمة](https://github.com/vitejs/vite/blob/main/CONTRIBUTING.md). وخير طريقة للبدء هي [فرز الـ issues](https://github.com/vitejs/vite/issues)، و[مراجعة الـ PRs](https://github.com/vitejs/vite/pulls)، وإرسال PRs للاختبارات بناءً على الـ issues المفتوحة، ودعم الآخرين في [Discussions](https://github.com/vitejs/vite/discussions) أو في [منتدى المساعدة](https://discord.com/channels/804011606160703521/1019670660856942652) على Vite Land. وإن كانت لديك أسئلة، فانضم إلى [مجتمعنا على Discord](https://chat.vite.dev) وتحدّث معنا في [قناة #contributing](https://discord.com/channels/804011606160703521/804439875226173480).
 
-Stay updated and connect with others building on top of Vite by following us on [Bluesky](https://bsky.app/profile/vite.dev), [X](https://twitter.com/vite_js), or [Mastodon](https://webtoo.ls/@vite).
+وللبقاء على اطلاع والتواصل مع الآخرين الذين يبنون على Vite، تابعنا على [Bluesky](https://bsky.app/profile/vite.dev) أو [X](https://twitter.com/vite_js) أو [Mastodon](https://webtoo.ls/@vite).
 
-## Features {#features}
+## الميزات {#features}
 
-### Experimental Bundled Dev Mode {#experimental-bundled-dev-mode}
+### وضع التطوير المجمَّع التجريبي (Bundled Dev Mode) {#experimental-bundled-dev-mode}
 
-Experimental support for bundled dev mode is now available. This was previously called as "Full Bundle Mode". This mode is to improve performance of huge applications that suffer from the number of modules.
+صار الدعم التجريبي لوضع التطوير المجمَّع (bundled dev mode) متاحًا الآن. وكان يُسمّى سابقًا «وضع الـ Full Bundle». يهدف هذا الوضع إلى تحسين أداء التطبيقات الضخمة التي تعاني من كثرة الـ modules.
 
-In our initial testing with an app loading 10,000 React components, bundled dev mode achieved around 15x faster startup and 10x faster full page reloads compared to the unbundled dev server, while keeping HMR instant regardless of the application size. Early testing on real-world applications shows similar gains: the Linear team saw cold start rendering up to 3x faster, full reloads around 40% faster, and 10x fewer network requests.
+في اختباراتنا الأولية على تطبيق يحمّل 10,000 من الـ components في React، حقق وضع التطوير المجمَّع بدءًا للتشغيل أسرع بنحو 15 ضعفًا، وإعادة تحميل للصفحة كاملة أسرع بنحو 10 أضعاف، مقارنةً بالـ dev server دون bundling، مع بقاء الـ HMR فوريًا مهما بلغ حجم التطبيق. وتُظهر الاختبارات الأولية على تطبيقات حقيقية مكاسب مشابهة: فقد لاحظ فريق Linear أن العرض عند البدء البارد (cold start) صار أسرع بما يصل إلى 3 أضعاف، وأن إعادة تحميل الصفحة كاملة صارت أسرع بنحو 40%، وأن طلبات (request) الشبكة صارت أقل بعشرة أضعاف.
 
-::: details Why bundled dev mode?
+::: details لماذا وضع التطوير المجمَّع؟
 
-Vite is known for its unbundled dev server approach, which is a main reason for Vite's speed and popularity when it was first introduced. This approach was initially an experiment to see just how far we could push the boundaries of development server performance without traditional bundling.
+يُعرف Vite بأسلوب الـ dev server دون bundling، وهو السبب الرئيسي في سرعة Vite وشعبيته عند ظهوره أول مرة. وقد بدأ هذا الأسلوب تجربةً لمعرفة إلى أي حد يمكننا دفع حدود أداء الـ dev server دون الـ bundling التقليدي.
 
-However, as projects scale in size and complexity, it has become clear that Vite's unbundled dev approach can degrade performance during development. Because each module is fetched separately, the browser must process a large number of requests, which increases startup and refresh overhead. This impact is especially noticeable in large applications and becomes more severe when developers are behind a network proxy, resulting in slower refresh times and a worse developer experience.
+لكن مع نمو المشاريع حجمًا وتعقيدًا، اتضح أن أسلوب التطوير دون bundling في Vite قد يُضعف الأداء أثناء التطوير. فبما أن كل module يُجلب على حدة، يضطر المتصفح إلى معالجة عدد كبير من الطلبات، ما يزيد العبء الإضافي (overhead) عند بدء التشغيل وعند التحديث. ويكون هذا الأثر ملحوظًا بصورة خاصة في التطبيقات الكبيرة، ويزداد سوءًا حين يعمل المطورون خلف proxy للشبكة، فتبطؤ عمليات التحديث وتسوء تجربة التطوير.
 
-Bundled Dev Mode would allow serving bundled files not only in production but also during development, combining the best of both worlds:
+سيتيح وضع التطوير المجمَّع تقديم ملفات بعد الـ bundling لا في الإنتاج فحسب، بل أثناء التطوير أيضًا، فيجمع أفضل ما في الأسلوبين:
 
-- Fast startup times even for large applications
-- Reduced network overhead on page refreshes
-- Maintained efficient HMR on top of ESM output
+- بدء تشغيل سريع حتى في التطبيقات الكبيرة
+- عبء إضافي أقل على الشبكة عند تحديث الصفحة
+- بقاء الـ HMR فعّالًا فوق ناتج ESM
 
 :::
 
-Currently, it focuses on the browser side and the basic plugins and the main features. If you are using a third party plugin, it may not work with this mode. If you are using a minor feature, it may not work as well. We are working on expanding the support and preparing a document that clarifies the changes that may be needed on the plugin side. See [the design document](https://github.com/vitejs/vite/discussions/22746) for more details about the roadmap.
+يركّز الوضع حاليًا على جانب المتصفح، وعلى الـ plugins الأساسية والميزات الرئيسية. فإذا كنت تستخدم plugin من جهة خارجية، فقد لا يعمل مع هذا الوضع. وإذا كنت تستخدم ميزة ثانوية، فقد لا تعمل هي أيضًا. ونعمل على توسيع الدعم وإعداد وثيقة توضح التغييرات التي قد تلزم من جهة الـ plugins. ولمزيد من التفاصيل حول خارطة الطريق، انظر [وثيقة التصميم](https://github.com/vitejs/vite/discussions/22746).
 
-To enable this mode, you can pass `--experimental-bundle` or add `experimental.bundledDev: true` to your `vite.config.js`:
+ولتفعيل هذا الوضع، مرّر الخيار `--experimental-bundle` أو أضف `experimental.bundledDev: true` إلى ملف `vite.config.js`:
 
 ```ts [vite.config.js]
 import { defineConfig } from 'vite'
@@ -82,11 +82,11 @@ export default defineConfig({
 })
 ```
 
-Share your feedback in [the discussion](https://github.com/vitejs/vite/discussions/22747).
+شاركنا ملاحظاتك في [النقاش](https://github.com/vitejs/vite/discussions/22747).
 
-### Experimental Chunk Import Map {#experimental-chunk-import-map}
+### ميزة chunk import map التجريبية {#experimental-chunk-import-map}
 
-In the output bundle, the import statement of a chunk includes the hash of that chunk. This is to ensure the new chunk is loaded if the chunk content has changed. However, this also causes the hash of the chunk importing the changed chunk to change, cascading the change to all the chunks that import the changed chunk transitively.
+في ناتج الـ bundle، تتضمن عبارة الـ import الخاصة بأي chunk الـ hash الخاص بذلك الـ chunk. والغرض من ذلك ضمان تحميل الـ chunk الجديد إذا تغيّر محتواه. لكن هذا يؤدي أيضًا إلى تغيّر الـ hash الخاص بالـ chunk الذي يستورد الـ chunk المتغيّر، فينتشر التغيير إلى جميع الـ chunks التي تستورد الـ chunk المتغيّر بصورة غير مباشرة.
 
 ```dot
 digraph chunk_hash_cascade {
@@ -104,15 +104,15 @@ digraph chunk_hash_cascade {
 }
 ```
 
-The experimental chunk import map feature solves this problem utilizing import maps and improves the cache efficiency. This feature is built on top of [Rolldown's feature](https://rolldown.rs/reference/InputOptions.experimental#chunkimportmap), but adds the support for Vite specific features. Huge thanks to [Taisei Mima](https://github.com/bhbs) for their research and initial implementation of this feature!
+تعالج ميزة chunk import map التجريبية هذه المشكلة باستخدام الـ import maps، وتحسّن كفاءة الـ cache. وتقوم هذه الميزة على [ميزة في Rolldown](https://rolldown.rs/reference/InputOptions.experimental#chunkimportmap)، لكنها تضيف الدعم للميزات الخاصة بـ Vite. وشكرًا جزيلًا لـ [Taisei Mima](https://github.com/bhbs) على البحث والتنفيذ الأولي لهذه الميزة!
 
-Note that `experimental.renderBuiltUrl` currently does not work with this option.
+لاحظ أن `experimental.renderBuiltUrl` لا يعمل حاليًا مع هذا الخيار.
 
-See [the guide](/guide/features#chunk-import-map-optimization) and [the option docs](/config/build-options#build-chunkimportmap) for more details. Share your feedback in [the discussion](https://github.com/vitejs/vite/discussions/22703).
+لمزيد من التفاصيل، انظر [الدليل](/guide/features#chunk-import-map-optimization) و[توثيق الخيار](/config/build-options#build-chunkimportmap). وشاركنا ملاحظاتك في [النقاش](https://github.com/vitejs/vite/discussions/22703).
 
-### Wasm ESM integration Support {#wasm-esm-integration-support}
+### دعم Wasm ESM integration {#wasm-esm-integration-support}
 
-[Wasm ESM integration proposal](https://github.com/WebAssembly/esm-integration/blob/main/proposals/esm-integration/README.md) is now supported in Vite. You can now import wasm files and use the exported functions directly:
+صار [اقتراح Wasm ESM integration](https://github.com/WebAssembly/esm-integration/blob/main/proposals/esm-integration/README.md) مدعومًا الآن في Vite. ويمكنك الآن استيراد ملفات wasm واستخدام الدوال (function) المصدَّرة منها مباشرةً:
 
 ```ts
 import { add } from './add.wasm'
@@ -120,22 +120,22 @@ import { add } from './add.wasm'
 console.log(add(1, 2)) // 3
 ```
 
-Huge thanks to [Menci](https://github.com/Menci) for their creation and maintenance of vite-plugin-wasm while the proposal was early stages and also for upstreaming the implementation to Vite core!
+شكرًا جزيلًا لـ [Menci](https://github.com/Menci) على إنشاء vite-plugin-wasm وصيانته منذ المراحل الأولى للاقتراح، وعلى نقل التنفيذ إلى Vite Core أيضًا!
 
-See [the guide](/guide/features#esm-integration) for more details.
+لمزيد من التفاصيل، انظر [الدليل](/guide/features#esm-integration).
 
-### One step closer to use Lightning CSS by default {#one-step-closer-to-use-lightning-css-by-default}
+### خطوة أقرب إلى استخدام Lightning CSS افتراضيًا {#one-step-closer-to-use-lightning-css-by-default}
 
-We have worked with the Lightning CSS team to add features that was supported by PostCSS but was lacking in Lightning CSS. Vite 8.1 now has these two features:
+عملنا مع فريق Lightning CSS لإضافة ميزات كان PostCSS يدعمها ولم تكن متوفرة في Lightning CSS. ويحتوي Vite 8.1 الآن على هاتين الميزتين:
 
-- Allow external CSS files imported in CSS files ([lightningcss#479](https://github.com/parcel-bundler/lightningcss/issues/479))
-- Register file dependencies by plugins ([lightningcss#877](https://github.com/parcel-bundler/lightningcss/issues/877))
+- السماح باستيراد ملفات CSS خارجية داخل ملفات CSS ([lightningcss#479](https://github.com/parcel-bundler/lightningcss/issues/479))
+- تسجيل الـ dependencies الخاصة بالملفات من قبل الـ plugins ([lightningcss#877](https://github.com/parcel-bundler/lightningcss/issues/877))
 
-We are thinking of changing the default CSS preprocessor to Lightning CSS in the next major release. Please try it out by [`css.transformer: 'lightningcss'`](/config/shared-options#css-transformer) and share your feedback in [the discussion](https://github.com/vitejs/vite/discussions/13835).
+ونفكر في تغيير معالج CSS الافتراضي إلى Lightning CSS في الإصدار major القادم. جرّبه بالخيار [`css.transformer: 'lightningcss'`](/config/shared-options#css-transformer) وشاركنا ملاحظاتك في [النقاش](https://github.com/vitejs/vite/discussions/13835).
 
-### Case Insensitive Matching For `import.meta.glob` {#case-insensitive-matching-for-import-meta-glob}
+### مطابقة غير حساسة لحالة الأحرف في `import.meta.glob` {#case-insensitive-matching-for-import-meta-glob}
 
-`import.meta.glob` now supports `caseSensitive` option to match files case insensitively.
+صار `import.meta.glob` يدعم الخيار `caseSensitive` لمطابقة الملفات دون مراعاة حالة الأحرف.
 
 ```ts
 // matches ./dir/Module1.js
@@ -144,9 +144,9 @@ const modules = import.meta.glob('./dir/module*.js', {
 })
 ```
 
-### Asset Discovery For Custom HTML Elements And Attributes {#asset-discovery-for-custom-html-elements-and-attributes}
+### اكتشاف الـ assets للعناصر والسمات المخصصة في HTML {#asset-discovery-for-custom-html-elements-and-attributes}
 
-Previously, Vite would only discover assets for the elements and attributes that was pre-defined. Now, you can use the [`html.additionalAssetSources`](/config/shared-options#html-additionalassetsources) option to add more elements and attributes.
+كان Vite فيما سبق يكتشف الـ assets للعناصر (element) والسمات (attribute) المعرَّفة مسبقًا فقط. أما الآن، فيمكنك استخدام الخيار [`html.additionalAssetSources`](/config/shared-options#html-additionalassetsources) لإضافة عناصر وسمات أخرى.
 
 ```html
 <html-import src="./some/other/file.html"></html-import>
@@ -174,10 +174,10 @@ export default defineConfig({
 })
 ```
 
-## Other Changes {#other-changes}
+## تغييرات أخرى {#other-changes}
 
-Check out the [Changelog](https://github.com/vitejs/vite/blob/v8.1.0/packages/vite/CHANGELOG.md) for other features and bug fixes.
+اطّلع على [سجل التغييرات](https://github.com/vitejs/vite/blob/v8.1.0/packages/vite/CHANGELOG.md) لمعرفة الميزات الأخرى وإصلاحات الأخطاء.
 
-## Acknowledgments {#acknowledgments}
+## شكر وتقدير {#acknowledgments}
 
-Vite 8.1 is possible thanks to our community of contributors, maintainers in the ecosystem, and the [Vite Team](/team). Vite is brought to you by [VoidZero](https://voidzero.dev), in partnership with [Bolt](https://bolt.new/) and [Nuxt Labs](https://nuxtlabs.com/). We also want to thank our sponsors on [Vite's GitHub Sponsors](https://github.com/sponsors/vitejs) and [Vite's Open Collective](https://opencollective.com/vite).
+أصبح Vite 8.1 ممكنًا بفضل مجتمع المساهمين، والقائمين على المشاريع في المنظومة، و[فريق Vite](/team). يأتيكم Vite من [VoidZero](https://voidzero.dev)، بالشراكة مع [Bolt](https://bolt.new/) و[Nuxt Labs](https://nuxtlabs.com/). ونشكر أيضًا الرعاة على [GitHub Sponsors الخاص بـ Vite](https://github.com/sponsors/vitejs) و[Open Collective الخاص بـ Vite](https://opencollective.com/vite).

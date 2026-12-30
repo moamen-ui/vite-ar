@@ -1,12 +1,12 @@
-# Building for Production {#building-for-production}
+# البناء للإنتاج {#building-for-production}
 
-When it is time to deploy your app for production, simply run the `vite build` command. By default, it uses `<root>/index.html` as the build entry point, and produces an application bundle that is suitable to be served over a static hosting service. Check out the [Deploying a Static Site](./static-deploy) for guides about popular services.
+عندما يحين وقت نشر تطبيقك للإنتاج، شغّل ببساطة الأمر `vite build`. فهو يستخدم افتراضيًا الملف `<root>/index.html` بوصفه entry point للبناء، ويُنتج bundle للتطبيق يصلح لتقديمه عبر خدمة استضافة ثابتة. انظر [نشر موقع ثابت](./static-deploy) للاطلاع على أدلة الخدمات الشائعة.
 
-<ScrimbaLink href="https://scrimba.com/intro-to-vite-c03p6pbbdq/~037q?via=vite" title="Building for Production">Watch an interactive lesson on Scrimba</ScrimbaLink>
+<ScrimbaLink href="https://scrimba.com/intro-to-vite-c03p6pbbdq/~037q?via=vite" title="البناء للإنتاج">شاهد درسًا تفاعليًا على Scrimba (بالإنجليزية)</ScrimbaLink>
 
-## Browser Compatibility {#browser-compatibility}
+## توافق المتصفحات {#browser-compatibility}
 
-By default, the production bundle targets the minimum browser versions compatible with [Baseline](https://web-platform-dx.github.io/baseline/) Widely Available as of a date fixed for each major release. The default browser support range for this major is:
+يستهدف الـ bundle الخاص بالإنتاج افتراضيًا الحد الأدنى من إصدارات المتصفحات المتوافقة مع [Baseline](https://web-platform-dx.github.io/baseline/) Widely Available بحسب تاريخ يُحدَّد لكل إصدار major. ونطاق دعم المتصفحات الافتراضي لهذا الإصدار الـ major هو:
 
 <!-- Search for the `ESBUILD_BASELINE_WIDELY_AVAILABLE_TARGET` constant for more information -->
 
@@ -15,7 +15,7 @@ By default, the production bundle targets the minimum browser versions compatibl
 - Firefox >=114
 - Safari >=16.4
 
-You can specify custom targets via the [`build.target` config option](/config/build-options.md#build-target), where the lowest target is `es2015`. If a lower target is set, Vite will still require these minimum browser support ranges as it relies on [native ESM dynamic import](https://caniuse.com/es6-module-dynamic-import), and [`import.meta`](https://caniuse.com/mdn-javascript_operators_import_meta):
+يمكنك تحديد targets مخصصة عبر [الخيار `build.target`](/config/build-options.md#build-target)، حيث أدنى target هو `es2015`. وإذا ضبطت target أدنى من ذلك، فسيظل Vite يشترط نطاقات الدعم الدنيا هذه للمتصفحات، لأنه يعتمد على [الـ dynamic import في native ESM](https://caniuse.com/es6-module-dynamic-import) وعلى [`import.meta`](https://caniuse.com/mdn-javascript_operators_import_meta):
 
 <!-- Search for the `defaultEsbuildSupported` constant for more information -->
 
@@ -24,37 +24,37 @@ You can specify custom targets via the [`build.target` config option](/config/bu
 - Safari >=11.1
 - Edge >=79
 
-Note that by default, Vite only handles syntax transforms and **does not cover polyfills**. You can check out https://cdnjs.cloudflare.com/polyfill/ which automatically generates polyfill bundles based on the user's browser UserAgent string.
+لاحظ أن Vite يتولى افتراضيًا تحويلات الصياغة (syntax) فقط، و**لا يشمل الـ polyfills**. يمكنك الاطلاع على https://cdnjs.cloudflare.com/polyfill/ الذي يولّد تلقائيًا bundles للـ polyfills بحسب سلسلة UserAgent الخاصة بمتصفح المستخدم.
 
-Legacy browsers can be supported via [@vitejs/plugin-legacy](https://github.com/vitejs/vite/tree/main/packages/plugin-legacy), which will automatically generate legacy chunks and corresponding ES language feature polyfills. The legacy chunks are conditionally loaded only in browsers that do not have native ESM support.
+يمكن دعم المتصفحات القديمة عبر [@vitejs/plugin-legacy](https://github.com/vitejs/vite/tree/main/packages/plugin-legacy)، الذي يولّد تلقائيًا chunks قديمة مع polyfills لميزات لغة ES المقابلة لها. ولا تُحمَّل الـ chunks القديمة إلا شرطيًا، في المتصفحات التي لا تدعم native ESM.
 
-## Public Base Path {#public-base-path}
+## المسار الأساسي العام {#public-base-path}
 
-- Related: [Asset Handling](./assets)
+- ذو صلة: [التعامل مع الـ assets](./assets)
 
-If you are deploying your project under a nested public path, simply specify the [`base` config option](/config/shared-options.md#base) and all asset paths will be rewritten accordingly. This option can also be specified as a command line flag, e.g. `vite build --base=/my/public/path/`.
+إذا كنت تنشر مشروعك تحت مسار عام متداخل (nested)، فحدّد ببساطة [الخيار `base`](/config/shared-options.md#base) وستُعاد كتابة جميع مسارات الـ assets وفقًا له. ويمكن أيضًا تحديد هذا الخيار كخيار في سطر الأوامر، مثل `vite build --base=/my/public/path/`.
 
-JS-imported asset URLs, CSS `url()` references, and asset references in your `.html` files are all automatically adjusted to respect this option during build.
+وتُعدَّل تلقائيًا أثناء البناء عناوين الـ assets المستوردة عبر JS، ومراجع `url()` في CSS، ومراجع الـ assets في ملفات `.html`، كلها بما يتوافق مع هذا الخيار.
 
-The exception is when you need to dynamically concatenate URLs on the fly. In this case, you can use the globally injected `import.meta.env.BASE_URL` variable which will be the public base path. Note this variable is statically replaced during build so it must appear exactly as-is (i.e. `import.meta.env['BASE_URL']` won't work).
+والاستثناء هو عندما تحتاج إلى ربط الـ URLs ديناميكيًا أثناء التنفيذ. في هذه الحالة يمكنك استخدام المتغير (variable) `import.meta.env.BASE_URL` المحقون عالميًا، وقيمته هي المسار الأساسي العام. لاحظ أن هذا المتغير يُستبدل بقيمته بشكل ثابت أثناء البناء، لذلك يجب أن يظهر كما هو تمامًا (أي أن `import.meta.env['BASE_URL']` لن يعمل).
 
-For advanced base path control, check out [Advanced Base Options](#advanced-base-options).
+وللتحكم المتقدم في المسار الأساسي، انظر [خيارات المسار الأساسي المتقدمة](#advanced-base-options).
 
-### Relative base {#relative-base}
+### المسار الأساسي النسبي {#relative-base}
 
-If you don't know the base path in advance, you may set a relative base path with `"base": "./"` or `"base": ""`. This will make all generated URLs to be relative to each file.
+إذا كنت لا تعرف المسار الأساسي مسبقًا، فيمكنك ضبط مسار أساسي نسبي (relative) بالقيمة `"base": "./"` أو `"base": ""`. وهذا يجعل جميع الـ URLs المولَّدة نسبية إلى كل ملف.
 
-:::warning Support for older browsers when using relative bases
+:::warning دعم المتصفحات الأقدم عند استخدام مسار أساسي نسبي
 
-`import.meta` support is required for relative bases. If you need to support [browsers that do not support `import.meta`](https://caniuse.com/mdn-javascript_operators_import_meta), you can use [the `legacy` plugin](https://github.com/vitejs/vite/tree/main/packages/plugin-legacy).
+يلزم دعم `import.meta` عند استخدام مسار أساسي نسبي. وإذا كنت بحاجة إلى دعم [متصفحات لا تدعم `import.meta`](https://caniuse.com/mdn-javascript_operators_import_meta)، فيمكنك استخدام [الـ plugin المسمّى `legacy`](https://github.com/vitejs/vite/tree/main/packages/plugin-legacy).
 
 :::
 
-In browser builds using formats such as IIFE or UMD, Vite can use `document.baseURI` as a fallback base when resolving relative asset URLs. An HTML `<base href>` can therefore affect where those URLs resolve. Make sure to keep the document base under your application's control.
+في عمليات البناء للمتصفح التي تستخدم صيغًا مثل IIFE أو UMD، قد يستخدم Vite الخاصية `document.baseURI` بديلًا احتياطيًا (fallback) للمسار الأساسي عند resolve الـ URLs النسبية للـ assets. ولذلك قد يؤثر وسم (tag) HTML `<base href>` في نتيجة الـ resolve لهذه الـ URLs. احرص على أن يبقى المسار الأساسي للمستند تحت سيطرة تطبيقك.
 
-## Customizing the Build {#customizing-the-build}
+## تخصيص البناء {#customizing-the-build}
 
-The build can be customized via various [build config options](/config/build-options.md). Specifically, you can directly adjust the underlying [Rolldown options](https://rolldown.rs/reference/) via `build.rolldownOptions`:
+يمكن تخصيص البناء عبر [خيارات البناء](/config/build-options.md) المتنوعة. وعلى وجه التحديد يمكنك تعديل [خيارات Rolldown](https://rolldown.rs/reference/) الأساسية مباشرةً عبر `build.rolldownOptions`:
 
 ```js [vite.config.js]
 export default defineConfig({
@@ -66,15 +66,15 @@ export default defineConfig({
 })
 ```
 
-For example, you can specify multiple Rolldown outputs with plugins that are only applied during build.
+فمثلًا، يمكنك تحديد عدة outputs لـ Rolldown مع plugins لا تُطبَّق إلا أثناء البناء.
 
-## Chunking Strategy {#chunking-strategy}
+## استراتيجية تقسيم الـ chunks {#chunking-strategy}
 
-You can configure how chunks are split using [`build.rolldownOptions.output.codeSplitting`](https://rolldown.rs/reference/OutputOptions.codeSplitting) (see [Rolldown docs](https://rolldown.rs/in-depth/manual-code-splitting)). If you use a framework, refer to their documentation for configuring how chunks are split.
+يمكنك ضبط كيفية تقسيم الـ chunks باستخدام [`build.rolldownOptions.output.codeSplitting`](https://rolldown.rs/reference/OutputOptions.codeSplitting) (انظر [توثيق Rolldown](https://rolldown.rs/in-depth/manual-code-splitting)). وإذا كنت تستخدم إطار عمل (framework)، فارجع إلى توثيقه لمعرفة كيفية ضبط تقسيم الـ chunks.
 
-## Load Error Handling {#load-error-handling}
+## معالجة أخطاء التحميل {#load-error-handling}
 
-Vite emits `vite:preloadError` event when it fails to load dynamic imports. `event.payload` contains the original import error. If you call `event.preventDefault()`, the error will not be thrown.
+يُصدر Vite الحدث (event) `vite:preloadError` عندما يفشل في تحميل dynamic imports. وتحتوي `event.payload` على خطأ الـ import الأصلي. وإذا استدعيت `event.preventDefault()` فلن يُرمى الخطأ.
 
 ```js twoslash
 window.addEventListener('vite:preloadError', (event) => {
@@ -82,13 +82,13 @@ window.addEventListener('vite:preloadError', (event) => {
 })
 ```
 
-Browsers that support [retriable module loading](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Operators/import#browser_compatibility) allow an application or framework to retry the original dynamic import after a transient network or HTTP error. Older browsers require a page reload because they cache the failure in the module map.
+تتيح المتصفحات التي تدعم [إعادة محاولة تحميل الـ modules](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Operators/import#browser_compatibility) للتطبيق أو لإطار العمل (framework) إعادة محاولة الـ dynamic import الأصلي بعد خطأ عابر في الشبكة أو في HTTP. أما المتصفحات الأقدم فتتطلب إعادة تحميل الصفحة، لأنها تحفظ الفشل في الـ cache ضمن module map.
 
-When a new deployment occurs, the hosting service may delete the assets from previous deployments. As a result, a user who visited your site before the new deployment might encounter an import error. This error happens because the assets running on that user's device are outdated and the code tries to import the corresponding old chunk, which is deleted. This event is useful for addressing this situation. In this case, make sure to set `Cache-Control: no-cache` on the HTML file, otherwise the old assets will be still referenced.
+عند حدوث نشر جديد، قد تحذف خدمة الاستضافة الـ assets الخاصة بعمليات النشر السابقة. ونتيجةً لذلك، قد يواجه مستخدم زار موقعك قبل النشر الجديد خطأ في الـ import. ويحدث هذا الخطأ لأن الـ assets العاملة على جهاز المستخدم قديمة، فتحاول الشيفرة استيراد الـ chunk القديم المقابل لها، وقد حُذف. ويفيد هذا الحدث في معالجة هذه الحالة. وفي هذه الحالة احرص على ضبط `Cache-Control: no-cache` على ملف HTML، وإلا فستظل الـ assets القديمة مشارًا إليها.
 
-## Rebuild on Files Changes {#rebuild-on-files-changes}
+## إعادة البناء عند تغيّر الملفات {#rebuild-on-files-changes}
 
-You can enable Rolldown watcher with `vite build --watch`. Or, you can directly adjust the underlying [`WatcherOptions`](https://rolldown.rs/reference/InputOptions.watch) via `build.watch`:
+يمكنك تفعيل Rolldown watcher باستخدام `vite build --watch`. أو يمكنك تعديل [`WatcherOptions`](https://rolldown.rs/reference/InputOptions.watch) الأساسية مباشرةً عبر `build.watch`:
 
 ```js [vite.config.js]
 export default defineConfig({
@@ -100,11 +100,11 @@ export default defineConfig({
 })
 ```
 
-With the `--watch` flag enabled, changes to files to be bundled will trigger a rebuild. Note that changes to the config and its dependencies require restarting the build command.
+وعند تفعيل الخيار `--watch`، يؤدي تغيّر الملفات التي سيُعمل لها bundle إلى إعادة البناء. لاحظ أن تغيّر ملف الإعدادات أو الـ dependencies الخاصة به يتطلب إعادة تشغيل أمر البناء.
 
-## Multi-Page App {#multi-page-app}
+## تطبيق متعدد الصفحات {#multi-page-app}
 
-Suppose you have the following source code structure:
+افترض أن بنية الشيفرة المصدرية لديك كما يلي:
 
 ```
 ├── package.json
@@ -116,9 +116,9 @@ Suppose you have the following source code structure:
     └── nested.js
 ```
 
-During dev, simply navigate or link to `/nested/` - it works as expected, just like for a normal static file server.
+أثناء التطوير، يكفي أن تنتقل إلى `/nested/` أو تضع رابطًا إليه، فهو يعمل كما هو متوقع تمامًا كما في أي خادم (server) ملفات ثابتة عادي.
 
-During build, all you need to do is to specify multiple `.html` files as entry points:
+وأثناء البناء، كل ما عليك هو تحديد عدة ملفات `.html` بوصفها entry points:
 
 ```js twoslash [vite.config.js]
 import { resolve } from 'node:path'
@@ -132,15 +132,15 @@ export default defineConfig({
 })
 ```
 
-If you specify a different root, remember that `import.meta.dirname` will still be the folder of your `vite.config.js` file when resolving the input paths. Therefore, you will need to add your `root` entry to the arguments for `resolve`.
+وإذا حددت جذرًا (root) مختلفًا، فتذكر أن `import.meta.dirname` سيظل عند resolve مسارات الإدخال هو مجلد الملف `vite.config.js`. ولذلك ستحتاج إلى إضافة مدخل `root` إلى وسائط (argument) الدالة `resolve`.
 
-Note that for HTML files, Vite ignores the name given to the entry in the `rolldownOptions.input` object and instead respects the resolved id of the file when generating the HTML asset in the dist folder. This ensures a consistent structure with the way the dev server works.
+لاحظ أنه بالنسبة لملفات HTML، يتجاهل Vite الاسم المعطى للـ entry في الكائن (object) `rolldownOptions.input`، ويعتمد بدلًا منه المعرّف الناتج عن الـ resolve للملف عند توليد الـ asset الخاص بملف HTML في مجلد dist. وهذا يضمن بنية متسقة مع طريقة عمل الـ dev server.
 
-## Library Mode {#library-mode}
+## الـ Library Mode {#library-mode}
 
-When you are developing a browser-oriented library, you are likely spending most of the time on a test/demo page that imports your actual library. With Vite, you can use your `index.html` for that purpose to get the smooth development experience.
+عندما تطوّر مكتبة موجّهة للمتصفح، فمن المرجح أنك تقضي معظم وقتك في صفحة اختبار أو عرض توضيحي تستورد مكتبتك الفعلية. ومع Vite يمكنك استخدام `index.html` لهذا الغرض للحصول على تجربة تطوير سلسة.
 
-When it is time to bundle your library for distribution, use the [`build.lib` config option](/config/build-options.md#build-lib). Make sure to also externalize any dependencies that you do not want to bundle into your library, e.g. `vue` or `react`:
+وعندما يحين وقت عمل bundle لمكتبتك لتوزيعها، استخدم [الخيار `build.lib`](/config/build-options.md#build-lib). واحرص كذلك على عمل externalize لأي dependencies لا تريد تضمينها في الـ bundle الخاص بمكتبتك، مثل `vue` أو `react`:
 
 ::: code-group
 
@@ -203,7 +203,7 @@ export default defineConfig({
 
 :::
 
-The entry file would contain exports that can be imported by users of your package:
+وسيحتوي ملف الـ entry على exports يمكن لمستخدمي الـ package الخاص بك استيرادها:
 
 ```js [lib/main.js]
 import Bar from './Bar.vue'
@@ -211,12 +211,12 @@ import Foo from './Foo.vue'
 export { Foo, Bar }
 ```
 
-Running `vite build` with this config uses a Rollup preset that is oriented towards shipping libraries and produces two bundle formats:
+يستخدم تشغيل `vite build` بهذه الإعدادات Rollup preset موجّهًا لشحن المكتبات، ويُنتج صيغتين من الـ bundle:
 
-- `es` and `umd` (for single entry)
-- `es` and `cjs` (for multiple entries)
+- `es` و`umd` (لـ entry واحد)
+- `es` و`cjs` (لعدة entries)
 
-The formats can be configured with the [`build.lib.formats`](/config/build-options.md#build-lib) option.
+ويمكن ضبط الصيغ عبر الخيار [`build.lib.formats`](/config/build-options.md#build-lib).
 
 ```
 $ vite build
@@ -225,7 +225,7 @@ dist/my-lib.js      0.08 kB / gzip: 0.07 kB
 dist/my-lib.umd.cjs 0.30 kB / gzip: 0.16 kB
 ```
 
-Recommended `package.json` for your lib:
+الملف `package.json` الموصى به لمكتبتك:
 
 ::: code-group
 
@@ -267,11 +267,11 @@ Recommended `package.json` for your lib:
 
 :::
 
-### CSS support {#css-support}
+### دعم CSS {#css-support}
 
-If your library imports any CSS, it will be bundled as a single CSS file besides the built JS files, e.g. `dist/my-lib.css`. The name defaults to `build.lib.fileName`, but can also be changed with [`build.lib.cssFileName`](/config/build-options.md#build-lib).
+إذا كانت مكتبتك تستورد أي CSS، فسيُجمَّع في ملف CSS واحد إلى جانب ملفات JS الناتجة من البناء، مثل `dist/my-lib.css`. ويكون اسمه افتراضيًا هو `build.lib.fileName`، لكن يمكن تغييره أيضًا عبر [`build.lib.cssFileName`](/config/build-options.md#build-lib).
 
-You can export the CSS file in your `package.json` to be imported by users:
+يمكنك تصدير ملف CSS في `package.json` ليستورده المستخدمون:
 
 ```json {12}
 {
@@ -290,32 +290,32 @@ You can export the CSS file in your `package.json` to be imported by users:
 }
 ```
 
-::: tip File Extensions
-If the `package.json` does not contain `"type": "module"`, Vite will generate different file extensions for Node.js compatibility. `.js` will become `.mjs` and `.cjs` will become `.js`.
+::: tip امتدادات الملفات
+إذا لم يحتوِ `package.json` على `"type": "module"`، فسيولّد Vite امتدادات ملفات مختلفة للتوافق مع Node.js. فيتحول `.js` إلى `.mjs` ويتحول `.cjs` إلى `.js`.
 :::
 
-::: tip Environment Variables
-In library mode, all [`import.meta.env.*`](./env-and-mode.md) usage are statically replaced when building for production. However, `process.env.*` usage are not, so that consumers of your library can dynamically change it. If this is undesirable, you can use `define: { 'process.env.NODE_ENV': '"production"' }` for example to statically replace them, or use [`esm-env`](https://github.com/benmccann/esm-env) for better compatibility with bundlers and runtimes.
+::: tip متغيرات البيئة
+في الـ library mode، تُستبدل قيمة كل استخدامات [`import.meta.env.*`](./env-and-mode.md) بشكل ثابت عند البناء للإنتاج. أما استخدامات `process.env.*` فلا تُستبدل، كي يتمكن مستهلكو مكتبتك من تغييرها ديناميكيًا. وإذا لم يكن ذلك مرغوبًا، فيمكنك مثلًا استخدام `define: { 'process.env.NODE_ENV': '"production"' }` لاستبدالها بشكل ثابت، أو استخدام [`esm-env`](https://github.com/benmccann/esm-env) لتوافق أفضل مع الـ bundlers وبيئات التشغيل (runtime).
 :::
 
-::: warning Advanced Usage
-Library mode includes a simple and opinionated configuration for browser-oriented and JS framework libraries. If you are building non-browser libraries, or require advanced build flows, you can use [tsdown](https://tsdown.dev/) or [Rolldown](https://rolldown.rs/) directly.
+::: warning استخدام متقدم
+يوفّر الـ library mode إعدادات بسيطة تعبّر عن رؤية محددة للمكتبات الموجّهة للمتصفح ولمكتبات أطر عمل (framework) JS. وإذا كنت تبني مكتبات غير موجّهة للمتصفح، أو تحتاج إلى مسارات بناء متقدمة، فيمكنك استخدام [tsdown](https://tsdown.dev/) أو [Rolldown](https://rolldown.rs/) مباشرةً.
 :::
 
-## Advanced Base Options {#advanced-base-options}
+## خيارات المسار الأساسي المتقدمة {#advanced-base-options}
 
 ::: warning
-This feature is experimental. [Give Feedback](https://github.com/vitejs/vite/discussions/13834).
+هذه الميزة تجريبية (experimental). [شاركنا ملاحظاتك](https://github.com/vitejs/vite/discussions/13834).
 :::
 
-For advanced use cases, the deployed assets and public files may be in different paths, for example to use different cache strategies.
-A user may choose to deploy in three different paths:
+في حالات الاستخدام المتقدمة، قد تكون الـ assets المنشورة والملفات العامة في مسارات مختلفة، مثلًا لاستخدام استراتيجيات cache مختلفة.
+ويمكن للمستخدم أن ينشر في ثلاثة مسارات مختلفة:
 
-- The generated entry HTML files (which may be processed during SSR)
-- The generated hashed assets (JS, CSS, and other file types like images)
-- The copied [public files](assets.md#the-public-directory)
+- ملفات HTML الخاصة بالـ entry المولَّدة (وقد تُعالَج أثناء الـ SSR)
+- الـ assets المولَّدة التي تحمل hash (ملفات JS وCSS وأنواع أخرى مثل الصور)
+- [الملفات العامة](assets.md#the-public-directory) المنسوخة
 
-A single static [base](#public-base-path) isn't enough in these scenarios. Vite provides experimental support for advanced base options during build, using `experimental.renderBuiltUrl`.
+ولا يكفي في هذه السيناريوهات [مسار أساسي](#public-base-path) ثابت واحد. ويوفّر Vite دعمًا تجريبيًا لخيارات المسار الأساسي المتقدمة أثناء البناء، عبر `experimental.renderBuiltUrl`.
 
 ```ts twoslash
 import type { UserConfig } from 'vite'
@@ -335,7 +335,7 @@ experimental: {
 }
 ```
 
-If the hashed assets and public files aren't deployed together, options for each group can be defined independently using asset `type` included in the second `context` param given to the function.
+وإذا كانت الـ assets التي تحمل hash والملفات العامة لا تُنشر معًا، فيمكن تعريف خيارات كل مجموعة بشكل مستقل باستخدام `type` الخاص بالـ asset الموجود في المعامل (parameter) الثاني `context` الممرَّر إلى الدالة (function).
 
 ```ts twoslash
 import path from 'node:path'
@@ -360,4 +360,4 @@ experimental: {
 }
 ```
 
-Note that the `filename` passed is a decoded URL, and if the function returns a URL string, it should also be decoded. Vite will handle the encoding automatically when rendering the URLs. If an object with `runtime` is returned, encoding should be handled yourself where needed as the runtime code will be rendered as is.
+لاحظ أن `filename` الممرَّر هو URL بعد فك ترميزه، وإذا أرجعت الدالة سلسلة نصية (string) تمثل URL فيجب أن تكون هي أيضًا بعد فك الترميز. وسيتولى Vite الترميز تلقائيًا عند كتابة الـ URLs. أما إذا أُرجع كائن (object) يحتوي على `runtime`، فيجب أن تتولى الترميز بنفسك عند الحاجة، لأن شيفرة وقت التشغيل (runtime) ستُكتب كما هي.

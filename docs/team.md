@@ -1,7 +1,7 @@
 ---
 layout: page
-title: Meet the Team
-description: The development of Vite is guided by an international team.
+title: تعرّف على الفريق
+description: يقود تطوير Vite فريق دولي.
 ---
 
 <script setup>
@@ -16,28 +16,25 @@ import { core, advisors, emeriti } from './_data/team'
 
 <VPTeamPage>
   <VPTeamPageTitle>
-    <template #title>Meet the Team</template>
+    <template #title>تعرّف على الفريق</template>
     <template #lead>
-      The development of Vite is guided by an international team, some of whom
-      have chosen to be featured below.
+      يقود تطوير Vite فريق دولي، اختار بعض أعضائه الظهور أدناه.
     </template>
   </VPTeamPageTitle>
   <VPTeamMembers :members="core" />
   <VPTeamPageSection>
-    <template #title>Advisors</template>
+    <template #title>المستشارون</template>
     <template #lead>
-      Advisors help guide Vite from the ecosystem side, sharing their
-      experience to shape the Environment API and the design of future APIs.
+      يساعد المستشارون في توجيه Vite من جهة المنظومة، ويشاركون خبرتهم في تشكيل الـ Environment API وتصميم الـ APIs المستقبلية.
     </template>
     <template #members>
       <VPTeamMembers size="small" :members="advisors" />
     </template>
   </VPTeamPageSection>
   <VPTeamPageSection>
-    <template #title>Team Emeriti</template>
+    <template #title>أعضاء الفريق السابقون</template>
     <template #lead>
-      Here we honor some no-longer-active team members who have made valuable
-      contributions in the past.
+      نكرّم هنا بعض أعضاء الفريق الذين لم يعودوا نشطين، وقدّموا مساهمات قيّمة في الماضي.
     </template>
     <template #members>
       <VPTeamMembers size="small" :members="emeriti" />

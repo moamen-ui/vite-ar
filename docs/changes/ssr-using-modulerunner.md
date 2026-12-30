@@ -1,23 +1,23 @@
-# SSR Using `ModuleRunner` API {#ssr-using-modulerunner-api}
+# الـ SSR باستخدام `ModuleRunner` API {#ssr-using-modulerunner-api}
 
-::: tip Feedback
-Give us feedback at [Environment API feedback discussion](https://github.com/vitejs/vite/discussions/16358)
+::: tip ملاحظاتكم
+شاركنا ملاحظاتك في [نقاش ملاحظات الـ Environment API](https://github.com/vitejs/vite/discussions/16358)
 :::
 
-`server.ssrLoadModule` has been replaced by importing from a [Module Runner](/guide/api-environment-runtimes#modulerunner).
+حلّ الاستيراد عبر [Module Runner](/guide/api-environment-runtimes#modulerunner) محل `server.ssrLoadModule`.
 
-Affected scope: `Vite Plugin Authors`
+**نطاق التأثير:** `Vite Plugin Authors`
 
-::: warning Future Deprecation
-`ModuleRunner` was first introduced in `v6.0`. The deprecation of `server.ssrLoadModule` is planned for a future major. To identify your usage, set `future.removeSsrLoadModule` to `"warn"` in your vite config.
+::: warning إهمال مستقبلي
+أُضيف `ModuleRunner` أول مرة في `v6.0`. ويُخطَّط لإهمال `server.ssrLoadModule` في إصدار major قادم. لمعرفة مواضع استخدامك له، اضبط `future.removeSsrLoadModule` على `"warn"` في إعدادات Vite.
 :::
 
-## Motivation {#motivation}
+## الدافع {#motivation}
 
-The `server.ssrLoadModule(url)` only allows importing modules in the `ssr` environment and can only execute the modules in the same process as the Vite dev server. For apps with custom environments, each is associated with a `ModuleRunner` that may be running in a separate thread or process. To import modules, we now have `moduleRunner.import(url)`.
+لا يتيح `server.ssrLoadModule(url)` إلا استيراد الـ modules في البيئة `ssr`، ولا يستطيع تنفيذها إلا في العملية نفسها التي يعمل فيها Vite dev server. أما في التطبيقات ذات البيئات (environment) المخصصة، فترتبط كل بيئة بـ `ModuleRunner` قد يعمل في thread أو عملية منفصلة. ولاستيراد الـ modules صار لدينا الآن `moduleRunner.import(url)`.
 
-## Migration Guide {#migration-guide}
+## دليل الـ migration {#migration-guide}
 
-Check out the [Environment API for Frameworks Guide](../guide/api-environment-frameworks.md).
+اطّلع على [دليل الـ Environment API لأطر العمل](../guide/api-environment-frameworks.md).
 
-`server.ssrFixStacktrace` and `server.ssrRewriteStacktrace` do not have to be called when using the Module Runner APIs. The stack traces will be updated unless `sourcemapInterceptor` is set to `false`.
+لا حاجة إلى استدعاء `server.ssrFixStacktrace` و`server.ssrRewriteStacktrace` عند استخدام الـ Module Runner APIs. فسيجري تحديث الـ stack traces ما لم يُضبط `sourcemapInterceptor` على `false`.
