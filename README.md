@@ -11,7 +11,7 @@
 ## عن الترجمة
 
 - النص الأصلي من إعداد فريق Vite والمساهمين فيه، والترجمة مبنية على الإصدار 8.4.6 (النسخة [`b7d48ab6`](https://github.com/vitejs/vite/commit/b7d48ab6fa701064221b49f1fb1c4bd653b5af9b))، وهو ما يعرضه vite.dev عند إعدادها.
-- تُرجمت صفحات التوثيق والمدونة (56 صفحة) والقوائم ونصوص الموقع **بأدوات الذكاء الاصطناعي**. وبعد الترجمة قورنت كل صفحة بالأصل الإنجليزي وصُحّحت بأداة ذكاء اصطناعي أيضًا، في مرة منفصلة. لم يراجعها مترجم، فقد تجد فيها أخطاء. عند الشك، ارجع إلى الأصل الإنجليزي.
+- تُرجمت صفحات التوثيق والمدونة (56 صفحة) والقوائم ونصوص الموقع **بأدوات الذكاء الاصطناعي**. وبعد الترجمة قورنت كل صفحة بالأصل الإنجليزي وصُحّحت بأداة ذكاء اصطناعي أيضًا، في مرة منفصلة. عند الشك، ارجع إلى الأصل الإنجليزي.
 - تبقى بالإنجليزية: أمثلة الشيفرة وتعليقاتها، والرسوم والصور، وأوصاف حزم npm في صفحة الشكر.
 - المصطلحات التقنية تبقى بالإنجليزية داخل النص العربي، وتجد مقابلها العربي في صفحة [المصطلحات](https://moamen-ui.github.io/vite-ar/guide/glossary)، وهي صفحة أضفناها وليست في التوثيق الأصلي. قواعد الترجمة في [TERMS.md](TERMS.md).
 
@@ -64,7 +64,7 @@ pnpm preview    # http://localhost:4392/vite-ar/
 
 An **unofficial** Arabic translation of the Vite documentation ([vite.dev](https://vite.dev/)), for https://moamen-ui.github.io/vite-ar/. It is not affiliated with or endorsed by the Vite team or VoidZero.
 
-- **Translation:** 56 pages (documentation and blog), the menus and the texts of the site, made with AI tools. Each page was then compared with the English and corrected in a separate pass, also by an AI tool. No human translator has reviewed it. Based on Vite 8.4.6, commit [`b7d48ab6`](https://github.com/vitejs/vite/commit/b7d48ab6fa701064221b49f1fb1c4bd653b5af9b), the version vite.dev showed at the time. Code and its comments, pictures, and the npm descriptions on the acknowledgements page stay in English.
+- **Translation:** 56 pages (documentation and blog), the menus and the texts of the site, made with AI tools. Each page was then compared with the English and corrected in a separate pass, also by an AI tool. Based on Vite 8.4.6, commit [`b7d48ab6`](https://github.com/vitejs/vite/commit/b7d48ab6fa701064221b49f1fb1c4bd653b5af9b), the version vite.dev showed at the time. Code and its comments, pictures, and the npm descriptions on the acknowledgements page stay in English.
 - **Terms:** technical terms stay in English inside the Arabic text. The page [المصطلحات](https://moamen-ui.github.io/vite-ar/guide/glossary) (glossary) gives their Arabic equivalents; it is our addition.
 - **Site:** the default theme of VitePress. The theme of vite.dev is not used, because its licence does not allow it. No ads and no sponsor list; the page of a past live event is left out.
 - **Licence:** the original is by VoidZero Inc. and Vite contributors, under the [MIT licence](LICENSE); so are the translation and the changes.
